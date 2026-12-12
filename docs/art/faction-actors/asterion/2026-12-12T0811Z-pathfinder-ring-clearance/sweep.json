@@ -1,0 +1,22 @@
+{
+  "sampled_frames": 73,
+  "maximum_face_pairs": {
+    "Closed ivory ring segment / Closed ivory ring segment.001": 0,
+    "Closed ivory ring segment / Closed ivory ring segment.002": 0,
+    "Closed ivory ring segment / Closed ivory ring segment.003": 0,
+    "Closed ivory ring segment.001 / Closed ivory ring segment.002": 0,
+    "Closed ivory ring segment.001 / Closed ivory ring segment.003": 0,
+    "Closed ivory ring segment.002 / Closed ivory ring segment.003": 0,
+    "Closed ivory ring segment / Ochre bell shell with open throat": 0,
+    "Closed ivory ring segment / Ochre bell shell with open throat.001": 0,
+    "Closed ivory ring segment.001 / Ochre bell shell with open throat": 0,
+    "Closed ivory ring segment.001 / Ochre bell shell with open throat.001": 0,
+    "Closed ivory ring segment.002 / Ochre bell shell with open throat": 0,
+    "Closed ivory ring segment.002 / Ochre bell shell with open throat.001": 0,
+    "Closed ivory ring segment.003 / Ochre bell shell with open throat": 0,
+    "Closed ivory ring segment.003 / Ochre bell shell with open throat.001": 0
+  },
+  "first_overlap": {},
+  "last_overlap": {},
+  "adverse_same_shell_offset_3mm": 174
+}
