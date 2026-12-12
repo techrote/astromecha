@@ -1,0 +1,14 @@
+{
+  "hero": {
+    "common_pixels": 19526,
+    "before_MAE": 47.138789306565606,
+    "after_MAE": 16.14503738604937,
+    "before_after_silhouette_equal": true
+  },
+  "side": {
+    "common_pixels": 19113,
+    "before_MAE": 40.98957079823506,
+    "after_MAE": 17.26964195399292,
+    "before_after_silhouette_equal": true
+  }
+}
