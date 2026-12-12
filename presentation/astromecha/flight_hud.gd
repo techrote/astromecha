@@ -70,7 +70,7 @@ func _draw() -> void:
 	var mode_width: float = 270.0 * s
 	_panel(Rect2(size.x * 0.5 - mode_width * 0.5, pad, mode_width, 55.0 * s))
 	_text_center(Vector2(size.x * 0.5, pad + 24.0 * s), mode, 18, CYAN if mode != "MANUAL" else AMBER)
-	_text_center(Vector2(size.x * 0.5, pad + 43.0 * s), "TAB MODE  /  ESC FLIGHT CONSOLE", 10, MUTED)
+	_text_center(Vector2(size.x * 0.5, pad + 43.0 * s), "TAB MODE  /  " + ("M" if OS.has_feature("web") else "ESC") + " FLIGHT CONSOLE", 10, MUTED)
 	var align: Dictionary = state.get("alignment", {})
 	var align_text: String = "ALIGN ON / " + str(align.get("status", "ACQUIRING")) if bool(align.get("active", false)) else "ALIGN OFF"
 	if bool(align.get("manual_interrupted", false)):
@@ -88,7 +88,7 @@ func _draw() -> void:
 	if help_visible:
 		_draw_help(pad, s)
 	else:
-		_text_center(Vector2(size.x * 0.5, size.y - 35.0 * s), "W / SHIFT MAIN   ·   B BRAKE   ·   F ALIGN HULL   ·   LMB FIRE   ·   G TOOL   ·   T TARGET   ·   F1 CONTROLS", 13, MUTED)
+		_text_center(Vector2(size.x * 0.5, size.y - 35.0 * s), "W / SHIFT MAIN   ·   B BRAKE   ·   F ALIGN HULL   ·   LMB FIRE   ·   G TOOL   ·   T TARGET   ·   " + ("H" if OS.has_feature("web") else "F1") + " CONTROLS", 13, MUTED)
 	if bool(state.get("capturing", false)):
 		_text(Vector2(pad + 4.0 * s, pad + 100.0 * s), "● PERFORMANCE CAPTURE  /  F9 STOP", 13, AMBER)
 	if _notice_time > 0.0:
@@ -247,7 +247,7 @@ func _draw_diagnostics(pad: float, s: float, tele: Dictionary) -> void:
 	rows.append("Awake %d  |  rigid %d  |  shapes %d" % [int(world.get("active_bodies", 0)), int(world.get("rigid_bodies", 0)), int(world.get("collision_shapes", 0))])
 	rows.append("Frame %.2f ms  |  physics %.2f ms" % [float(state.get("frame_ms", 0.0)), float(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)) * 1000.0])
 	rows.append("Strike %.2f ms  |  worst %.2f ms" % [float(world.get("last_destruction_ms", 0.0)), float(world.get("maximum_destruction_ms", 0.0))])
-	rows.append("F9 records a sustained performance capture")
+	rows.append(("P" if OS.has_feature("web") else "F9") + " records a sustained performance capture")
 	for index in range(rows.size()):
 		_text(rect.position + Vector2(14.0 * s, (23.0 + index * 22.0) * s), rows[index], 12, CYAN if index == 0 else INK)
 
@@ -256,10 +256,10 @@ func _draw_help(pad: float, s: float) -> void:
 	var rect := Rect2(size.x - pad - width, pad + 150.0 * s, width, 606.0 * s)
 	_panel(rect)
 	var rows: Array[String] = [
-		"FLIGHT REFERENCE / F1", "W / Shift  —  hold main engines", "Mouse wheel  —  zoom (optional throttle)", "X  —  cut main throttle immediately", "Z / S  —  fine forward / reverse", "A / D  —  lateral translation", "Space / Ctrl  —  vertical translation", "Mouse  —  aim only; C centres reticle", "Arrows  —  pitch / yaw; Q / E roll", "B  —  finite braking; turn early", "Tab or 1 / 2 / 3  —  flight mode", "RMB  —  orbit camera; view stays", "F  —  align hull (hold or chosen toggle)", "R  —  toggle full hull camera lock", "RMB + Q / E  —  camera-only roll", "LMB  —  fire; G switches tool", "T  —  select reference; Y relative assist", "F4 / F5  —  translation / rotation damping", "Esc  —  pause and tune / restart", "F3  —  diagnostics; F9 capture", "", "CONTROLLER", "Left stick translate; right stick rotate", "RT main / LT brake; bumpers up / down", "A fire; B tool; X target; Y flight mode", "D-pad left / right roll; Start console"
+		"FLIGHT REFERENCE / " + ("H" if OS.has_feature("web") else "F1"), "W / Shift  —  hold main engines", "Mouse wheel  —  zoom (optional throttle)", "X  —  cut main throttle immediately", "Z / S  —  fine forward / reverse", "A / D  —  lateral translation", "Space / " + ("V" if OS.has_feature("web") else "Ctrl") + "  —  vertical translation", "Mouse  —  aim only; C centres reticle", "Arrows  —  pitch / yaw; Q / E roll", "B  —  finite braking; turn early", "Tab or 1 / 2 / 3  —  flight mode", "RMB  —  orbit camera; view stays", "F  —  align hull (hold or chosen toggle)", "R  —  toggle full hull camera lock", "RMB + Q / E  —  camera-only roll", "LMB  —  fire; G switches tool", "T  —  select reference; Y relative assist", ("M console  —  translation / rotation damping" if OS.has_feature("web") else "F4 / F5  —  translation / rotation damping"), ("M" if OS.has_feature("web") else "Esc") + "  —  pause and tune / restart", ("J  —  diagnostics; P capture" if OS.has_feature("web") else "F3  —  diagnostics; F9 capture"), "", "CONTROLLER", "Left stick translate; right stick rotate", "RT main / LT brake; bumpers up / down", "A fire; B tool; X target; Y flight mode", "D-pad left / right roll; Start console"
 	]
 	for index in range(rows.size()):
-		_text(rect.position + Vector2(18.0 * s, (28.0 + index * 22.0) * s), rows[index], 12 if index > 0 else 16, CYAN if index == 0 or index == 19 else INK)
+		_text(rect.position + Vector2(18.0 * s, (28.0 + index * 22.0) * s), rows[index], 12 if index > 0 else 16, CYAN if index == 0 or rows[index] == "CONTROLLER" else INK)
 
 func _build_menu() -> void:
 	settings_panel = PanelContainer.new()
@@ -278,7 +278,7 @@ func _build_menu() -> void:
 	_menu_scroll.add_child(column)
 	_label(column, "FLIGHT CONSOLE", 26, CYAN)
 	_label(column, "Simulation paused. Settings are saved on this machine.", 14, MUTED)
-	_button(column, "RESUME FLIGHT  ·  ESC", "resume", true)
+	_button(column, "RESUME FLIGHT  ·  " + ("M" if OS.has_feature("web") else "ESC"), "resume", true)
 	_heading(column, "CONTROL AND ASSISTANCE")
 	_option(column, "Flight mode", "mode", ["Manual inertial", "Assisted manoeuvring", "Precision operation"], ["manual", "assisted", "precision"])
 	_option(column, "Trim reference", "translation_frame", ["Spacecraft axes", "Camera axes"], ["hull", "camera"])

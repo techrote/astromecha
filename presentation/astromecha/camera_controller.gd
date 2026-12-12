@@ -9,6 +9,7 @@ const ACQUISITION_RADIANS_PER_SECOND: float = 1.5
 const FREE_HEIGHT_M: float = 3.0
 const CLEARANCE_RADIUS_M: float = 0.55
 const MAX_STEP_S: float = 0.25
+const LOCK_POSITION_TRANSITION_S: float = 0.5
 
 var camera: Camera3D
 var ship: RigidBody3D
@@ -40,6 +41,12 @@ var effective_follow_model: String = "rigid"
 var discontinuity_resets: int = 0
 var state_process_frame: int = -1
 var state_engine_us: int = -1
+var acquisition_offset := Vector3.ZERO
+var acquisition_relative_velocity := Vector3.ZERO
+var acquisition_elapsed_s: float = 0.0
+var _acquisition_active: bool = false
+var _acquisition_start_offset := Vector3.ZERO
+var _acquisition_start_velocity := Vector3.ZERO
 var spring_displacement := Vector3.ZERO
 var spring_relative_velocity := Vector3.ZERO
 var _previous_target_velocity := Vector3.ZERO
@@ -65,6 +72,7 @@ func initialize(view_camera: Camera3D, physical_ship: RigidBody3D) -> void:
 	orbit_input_active = false
 	_height = FREE_HEIGHT_M
 	_recovery_fraction = 1.0
+	_clear_position_acquisition()
 	spring_displacement = Vector3.ZERO
 	spring_relative_velocity = Vector3.ZERO
 	orientation = ship.global_basis.orthonormalized().get_rotation_quaternion().normalized()
@@ -167,7 +175,26 @@ func step(delta: float, settings: Dictionary, roll_input: float = 0.0) -> void:
 	if follow_model not in ["rigid", "radial", "elastic_3d"]:
 		follow_model = "rigid"
 	effective_follow_model = "radial" if lock_requested and follow_model != "rigid" else follow_model
-	var reset_now: bool = _follow_reset_pending or not _initialized or dt > MAX_STEP_S or effective_follow_model != _last_follow_model
+	var model_changed: bool = effective_follow_model != _last_follow_model
+	var elastic_transition: bool = model_changed and _initialized and not _follow_reset_pending and dt <= MAX_STEP_S and _last_follow_model != "rigid" and effective_follow_model != "rigid"
+	if elastic_transition:
+		if effective_follow_model == "radial":
+			# R must not erase pre-existing 3D lag in one rendered frame. Retain
+			# axial spring energy and acquire the lateral relationship explicitly.
+			_acquisition_start_offset = spring_displacement - frame.z * spring_displacement.dot(frame.z)
+			_acquisition_start_velocity = spring_relative_velocity - frame.z * spring_relative_velocity.dot(frame.z)
+			acquisition_offset = _acquisition_start_offset
+			acquisition_relative_velocity = _acquisition_start_velocity
+			acquisition_elapsed_s = 0.0
+			_acquisition_active = acquisition_offset.length_squared() > 0.00000001 or acquisition_relative_velocity.length_squared() > 0.00000001
+			spring_displacement -= acquisition_offset
+			spring_relative_velocity -= acquisition_relative_velocity
+		else:
+			# Unlocking midway also preserves position and relative velocity.
+			spring_displacement += acquisition_offset
+			spring_relative_velocity += acquisition_relative_velocity
+			_clear_position_acquisition()
+	var reset_now: bool = _follow_reset_pending or not _initialized or dt > MAX_STEP_S or (model_changed and not elastic_transition)
 	if _initialized and pose.origin.distance_to(_previous_body_position) > maxf(50.0, ship.linear_velocity.length() * dt * 2.0 + 5.0):
 		reset_now = true
 	if reset_now:
@@ -177,6 +204,7 @@ func step(delta: float, settings: Dictionary, roll_input: float = 0.0) -> void:
 		spring_relative_velocity = Vector3.ZERO
 		_previous_target_velocity = ship.linear_velocity
 		_follow_reset_pending = false
+		_clear_position_acquisition()
 	var acceleration: Vector3 = (ship.linear_velocity - _previous_target_velocity) / dt if dt > 0.000001 and not reset_now else Vector3.ZERO
 	var max_displacement: float = clampf(float(settings.get("camera_max_displacement", 3.0)), 0.0, 8.0)
 	if effective_follow_model == "rigid":
@@ -197,9 +225,11 @@ func step(delta: float, settings: Dictionary, roll_input: float = 0.0) -> void:
 			var outward: Vector3 = spring_displacement.normalized()
 			if spring_relative_velocity.dot(outward) > 0.0:
 				spring_relative_velocity -= outward * spring_relative_velocity.dot(outward)
+	_advance_position_acquisition(minf(dt, MAX_STEP_S))
 	var local_offset := Vector3(0.0, _height, rest_distance)
 	nominal_position = pose.origin + frame * local_offset
-	var desired: Vector3 = nominal_position + spring_displacement
+	var elastic_offset: Vector3 = (spring_displacement + acquisition_offset).limit_length(max_displacement)
+	var desired: Vector3 = nominal_position + elastic_offset
 	blocked = false
 	path_blocked = false
 	clearance_failed = false
@@ -240,6 +270,7 @@ func step(delta: float, settings: Dictionary, roll_input: float = 0.0) -> void:
 		# recovery then restores framing without firing the camera out of a wall.
 		spring_displacement = Vector3.ZERO
 		spring_relative_velocity = Vector3.ZERO
+		_clear_position_acquisition()
 	actual_position = constrained
 	camera.global_position = actual_position
 	camera.global_basis = frame
@@ -253,7 +284,7 @@ func step(delta: float, settings: Dictionary, roll_input: float = 0.0) -> void:
 	lock_angle_error_rad = quaternion_angle(orientation, body_orientation)
 	if lock_requested:
 		var astern_offset: Vector3 = pose.basis.orthonormalized().transposed() * (actual_position - pose.origin)
-		var exact_geometry: bool = lock_angle_error_rad < 0.0001 and Vector2(astern_offset.x, astern_offset.y).length() < 0.005 and astern_offset.z > 0.0
+		var exact_geometry: bool = not _acquisition_active and lock_angle_error_rad < 0.0001 and Vector2(astern_offset.x, astern_offset.y).length() < 0.005 and astern_offset.z > 0.0
 		lock_state = "locked" if exact_geometry and not clearance_failed else ("obstructed" if blocked else "acquiring")
 	else:
 		lock_state = "free"
@@ -266,6 +297,31 @@ func step(delta: float, settings: Dictionary, roll_input: float = 0.0) -> void:
 	state_process_frame = Engine.get_process_frames()
 	state_engine_us = Time.get_ticks_usec()
 	_initialized = true
+
+func _clear_position_acquisition() -> void:
+	_acquisition_active = false
+	acquisition_offset = Vector3.ZERO
+	acquisition_relative_velocity = Vector3.ZERO
+	acquisition_elapsed_s = 0.0
+	_acquisition_start_offset = Vector3.ZERO
+	_acquisition_start_velocity = Vector3.ZERO
+
+func _advance_position_acquisition(delta: float) -> void:
+	if not _acquisition_active:
+		return
+	acquisition_elapsed_s = minf(acquisition_elapsed_s + delta, LOCK_POSITION_TRANSITION_S)
+	var u: float = acquisition_elapsed_s / LOCK_POSITION_TRANSITION_S
+	var u2: float = u * u
+	var u3: float = u2 * u
+	var u4: float = u3 * u
+	var u5: float = u4 * u
+	# Explicit quintic pose transition, not a replacement physical spring.
+	# Preserve initial position and velocity; end at zero position/velocity/
+	# acceleration. Its finite duration makes an exact lock state possible.
+	acquisition_offset = _acquisition_start_offset * (1.0 - 10.0 * u3 + 15.0 * u4 - 6.0 * u5) + _acquisition_start_velocity * LOCK_POSITION_TRANSITION_S * (u - 6.0 * u3 + 8.0 * u4 - 3.0 * u5)
+	acquisition_relative_velocity = _acquisition_start_offset * (-30.0 * u2 + 60.0 * u3 - 30.0 * u4) / LOCK_POSITION_TRANSITION_S + _acquisition_start_velocity * (1.0 - 18.0 * u2 + 32.0 * u3 - 15.0 * u4)
+	if acquisition_elapsed_s >= LOCK_POSITION_TRANSITION_S:
+		_clear_position_acquisition()
 
 func _cache_model_bounds() -> void:
 	_model_bounds_available = false
@@ -361,6 +417,9 @@ func get_observation() -> Dictionary:
 		"actual_position": actual_position, "actual_velocity": actual_velocity,
 		"target_velocity": target_velocity, "tether_displacement": tether_displacement,
 		"relative_velocity": relative_velocity, "spring_displacement": spring_displacement,
+		"position_acquisition_active": _acquisition_active, "acquisition_offset": acquisition_offset,
+		"acquisition_relative_velocity": acquisition_relative_velocity, "acquisition_elapsed_s": acquisition_elapsed_s,
+		"acquisition_duration_s": LOCK_POSITION_TRANSITION_S, "acquisition_model": "quintic_pose_transition_not_spring",
 		"spring_relative_velocity": spring_relative_velocity, "rest_distance": rest_distance,
 		"separation": separation, "blocked": blocked, "path_blocked": path_blocked,
 		"clearance_failed": clearance_failed, "endpoint_recovered": endpoint_recovered, "obstruction_fraction": obstruction_fraction,

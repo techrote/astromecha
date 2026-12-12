@@ -38,6 +38,7 @@ func _process(delta: float) -> void:
         "main_throttle": rig.last_command.get("main_throttle", 0.0),
         "brake": rig.last_command.get("brake", false), "centered": centered,
         "aim_cursor": [rig.aim_stick.x, rig.aim_stick.y], "camera_distance": rig.settings.camera_distance,
+        "viewport": [camera.get_viewport().get_visible_rect().size.x, camera.get_viewport().get_visible_rect().size.y],
         "follow_hull": rig.settings.follow_hull, "camera_forward": [-camera.global_basis.z.x, -camera.global_basis.z.y, -camera.global_basis.z.z],
         "hull_forward": [-ship.global_basis.z.x, -ship.global_basis.z.y, -ship.global_basis.z.z],
         "position": [ship.global_position.x, ship.global_position.y, ship.global_position.z],

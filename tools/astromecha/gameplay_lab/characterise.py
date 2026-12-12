@@ -50,6 +50,12 @@ def characterise(run):
                   "Quaternion speed estimates are adjacent sampled shortest rotations; unresolved turns between samples remain possible.",
                   "Optical flow and visual angular acceleration are descriptive comfort proxies, not human comfort acceptance.",
                   "Requested identical tick intervals do not imply deterministic trajectories across variable browser/event pacing."]}
+    if run.get("initial_state") and run.get("last_state"):
+        lower,upper=run["initial_state"]["physics_tick"],run["last_state"]["physics_tick"]
+        workload=[s for s in samples if lower<=s["tick"]<=upper]
+        report["measured_workload_simulation_s"]=(workload[-1]["simulation_s"]-workload[0]["simulation_s"]) if len(workload)>1 else None
+        report["workload_physics_sample_count"]=len(workload)
+        report["workload_duration_basis"]="Actual delta-integrated simulation_s within observed initial/final physical tick bounds; excludes pauses. At most endpoint sample-phase uncertainty, reported separately from global Engine tick count."
     events = (run.get("observation") or {}).get("events", [])
     motions = []
     for action in run.get("actions", []):
@@ -58,9 +64,12 @@ def characterise(run):
         actual = locked_motion(events, action["start"]["browser_ms"], action["end"]["browser_ms"])
         requested = action["args"]
         motions.append({"tick": action["tick"], "requested": requested, "actual": actual,
-                        "error_px": distance(requested, actual), "locked": action.get("pointer_locked_before")})
+                        "error_px": distance(requested, actual), "locked": action.get("pointer_locked_before"),
+                        "purpose": action.get("purpose","scenario")})
     report["mouse_calibration"] = {"motions": motions, "error_px": stats(m["error_px"] for m in motions),
-                                    "nonzero_error_count": sum(m["error_px"] > .5 for m in motions)}
+                                    "nonzero_error_count": sum(m["error_px"] > .5 for m in motions),
+                                    "scenario_only_error_px":stats(m["error_px"] for m in motions if m["purpose"]=="scenario"),
+                                    "capture_calibration_error_px":stats(m["error_px"] for m in motions if m["purpose"]=="capture_calibration")}
     checkpoints = {c["name"]: c for c in run.get("checkpoints", [])}
     invariant_windows = []
     for mode in ("manual", "assisted", "precision"):
@@ -103,12 +112,31 @@ def characterise(run):
         "shot_receipts": len(shots), "physical_hit_receipts": sum(bool(s.get("hit")) for s in shots),
         "physical_hit_fraction_of_admitted_shots": sum(bool(s.get("hit")) for s in shots) / len(shots) if shots else None,
         "completed_hit_cursor_error_px": stats(actual_errors),
+        "error_pixel_basis":"Godot logical viewport pixels; conversion to CSS/encoded pixels requires retained viewport and canvas dimensions.",
         "shot_error_basis": "Actual receipt impact_position projected synchronously in tool fired-signal callback; requires completed physical hit. No substitute from a reticle/predicted intersection.",
         "out_of_arc_fire_requested_samples": sum(s.get("fire_requested", False) and s.get("aim_limited", False) for s in samples),
         "inhibited_fire_samples": sum(s.get("fire_requested", False) and not s.get("fire_eligible", False) for s in samples),
         "limited_shot_receipts": sum(bool(s.get("aim_limited")) for s in shots)}
     cam_samples = [(s, s.get("camera_experimental")) for s in renders if s.get("camera_experimental")]
     locked = [(s, c) for s, c in cam_samples if c.get("lock_state") == "locked"]
+    alignment_rows=[s for s in samples if s.get("alignment")]
+    report["alignment"]={"active_samples":sum(bool(s["alignment"].get("active")) for s in alignment_rows),
+        "error_deg_active":stats(math.degrees(s["alignment"]["error_rad"]) for s in alignment_rows if s["alignment"].get("active")),
+        "manual_interrupted_samples":sum(bool(s["alignment"].get("manual_interrupted")) for s in alignment_rows),
+        "active_by_mode":{mode:sum(s.get("mode")==mode and bool(s["alignment"].get("active")) for s in alignment_rows) for mode in ["manual","assisted","precision"]}}
+    manual_end=checkpoints.get("manual-alignment-held20s")
+    if manual_end:
+        last_tick=manual_end["state"]["physics_tick"]
+        tail=[s for s in alignment_rows if last_tick-300<=s["tick"]<=last_tick and s["alignment"].get("active")]
+        report["alignment"]["manual_final5s_error_deg"]=stats(math.degrees(s["alignment"]["error_rad"]) for s in tail)
+        report["alignment"]["manual_final5s_angular_speed_rad_s"]=stats(norm(s["angular_velocity"]) for s in tail)
+    transition_first,transition_last=checkpoints.get("transition-offset"),checkpoints.get("transition-lock")
+    if transition_first and transition_last:
+        transition=[s for s in renders if transition_first["state"]["physics_tick"]<=s["tick"]<=transition_last["state"]["physics_tick"]]
+        offsets=[[s["camera_position"][i]-s["render_hull_position"][i] for i in range(3)] for s in transition]
+        steps=[distance(a,b) for a,b in zip(offsets,offsets[1:])]
+        report["lock_transition"]={"rendered_frames":len(transition),"camera_relative_position_step_m":stats(steps),
+            "basis":"Adjacent rendered camera-minus-interpolated-hull positions during ordinary R transition; includes intended height acquisition and varies with rendered cadence."}
     report["camera"] = {
         "lock_state_counts": {key: sum(c.get("lock_state") == key for _, c in cam_samples)
                               for key in ("free", "acquiring", "locked", "obstructed")},
@@ -241,6 +269,35 @@ def inspect_video(path, run, output):
             "Repeated encoded frames and renderer stalls can widen synchronization uncertainty."],
         "decoded": list(first_by_code.values())}
     write(output/"sync-validation.json", sync)
+    if sync["status"]=="VALIDATED_VISIBLE_CODES":
+        # Event-indexed frames now use a marker-validated mapping rather than
+        # page-creation estimates. Keep both indexes and original video.
+        indexed=[{"name":c["name"],"tick":c["state"]["physics_tick"],
+                  "video_s":c["clock"]["browser_ms"]/1000-offset,
+                  "uncertainty_s":sync["conservative_observed_alignment_uncertainty_s"]}
+                 for c in run.get("checkpoints",[])]
+        write(output/"event-index-synchronized.json",{"basis":sync["basis"],"checkpoints":indexed,
+            "actions":[{"action":a["action"],"args":a["args"],"purpose":a.get("purpose","scenario"),
+                        "video_s":a["start"]["browser_ms"]/1000-offset}
+                       for a in run.get("actions",[])]})
+        selected=[indexed[i] for i in sorted(set(int(i) for i in np.linspace(0,max(0,len(indexed)-1),min(8,len(indexed)))))]
+        frames=[]
+        event_cap=cv2.VideoCapture(str(path))
+        for index,item in enumerate(selected):
+            event_cap.set(cv2.CAP_PROP_POS_MSEC,max(0,item["video_s"])*1000)
+            ok,frame=event_cap.read()
+            if not ok:continue
+            name="".join(c if c.isalnum() or c in "-_" else "_" for c in item["name"])
+            cv2.imwrite(str(output/("video-event-%02d-"%index+name+".png")),frame)
+            small=cv2.resize(frame,(400,225));card=np.zeros((260,400,3),dtype=np.uint8);card[35:]=small
+            label=item["name"]+" | %.2fs +/- %.2fs"%(item["video_s"],item["uncertainty_s"])
+            cv2.putText(card,label[:61],(7,22),cv2.FONT_HERSHEY_SIMPLEX,.40,(235,235,235),1,cv2.LINE_AA)
+            frames.append(card)
+        event_cap.release()
+        if frames:
+            sheet=np.zeros((260*math.ceil(len(frames)/4),1600,3),dtype=np.uint8)
+            for i,frame in enumerate(frames):sheet[(i//4)*260:(i//4+1)*260,(i%4)*400:(i%4+1)*400]=frame
+            cv2.imwrite(str(output/"synchronized-contact-sheet.png"),sheet)
     flow_report = {"status": "MEASURED" if any(r.get("feature_count_sufficient") for r in flow) else "INSUFFICIENT_FEATURES",
         "method": "Sparse pyramidal Lucas-Kanade, 5Hz image pairs, HUD/central hull/reticle masked, at least8 tracked features, photometric error<30.",
         "frame_size": [width,height], "sample_pairs": len(flow),

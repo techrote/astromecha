@@ -302,7 +302,8 @@ func _input(event: InputEvent) -> void:
 			_freelook = event.pressed
 			if _freelook:
 				_camera_recenter_pending = false
-				_clear_alignment(true)
+				var alignment_was_requested: bool = _alignment_active or _alignment_latched or Input.is_physical_key_pressed(KEY_F)
+				_clear_alignment(alignment_was_requested)
 			camera_controller.set_orbit_active(_freelook)
 		if event.pressed:
 			if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
@@ -388,7 +389,7 @@ func _read_command() -> Dictionary:
 		if requested_alignment and not _alignment_release_required:
 			_alignment_active = true
 			_alignment_interrupted = false
-			rotation += _alignment_rotation()
+			rotation += _alignment_rotation(brake)
 		elif _alignment_active:
 			_clear_alignment()
 	if _main_inhibited:
@@ -454,7 +455,7 @@ func _capture_alignment_target() -> void:
 	_alignment_target_valid = true
 	_alignment_target_revision = _aim_revision
 
-func _alignment_rotation() -> Vector3:
+func _alignment_rotation(brake_requested: bool = false) -> Vector3:
 	var retain: bool = camera_controller != null and camera_controller.is_lock_requested()
 	if not retain or not _alignment_target_retained or not _alignment_target_valid or _alignment_target_revision != _aim_revision:
 		_capture_alignment_target()
@@ -469,13 +470,31 @@ func _alignment_rotation() -> Vector3:
 	_alignment_status = "ALIGNED" if _alignment_error < deg_to_rad(1.0) and ship.angular_velocity.length() < 0.05 else "ACQUIRING"
 	if retain and not _retained_target_visible():
 		_alignment_status = "ACTIVE / TARGET OFF VIEW"
-	if _alignment_error < 0.003:
-		return Vector3.ZERO
 	var axis: Vector3 = forward.cross(_alignment_direction)
 	if axis.length_squared() < 0.00000001:
 		# Resolve the antipode in hull coordinates, never a privileged world up.
 		axis = frame.y
 	var local_axis: Vector3 = frame.transposed() * axis.normalized()
+	if (mode == "manual" or not bool(settings.rotation_assist)) and not brake_requested:
+		# In manual mode the normalized command requests torque, not angular rate.
+		# Explicit alignment must therefore supply its own damping through the same
+		# finite RCS. The manual coast contract resumes immediately on F release.
+		var profile: Dictionary = ship.propulsion.profile
+		var acceleration: Vector3 = profile.angular_acceleration_rad_s2
+		if bool(settings.responsive_rotation):
+			acceleration = (profile.brake_angular_acceleration_rad_s2 as Vector3) * 0.55
+		if mode == "precision":
+			acceleration *= float(ship.propulsion.tuning.precision_scale)
+		var local_rate: Vector3 = frame.transposed() * ship.angular_velocity
+		var proportional: Vector3 = Vector3(local_axis.x, local_axis.y, 0.0) * _alignment_error * 4.0
+		var result := Vector3.ZERO
+		for component in range(2):
+			# Critical small-angle damping: alpha=a*(4*error-d*omega).
+			var damping: float = 4.0 / sqrt(maxf(acceleration[component], 0.0001))
+			result[component] = clampf(proportional[component] - damping * local_rate[component], -1.0, 1.0)
+		return result
+	if _alignment_error < 0.003:
+		return Vector3.ZERO
 	return Vector3(local_axis.x, local_axis.y, 0.0) * minf(1.0, _alignment_error * 4.0)
 
 func get_alignment_observation() -> Dictionary:
@@ -506,7 +525,7 @@ func _request_camera_recenter() -> void:
 	elif _alignment_active:
 		_capture_alignment_target()
 		_alignment_target_retained = true
-	notify(camera_controller.status_label(), 2.0)
+	notify("Hull lock requested" if camera_controller.is_lock_requested() else "Free view selected", 2.0)
 
 func _cursor_screen() -> Vector2:
 	var view: Vector2 = get_viewport().get_visible_rect().size

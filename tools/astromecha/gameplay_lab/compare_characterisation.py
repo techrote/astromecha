@@ -69,14 +69,14 @@ class VideoCursor:
         self.cap.release()
 
 
-def comparison(a, b, output, seconds=56):
+def comparison(a, b, output, seconds=56, checkpoint="tether-origin"):
     import cv2
     import numpy as np
     left = json.loads((a/"run.json").read_text())
     right = json.loads((b/"run.json").read_text())
     ls = json.loads((a/"sync-validation.json").read_text())
     rs = json.loads((b/"sync-validation.json").read_text())
-    lt, rt = timeline(left, ls), timeline(right, rs)
+    lt, rt = timeline(left, ls, checkpoint), timeline(right, rs, checkpoint)
     duration = min(seconds, lt[-1][0], rt[-1][0])
     def video_for(report_dir):
         candidates = list(report_dir.rglob("gameplay.webm"))
@@ -106,13 +106,14 @@ def comparison(a, b, output, seconds=56):
             writer.write(frame)
     finally:
         writer.release();lv.close();rv.close()
-    target = output/(left["scenario"]+"-vs-"+right["scenario"]+"-simulation-aligned.mp4")
+    identity=(str(left["source"]["commit"])[:8]+"-vs-"+str(right["source"]["commit"])[:8])
+    target = output/(left["scenario"]+"-vs-"+right["scenario"]+"-"+identity+"-simulation-aligned.mp4")
     conversion = subprocess.run(["ffmpeg","-nostdin","-y","-i",str(destination),"-c:v","libx264","-preset","veryfast","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart",str(target)],capture_output=True,text=True,timeout=180)
     if conversion.returncode:
         raise RuntimeError(conversion.stderr[-2000:])
     destination.unlink()
     receipt = {"left":str(a),"right":str(b),"output":target.name,"duration_s":duration,"frames":frame_count,
-        "alignment":"Common elapsed simulation time after observed tether-origin checkpoint, interpolated through retained render/bridge/video-marker clocks.",
+        "alignment":"Common elapsed simulation time after observed "+checkpoint+" checkpoint, interpolated through retained render/bridge/video-marker clocks.",
         "left_sync_uncertainty_s":ls.get("conservative_observed_alignment_uncertainty_s"),
         "right_sync_uncertainty_s":rs.get("conservative_observed_alignment_uncertainty_s"),
         "limitations":["Derived comparison holds/skips original encoded frames; it cannot qualify native pacing or subjective comfort.",
@@ -144,6 +145,19 @@ if __name__ == "__main__":
                 report["comparisons"].append(comparison(paths["tether_rigid"],paths[alternative],args.output))
             except Exception as error:
                 report["comparison_failures"].append({"alternative":alternative,"error":repr(error)})
+    if "tether_rigid_clean" in paths and "tether_radial_soft_clean" in paths:
+        try:
+            report["comparisons"].append(comparison(paths["tether_rigid_clean"],paths["tether_radial_soft_clean"],args.output))
+        except Exception as error:
+            report["comparison_failures"].append({"alternative":"radial_soft_clean","error":repr(error)})
+    regressions=[r for r in records if r["scenario"]=="research_regressions" and r["status"]=="SCRIPT_COMPLETE"]
+    original=next((r for r in regressions if "uncorrected-regressions" in r["evidence"]),None)
+    corrected=next((r for r in regressions if "uncorrected-regressions" not in r["evidence"]),None)
+    if original and corrected:
+        try:
+            report["comparisons"].append(comparison(Path(original["evidence"]),Path(corrected["evidence"]),args.output,60,"transition-origin"))
+        except Exception as error:
+            report["comparison_failures"].append({"alternative":"correction_regressions","error":repr(error)})
     write(args.output/"comparative-summary.json",report)
     lines=["# ASTROMECHA Mission 002 comparative evidence","",
            "These measurements describe automated ordinary-input execution. Human control feel and comfort remain owner decisions.","",

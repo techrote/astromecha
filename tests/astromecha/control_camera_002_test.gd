@@ -106,6 +106,7 @@ func _run() -> void:
 	var hull_before: Quaternion = ship.global_basis.get_rotation_quaternion()
 	var view_before: Quaternion = rig.camera.global_basis.get_rotation_quaternion()
 	mouse_button(MOUSE_BUTTON_RIGHT, true)
+	check("orbiting with inactive alignment does not claim an interruption", not rig.get_alignment_observation().manual_interrupted)
 	key(KEY_Q, true)
 	for tick in range(12):
 		await physics_frame
@@ -155,8 +156,47 @@ func _run() -> void:
 	mouse_button(MOUSE_BUTTON_RIGHT, true)
 	check("independent orbit explicitly disengages lock", not rig.camera_controller.is_lock_requested())
 	mouse_button(MOUSE_BUTTON_RIGHT, false)
-	var result := {"schema": 1, "backend": PhysicsServer3D.get_class(), "checks": checks, "failures": failures, "scope": "native_application_input_integration", "human_comfort": "NOT_QUALIFIED"}
-	print("ASTROMECHA_CAMERA002_RESULT " + JSON.stringify(result))
+	# Retire the first physical world before spawning the independent response trial.
 	world.queue_free()
 	await process_frame
+	await manual_alignment_regression()
+	var result := {"schema": 1, "backend": PhysicsServer3D.get_class(), "checks": checks, "failures": failures, "scope": "native_application_input_integration", "human_comfort": "NOT_QUALIFIED"}
+	print("ASTROMECHA_CAMERA002_RESULT " + JSON.stringify(result))
 	quit(0 if failures == 0 else 1)
+
+func manual_alignment_regression() -> void:
+	# The first experimental controller oscillated in manual mode because its
+	# normalized rotation command requests finite torque rather than angular rate.
+	var world := Node3D.new()
+	root.add_child(world)
+	var field = FIELD.new()
+	world.add_child(field)
+	field.generate(1701, "sparse")
+	var ship = BODY.new()
+	ship.configure("industrial")
+	ship.position = Vector3(0, 0, 45)
+	world.add_child(ship)
+	var rig = RIG.new()
+	world.add_child(rig)
+	rig.setup(ship, field)
+	rig.settings = rig.DEFAULTS.duplicate(true)
+	rig._apply_tuning()
+	rig._set_mode("manual")
+	for tick in range(6):
+		await physics_frame
+	rig._accumulate_mouse_motion(Vector2(260, 45))
+	key(KEY_F, true)
+	var peak_requested: float = 0.0
+	for tick in range(1200):
+		await physics_frame
+		var requested: Vector3 = rig.last_command.rotation
+		peak_requested = maxf(peak_requested, maxf(absf(requested.x), maxf(absf(requested.y), absf(requested.z))))
+	var alignment: Dictionary = rig.get_alignment_observation()
+	check("manual F alignment settles through finite actuator commands", alignment.active and alignment.error_rad < 0.02 and ship.angular_velocity.length() < 0.02, [alignment.error_rad, ship.angular_velocity.length()])
+	check("manual alignment never exceeds the existing normalized actuator authority", peak_requested <= 1.0 and peak_requested > 0.01, peak_requested)
+	key(KEY_F, false)
+	await physics_frame
+	await physics_frame
+	check("manual F release immediately returns command authority to the pilot", not rig.get_alignment_observation().active and (rig.last_command.rotation as Vector3).length() < 0.000001)
+	world.queue_free()
+	await process_frame

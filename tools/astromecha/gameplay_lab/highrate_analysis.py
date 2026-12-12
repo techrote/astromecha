@@ -11,6 +11,7 @@ import json
 import math
 import statistics
 from collections import Counter
+from functools import reduce
 from pathlib import Path
 
 
@@ -51,6 +52,14 @@ def quaternion_velocity(a, b, dt):
     return [x*angle/sine/dt for x in q[:3]]
 
 
+def observed_clock_grid_ms(values_us):
+    """Observed timestamp grid, not a claim about hardware timer resolution."""
+    values=sorted(set(round(x) for x in values_us))
+    if len(values)<20:
+        return None
+    return reduce(math.gcd,(b-a for a,b in zip(values,values[1:]))) / 1000
+
+
 def clock_model(pairs):
     """Synchronous-call brackets, not an unmeasured page/video offset."""
     valid = [p for p in pairs if p["engine_after_us"] >= p["engine_before_us"]]
@@ -63,12 +72,19 @@ def clock_model(pairs):
     # A constant-offset intersection is conservative only while both monotonic
     # clocks have negligible relative drift over this run. Report failure.
     low, high = max(lo), min(hi)
+    engine_grid=observed_clock_grid_ms([p[k] for p in valid for k in ("engine_before_us","engine_after_us")])
+    browser_grid=observed_clock_grid_ms([p["browser_ms"]*1000 for p in valid])
+    quantization_allowance=(engine_grid or 0)+(browser_grid or 0)
     return {"pairs": len(valid), "offset_browser_minus_engine_ms": statistics.median(mids),
-            "constant_offset_intersection_ms": [low, high] if low <= high else None,
+            "unadjusted_offset_intersection_ms": [low, high] if low <= high else None,
+            "constant_offset_intersection_ms": [low-quantization_allowance, high+quantization_allowance]
+                if low-quantization_allowance <= high+quantization_allowance else None,
+            "observed_engine_timestamp_grid_ms":engine_grid,"observed_browser_timestamp_grid_ms":browser_grid,
+            "timestamp_grid_allowance_ms":quantization_allowance,
             "call_bracket_width_ms": stats(widths), "offset_midpoint_ms": stats(mids),
             "first_to_last_offset_change_ms": mids[-1]-mids[0],
             "valid_engine_range_us": [valid[0]["engine_before_us"], valid[-1]["engine_after_us"]],
-            "interpretation": "Return timestamp lies inside the synchronous engine bracket. No display or video PTS claim."}
+            "interpretation": "Synchronous call brackets expanded by one observed timestamp-grid step for each clock. Grid is inferred from records, not certified timer resolution. Zero-width raw overlap is not exact synchronization; no display or video PTS claim."}
 
 
 def cadence(rows, clock, scale=1.0, identity=None):
@@ -106,9 +122,11 @@ def angular_series(rows, quaternion_key, clock="engine_us", scale=1e-6):
     return result
 
 
-def engine_input_latency(renders, inputs):
+def engine_input_latency(renders, inputs, min_tick=None):
     """Bracket input-to-changed-engine-render reticle, without pixel claims."""
-    motion = [e for e in inputs if e.get("class")=="InputEventMouseMotion" and length(e.get("relative",[0,0]))>0]
+    all_motion = [e for e in inputs if e.get("class")=="InputEventMouseMotion" and length(e.get("relative",[0,0]))>0]
+    motion = [e for e in all_motion if (min_tick is None or e.get("tick",min_tick)>=min_tick)
+              and e.get("mouse_captured",True) and e.get("input_armed",True) and not e.get("menu",False)]
     times = [e["engine_us"] for e in motion]
     events = []
     pending = []
@@ -144,6 +162,7 @@ def engine_input_latency(renders, inputs):
             "render_observation_interval_ms":stats(e["observation_interval_ms"] for e in events),
             "coalesced_event_counts":stats(e["coalesced_motion_events"] for e in events),
             "unresolved_motion_events":len(pending),"ignored_orbit_motion_events":ignored_orbit,
+            "excluded_initial_or_unadmitted_motion_events":len(all_motion)-len(motion),
             "interpretation":"Pending engine motion burst to next changed post-draw aim state; saturation or anchor changes can confound individual event attribution. Not photon or encoded-video latency.",
             "events":events}
 
@@ -176,7 +195,7 @@ def analyse(run):
             "hull_speed_deg_s_simulation":stats(x["speed_deg_s"] for x in hull_rates),
             "observer_drops":batches[-1]["payload"].get("drops",{}) if batches else {},
             "browser_drops":run.get("highrate_browser_drops",run.get("instrumented_browser_drops")),
-            "engine_input_to_render":engine_input_latency(renders,streams["inputs"]),
+            "engine_input_to_render":engine_input_latency(renders,streams["inputs"],(run.get("initial_state") or {}).get("physics_tick")),
             "collision_signals":dict(Counter(s.get("kind") for s in streams["collisions"])),
             "actual_shots":len(shots),"actual_shot_hits":sum(bool(s.get("hit")) for s in shots),
             "out_of_arc_shots":sum(bool(s.get("aim_limited")) for s in shots),
@@ -187,6 +206,7 @@ def analyse(run):
                 "Final partial batch after last completed transfer is not represented in the browser archive.",
                 "Engine frame_post_draw, browserRAF and videoPTS are independent; marker evidence required for PTS mapping.",
                 "Input latency here observes reticle state after engine rendering; physical display latency unmeasured.",
+                "Zero microsecond sample cost can mean below the observed clock grid, not zero instrumentation overhead.",
                 "Collision signals report body entry/exit; no per-contact solver impulse receipts.",
                 "Same-collider geometry does not establish visibility, comfort or per-shot acquisition success."]}
     hits=[]

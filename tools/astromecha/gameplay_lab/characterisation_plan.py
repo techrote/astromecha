@@ -49,8 +49,8 @@ def resolve(config, current_sha):
                          if j.get("export") else j["artifact"])
         j["export_run"] = str(os.environ.get("GITHUB_RUN_ID", "0") if j.get("export") else j["export_run"])
         jobs.append(j)
-    if not 1 <= len(jobs) <= 10:
-        raise ValueError("explicit campaign must have 1..10 jobs")
+    if not 1 <= len(jobs) <= 11:
+        raise ValueError("explicit campaign must have 1..11 jobs (one bounded replay added for recorded pointer-delivery failure)")
     used = {j["specimen"] for j in jobs}
     exports = [{"specimen": name, **s} for name, s in specimens.items()
                if name in used and s.get("export")]
@@ -62,7 +62,7 @@ def resolve(config, current_sha):
 if __name__ == "__main__":
     config = json.loads((BASE / "campaign-002.json").read_text())
     gameplay, exports = resolve(config, os.environ["GITHUB_SHA"])
-    result = {"gameplay": gameplay, "exports": exports}
+    result = {"gameplay": gameplay, "exports": exports, "overhead": bool(config.get("overhead", False))}
     print(json.dumps(result, indent=2))
     with open(os.environ["GITHUB_OUTPUT"], "a") as target:
         for key, value in result.items():

@@ -13,6 +13,7 @@ jobs:
     outputs:
       gameplay: ${{ steps.plan.outputs.gameplay }}
       exports: ${{ steps.plan.outputs.exports }}
+      overhead: ${{ steps.plan.outputs.overhead }}
     steps:
       - uses: actions/checkout@v4
       - name: Resolve recorded source and scenario matrix
@@ -116,3 +117,77 @@ jobs:
           path: ${{ runner.temp }}/lab/video/
           if-no-files-found: warn
           retention-days: 21
+
+  overhead:
+    needs: [plan, export]
+    if: needs.plan.outputs.overhead == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ASTROMECHA-camera002-web-candidate-${{ github.sha }}
+          path: ${{ runner.temp }}/overhead/export
+      - name: Provision one sequential control runner
+        run: |
+          python -m pip install playwright==1.66.0 matplotlib==3.10.8
+          python -m playwright install --with-deps firefox
+      - name: Sequential balanced observation and recording controls
+        run: xvfb-run -a -s '-screen 0 1440x900x24' python tools/astromecha/gameplay_lab/overhead_batch.py --site "$RUNNER_TEMP/overhead/export/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser firefox --output "$RUNNER_TEMP/overhead/evidence" --video "$RUNNER_TEMP/overhead/video"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-camera002-overhead-firefox-reports
+          path: ${{ runner.temp }}/overhead/evidence/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-camera002-overhead-firefox-footage
+          path: ${{ runner.temp }}/overhead/video/
+          if-no-files-found: warn
+          retention-days: 21
+  comparison:
+    needs: [plan, gameplay]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ASTROMECHA-camera002-*-reports
+          path: ${{ runner.temp }}/comparison/input
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: ASTROMECHA-camera002-*clean*-footage
+          path: ${{ runner.temp }}/comparison/input
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: ASTROMECHA-camera002-*regressions*-footage
+          path: ${{ runner.temp }}/comparison/input
+      - name: Build clearly labelled simulation-aligned comparison footage
+        run: |
+          python -m pip install opencv-python-headless==4.11.0.86
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python tools/astromecha/gameplay_lab/compare_characterisation.py "$RUNNER_TEMP/comparison/input" "$RUNNER_TEMP/comparison/output"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-camera002-comparative-analysis
+          path: ${{ runner.temp }}/comparison/output/
+          if-no-files-found: warn
+          retention-days: 30

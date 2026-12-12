@@ -238,7 +238,10 @@ func _input(event: InputEvent) -> void:
         return
     var state: Dictionary = {"sequence": _input_sequence, "engine_us": Time.get_ticks_usec(),
         "tick": Engine.get_physics_frames(), "process_frame": Engine.get_process_frames(),
-        "class": event.get_class(), "device": event.device, "observer_marks_handled": false}
+        "class": event.get_class(), "device": event.device, "observer_marks_handled": false,
+        "mouse_captured": Input.mouse_mode == Input.MOUSE_MODE_CAPTURED,
+        "input_armed": bool(_rig._input_armed) if is_instance_valid(_rig) else false,
+        "menu": bool(_rig.menu_open) if is_instance_valid(_rig) else false}
     if event is InputEventMouseMotion:
         state["relative"] = serial(event.relative)
         state["screen_relative"] = serial(event.screen_relative)

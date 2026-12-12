@@ -94,22 +94,36 @@ class Pilot:
                 p.keyboard.press(args[0])
             elif kind == "mouse_down":
                 self.buttons.add(args[0]); p.mouse.down(button=args[0])
+                if args[0]=="right" and self.result.get("binding_profile")=="candidate":
+                    self.wait("astromechaState.camera && astromechaState.camera.orbit_input_active",8)
             elif kind == "mouse_up":
                 p.mouse.up(button=args[0]); self.buttons.discard(args[0])
+                if args[0]=="right" and self.result.get("binding_profile")=="candidate":
+                    for attempt in range(3):
+                        try:
+                            self.wait("astromechaState.camera && !astromechaState.camera.orbit_input_active",3)
+                            row["right_release_confirmed"]=True
+                            row["right_release_retries"]=attempt
+                            break
+                        except Exception:
+                            if attempt==2:raise
+                            p.mouse.up(button="right")
             elif kind == "move":
                 # Playwright absolute coordinates result in ordinary browser mouse
                 # events; actual pointer-lock movementX/Y is retained separately.
                 if self.cursor is None:
                     box = p.locator("#canvas").bounding_box()
                     self.cursor = [box["x"]+box["width"]/2,box["y"]+box["height"]/2]
-                # Pointer capture represents an unlimited physical mouse surface.
-                # Clamping requested absolute coordinates to viewport edges had
-                # silently clipped long orbital displacements in Mission 001.
+                # Playwright exposes absolute screen points, not an unlimited
+                # raw-relative device. Mission002 first footage proved Firefox
+                # warps large captured paths and can lose mouseup outside view.
+                # Keep ordinary pointer coordinates bounded; long orbit uses
+                # explicit repeated strokes with independent-aim return motion.
                 locked = p.evaluate("document.pointerLockElement===document.getElementById('canvas')")
                 requested = [self.cursor[0]+args[0],self.cursor[1]+args[1]]
-                if not locked:
-                    requested = [max(10,min(p.viewport_size["width"]-10,requested[0])),
-                                 max(10,min(p.viewport_size["height"]-10,requested[1]))]
+                requested = [max(60,min(p.viewport_size["width"]-60,requested[0])),
+                             max(80,min(p.viewport_size["height"]-60,requested[1]))]
+                row["bounded_pointer_clipping"]=[requested[i]-(self.cursor[i]+args[i]) for i in range(2)]
                 if any(abs(x)>100000 for x in requested):
                     raise ValueError("bounded ordinary pointer trajectory exceeded")
                 self.cursor = requested
@@ -166,6 +180,20 @@ class Pilot:
             self.cursor=[box["x"]+box["width"]/2,box["y"]+box["height"]/2]
             self.page.wait_for_function("document.pointerLockElement===document.getElementById('canvas')",timeout=20000)
         self.wait("astromechaState.armed && astromechaState.mouse_captured")
+        # Firefox may report a capture-origin movement on the first synthetic
+        # physical mouse event (observed +85px Y on the immutable reference).
+        # Prime the ordinary event path, then measure a reversible small probe.
+        # Preserve every warmup event and exclude it from timed scenario results.
+        begin=self.clock()
+        first=len(self.result["actions"])
+        self.action("move",0,0)
+        self.action("move",12,-6)
+        self.action("move",-12,6)
+        self.action("press","KeyC")
+        self.ticks(30)
+        for row in self.result["actions"][first:]:row["purpose"]="capture_calibration"
+        self.result.setdefault("capture_calibrations",[]).append({"start":begin,"end":self.clock(),
+            "action_indices":[first,len(self.result["actions"])],"purpose":"Observed pointer-capture first-event bias priming; ordinary C restores aim before scenario input."})
 
     def setting(self, key, value):
         """Use the real paused flight console; bounds are read-only observation."""
@@ -180,11 +208,15 @@ class Pilot:
             item=controls[key]
             canvas=self.page.evaluate("""() => {const c=document.getElementById('canvas');return {rect:c.getBoundingClientRect().toJSON(),width:c.width,height:c.height};}""")
             rect=canvas["rect"]
-            scale_x,scale_y=rect["width"]/canvas["width"],rect["height"]/canvas["height"]
+            measured_viewport=state.get("viewport") or (self.latest_sample() or {}).get("viewport")
+            if not measured_viewport:
+                raise RuntimeError("logical Godot viewport is unavailable for ordinary UI coordinate mapping")
+            canvas["logical_viewport"]=measured_viewport
+            scale_x,scale_y=rect["width"]/measured_viewport[0],rect["height"]/measured_viewport[1]
             def screen_rect(raw):
                 return [rect["x"]+raw[0]*scale_x,rect["y"]+raw[1]*scale_y,raw[2]*scale_x,raw[3]*scale_y]
             x,y,w,h=screen_rect(item["rect"])
-            clip=screen_rect(item.get("clip_rect",[0,0,canvas["width"],canvas["height"]]))
+            clip=screen_rect(item.get("clip_rect",[0,0,measured_viewport[0],measured_viewport[1]]))
             if y>=clip[1]+8 and y+h<=clip[1]+clip[3]-8:
                 break
             # Ordinary scroll within the actual console, not a game-state call.
@@ -225,6 +257,37 @@ class Pilot:
         self.wait("!astromechaState.menu && !astromechaState.paused")
         self.rearm()
 
+    def aim_world(self, point):
+        """Project a documented scenario point, then aim by real mouse input.
+
+        This is a bounded geometry-aware pilot action, not a tool target setter.
+        The source world point is a requested target; actual ray and completed
+        receipts still determine whether an asteroid or fragment was struck.
+        """
+        sample=self.latest_sample()
+        if not sample:
+            raise RuntimeError("world-point aiming requires read-only camera observation")
+        q=sample["camera_quaternion"]
+        vector=[point[i]-sample["camera_position"][i] for i in range(3)]
+        # Rotate world vector by inverse unit camera quaternion.
+        x,y,z,w=-q[0],-q[1],-q[2],q[3]
+        tx=2*(y*vector[2]-z*vector[1]);ty=2*(z*vector[0]-x*vector[2]);tz=2*(x*vector[1]-y*vector[0])
+        local=[vector[0]+w*tx+y*tz-z*ty,vector[1]+w*ty+z*tx-x*tz,vector[2]+w*tz+x*ty-y*tx]
+        if local[2]>=-.05:
+            raise RuntimeError("requested world aim is behind the current independent view")
+        viewport=sample["viewport"]
+        focal=viewport[1]/(2*math.tan(math.radians(sample["camera_fov_deg"])/2))
+        desired=[viewport[0]/2+local[0]*focal/-local[2],viewport[1]/2-local[1]*focal/-local[2]]
+        current=sample.get("requested_cursor_screen") or sample["aim_screen"]
+        if not all(.04*viewport[i]<=desired[i]<=.96*viewport[i] for i in range(2)):
+            raise RuntimeError("requested world point outside reachable cursor area")
+        sensitivity=float(self.state().get("settings",{}).get("mouse_sensitivity",1))
+        self.result.setdefault("world_aim_requests",[]).append({"point":point,"projected_request":desired,"previous_cursor":current,"sample_tick":sample["tick"],"clock":self.clock()})
+        canvas=self.page.locator("#canvas").bounding_box()
+        self.action("move",(desired[0]-current[0])/sensitivity*canvas["width"]/viewport[0],
+                    (desired[1]-current[1])/sensitivity*canvas["height"]/viewport[1])
+        self.ticks(30)
+
     def execute(self, rows):
         for row in rows:
             op, *args = row
@@ -242,15 +305,21 @@ class Pilot:
                 self.wait(*args)
             elif op == "setting":
                 self.setting(*args)
+            elif op == "aim_world":
+                self.aim_world(args)
             elif op == "orbit":
                 dx,dy,segments,pause_ticks=args
-                self.action("mouse_down","right")
-                try:
-                    for _ in range(segments):
+                self.result.setdefault("orbital_strokes",[]).append({"requested_total_css_px":[dx,dy],"segments":segments,
+                    "policy":"Bounded RMB strokes; release confirmed after each; ordinary independent-aim mouse return between strokes. Not one uninterrupted raw-relative drag.","clock":self.clock()})
+                for _ in range(segments):
+                    self.action("mouse_down","right")
+                    try:
                         self.action("move",dx/segments,dy/segments)
                         self.ticks(pause_ticks)
-                finally:
-                    self.action("mouse_up","right")
+                    finally:
+                        self.action("mouse_up","right")
+                    self.action("move",-dx/segments,-dy/segments)
+                self.action("press","KeyC")
             elif op == "pause_resume":
                 self.action("press","KeyM")
                 self.wait("astromechaState.menu && astromechaState.paused")
@@ -291,6 +360,8 @@ class Pilot:
                 finally:
                     self.action("up","KeyB")
             else:
+                if op in ("down","press") and args and args[0]=="KeyF" and self.result.get("binding_profile")=="candidate":
+                    self.wait("astromechaState.armed && astromechaState.camera && !astromechaState.camera.orbit_input_active",8)
                 self.action(op,*args)
 
 def main():
@@ -360,13 +431,14 @@ def main():
                 if s["scene"]!="res://scenes/astromecha/asteroid_run.tscn" or s["rapier"]!="0.36.1" or page.evaluate("astromechaBuild.commit")!=args.source:
                     raise RuntimeError("incorrect actual application identity")
                 page.evaluate(OBSERVE)
-                r["clock_start"]=p.clock()
+                r["capture_acquisition_clock"]=p.clock()
                 r["viewport"]=page.evaluate("""() => ({width:innerWidth,height:innerHeight,dpr:devicePixelRatio,
                     canvas:document.getElementById('canvas').getBoundingClientRect().toJSON(),
                     visibility:document.visibilityState})""")
                 p.rearm()
                 p.deadline=time.monotonic()+args.max_wall
                 r["initial_state"]=p.state()
+                r["clock_start"]=p.clock()
                 if r["initial_state"]["field"]["seed"]!=args.expected_seed:
                     raise RuntimeError("ordinary field seed differs from requested observed seed")
                 p.checkpoint("00-initial")
@@ -378,18 +450,38 @@ def main():
                 try: p.checkpoint("failure")
                 except Exception: pass
             finally:
+                # A bounded cleanup allowance is for key release and ordinary
+                # pause only; it does not extend the experimental workload.
+                p.deadline=max(p.deadline,time.monotonic()+30)
+                r["teardown_allowance_s"]=30
                 p.cleanup()
                 try:
                     r["last_state"]=p.state()
+                    r["final_workload_state"]=r["last_state"]
                     r["clock_end"]=p.clock()
-                    r["observation"]=page.evaluate("window.gameplayLab")
-                    r["instrumented_batches"]=page.evaluate("window.astromechaLabBatches || null")
-                    r["instrumented_browser_drops"]=page.evaluate("window.astromechaLabBrowserDrops || 0")
-                    r["highrate_browser_events"]=page.evaluate("window.astromechaLabBrowserEvents || null")
-                    r["highrate_browser_frames"]=page.evaluate("window.astromechaLabFrames || null")
-                    r["highrate_browser_sync"]=page.evaluate("window.astromechaLabSync || null")
-                    r["highrate_browser_metadata"]=page.evaluate("window.astromechaLabMetadata || null")
-                    r["highrate_browser_drops"]=page.evaluate("window.astromechaLabDrops || null")
+                    # The first campaign exposed a 20s+ unmeasured gameplay
+                    # tail while separate large arrays crossed the protocol.
+                    # Use the real console pause before one atomic read snapshot.
+                    try:
+                        if not r["last_state"].get("menu"):
+                            p.action("press","KeyM")
+                            p.wait("astromechaState.menu && astromechaState.paused",20)
+                        r["capture_pause_clock"]=p.clock()
+                    except Exception as pause_error:
+                        r["capture_pause_error"]=repr(pause_error)
+                    snapshot=page.evaluate("""() => ({
+                        capture_snapshot_browser_ms:performance.now(),
+                        capture_state:window.astromechaState,
+                        observation:window.gameplayLab,
+                        instrumented_batches:window.astromechaLabBatches || null,
+                        instrumented_browser_drops:window.astromechaLabBrowserDrops || 0,
+                        highrate_browser_events:window.astromechaLabBrowserEvents || null,
+                        highrate_browser_frames:window.astromechaLabFrames || null,
+                        highrate_browser_sync:window.astromechaLabSync || null,
+                        highrate_browser_metadata:window.astromechaLabMetadata || null,
+                        highrate_browser_drops:window.astromechaLabDrops || null
+                    })""")
+                    r.update(snapshot)
                 except Exception as e:
                     r["observation_error"]=repr(e)
                 # Always write evidence before closing the recorder.

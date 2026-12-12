@@ -1,0 +1,1274 @@
+{
+  "schema": 1,
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "scope": "First campaign matched baseline subset; remaining mechanism campaigns reported separately",
+  "run_id": 49025505744,
+  "run_url": "https://github.com/techrote/astromecha/actions/runs/49025505744",
+  "analysis_commit": "ef1942ff91620e3e762d2d2a462636ce42dd606b",
+  "sources": {
+    "historical": {
+      "commit": "a00f12ead806594a924a041309519d0175f00865",
+      "tree": "daf1df79c5fc4e35c578b319a3876f22b6d2a4e4"
+    },
+    "instrumented": {
+      "commit": "816b75099bdc54089ccfd51d8979886b6f2e4904",
+      "tree": "b4893e9d97b3b00ff20a025410eca66ce4537268"
+    },
+    "candidate": {
+      "commit": "0d7805f0cce7bf6e66636f949ca3e6e4ccf55f26",
+      "tree": "53775c41896ae1145ae8a2c498c5d997566f4817"
+    }
+  },
+  "experiments": [
+    {
+      "role": "historical",
+      "scenario": "matched_baseline",
+      "status": "SCRIPT_COMPLETE",
+      "source": {
+        "checkout_rechecked_after_copy": true,
+        "commit": "a00f12ead806594a924a041309519d0175f00865",
+        "content_sha256": "c7bb5ce13404e2533c6d4515fe76d34e0164cc3c989e3abe55616204e7ed6252",
+        "dirty": false,
+        "file_count": 241,
+        "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+        "repository": "https://github.com/techrote/astromecha",
+        "status_porcelain": "",
+        "tree": "daf1df79c5fc4e35c578b319a3876f22b6d2a4e4"
+      },
+      "browser": "firefox",
+      "browser_version": "162.0",
+      "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+      "reports": {
+        "artifact_id": 16638950989,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49025505744/artifacts/16638950989",
+        "archive_bytes": 1682920,
+        "archive_sha256": "8decb91ef8725220b8b56931b1837daef40a6dc7aa9ed80f57608ca33213f4ed"
+      },
+      "footage": {
+        "artifact_id": 16638826223,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49025505744/artifacts/16638826223",
+        "archive_bytes": 9742861,
+        "archive_sha256": "8c06b2e75573b3a2533121d3d55471241ebc54fa632b0e83932f59f6f9420557"
+      },
+      "trusted_browser_mouse_delivery": {
+        "motions": [
+          {
+            "tick": 105,
+            "requested": [
+              30,
+              -10
+            ],
+            "actual": [
+              30,
+              75
+            ],
+            "error_px": 85.0,
+            "locked": true
+          },
+          {
+            "tick": 206,
+            "requested": [
+              -60,
+              20
+            ],
+            "actual": [
+              -60,
+              20
+            ],
+            "error_px": 0.0,
+            "locked": true
+          },
+          {
+            "tick": 296,
+            "requested": [
+              30,
+              -10
+            ],
+            "actual": [
+              30,
+              -10
+            ],
+            "error_px": 0.0,
+            "locked": true
+          },
+          {
+            "tick": 553,
+            "requested": [
+              90,
+              0
+            ],
+            "actual": [
+              90,
+              0
+            ],
+            "error_px": 0.0,
+            "locked": true
+          },
+          {
+            "tick": 975,
+            "requested": [
+              90,
+              25
+            ],
+            "actual": [
+              90,
+              25
+            ],
+            "error_px": 0.0,
+            "locked": true
+          }
+        ],
+        "error_px": {
+          "n": 5,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 85.0,
+          "max": 85.0
+        },
+        "nonzero_error_count": 1
+      },
+      "initial_seed": 1701,
+      "initial_position": [
+        0,
+        0,
+        45
+      ]
+    },
+    {
+      "role": "instrumented",
+      "scenario": "matched_baseline",
+      "status": "SCRIPT_COMPLETE",
+      "source": {
+        "checkout_rechecked_after_copy": true,
+        "commit": "816b75099bdc54089ccfd51d8979886b6f2e4904",
+        "content_sha256": "7110695af559a55c21925c4fc6084f4acc6eafdffd50caaf02de5d26f94ac5c8",
+        "dirty": false,
+        "file_count": 257,
+        "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+        "repository": "https://github.com/techrote/astromecha",
+        "status_porcelain": "",
+        "tree": "b4893e9d97b3b00ff20a025410eca66ce4537268"
+      },
+      "browser": "firefox",
+      "browser_version": "162.0",
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "reports": {
+        "artifact_id": 16638523564,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49025505744/artifacts/16638523564",
+        "archive_bytes": 3670203,
+        "archive_sha256": "74a739ab79cec2af9a5848d9fa97b2c5b2b2c08f9e579a97fd0eaa64bd398142"
+      },
+      "footage": {
+        "artifact_id": 16638533365,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49025505744/artifacts/16638533365",
+        "archive_bytes": 11645569,
+        "archive_sha256": "a8695404b3ca831e057d58ce99e6f4a10164ce7d8809a8ae06faa8846be28c34"
+      },
+      "trusted_browser_mouse_delivery": {
+        "motions": [
+          {
+            "tick": 104,
+            "requested": [
+              30,
+              -10
+            ],
+            "actual": [
+              30,
+              75
+            ],
+            "error_px": 85.0,
+            "locked": true
+          },
+          {
+            "tick": 207,
+            "requested": [
+              -60,
+              20
+            ],
+            "actual": [
+              -60,
+              20
+            ],
+            "error_px": 0.0,
+            "locked": true
+          },
+          {
+            "tick": 296,
+            "requested": [
+              30,
+              -10
+            ],
+            "actual": [
+              30,
+              -10
+            ],
+            "error_px": 0.0,
+            "locked": true
+          },
+          {
+            "tick": 568,
+            "requested": [
+              90,
+              0
+            ],
+            "actual": [
+              90,
+              0
+            ],
+            "error_px": 0.0,
+            "locked": true
+          },
+          {
+            "tick": 993,
+            "requested": [
+              90,
+              25
+            ],
+            "actual": [
+              90,
+              25
+            ],
+            "error_px": 0.0,
+            "locked": true
+          }
+        ],
+        "error_px": {
+          "n": 5,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 85.0,
+          "max": 85.0
+        },
+        "nonzero_error_count": 1
+      },
+      "initial_seed": 1701,
+      "initial_position": [
+        0,
+        0,
+        45
+      ],
+      "highrate": {
+        "schema": 2,
+        "scenario": "matched_baseline",
+        "script_status": "SCRIPT_COMPLETE",
+        "streams": {
+          "samples": 2674,
+          "renders": 1720,
+          "shots": 2,
+          "collisions": 0,
+          "inputs": 44,
+          "clock_pairs": 208
+        },
+        "physics_wall_cadence": {
+          "samples": 2674,
+          "duration_s": 47.117999999999995,
+          "positive_interval_ms": {
+            "n": 2628,
+            "min": 0.9999999999976694,
+            "median": 22.999999999999687,
+            "p95": 28.999999999999915,
+            "max": 2686.0
+          },
+          "nonpositive_intervals": 45,
+          "achieved_hz_over_span": 56.72991213548963,
+          "identity_repeats": 0,
+          "identity_gap_count_including_pause": 0
+        },
+        "physics_simulation_cadence": {
+          "samples": 2674,
+          "duration_s": 44.54999999999873,
+          "positive_interval_ms": {
+            "n": 2673,
+            "min": 16.666666666594665,
+            "median": 16.66666666669414,
+            "p95": 16.666666666701246,
+            "max": 16.666666666701246
+          },
+          "nonpositive_intervals": 0,
+          "achieved_hz_over_span": 60.000000000001705,
+          "identity_repeats": 0,
+          "identity_gap_count_including_pause": 0
+        },
+        "render_cadence": {
+          "samples": 1720,
+          "duration_s": 44.42,
+          "positive_interval_ms": {
+            "n": 1719,
+            "min": 19.999999999999574,
+            "median": 25.00000000000213,
+            "p95": 30.999999999998806,
+            "max": 238.0000000000013
+          },
+          "nonpositive_intervals": 0,
+          "achieved_hz_over_span": 38.69878433138226,
+          "identity_repeats": 0,
+          "identity_gap_count_including_pause": 0
+        },
+        "clock_calibration": {
+          "pairs": 208,
+          "offset_browser_minus_engine_ms": 1320.5,
+          "unadjusted_offset_intersection_ms": [
+            1320.0,
+            1320.0
+          ],
+          "constant_offset_intersection_ms": [
+            1318.0,
+            1322.0
+          ],
+          "observed_engine_timestamp_grid_ms": 1.0,
+          "observed_browser_timestamp_grid_ms": 1.0,
+          "timestamp_grid_allowance_ms": 2.0,
+          "call_bracket_width_ms": {
+            "n": 208,
+            "min": 0.0,
+            "median": 1.0,
+            "p95": 2.0,
+            "max": 2.0
+          },
+          "offset_midpoint_ms": {
+            "n": 208,
+            "min": 1319.5,
+            "median": 1320.5,
+            "p95": 1320.5,
+            "max": 1321.0
+          },
+          "first_to_last_offset_change_ms": 0.0,
+          "valid_engine_range_us": [
+            4621000,
+            48828000
+          ],
+          "interpretation": "Synchronous call brackets expanded by one observed timestamp-grid step for each clock. Grid is inferred from records, not certified timer resolution. Zero-width raw overlap is not exact synchronization; no display or video PTS claim."
+        },
+        "physics_sample_cost_us": {
+          "n": 2674,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 1000.0,
+          "max": 2000.0
+        },
+        "render_sample_cost_us": {
+          "n": 1720,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 1000.0,
+          "max": 1000.0
+        },
+        "batch_encode_cost_us": {
+          "n": 208,
+          "min": 1000.0,
+          "median": 2000.0,
+          "p95": 4000.0,
+          "max": 5000.0
+        },
+        "batch_bridge_cost_us": {
+          "n": 208,
+          "min": 0.0,
+          "median": 1000.0,
+          "p95": 2000.0,
+          "max": 2000.0
+        },
+        "batch_browser_parse_cost_ms": {
+          "n": 209,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "camera_speed_deg_s_wall": {
+          "n": 1719,
+          "min": 0.0,
+          "median": 8.53467956780049e-06,
+          "p95": 5.247647912036244e-05,
+          "max": 336.4581343231796
+        },
+        "camera_acceleration_deg_s2_wall": {
+          "n": 1718,
+          "min": 0.0,
+          "median": 0.0006880481640253911,
+          "p95": 0.005273971396781834,
+          "max": 14317.36130568613
+        },
+        "hull_speed_deg_s_simulation": {
+          "n": 2673,
+          "min": 0.0,
+          "median": 1.2828299332357029e-05,
+          "p95": 1.3243666363249547,
+          "max": 7.946284385441624
+        },
+        "observer_drops": {
+          "collision": 0,
+          "input": 0,
+          "physics": 0,
+          "render": 0,
+          "shot": 0
+        },
+        "browser_drops": {
+          "batches": 0,
+          "events": 0,
+          "frames": 0,
+          "sync": 0
+        },
+        "collision_signals": {},
+        "actual_shots": 2,
+        "actual_shot_hits": 2,
+        "out_of_arc_shots": 0,
+        "automation_samples": 0,
+        "actual_shot_cursor_to_projected_physical_hit_px": {
+          "n": 0
+        },
+        "actual_shot_unprojected_hits": 2,
+        "aim_sample_classes": {
+          "same_collider": 821,
+          "no_view_hit": 1853
+        },
+        "same_collider_predicted_intersection_error_px": {
+          "n": 821,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 6.1035156022626325e-05,
+          "max": 6.1035156022626325e-05
+        },
+        "locked_render_samples": 0,
+        "locked_error_deg": {
+          "n": 0
+        },
+        "lock_states": {
+          "reference": 1720
+        },
+        "tether_displacement_m": {
+          "n": 1720,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "framing_from_center_fraction": {
+          "n": 1720,
+          "min": 0.10609950312861668,
+          "median": 0.10609950312862144,
+          "p95": 0.1060995596426548,
+          "max": 0.106099616156689
+        },
+        "hull_behind_camera_render_samples": 0,
+        "obstructed_render_samples": 0,
+        "alignment_error_deg": {
+          "n": 0
+        }
+      },
+      "latency": {
+        "intervals": 9,
+        "first_event_to_render_ms": {
+          "n": 9,
+          "min": 21.0,
+          "median": 23.0,
+          "p95": 26.0,
+          "max": 26.0
+        },
+        "last_event_to_render_ms": {
+          "n": 9,
+          "min": 0.0,
+          "median": 22.0,
+          "p95": 26.0,
+          "max": 26.0
+        },
+        "render_observation_interval_ms": {
+          "n": 9,
+          "min": 22.0,
+          "median": 26.0,
+          "p95": 32.0,
+          "max": 32.0
+        },
+        "coalesced_event_counts": {
+          "n": 9,
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 2.0,
+          "max": 2.0
+        },
+        "unresolved_motion_events": 0,
+        "ignored_orbit_motion_events": 3,
+        "excluded_initial_or_unadmitted_motion_events": 1,
+        "interpretation": "Pending engine motion burst to next changed post-draw aim state; saturation or anchor changes can confound individual event attribution. Not photon or encoded-video latency."
+      },
+      "ordinary_active_physics_wall_cadence": {
+        "samples": 2610,
+        "duration_s": 43.589999999999996,
+        "positive_interval_ms": {
+          "n": 2564,
+          "min": 0.9999999999976694,
+          "median": 22.999999999999687,
+          "p95": 28.999999999999915,
+          "max": 236.00000000000065
+        },
+        "nonpositive_intervals": 45,
+        "achieved_hz_over_span": 59.85317733425098,
+        "identity_repeats": 0,
+        "identity_gap_count_including_pause": 0
+      },
+      "ordinary_active_render_cadence": {
+        "samples": 1688,
+        "duration_s": 43.563,
+        "positive_interval_ms": {
+          "n": 1687,
+          "min": 19.999999999999574,
+          "median": 25.00000000000213,
+          "p95": 30.000000000001137,
+          "max": 238.0000000000013
+        },
+        "nonpositive_intervals": 0,
+        "achieved_hz_over_span": 38.72552395381401,
+        "identity_repeats": 0,
+        "identity_gap_count_including_pause": 0
+      },
+      "input_displacement": {
+        "scenario": "matched_baseline",
+        "settings_at_initial": {
+          "mouse_sensitivity": 1.0,
+          "invert_y": false
+        },
+        "eligible_event_windows": 12,
+        "excluded": {
+          "before_ordinary_pilot_armed_state": 64,
+          "orbit_alignment_or_menu": 3
+        },
+        "error_viewport_px": {
+          "n": 12,
+          "median": 3.154911418561112e-06,
+          "p95": 4.158679202483765e-06,
+          "max": 4.158679202483765e-06
+        },
+        "failures_gt_0_02_px": [],
+        "mode_coverage": [
+          "assisted",
+          "manual",
+          "precision"
+        ],
+        "limits": [
+          "Engine accepted event.relative versus subsequent requested cursor state, in Godot viewportpixels; not browserCSS displacement or encodedvideo pixel coordinates.",
+          "Windows containing keys, orbit, retainedworldalignment, menus or generation/viewport changes excluded; no assumption those are ordinaryfreeaim.",
+          "Settings taken from initial observedstate; unsuitable if scenario changes mouse sensitivity/inversion."
+        ]
+      },
+      "pre_recoil_independent_mouse_invariants": [
+        {
+          "mode": "manual",
+          "samples": 114,
+          "motion_events": 3,
+          "max_rotation_command": 0.0,
+          "max_angular_velocity_rad_s": 0.0,
+          "camera_max_change_deg": 0.0,
+          "hull_max_change_deg": 0.0
+        },
+        {
+          "mode": "assisted",
+          "samples": 131,
+          "motion_events": 3,
+          "max_rotation_command": 0.0,
+          "max_angular_velocity_rad_s": 0.0,
+          "camera_max_change_deg": 0.0,
+          "hull_max_change_deg": 0.0
+        },
+        {
+          "mode": "precision",
+          "samples": 96,
+          "motion_events": 3,
+          "max_rotation_command": 0.0,
+          "max_angular_velocity_rad_s": 0.0,
+          "camera_max_change_deg": 0.0,
+          "hull_max_change_deg": 0.0
+        }
+      ],
+      "video_sync": {
+        "status": "VALIDATED_VISIBLE_CODES",
+        "distinct_codes": 511,
+        "decoded_frames": 1438,
+        "video_frames": 1493,
+        "video_fps": 25.0,
+        "browser_s_minus_video_s": -0.09100000000000108,
+        "first_code_residual_s": {
+          "n": 511,
+          "min": -0.0489999999999986,
+          "median": 0.0,
+          "p95": 0.031999999999996476,
+          "max": 0.05500000000000116
+        },
+        "conservative_observed_alignment_uncertainty_s": 0.19500000000000117,
+        "basis": "Median mapping from first encoded occurrence of decoded 16-bit 100ms DOM timecode to its retained browser timestamp.",
+        "limitations": [
+          "Visible DOM marker is not game frame scanout; render telemetry maps separately through bridge clock brackets.",
+          "100ms marker quantization, video frame interval and observed residual retained; no frame-accurate claim.",
+          "Repeated encoded frames and renderer stalls can widen synchronization uncertainty."
+        ]
+      },
+      "camera_independent_geometry_check": {
+        "lock_state_counts": {
+          "free": 0,
+          "acquiring": 0,
+          "locked": 0,
+          "obstructed": 0
+        },
+        "locked_render_hull_quaternion_error_deg": {
+          "n": 0
+        },
+        "locked_controller_error_deg": {
+          "n": 0
+        },
+        "separation_m": {
+          "n": 0
+        },
+        "tether_displacement_m": {
+          "n": 0
+        },
+        "spring_displacement_m": {
+          "n": 0
+        },
+        "spring_relative_velocity_m_s": {
+          "n": 0
+        },
+        "blocked_frames": 0,
+        "path_blocked_frames": 0,
+        "clearance_failed_frames": 0,
+        "ship_not_projectable_frames": 0,
+        "screen_offset_px": {
+          "n": 1720,
+          "min": 114.58746337890602,
+          "median": 114.58746337892228,
+          "p95": 114.5875244140783,
+          "max": 114.58758544923523
+        },
+        "screen_offset_fraction_height": {
+          "n": 1720,
+          "min": 0.10609950312861668,
+          "median": 0.10609950312863174,
+          "p95": 0.1060995596426651,
+          "max": 0.10609961615669929
+        },
+        "projected_bounds_available": false,
+        "model_envelope_visible_fraction": {
+          "n": 0
+        },
+        "model_envelope_near_clearance_m": {
+          "n": 0
+        },
+        "model_envelope_cropped_frames": 0,
+        "model_bounds_basis": "Conservative transformed mesh rest-AABB with tool articulation envelope; approximate, not rendered silhouette and excludes exhaust."
+      }
+    },
+    {
+      "role": "candidate",
+      "scenario": "matched_baseline",
+      "status": "SCRIPT_COMPLETE",
+      "source": {
+        "checkout_rechecked_after_copy": true,
+        "commit": "0d7805f0cce7bf6e66636f949ca3e6e4ccf55f26",
+        "content_sha256": "75b8570032626cbaa7d8092bb3c41d1fd3a530fb8c4d356780b83cb1463059da",
+        "dirty": false,
+        "file_count": 281,
+        "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+        "repository": "https://github.com/techrote/astromecha",
+        "status_porcelain": "",
+        "tree": "53775c41896ae1145ae8a2c498c5d997566f4817"
+      },
+      "browser": "firefox",
+      "browser_version": "162.0",
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "reports": {
+        "artifact_id": 16638592309,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49025505744/artifacts/16638592309",
+        "archive_bytes": 4304550,
+        "archive_sha256": "c5ecea1a7b84c73f711ec273116e13bcac13332dc0a5420226aada7b559481f9"
+      },
+      "footage": {
+        "artifact_id": 16639001947,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49025505744/artifacts/16639001947",
+        "archive_bytes": 15728319,
+        "archive_sha256": "1b9e5799e8075ca0f8904fc1ada6b8ad7d16a2b02795e301349e8893010171ad"
+      },
+      "trusted_browser_mouse_delivery": {
+        "motions": [
+          {
+            "tick": 161,
+            "requested": [
+              30,
+              -10
+            ],
+            "actual": [
+              30,
+              75
+            ],
+            "error_px": 85.0,
+            "locked": true
+          },
+          {
+            "tick": 278,
+            "requested": [
+              -60,
+              20
+            ],
+            "actual": [
+              -60,
+              20
+            ],
+            "error_px": 0.0,
+            "locked": true
+          },
+          {
+            "tick": 397,
+            "requested": [
+              30,
+              -10
+            ],
+            "actual": [
+              30,
+              -10
+            ],
+            "error_px": 0.0,
+            "locked": true
+          },
+          {
+            "tick": 716,
+            "requested": [
+              90,
+              0
+            ],
+            "actual": [
+              90,
+              0
+            ],
+            "error_px": 0.0,
+            "locked": true
+          },
+          {
+            "tick": 1156,
+            "requested": [
+              90,
+              25
+            ],
+            "actual": [
+              90,
+              25
+            ],
+            "error_px": 0.0,
+            "locked": true
+          }
+        ],
+        "error_px": {
+          "n": 5,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 85.0,
+          "max": 85.0
+        },
+        "nonzero_error_count": 1
+      },
+      "initial_seed": 1701,
+      "initial_position": [
+        0,
+        0,
+        45
+      ],
+      "highrate": {
+        "schema": 2,
+        "scenario": "matched_baseline",
+        "script_status": "SCRIPT_COMPLETE",
+        "streams": {
+          "samples": 2929,
+          "renders": 1229,
+          "shots": 2,
+          "collisions": 0,
+          "inputs": 44,
+          "clock_pairs": 220
+        },
+        "physics_wall_cadence": {
+          "samples": 2929,
+          "duration_s": 52.765,
+          "positive_interval_ms": {
+            "n": 2923,
+            "min": 0.9999999999976694,
+            "median": 3.0000000000001137,
+            "p95": 42.99999999999926,
+            "max": 3962.9999999999995
+          },
+          "nonpositive_intervals": 5,
+          "achieved_hz_over_span": 55.49132947976879,
+          "identity_repeats": 0,
+          "identity_gap_count_including_pause": 0
+        },
+        "physics_simulation_cadence": {
+          "samples": 2929,
+          "duration_s": 48.79999999999853,
+          "positive_interval_ms": {
+            "n": 2928,
+            "min": 16.666666666594665,
+            "median": 16.66666666669414,
+            "p95": 16.666666666701246,
+            "max": 16.666666666701246
+          },
+          "nonpositive_intervals": 0,
+          "achieved_hz_over_span": 60.000000000001805,
+          "identity_repeats": 0,
+          "identity_gap_count_including_pause": 0
+        },
+        "render_cadence": {
+          "samples": 1229,
+          "duration_s": 48.782,
+          "positive_interval_ms": {
+            "n": 1228,
+            "min": 30.000000000001137,
+            "median": 38.000000000000256,
+            "p95": 51.00000000000193,
+            "max": 355.00000000000045
+          },
+          "nonpositive_intervals": 0,
+          "achieved_hz_over_span": 25.173219630191465,
+          "identity_repeats": 0,
+          "identity_gap_count_including_pause": 0
+        },
+        "clock_calibration": {
+          "pairs": 220,
+          "offset_browser_minus_engine_ms": 2212.5,
+          "unadjusted_offset_intersection_ms": [
+            2212.0,
+            2212.0
+          ],
+          "constant_offset_intersection_ms": [
+            2210.0,
+            2214.0
+          ],
+          "observed_engine_timestamp_grid_ms": 1.0,
+          "observed_browser_timestamp_grid_ms": 1.0,
+          "timestamp_grid_allowance_ms": 2.0,
+          "call_bracket_width_ms": {
+            "n": 220,
+            "min": 0.0,
+            "median": 2.0,
+            "p95": 3.0,
+            "max": 5.0
+          },
+          "offset_midpoint_ms": {
+            "n": 220,
+            "min": 2211.0,
+            "median": 2212.5,
+            "p95": 2213.0,
+            "max": 2213.0
+          },
+          "first_to_last_offset_change_ms": -1.0,
+          "valid_engine_range_us": [
+            6832000,
+            55396000
+          ],
+          "interpretation": "Synchronous call brackets expanded by one observed timestamp-grid step for each clock. Grid is inferred from records, not certified timer resolution. Zero-width raw overlap is not exact synchronization; no display or video PTS claim."
+        },
+        "physics_sample_cost_us": {
+          "n": 2929,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 1000.0,
+          "max": 5000.0
+        },
+        "render_sample_cost_us": {
+          "n": 1229,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 1000.0,
+          "max": 2000.0
+        },
+        "batch_encode_cost_us": {
+          "n": 220,
+          "min": 3000.0,
+          "median": 5000.0,
+          "p95": 8000.0,
+          "max": 10000.0
+        },
+        "batch_bridge_cost_us": {
+          "n": 220,
+          "min": 0.0,
+          "median": 2000.0,
+          "p95": 3000.0,
+          "max": 5000.0
+        },
+        "batch_browser_parse_cost_ms": {
+          "n": 221,
+          "min": 0.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 3.0
+        },
+        "camera_speed_deg_s_wall": {
+          "n": 1228,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.02558131050317152,
+          "max": 242.57038803282566
+        },
+        "camera_acceleration_deg_s2_wall": {
+          "n": 1227,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.12513027982680036,
+          "max": 7134.423177436275
+        },
+        "hull_speed_deg_s_simulation": {
+          "n": 2928,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 1.0017437327754335,
+          "max": 7.855970748662183
+        },
+        "observer_drops": {
+          "collision": 0,
+          "input": 0,
+          "physics": 0,
+          "render": 0,
+          "shot": 0
+        },
+        "browser_drops": {
+          "batches": 0,
+          "events": 0,
+          "frames": 0,
+          "sync": 0
+        },
+        "collision_signals": {},
+        "actual_shots": 2,
+        "actual_shot_hits": 2,
+        "out_of_arc_shots": 0,
+        "automation_samples": 0,
+        "actual_shot_cursor_to_projected_physical_hit_px": {
+          "n": 2,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "actual_shot_unprojected_hits": 0,
+        "aim_sample_classes": {
+          "same_collider": 644,
+          "no_view_hit": 2285
+        },
+        "same_collider_predicted_intersection_error_px": {
+          "n": 644,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 6.1035156022626325e-05,
+          "max": 6.1035156022626325e-05
+        },
+        "locked_render_samples": 630,
+        "locked_error_deg": {
+          "n": 630,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "lock_states": {
+          "free": 587,
+          "acquiring": 12,
+          "locked": 630
+        },
+        "tether_displacement_m": {
+          "n": 1229,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "framing_from_center_fraction": {
+          "n": 1229,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.10002091019241856,
+          "max": 0.10002091019242361
+        },
+        "hull_behind_camera_render_samples": 0,
+        "obstructed_render_samples": 0,
+        "alignment_error_deg": {
+          "n": 374,
+          "min": 0.026137274661420913,
+          "median": 0.04136879494622103,
+          "p95": 6.380743085832026,
+          "max": 6.920902619927007
+        }
+      },
+      "latency": {
+        "intervals": 12,
+        "first_event_to_render_ms": {
+          "n": 12,
+          "min": 32.0,
+          "median": 35.5,
+          "p95": 47.0,
+          "max": 47.0
+        },
+        "last_event_to_render_ms": {
+          "n": 12,
+          "min": 32.0,
+          "median": 35.5,
+          "p95": 47.0,
+          "max": 47.0
+        },
+        "render_observation_interval_ms": {
+          "n": 12,
+          "min": 34.0,
+          "median": 38.0,
+          "p95": 48.0,
+          "max": 48.0
+        },
+        "coalesced_event_counts": {
+          "n": 12,
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "unresolved_motion_events": 0,
+        "ignored_orbit_motion_events": 3,
+        "excluded_initial_or_unadmitted_motion_events": 1,
+        "interpretation": "Pending engine motion burst to next changed post-draw aim state; saturation or anchor changes can confound individual event attribution. Not photon or encoded-video latency."
+      },
+      "ordinary_active_physics_wall_cadence": {
+        "samples": 2836,
+        "duration_s": 47.482,
+        "positive_interval_ms": {
+          "n": 2830,
+          "min": 0.9999999999976694,
+          "median": 3.0000000000001137,
+          "p95": 42.99999999999926,
+          "max": 341.99999999999875
+        },
+        "nonpositive_intervals": 5,
+        "achieved_hz_over_span": 59.706836274798874,
+        "identity_repeats": 0,
+        "identity_gap_count_including_pause": 0
+      },
+      "ordinary_active_render_cadence": {
+        "samples": 1198,
+        "duration_s": 47.438,
+        "positive_interval_ms": {
+          "n": 1197,
+          "min": 30.000000000001137,
+          "median": 37.9999999999967,
+          "p95": 51.00000000000193,
+          "max": 355.00000000000045
+        },
+        "nonpositive_intervals": 0,
+        "achieved_hz_over_span": 25.232935621231924,
+        "identity_repeats": 0,
+        "identity_gap_count_including_pause": 0
+      },
+      "input_displacement": {
+        "scenario": "matched_baseline",
+        "settings_at_initial": {
+          "mouse_sensitivity": 1.0,
+          "invert_y": false
+        },
+        "eligible_event_windows": 12,
+        "excluded": {
+          "before_ordinary_pilot_armed_state": 93,
+          "orbit_alignment_or_menu": 3
+        },
+        "error_viewport_px": {
+          "n": 12,
+          "median": 3.154911418561112e-06,
+          "p95": 4.158679202483765e-06,
+          "max": 4.158679202483765e-06
+        },
+        "failures_gt_0_02_px": [],
+        "mode_coverage": [
+          "assisted",
+          "manual",
+          "precision"
+        ],
+        "limits": [
+          "Engine accepted event.relative versus subsequent requested cursor state, in Godot viewportpixels; not browserCSS displacement or encodedvideo pixel coordinates.",
+          "Windows containing keys, orbit, retainedworldalignment, menus or generation/viewport changes excluded; no assumption those are ordinaryfreeaim.",
+          "Settings taken from initial observedstate; unsuitable if scenario changes mouse sensitivity/inversion."
+        ]
+      },
+      "pre_recoil_independent_mouse_invariants": [
+        {
+          "mode": "manual",
+          "samples": 137,
+          "motion_events": 3,
+          "max_rotation_command": 0.0,
+          "max_angular_velocity_rad_s": 0.0,
+          "camera_max_change_deg": 0.0,
+          "hull_max_change_deg": 0.0
+        },
+        {
+          "mode": "assisted",
+          "samples": 182,
+          "motion_events": 3,
+          "max_rotation_command": 0.0,
+          "max_angular_velocity_rad_s": 0.0,
+          "camera_max_change_deg": 0.0,
+          "hull_max_change_deg": 0.0
+        },
+        {
+          "mode": "precision",
+          "samples": 119,
+          "motion_events": 3,
+          "max_rotation_command": 0.0,
+          "max_angular_velocity_rad_s": 0.0,
+          "camera_max_change_deg": 0.0,
+          "hull_max_change_deg": 0.0
+        }
+      ],
+      "video_sync": {
+        "status": "VALIDATED_VISIBLE_CODES",
+        "distinct_codes": 656,
+        "decoded_frames": 1959,
+        "video_frames": 2064,
+        "video_fps": 25.0,
+        "browser_s_minus_video_s": -0.10449999999999982,
+        "first_code_residual_s": {
+          "n": 656,
+          "min": -0.05950000000000166,
+          "median": 0.0,
+          "p95": 0.03749999999999254,
+          "max": 0.0774999999999999
+        },
+        "conservative_observed_alignment_uncertainty_s": 0.21749999999999992,
+        "basis": "Median mapping from first encoded occurrence of decoded 16-bit 100ms DOM timecode to its retained browser timestamp.",
+        "limitations": [
+          "Visible DOM marker is not game frame scanout; render telemetry maps separately through bridge clock brackets.",
+          "100ms marker quantization, video frame interval and observed residual retained; no frame-accurate claim.",
+          "Repeated encoded frames and renderer stalls can widen synchronization uncertainty."
+        ]
+      },
+      "camera_independent_geometry_check": {
+        "lock_state_counts": {
+          "free": 587,
+          "acquiring": 12,
+          "locked": 630,
+          "obstructed": 0
+        },
+        "locked_render_hull_quaternion_error_deg": {
+          "n": 630,
+          "min": 0.0,
+          "median": 1.7075472925031877e-06,
+          "p95": 2.4148365394514667e-06,
+          "max": 3.4150945850063755e-06
+        },
+        "locked_controller_error_deg": {
+          "n": 630,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "separation_m": {
+          "n": 1229,
+          "min": 23.9999961853027,
+          "median": 24.0000038146973,
+          "p95": 24.1867771148682,
+          "max": 24.1867790222168
+        },
+        "tether_displacement_m": {
+          "n": 1229,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "spring_displacement_m": {
+          "n": 1229,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "spring_relative_velocity_m_s": {
+          "n": 1229,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "blocked_frames": 0,
+        "path_blocked_frames": 0,
+        "clearance_failed_frames": 0,
+        "ship_not_projectable_frames": 0,
+        "screen_offset_px": {
+          "n": 1229,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 108.02258300781205,
+          "max": 108.02258300782928
+        },
+        "screen_offset_fraction_height": {
+          "n": 1229,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.10002091019241856,
+          "max": 0.10002091019243452
+        },
+        "projected_bounds_available": true,
+        "model_envelope_visible_fraction": {
+          "n": 1229,
+          "min": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "model_envelope_near_clearance_m": {
+          "n": 1229,
+          "min": 18.4252360463142,
+          "median": 19.7680609822273,
+          "p95": 19.7680686116219,
+          "max": 19.7680705189705
+        },
+        "model_envelope_cropped_frames": 0,
+        "model_bounds_basis": "Conservative transformed mesh rest-AABB with tool articulation envelope; approximate, not rendered silhouette and excludes exhaust."
+      },
+      "held_alignment_transitions": [
+        {
+          "engine_event_us": 19166000,
+          "event_tick": 741,
+          "pressed": true,
+          "first_matching_sample_tick": 742,
+          "observed_latency_ms": 3.0,
+          "acquisition_thresholds": [
+            {
+              "threshold_deg": 1,
+              "wall_ms": 1120.0,
+              "tick": 809
+            },
+            {
+              "threshold_deg": 0.1,
+              "wall_ms": 2682.0,
+              "tick": 904
+            }
+          ]
+        },
+        {
+          "engine_event_us": 25408000,
+          "event_tick": 1115,
+          "pressed": false,
+          "first_matching_sample_tick": 1116,
+          "observed_latency_ms": 1.0
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "commit": "bf25ac2",
+      "finding": "Firefox records lie on1ms timestamp grids. Raw zero-width clock interval falsely suggests exact sync; zero-cost sample values are below recorded resolution.",
+      "correction": "Retain raw interval, infer observed timestamp grids, expand conservative offset bounds; do not claim certified timer resolution."
+    },
+    {
+      "commit": "bf25ac2",
+      "finding": "Uncaptured startup mouse motion contaminated a pending-reticle interval to1.684s although it never entered gameplay.",
+      "correction": "Exclude events before observed ordinary-pilot armed state, and record capture/arming/menu state for future events; retain discarded-event counts and raw trace."
+    }
+  ],
+  "limitations": [
+    "No human comfort or ownerhardware performance acceptance.",
+    "These jobs use differentCPU models and script pacing; this subset cannot isolate instrumentation or renderer overhead.",
+    "Physics60Hz simulation, actualengine render and25fps video are separate clocks.",
+    "Timestamp grids were inferred from stored records; actualhardware clock precision is not certified.",
+    "Input-to-HUDpostdraw latency is not physicaldisplay scanout latency or frame-accuratevideo latency.",
+    "Direct completed-hit projection exists only in candidate; baseline instrumented specimen contains receipts but no directcompletedprojection field.",
+    "No collision signals occurred in these baseline scenarios, so collisionevent coverage remains untested here.",
+    "Cached modelenvelope is conservative meshAABB/tool-sweep, not rendered silhouette."
+  ]
+}
