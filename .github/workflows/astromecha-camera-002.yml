@@ -1,0 +1,118 @@
+name: ASTROMECHA aiming and camera characterisation 002
+on:
+  push:
+    branches: [research/aiming-and-camera-characterisation-002]
+    paths-ignore: ['docs/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      gameplay: ${{ steps.plan.outputs.gameplay }}
+      exports: ${{ steps.plan.outputs.exports }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve recorded source and scenario matrix
+        id: plan
+        run: python tools/astromecha/gameplay_lab/characterisation_plan.py
+  export:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.exports) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.source }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/astromecha-toolchain
+          key: astromecha-${{ runner.os }}-472-0361-${{ hashFiles('addons/rapier/*.lock.json') }}
+      - name: Preserved toolchain regression checks
+        run: python -m unittest discover -s tests/physical -p 'test_*.py'
+      - name: Export authenticated immutable source
+        run: python tools/astromecha/package_web.py --output "$RUNNER_TEMP/specimen" --cache "$RUNNER_TEMP/astromecha-toolchain"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-camera002-web-${{ matrix.specimen }}-${{ github.sha }}
+          path: ${{ runner.temp }}/specimen/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 21
+  gameplay:
+    needs: [plan, export]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.plan.outputs.gameplay) }}
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LAB_ID: ${{ matrix.id }}
+      APP_SHA: ${{ matrix.source }}
+      EXPORT_RUN: ${{ matrix.export_run }}
+      BROWSER: ${{ matrix.browser }}
+      SCENARIO: ${{ matrix.scenario }}
+      RECORD: ${{ matrix.record }}
+      INSTRUMENTATION: ${{ matrix.instrumentation }}
+      SYNC_MARKER: ${{ matrix.sync_marker }}
+      BINDINGS: ${{ matrix.binding_profile }}
+      MAX_WALL: ${{ matrix.max_wall }}
+      WIDTH: ${{ matrix.width }}
+      HEIGHT: ${{ matrix.height }}
+      EXPECTED_SEED: ${{ matrix.expected_seed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          run-id: ${{ matrix.export_run }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/lab/export
+      - name: Provision qualified browser and video analysis
+        run: |
+          mkdir -p "$RUNNER_TEMP/lab/evidence" "$RUNNER_TEMP/lab/video"
+          python -m pip install playwright==1.66.0 matplotlib==3.10.8 opencv-python-headless==4.11.0.86
+          python -m playwright install --with-deps "$BROWSER"
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
+      - name: Execute ordinary keyboard and mouse scenario
+        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/lab/export/site" --source "$APP_SHA" --export-run "$EXPORT_RUN" --browser "$BROWSER" --scenario "$SCENARIO" --definitions tests/astromecha/gameplay_scenarios/characterisation-002.json --binding-profile "$BINDINGS" --instrumentation "$INSTRUMENTATION" --sync-marker "$SYNC_MARKER" --record "$RECORD" --max-wall "$MAX_WALL" --width "$WIDTH" --height "$HEIGHT" --expected-seed "$EXPECTED_SEED" --output "$RUNNER_TEMP/lab/evidence" --video "$RUNNER_TEMP/lab/video"
+      - name: Analyse all retained evidence including failures
+        if: always()
+        run: |
+          python tools/astromecha/gameplay_lab/analyse.py "$RUNNER_TEMP/lab/evidence" "$RUNNER_TEMP/lab/video"
+          python tools/astromecha/gameplay_lab/characterise.py "$RUNNER_TEMP/lab/evidence" "$RUNNER_TEMP/lab/video"
+          if [ "$INSTRUMENTATION" = true ]; then
+            python tools/astromecha/gameplay_lab/highrate_analysis.py "$RUNNER_TEMP/lab/evidence"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-camera002-${{ matrix.id }}-${{ matrix.browser }}-reports
+          path: ${{ runner.temp }}/lab/evidence/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-camera002-${{ matrix.id }}-${{ matrix.browser }}-footage
+          path: ${{ runner.temp }}/lab/video/
+          if-no-files-found: warn
+          retention-days: 21

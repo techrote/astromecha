@@ -14,7 +14,7 @@ Recommended first configuration: **Heavy industrial / Assisted**, camera-relativ
 2. Hold **W** or **Shift** for about two seconds, then release. Watch actual main output, velocity and the travel-direction marker. Releasing thrust does not instantly stop the craft; assisted counterthrust is finite.
 3. Hold **B** well before reaching the rock. At 10 m/s, ideal forward braking is already about 50 m before spool, rotation and control competition. A long burn in this short approach lane will carry you into the asteroid.
 4. Use **Z/S**, **A/D** and **Space/Ctrl** for the slower adjustment thrusters. **Tab** cycles Manual, Assisted and Precision; **1/2/3** select them directly. Use Precision when close to a surface, and B when you need firm braking.
-5. Aim freely with the mouse. Hold G or use the arrow keys only when the tool is outside its wider physical arc. **LMB** fires the heavy impact driver; **F** selects the lower-energy excavation pulse. Work different exposed regions, watch the removed surface and give physical fragments room to move.
+5. Aim freely with the mouse. Hold F or use the arrow keys only when the tool is outside its wider physical arc. **LMB** fires the heavy impact driver; **G** selects the lower-energy excavation pulse. Work different exposed regions, watch the removed surface and give physical fragments room to move.
 6. Reposition around your debris and approach Needle Gate to the right. Pass between its pillars, or head towards the Cathedral and Iron Crown landmarks.
 
 ## Controls
@@ -28,14 +28,14 @@ Recommended first configuration: **Heavy industrial / Assisted**, camera-relativ
 | Space / Ctrl | Dorsal / ventral RCS |
 | Mouse | Independent free tool aim; no hull or camera rotation |
 | Arrow keys | Direct hull pitch / yaw commands |
-| Hold G | Explicit finite alignment toward the aimed point |
+| Hold F | Explicit finite alignment toward the aimed point |
 | Q / E | Roll |
 | B | Finite braking and stronger attitude recovery using the same RCS |
 | RMB | Independent camera orbit; release to keep view |
 | R | Recenter camera behind hull; does not reset the body |
 | C | Centre aim cursor only |
 | LMB | Fire arm-mounted tool |
-| F | Switch impact driver / excavation pulse |
+| G | Switch impact driver / excavation pulse |
 | T | Select the aimed or nearby reference object |
 | Y | Toggle target-relative damping |
 | Tab, or 1 / 2 / 3 | Cycle, or choose Manual / Assisted / Precision |
@@ -77,3 +77,32 @@ For the intended Windows 11 / TITAN RTX evaluation, set the window to 1920×1080
 Describe the loadout, mode and density; whether main thrust feels consequential; whether braking is predictable; whether precise adjustments remain responsive; whether recoil lets you work comfortably; whether new fracture surfaces and fragments are readable; and whether the camera remains comfortable during roll and poor manoeuvres. Include the F9 report for pacing problems.
 
 The ordinary collision tests cover representative compound geometry at 5, 20 and 40 m/s. They do not qualify every opposing dynamic pair, high-speed impact or long-duration angular trajectory. Severe tumbles can require sustained B recovery or an explicit loadout respawn. See `QUALIFICATION-NOTES.md` for the retained backend limitations.
+
+## Camera experiment 002
+
+In the flight console (**M** in Web, **Esc** natively), choose **Rigid reference**,
+**Radial elastic tether**, or **Three-dimensional elastic centre**. Wheel zoom
+sets the rest distance. Spring response, damping ratio and maximum displacement
+are available alongside the ordinary control and environment settings. Rigid is
+the conservative startup default. For a noticeable initial elastic comparison,
+try radial following, 2 rad/s response, damping ratio 1.0, maximum displacement
+3 m and rest distance 24 m; this is an experimental suggestion, not owner acceptance.
+
+The view has no pole or horizon limits. Hold RMB and sweep repeatedly upward
+or downward for a complete orbit. RMB+Q/E rolls the view without rolling the
+hull. Starting an independent orbit explicitly disengages R lock. The HUD shows
+FREE VIEW, ACQUIRING LOCK, HULL LOCKED, or a reported obstruction. Exact lock
+means the full camera quaternion matches the rendered hull and its position is
+straight astern. Elastic modes become axial while locked.
+
+With F and R together, the requested aim point is retained in world space and
+its marker is reprojected as the hull turns. Deliberate mouse movement retargets it.
+The physical muzzle aims toward that same point and still hits the first real
+obstruction. The diamond remains the predicted physical impact, not a promise
+of a completed hit. An off-screen retained target inhibits firing and displays
+a notice. No camera movement writes a spacecraft force, pose or velocity.
+
+Use the unchanged [public reference](https://techrote.github.io/astromecha/evaluation/)
+for the original G-held alignment and former orbit behaviour. Experiment002
+saves its preferences separately. Historical reports retain their original
+bindings; current instructions on this branch describe F alignment / G tool.

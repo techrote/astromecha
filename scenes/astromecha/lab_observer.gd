@@ -31,7 +31,7 @@ func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
     process_priority = 10000
     process_physics_priority = 10000
-    if not Engine.has_singleton("JavaScriptBridge"):
+    if not OS.has_feature("web") or not Engine.has_singleton("JavaScriptBridge"):
         set_process(false)
         set_physics_process(false)
         set_process_input(false)
@@ -143,14 +143,21 @@ func _camera_state(camera: Camera3D) -> Dictionary:
         state.camera_experimental = serial(extra)
         state.camera_mode = str(extra.get("lock_state", "free"))
         state.camera_blocked = bool(extra.get("blocked", state.camera_blocked))
+        state.projected_model_bounds = serial(extra.get("model_bounds"))
     return state
 
 func _aim_state(camera: Camera3D) -> Dictionary:
+    var viewport: Vector2 = camera.get_viewport().get_visible_rect().size
+    var hud_state: Dictionary = _rig.hud.state if is_instance_valid(_rig.hud) else {}
     return {"aim_screen": serial(_tool.lab_requested_screen),
         "aim_cursor": serial(_rig.aim_stick),
+        "requested_cursor_screen": serial(viewport * 0.5 + _rig.aim_stick * viewport * 0.5),
+        "reticle_screen": serial(hud_state.get("aim_screen")),
         "camera_ray_origin": serial(_tool_value("lab_view_origin", camera.project_ray_origin(_tool.lab_requested_screen))),
         "camera_ray": serial(_tool.lab_view_direction),
         "camera_ray_target": serial(_tool.lab_view_target), "view_hit_id": int(_tool.lab_view_hit_id),
+        "effective_world_target": serial(_tool_value("lab_effective_target", _tool.lab_view_target)),
+        "retained_world_target": bool(_tool_value("lab_retained_target", false)),
         "muzzle_origin": serial(_tool.lab_muzzle_origin), "physical_ray": serial(_tool.aim_direction_world),
         "physical_ray_point": serial(_tool.aim_point_world), "physical_hit_id": int(_tool.lab_muzzle_hit_id),
         "projected_impact": _project(camera, _tool.aim_point_world) if not _tool.current_hit.is_empty() else null,
@@ -251,6 +258,8 @@ func _shot_fired(receipt: Dictionary) -> void:
         dropped.shot += 1
         return
     var state: Dictionary = _base()
+    var impact: Variant = receipt.get("impact_position")
+    var completed: bool = bool(receipt.get("hit", false)) and impact is Vector3
     state.merge({"phase": "tool_fired_signal", "observed_tick": Engine.get_physics_frames(),
         "observed_count_delta": 1, "shot_id": int(receipt.get("shot_id", _tool.shots_fired)),
         "hit": bool(receipt.get("hit", false)), "ray_hit": bool(receipt.get("ray_hit", false)),
@@ -259,6 +268,7 @@ func _shot_fired(receipt: Dictionary) -> void:
         "detached_mass_kg": float(receipt.get("newly_excavated_mass_kg", receipt.get("detached_mass_kg", 0.0))),
         "firing_origin": serial(receipt.get("firing_origin", Vector3.ZERO)),
         "completed_impact": serial(receipt.get("impact_position")) if bool(receipt.get("hit", false)) else null,
+        "completed_impact_projected": _project(_rig.get_camera(), impact) if completed else null,
         "receipt": serial(receipt)})
     state.merge(_aim_state(_rig.get_camera()))
     shots.append(state)

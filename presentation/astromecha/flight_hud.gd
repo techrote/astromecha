@@ -66,11 +66,17 @@ func _draw() -> void:
 	var speed: float = float(state.get("speed_m_s", 0.0))
 	_panel(Rect2(pad, pad, 357.0 * s, 78.0 * s))
 	_text(Vector2(pad + 18.0 * s, pad + 30.0 * s), "A S T R O M E C H A", 22, INK)
-	_text(Vector2(pad + 18.0 * s, pad + 57.0 * s), "RIG 01  /  " + profile + "  /  001", 12, MUTED)
+	_text(Vector2(pad + 18.0 * s, pad + 57.0 * s), "RIG 01  /  " + profile + "  /  002 EXPERIMENT", 12, MUTED)
 	var mode_width: float = 270.0 * s
 	_panel(Rect2(size.x * 0.5 - mode_width * 0.5, pad, mode_width, 55.0 * s))
 	_text_center(Vector2(size.x * 0.5, pad + 24.0 * s), mode, 18, CYAN if mode != "MANUAL" else AMBER)
 	_text_center(Vector2(size.x * 0.5, pad + 43.0 * s), "TAB MODE  /  ESC FLIGHT CONSOLE", 10, MUTED)
+	var align: Dictionary = state.get("alignment", {})
+	var align_text: String = "ALIGN ON / " + str(align.get("status", "ACQUIRING")) if bool(align.get("active", false)) else "ALIGN OFF"
+	if bool(align.get("manual_interrupted", false)):
+		align_text = str(align.get("status", "INTERRUPTED"))
+	_text_center(Vector2(size.x * 0.5, pad + 75.0 * s), align_text + "  /  F " + str(align.get("activation_policy", "hold")).to_upper(), 11, CYAN if str(align.get("status", "")) == "ALIGNED" else AMBER)
+	_text_center(Vector2(size.x * 0.5, pad + 94.0 * s), str(state.get("camera_label", "FREE VIEW")) + "  /  R TOGGLE", 11, CYAN)
 	_draw_target(pad, s)
 	_draw_flight_instruments(pad, s, tele, speed)
 	_draw_tool(pad, s, tool)
@@ -82,7 +88,7 @@ func _draw() -> void:
 	if help_visible:
 		_draw_help(pad, s)
 	else:
-		_text_center(Vector2(size.x * 0.5, size.y - 35.0 * s), "W / SHIFT MAIN   ·   B BRAKE   ·   G ALIGN HULL   ·   LMB FIRE   ·   F TOOL   ·   T TARGET   ·   F1 CONTROLS", 13, MUTED)
+		_text_center(Vector2(size.x * 0.5, size.y - 35.0 * s), "W / SHIFT MAIN   ·   B BRAKE   ·   F ALIGN HULL   ·   LMB FIRE   ·   G TOOL   ·   T TARGET   ·   F1 CONTROLS", 13, MUTED)
 	if bool(state.get("capturing", false)):
 		_text(Vector2(pad + 4.0 * s, pad + 100.0 * s), "● PERFORMANCE CAPTURE  /  F9 STOP", 13, AMBER)
 	if _notice_time > 0.0:
@@ -121,7 +127,7 @@ func _draw_tool(pad: float, s: float, tool: Dictionary) -> void:
 	_text(Vector2(x + 18.0 * s, y + 76.0 * s), "READY" if bool(tool.get("ready", true)) else "RECHARGING  %.1f s" % float(tool.get("cooldown_s", 0.0)), 13, AMBER)
 	_text(Vector2(x + 18.0 * s, y + 108.0 * s), "%d CHUNKS DETACHED" % int(tool.get("detached_count", 0)), 14, INK)
 	_text(Vector2(x + 18.0 * s, y + 132.0 * s), "%.1f t EXCAVATED" % (float(tool.get("detached_mass_kg", 0.0)) / 1000.0), 12, MUTED)
-	_text(Vector2(x + 230.0 * s, y + 145.0 * s), "F SWITCH TOOL", 10, MUTED)
+	_text(Vector2(x + 230.0 * s, y + 145.0 * s), "G SWITCH TOOL", 10, MUTED)
 
 func _draw_target(pad: float, s: float) -> void:
 	var width: float = 365.0 * s
@@ -156,11 +162,15 @@ func _draw_reticles(s: float, tool: Dictionary) -> void:
 			draw_circle(heading, 4.0 * s, MUTED, false, 1.0, true)
 			_text(heading + Vector2(10.0, -8.0) * s, "HULL", 10, MUTED)
 		else:
-			_text_center(Vector2(center.x, 135.0 * s), "HULL OFF VIEW  /  R RECENTER  /  G ALIGN", 11, MUTED)
+			_text_center(Vector2(center.x, 135.0 * s), "HULL OFF VIEW  /  R LOCK  /  F ALIGN", 11, MUTED)
 	elif bool(state.get("hull_off_view", false)):
-		_text_center(Vector2(center.x, 135.0 * s), "HULL OFF VIEW  /  R RECENTER  /  G ALIGN", 11, MUTED)
+		_text_center(Vector2(center.x, 135.0 * s), "HULL OFF VIEW  /  R LOCK  /  F ALIGN", 11, MUTED)
+	if bool(state.get("retained_target_off_view", false)):
+		_text_center(Vector2(center.x, center.y + 98.0 * s), "WORLD TARGET OFF VIEW / FIRING INHIBITED / MOVE MOUSE TO RETARGET", 11, AMBER)
+	elif bool(state.get("alignment", {}).get("target_retained", false)):
+		_text(aim + Vector2(26.0, -25.0) * s, "WORLD AIM", 10, CYAN)
 	if bool(tool.get("aim_limited", false)):
-		_text_center(aim + Vector2(0, 38.0 * s), "OUT OF ARC  /  HOLD G TO ALIGN HULL", 11, AMBER)
+		_text_center(aim + Vector2(0, 38.0 * s), "OUT OF ARC  /  F TO ALIGN HULL", 11, AMBER)
 	if bool(state.get("tool_point_visible", false)):
 		var actual: Vector2 = state.get("tool_screen", aim)
 		var d: float = 7.0 * s
@@ -243,10 +253,10 @@ func _draw_diagnostics(pad: float, s: float, tele: Dictionary) -> void:
 
 func _draw_help(pad: float, s: float) -> void:
 	var width: float = 490.0 * s
-	var rect := Rect2(size.x - pad - width, pad + 150.0 * s, width, 562.0 * s)
+	var rect := Rect2(size.x - pad - width, pad + 150.0 * s, width, 606.0 * s)
 	_panel(rect)
 	var rows: Array[String] = [
-		"FLIGHT REFERENCE / F1", "W / Shift  —  hold main engines", "Mouse wheel  —  zoom (optional throttle)", "X  —  cut main throttle immediately", "Z / S  —  fine forward / reverse", "A / D  —  lateral translation", "Space / Ctrl  —  vertical translation", "Mouse  —  aim only; C centres reticle", "Arrows  —  pitch / yaw; Q / E roll", "B  —  finite braking; turn early", "Tab or 1 / 2 / 3  —  flight mode", "RMB  —  orbit camera; view stays", "G  —  hold to align hull; R recenter view", "LMB  —  fire; F switches tool", "T  —  select reference; Y relative assist", "F4 / F5  —  translation / rotation damping", "Esc  —  pause and tune / restart", "F3  —  diagnostics; F9 capture", "", "CONTROLLER", "Left stick translate; right stick rotate", "RT main / LT brake; bumpers up / down", "A fire; B tool; X target; Y flight mode", "D-pad left / right roll; Start console"
+		"FLIGHT REFERENCE / F1", "W / Shift  —  hold main engines", "Mouse wheel  —  zoom (optional throttle)", "X  —  cut main throttle immediately", "Z / S  —  fine forward / reverse", "A / D  —  lateral translation", "Space / Ctrl  —  vertical translation", "Mouse  —  aim only; C centres reticle", "Arrows  —  pitch / yaw; Q / E roll", "B  —  finite braking; turn early", "Tab or 1 / 2 / 3  —  flight mode", "RMB  —  orbit camera; view stays", "F  —  align hull (hold or chosen toggle)", "R  —  toggle full hull camera lock", "RMB + Q / E  —  camera-only roll", "LMB  —  fire; G switches tool", "T  —  select reference; Y relative assist", "F4 / F5  —  translation / rotation damping", "Esc  —  pause and tune / restart", "F3  —  diagnostics; F9 capture", "", "CONTROLLER", "Left stick translate; right stick rotate", "RT main / LT brake; bumpers up / down", "A fire; B tool; X target; Y flight mode", "D-pad left / right roll; Start console"
 	]
 	for index in range(rows.size()):
 		_text(rect.position + Vector2(18.0 * s, (28.0 + index * 22.0) * s), rows[index], 12 if index > 0 else 16, CYAN if index == 0 or index == 19 else INK)
@@ -272,7 +282,19 @@ func _build_menu() -> void:
 	_heading(column, "CONTROL AND ASSISTANCE")
 	_option(column, "Flight mode", "mode", ["Manual inertial", "Assisted manoeuvring", "Precision operation"], ["manual", "assisted", "precision"])
 	_option(column, "Trim reference", "translation_frame", ["Spacecraft axes", "Camera axes"], ["hull", "camera"])
-	_label(column, "Mouse moves only the aim cursor. Arrows turn the hull; hold G to align it.", 13, MUTED)
+	_label(column, "Mouse aims independently. Arrows turn the hull; F explicitly aligns it.", 13, MUTED)
+	_option(column, "F alignment activation", "alignment_activation", ["Hold F (default)", "Press F to toggle"], ["hold", "toggle"])
+	_label(column, "Manual attitude or orbit cancels alignment. A new F press is required.", 13, MUTED)
+	_heading(column, "EXPERIMENTAL SPACE CAMERA")
+	_button(column, "TOGGLE FULL HULL ATTITUDE LOCK  ·  R", "camera_lock", true)
+	_label(column, "RMB orbits without poles; RMB + Q/E rolls the view and disengages lock.", 13, MUTED)
+	_option(column, "Camera following", "camera_follow", ["Rigid reference", "Radial elastic tether", "Three-dimensional elastic centre"], ["rigid", "radial", "elastic_3d"])
+	_slider(column, "Tether rest distance (m)", "camera_distance", 13.0, 45.0, 1.0)
+	_slider(column, "Spring response (rad/s)", "camera_omega", 1.0, 10.0, 0.5)
+	_slider(column, "Damping ratio", "camera_damping", 0.5, 2.0, 0.1)
+	_slider(column, "Maximum displacement (m)", "camera_max_displacement", 0.0, 8.0, 0.5)
+	_label(column, "Locked view uses axial elasticity to preserve straight-astern geometry. Hold F with R to retain a world-space aim point; mouse motion retargets it.", 13, MUTED)
+	_heading(column, "INPUT AND ASSISTANCE TUNING")
 	_toggle(column, "Responsive finite turning authority", "responsive_rotation")
 	_toggle(column, "Wheel latches main throttle (off: camera zoom)", "wheel_throttle")
 	_toggle(column, "Invert aim cursor Y", "invert_y")
@@ -285,9 +307,7 @@ func _build_menu() -> void:
 	_slider(column, "Assistance strength", "assist_strength", 0.15, 1.5, 0.05)
 	_slider(column, "Precision authority", "precision_scale", 0.05, 0.5, 0.01)
 	_heading(column, "VIEW AND SOUND")
-	_toggle(column, "Follow hull heading (off: independent view)", "follow_hull")
 	_toggle(column, "Moving world starfield (off: stable dark background)", "starfield")
-	_slider(column, "Camera distance (m)", "camera_distance", 13.0, 45.0, 1.0)
 	_slider(column, "Camera orbit sensitivity", "orbit_sensitivity", 0.3, 2.5, 0.05)
 	_slider(column, "Machinery audio", "audio_level", 0.0, 1.0, 0.05)
 	_toggle(column, "Landmark markers", "landmark_markers")
@@ -313,6 +333,36 @@ func _build_menu() -> void:
 	_label(column, "Hold B for strong finite braking. You can still steer deliberately while bracing.", 13, MUTED)
 	_button(column, "RESUME FLIGHT", "resume", true)
 	_button(column, "QUIT TO DESKTOP", "quit", true)
+
+func get_settings_observation() -> Dictionary:
+	# Read-only UI geometry for the ordinary-input laboratory. There are no
+	# mutation callbacks, hidden keyboard shortcuts, or configuration setters.
+	if not menu_open:
+		return {}
+	var result: Dictionary = {}
+	var clip: Rect2 = _menu_scroll.get_global_rect()
+	for key in _settings_widgets:
+		var control: Control = _settings_widgets[key]
+		var rect: Rect2 = control.get_global_rect()
+		var row: Dictionary = {"rect": [rect.position.x, rect.position.y, rect.size.x, rect.size.y],
+			"clip_rect": [clip.position.x, clip.position.y, clip.size.x, clip.size.y]}
+		if control is OptionButton:
+			row.type = "option"
+			row.value = control.get_item_metadata(control.selected)
+			row.options = []
+			for index in range(control.item_count):
+				row.options.append({"value": control.get_item_metadata(index), "label": control.get_item_text(index)})
+		elif control is Range:
+			row.type = "range"
+			row.value = control.value
+			row.min = control.min_value
+			row.max = control.max_value
+			row.step = control.step
+		elif control is BaseButton:
+			row.type = "toggle"
+			row.value = control.button_pressed
+		result[key] = row
+	return result
 
 func _sync_options() -> void:
 	var options: Dictionary = state.get("settings", {})

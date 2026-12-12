@@ -15,6 +15,7 @@ SUITES = [
     ("asteroid-mounted", "res://tests/astromecha/asteroid_mounted_test.gd", "ASTROMECHA_ASTEROID_MOUNTED_RESULT "),
     ("asteroid-stress", "res://tests/astromecha/asteroid_stress_test.gd", "ASTROMECHA_ASTEROID_STRESS_RESULT "),
     ("presentation", "res://tests/astromecha/presentation_test.gd", "ASTROMECHA_PRESENTATION_RESULT "),
+    ("camera-control-002", "res://tests/astromecha/control_camera_002_test.gd", "ASTROMECHA_CAMERA002_RESULT "),
     ("recoil-comparison", "res://tests/astromecha/presentation_recoil_comparison.gd", "ASTROMECHA_RECOIL_RESULT "),
     ("application", "res://tests/astromecha/application_route.gd", "ASTROMECHA_APPLICATION_RESULT "),
 ]

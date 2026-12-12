@@ -43,6 +43,8 @@ var lab_aim_tick: int = -1
 var lab_aim_us: int = -1
 var lab_aim_render_frame: int = -1
 var lab_view_target: Vector3 = Vector3.ZERO
+var lab_effective_target: Vector3 = Vector3.ZERO
+var lab_retained_target: bool = false
 var lab_muzzle_origin: Vector3 = Vector3.ZERO
 var lab_view_hit_id: int = 0
 var lab_muzzle_hit_id: int = 0
@@ -73,19 +75,19 @@ func set_mode(new_mode: String) -> void:
 func cycle_mode() -> void:
 	set_mode("chip" if mode == "impact" else "impact")
 
-func tick(delta: float, requested_fire: bool, camera: Camera3D, aim_screen: Vector2, suppressed: bool = false) -> void:
+func tick(delta: float, requested_fire: bool, camera: Camera3D, aim_screen: Vector2, suppressed: bool = false, retained_target: Variant = null) -> void:
 	cooldown_s = maxf(0.0, cooldown_s - delta)
 	_suppressed = suppressed
 	lab_requested_fire = requested_fire
 	lab_fire_eligible = false
 	if not is_instance_valid(ship) or not is_instance_valid(field) or not is_instance_valid(camera):
 		return
-	_update_aim(camera, aim_screen)
+	_update_aim(camera, aim_screen, retained_target)
 	lab_fire_eligible = not suppressed and not aim_limited and cooldown_s <= 0.0
 	if requested_fire and not suppressed and not aim_limited and cooldown_s <= 0.0:
 		_fire()
 
-func _update_aim(camera: Camera3D, aim_screen: Vector2) -> void:
+func _update_aim(camera: Camera3D, aim_screen: Vector2, retained_target: Variant = null) -> void:
 	var range_m: float = float(MODES[mode].range_m)
 	var view_origin: Vector3 = camera.project_ray_origin(aim_screen)
 	lab_view_origin = view_origin
@@ -104,8 +106,14 @@ func _update_aim(camera: Camera3D, aim_screen: Vector2) -> void:
 	lab_requested_screen = aim_screen
 	lab_view_direction = view_direction
 	lab_view_target = view_target
+	lab_retained_target = retained_target is Vector3
+	if lab_retained_target:
+		# Ordinary F+R world anchor; the HUD reprojects this same point. Ray queries
+		# still start at the real muzzle and stop at the first physical obstruction.
+		view_target = retained_target
 	if aim_override_enabled:
 		view_target = aim_override_world
+	lab_effective_target = view_target
 	var mount: Node3D = artwork.get_hardpoint("tool_mount")
 	var mount_origin: Vector3 = mount.global_position if is_instance_valid(mount) else ship.global_position
 	var desired: Vector3 = (view_target - mount_origin).normalized()

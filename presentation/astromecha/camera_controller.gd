@@ -1,0 +1,369 @@
+extends RefCounted
+## Presentation only: this object never writes spacecraft pose, velocity or force.
+## Angular orientation is persistent and independent from positional following.
+
+const SPRING = preload("res://presentation/astromecha/camera_spring.gd")
+const ORBIT_RADIANS_PER_PIXEL: float = 0.003
+const ROLL_RADIANS_PER_SECOND: float = 0.9
+const ACQUISITION_RADIANS_PER_SECOND: float = 1.5
+const FREE_HEIGHT_M: float = 3.0
+const CLEARANCE_RADIUS_M: float = 0.55
+const MAX_STEP_S: float = 0.25
+
+var camera: Camera3D
+var ship: RigidBody3D
+var requested_orientation: Quaternion = Quaternion.IDENTITY
+var orientation: Quaternion = Quaternion.IDENTITY
+var hull_relative_orientation: Quaternion = Quaternion.IDENTITY
+var lock_requested: bool = false
+var lock_state: String = "free"
+var lock_angle_error_rad: float = 0.0
+var orbit_input_active: bool = false
+var nominal_position := Vector3.ZERO
+var actual_position := Vector3.ZERO
+var actual_velocity := Vector3.ZERO
+var target_velocity := Vector3.ZERO
+var tether_displacement := Vector3.ZERO
+var relative_velocity := Vector3.ZERO
+var rest_distance: float = 24.0
+var separation: float = 24.0
+var blocked: bool = false
+var path_blocked: bool = false
+var clearance_failed: bool = false
+var endpoint_recovered: bool = false
+var model_bounds: Dictionary = {}
+var obstruction_fraction: float = 1.0
+var projected_ship_center := Vector2.ZERO
+var projected_ship_visible: bool = false
+var follow_model: String = "rigid"
+var effective_follow_model: String = "rigid"
+var discontinuity_resets: int = 0
+var state_process_frame: int = -1
+var state_engine_us: int = -1
+var spring_displacement := Vector3.ZERO
+var spring_relative_velocity := Vector3.ZERO
+var _previous_target_velocity := Vector3.ZERO
+var _previous_body_position := Vector3.ZERO
+var _initialized: bool = false
+var _follow_reset_pending: bool = true
+var _height: float = FREE_HEIGHT_M
+var _recovery_fraction: float = 1.0
+var _clearance_shape: SphereShape3D
+var _path_query: PhysicsShapeQueryParameters3D
+var _last_follow_model: String = "rigid"
+var _attitude_acquired: bool = false
+var _model_local_bounds: AABB
+var _model_bounds_available: bool = false
+var _model_mesh_count: int = 0
+
+func initialize(view_camera: Camera3D, physical_ship: RigidBody3D) -> void:
+	camera = view_camera
+	ship = physical_ship
+	lock_requested = false
+	lock_state = "free"
+	_attitude_acquired = false
+	orbit_input_active = false
+	_height = FREE_HEIGHT_M
+	_recovery_fraction = 1.0
+	spring_displacement = Vector3.ZERO
+	spring_relative_velocity = Vector3.ZERO
+	orientation = ship.global_basis.orthonormalized().get_rotation_quaternion().normalized()
+	requested_orientation = orientation
+	_previous_body_position = ship.global_position
+	_previous_target_velocity = ship.linear_velocity
+	_clearance_shape = SphereShape3D.new()
+	_clearance_shape.radius = CLEARANCE_RADIUS_M
+	_path_query = PhysicsShapeQueryParameters3D.new()
+	_path_query.shape = _clearance_shape
+	_path_query.collision_mask = 3
+	_path_query.margin = 0.025
+	_path_query.exclude = [ship.get_rid()]
+	_initialized = false
+	_follow_reset_pending = true
+	_cache_model_bounds()
+
+func basis() -> Basis:
+	return Basis(orientation).orthonormalized()
+
+func orbit(relative: Vector2, sensitivity: float = 1.0) -> void:
+	if not relative.is_finite():
+		return
+	if lock_requested:
+		set_lock(false)
+	# Right multiplication applies both increments in the current local frame.
+	# There are no Euler accumulators, poles, horizon correction or world-up.
+	var yaw: Quaternion = Quaternion(Vector3.UP, -relative.x * ORBIT_RADIANS_PER_PIXEL * sensitivity)
+	var pitch: Quaternion = Quaternion(Vector3.RIGHT, relative.y * ORBIT_RADIANS_PER_PIXEL * sensitivity)
+	orientation = (orientation * yaw * pitch).normalized()
+	requested_orientation = orientation
+
+func set_orbit_active(active: bool) -> void:
+	orbit_input_active = active
+	if active and lock_requested:
+		set_lock(false)
+
+func toggle_lock() -> String:
+	set_lock(not lock_requested)
+	return status_label()
+
+func is_lock_requested() -> bool:
+	return lock_requested
+
+func set_lock(enabled: bool) -> void:
+	lock_requested = enabled
+	_attitude_acquired = false
+	lock_state = "acquiring" if enabled else "free"
+	requested_orientation = ship.global_basis.orthonormalized().get_rotation_quaternion() if enabled and is_instance_valid(ship) else orientation
+	# Unlock preserves the exact current quaternion; it never restores old yaw/pitch.
+
+func clear_transient_input() -> void:
+	orbit_input_active = false
+	reset_follow()
+
+func reset_follow() -> void:
+	_follow_reset_pending = true
+
+func status_label() -> String:
+	match lock_state:
+		"locked": return "HULL LOCKED"
+		"acquiring": return "ACQUIRING LOCK"
+		"obstructed": return "LOCK OBSTRUCTED"
+	return "FREE VIEW"
+
+func step(delta: float, settings: Dictionary, roll_input: float = 0.0) -> void:
+	if not is_instance_valid(camera) or not is_instance_valid(ship):
+		return
+	var dt: float = maxf(delta, 0.0)
+	var pose: Transform3D = ship.get_global_transform_interpolated()
+	var body_orientation: Quaternion = pose.basis.orthonormalized().get_rotation_quaternion().normalized()
+	var previous_position: Vector3 = actual_position
+	if not _initialized:
+		orientation = body_orientation
+		requested_orientation = orientation
+	if orbit_input_active and absf(roll_input) > 0.0001:
+		if lock_requested:
+			set_lock(false)
+		orientation = (orientation * Quaternion(Vector3.BACK, clampf(roll_input, -1.0, 1.0) * ROLL_RADIANS_PER_SECOND * minf(dt, MAX_STEP_S))).normalized()
+		requested_orientation = orientation
+	if lock_requested:
+		requested_orientation = body_orientation
+		if _attitude_acquired:
+			orientation = body_orientation
+		else:
+			var error: float = quaternion_angle(orientation, body_orientation)
+			var max_turn: float = ACQUISITION_RADIANS_PER_SECOND * minf(dt, MAX_STEP_S)
+			if error <= max_turn or error < 0.0001:
+				orientation = body_orientation
+				_attitude_acquired = true
+			else:
+				orientation = orientation.slerp(body_orientation, max_turn / error).normalized()
+		_height = move_toward(_height, 0.0, 6.0 * minf(dt, MAX_STEP_S))
+	else:
+		# Height transition is positional only; deliberate unlock never rotates view.
+		_height = move_toward(_height, FREE_HEIGHT_M, 6.0 * minf(dt, MAX_STEP_S))
+	var frame: Basis = basis()
+	rest_distance = clampf(float(settings.get("camera_distance", 24.0)), 13.0, 45.0)
+	follow_model = str(settings.get("camera_follow", "rigid"))
+	if follow_model not in ["rigid", "radial", "elastic_3d"]:
+		follow_model = "rigid"
+	effective_follow_model = "radial" if lock_requested and follow_model != "rigid" else follow_model
+	var reset_now: bool = _follow_reset_pending or not _initialized or dt > MAX_STEP_S or effective_follow_model != _last_follow_model
+	if _initialized and pose.origin.distance_to(_previous_body_position) > maxf(50.0, ship.linear_velocity.length() * dt * 2.0 + 5.0):
+		reset_now = true
+	if reset_now:
+		if _initialized:
+			discontinuity_resets += 1
+		spring_displacement = Vector3.ZERO
+		spring_relative_velocity = Vector3.ZERO
+		_previous_target_velocity = ship.linear_velocity
+		_follow_reset_pending = false
+	var acceleration: Vector3 = (ship.linear_velocity - _previous_target_velocity) / dt if dt > 0.000001 and not reset_now else Vector3.ZERO
+	var max_displacement: float = clampf(float(settings.get("camera_max_displacement", 3.0)), 0.0, 8.0)
+	if effective_follow_model == "rigid":
+		spring_displacement = Vector3.ZERO
+		spring_relative_velocity = Vector3.ZERO
+	elif dt > 0.0:
+		if effective_follow_model == "radial":
+			spring_displacement = frame.z * spring_displacement.dot(frame.z)
+			spring_relative_velocity = frame.z * spring_relative_velocity.dot(frame.z)
+			acceleration = frame.z * acceleration.dot(frame.z)
+		var state: Array[Vector3] = SPRING.advance(spring_displacement, spring_relative_velocity, acceleration,
+			clampf(float(settings.get("camera_omega", 3.5)), 0.8, 10.0),
+			clampf(float(settings.get("camera_damping", 1.0)), 0.4, 2.0), minf(dt, MAX_STEP_S))
+		spring_displacement = state[0]
+		spring_relative_velocity = state[1].limit_length(12.0)
+		if spring_displacement.length() > max_displacement:
+			spring_displacement = spring_displacement.limit_length(max_displacement)
+			var outward: Vector3 = spring_displacement.normalized()
+			if spring_relative_velocity.dot(outward) > 0.0:
+				spring_relative_velocity -= outward * spring_relative_velocity.dot(outward)
+	var local_offset := Vector3(0.0, _height, rest_distance)
+	nominal_position = pose.origin + frame * local_offset
+	var desired: Vector3 = nominal_position + spring_displacement
+	blocked = false
+	path_blocked = false
+	clearance_failed = false
+	endpoint_recovered = false
+	obstruction_fraction = 1.0
+	var space: PhysicsDirectSpaceState3D = ship.get_world_3d().direct_space_state
+	var arm_fraction: float = _sweep_fraction(space, pose.origin, desired)
+	blocked = arm_fraction < 0.99999
+	if arm_fraction < _recovery_fraction or not _initialized:
+		_recovery_fraction = arm_fraction
+	else:
+		_recovery_fraction = move_toward(_recovery_fraction, arm_fraction, minf(dt, MAX_STEP_S) * 1.5)
+	var constrained: Vector3 = pose.origin.lerp(desired, _recovery_fraction)
+	if _initialized and not reset_now:
+		var path_fraction: float = _sweep_fraction(space, previous_position, constrained)
+		path_blocked = path_fraction < 0.99999
+		if path_blocked:
+			constrained = previous_position.lerp(constrained, path_fraction)
+	blocked = blocked or path_blocked
+	# cast_motion ignores an already intersecting start; explicitly check the end.
+	if _overlaps(space, constrained):
+		blocked = true
+		if _initialized and not _overlaps(space, previous_position):
+			constrained = previous_position
+			endpoint_recovered = true
+		else:
+			# A reset has no previous safe camera position. Search only the same
+			# arm for a clear endpoint; never invent a force or rotate the view.
+			for index in range(15, -1, -1):
+				var candidate: Vector3 = pose.origin.lerp(constrained, float(index) / 16.0)
+				if not _overlaps(space, candidate):
+					constrained = candidate
+					endpoint_recovered = true
+					break
+		clearance_failed = _overlaps(space, constrained)
+	if blocked:
+		# Discard hidden spring energy while contact constrains the view. Smooth arm
+		# recovery then restores framing without firing the camera out of a wall.
+		spring_displacement = Vector3.ZERO
+		spring_relative_velocity = Vector3.ZERO
+	actual_position = constrained
+	camera.global_position = actual_position
+	camera.global_basis = frame
+	actual_velocity = (actual_position - previous_position) / dt if _initialized and dt > 0.000001 else ship.linear_velocity
+	target_velocity = ship.linear_velocity
+	tether_displacement = actual_position - nominal_position
+	relative_velocity = actual_velocity - target_velocity
+	separation = actual_position.distance_to(pose.origin)
+	obstruction_fraction = separation / maxf(desired.distance_to(pose.origin), 0.001)
+	hull_relative_orientation = (body_orientation.inverse() * orientation).normalized()
+	lock_angle_error_rad = quaternion_angle(orientation, body_orientation)
+	if lock_requested:
+		var astern_offset: Vector3 = pose.basis.orthonormalized().transposed() * (actual_position - pose.origin)
+		var exact_geometry: bool = lock_angle_error_rad < 0.0001 and Vector2(astern_offset.x, astern_offset.y).length() < 0.005 and astern_offset.z > 0.0
+		lock_state = "locked" if exact_geometry and not clearance_failed else ("obstructed" if blocked else "acquiring")
+	else:
+		lock_state = "free"
+	projected_ship_visible = not camera.is_position_behind(pose.origin)
+	projected_ship_center = camera.unproject_position(pose.origin) if projected_ship_visible else Vector2(-1.0, -1.0)
+	_project_model_bounds(pose)
+	_previous_target_velocity = ship.linear_velocity
+	_previous_body_position = pose.origin
+	_last_follow_model = effective_follow_model
+	state_process_frame = Engine.get_process_frames()
+	state_engine_us = Time.get_ticks_usec()
+	_initialized = true
+
+func _cache_model_bounds() -> void:
+	_model_bounds_available = false
+	_model_mesh_count = 0
+	model_bounds = {}
+	var artwork: Node3D = ship.get_node_or_null("ReplaceableMechaArtwork") as Node3D
+	if not is_instance_valid(artwork):
+		return
+	var inverse_hull: Transform3D = ship.global_transform.affine_inverse()
+	var gimbal: Node3D = artwork.find_child("ToolGimbal", true, false) as Node3D
+	var tool_radius: float = 0.0
+	var tool_origin: Vector3 = inverse_hull * gimbal.global_position if is_instance_valid(gimbal) else Vector3.ZERO
+	for node in artwork.find_children("*", "MeshInstance3D", true, false):
+		var mesh_node := node as MeshInstance3D
+		if mesh_node.mesh == null:
+			continue
+		var local_box: AABB = mesh_node.get_aabb()
+		var to_hull: Transform3D = inverse_hull * mesh_node.global_transform
+		var articulated: bool = is_instance_valid(gimbal) and gimbal.is_ancestor_of(mesh_node)
+		for index in range(8):
+			var point: Vector3 = to_hull * local_box.get_endpoint(index)
+			if not _model_bounds_available:
+				_model_local_bounds = AABB(point, Vector3.ZERO)
+				_model_bounds_available = true
+			else:
+				_model_local_bounds = _model_local_bounds.expand(point)
+			if articulated:
+				tool_radius = maxf(tool_radius, point.distance_to(tool_origin))
+		_model_mesh_count += 1
+	if tool_radius > 0.0:
+		# Conservative swept envelope includes all tool articulation and the
+		# authored 0.36m recoil slide. Exhaust plumes are not part of this bound.
+		var reach: Vector3 = Vector3.ONE * (tool_radius + 0.36)
+		_model_local_bounds = _model_local_bounds.merge(AABB(tool_origin - reach, reach * 2.0))
+
+func _project_model_bounds(pose: Transform3D) -> void:
+	if not _model_bounds_available:
+		return
+	var low := Vector2(INF, INF)
+	var high := Vector2(-INF, -INF)
+	var near_depth: float = INF
+	var count_in_front: int = 0
+	for index in range(8):
+		var world_point: Vector3 = pose * _model_local_bounds.get_endpoint(index)
+		var depth: float = -camera.global_basis.z.dot(world_point - camera.global_position)
+		near_depth = minf(near_depth, depth)
+		if depth > 0.0001:
+			var projected: Vector2 = camera.unproject_position(world_point)
+			low = low.min(projected)
+			high = high.max(projected)
+			count_in_front += 1
+	var screen := Rect2(low, high - low) if count_in_front > 0 else Rect2()
+	var viewport: Rect2 = camera.get_viewport().get_visible_rect()
+	var fraction: float = viewport.intersection(screen).get_area() / screen.get_area() if screen.get_area() > 0.0 else 0.0
+	model_bounds = {"kind": "cached_mesh_aabb_with_conservative_tool_sweep", "approximate": true,
+		"silhouette": false, "exhaust_included": false, "mesh_count": _model_mesh_count,
+		"local_min": _model_local_bounds.position, "local_max": _model_local_bounds.end,
+		"screen_min": low if count_in_front > 0 else Vector2.ZERO,
+		"screen_max": high if count_in_front > 0 else Vector2.ZERO,
+		"visible_envelope_fraction": fraction, "all_corners_in_front": count_in_front == 8,
+		"near_plane_clearance_m": near_depth - camera.near,
+		"within_viewport": count_in_front == 8 and viewport.encloses(screen)}
+
+func _sweep_fraction(space: PhysicsDirectSpaceState3D, start: Vector3, finish: Vector3) -> float:
+	var motion: Vector3 = finish - start
+	if motion.length_squared() < 0.000001:
+		return 1.0
+	_path_query.transform = Transform3D(Basis.IDENTITY, start)
+	_path_query.motion = motion
+	var result: PackedFloat32Array = space.cast_motion(_path_query)
+	if result.size() < 2:
+		return 1.0
+	var safe: float = clampf(float(result[0]), 0.0, 1.0)
+	return maxf(0.0, safe - 0.025 / motion.length()) if safe < 0.99999 else 1.0
+
+func _overlaps(space: PhysicsDirectSpaceState3D, point: Vector3) -> bool:
+	_path_query.transform = Transform3D(Basis.IDENTITY, point)
+	_path_query.motion = Vector3.ZERO
+	return not space.intersect_shape(_path_query, 1).is_empty()
+
+static func quaternion_angle(a: Quaternion, b: Quaternion) -> float:
+	# atan2 of the relative quaternion is well conditioned near zero, unlike acos.
+	var relative: Quaternion = (a.inverse() * b).normalized()
+	return 2.0 * atan2(Vector3(relative.x, relative.y, relative.z).length(), absf(relative.w))
+
+func get_observation() -> Dictionary:
+	var actual_orientation: Quaternion = camera.global_basis.orthonormalized().get_rotation_quaternion() if is_instance_valid(camera) else orientation
+	return {"requested_orientation": requested_orientation, "orientation": actual_orientation,
+		"orbital_orientation": orientation, "state_process_frame": state_process_frame, "state_engine_us": state_engine_us,
+		"hull_relative_orientation": hull_relative_orientation, "lock_requested": lock_requested,
+		"lock_state": lock_state, "lock_angle_error_rad": lock_angle_error_rad,
+		"orbit_input_active": orbit_input_active, "nominal_position": nominal_position,
+		"actual_position": actual_position, "actual_velocity": actual_velocity,
+		"target_velocity": target_velocity, "tether_displacement": tether_displacement,
+		"relative_velocity": relative_velocity, "spring_displacement": spring_displacement,
+		"spring_relative_velocity": spring_relative_velocity, "rest_distance": rest_distance,
+		"separation": separation, "blocked": blocked, "path_blocked": path_blocked,
+		"clearance_failed": clearance_failed, "endpoint_recovered": endpoint_recovered, "obstruction_fraction": obstruction_fraction,
+		"projected_ship_center": projected_ship_center, "projected_ship_visible": projected_ship_visible,
+		"model_bounds": model_bounds if _model_bounds_available else null, "follow_model": follow_model, "effective_follow_model": effective_follow_model,
+		"discontinuity_resets": discontinuity_resets, "clearance_radius_m": CLEARANCE_RADIUS_M}

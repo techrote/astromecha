@@ -52,6 +52,10 @@ func _process(delta: float) -> void:
         state["alignment"] = laboratory.serial(rig.get_alignment_observation())
     if rig.has_method("get_settings_observation"):
         state["settings_observation"] = laboratory.serial(rig.get_settings_observation())
+        state["menu_controls"] = state["settings_observation"]
+    elif is_instance_valid(rig.hud) and rig.hud.has_method("get_settings_observation"):
+        state["settings_observation"] = laboratory.serial(rig.hud.get_settings_observation())
+        state["menu_controls"] = state["settings_observation"]
     state["settings"] = laboratory.serial(rig.settings)
     var controller: Variant = rig.get("camera_controller") if "camera_controller" in rig else null
     if is_instance_valid(controller) and controller.has_method("get_observation"):

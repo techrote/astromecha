@@ -2,13 +2,15 @@
 
 Operate a heavy, legless orbital mecha in a genuinely three-dimensional asteroid field. Commit to main thrust, anticipate braking, align an arm-mounted impact driver and detach real mass-bearing chunks from the surrounding rock.
 
-**Candidate 001 — Draft / HOLD.** This is an independently playable development candidate, not an owner-accepted release. No mainline merge is authorized.
+**Camera and aiming experiment 002 — Draft / HOLD.** This is an independently playable development candidate, not an owner-accepted release. No mainline merge is authorized.
+
+The owner-tested [public reference](https://techrote.github.io/astromecha/evaluation/) is unchanged. This branch contains a separately identifiable research candidate; see [experiment controls and evidence](docs/astromecha/aiming-camera-002/README.md).
 
 ## Play the portable evaluator
 
 Use the Windows or Linux archive from the **ASTROMECHA native qualification and portable evaluators** workflow on `renaissance/inertial-mecha-flight-001`. Extract the complete `ASTROMECHA` folder. On Windows, run **000PLAY.bat**; on Linux, run **000PLAY.sh**. The portable product includes its native runtime and requires no Godot, Python or development environment installation.
 
-Start with **Heavy industrial / Assisted**. Hold **Shift** for main thrust, release it early, and hold **B** to brake. **WASD**, **Space/Ctrl**, mouse steering and **Q/E** operate the smaller thrusters. **LMB** fires the mounted impact driver; **F** switches to the finer excavation pulse. **Tab** changes flight mode, **F1** explains controls, **Esc** opens the flight console, and **F9** records frame and physics timing. See the [owner guide](docs/astromecha/owner-guide.md).
+Start with **Heavy industrial / Assisted**. **W / Shift** requests main thrust; **B** brakes. **Z/S**, **A/D** and **Space/Ctrl** provide fine translation. The **mouse independently aims**, **arrows** pitch/yaw the hull, and **Q/E** roll it. **F** deliberately aligns the hull (hold by default, optional toggle); **G** changes tool and **LMB** fires. **RMB** orbits freely through every direction; **RMB+Q/E** rolls only the camera. **R** toggles exact hull attitude lock after smooth acquisition. **Tab** changes flight mode, **F1** explains controls, **Esc** opens the flight console, and **F9** records frame and physics timing. See the [owner guide](docs/astromecha/owner-guide.md).
 
 The normal launch enters the asteroid field directly. The flight console retains camera, sensitivity, controller, assistance, physical loadout and field-density settings. A loadout change explicitly respawns the craft; a density change explicitly regenerates the field. Neither is a hidden in-flight momentum edit.
 

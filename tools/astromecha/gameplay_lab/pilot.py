@@ -12,6 +12,7 @@ import traceback
 from functools import partial
 from http.server import ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlencode
 
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "web"))
@@ -67,6 +68,17 @@ class Pilot:
         return self.wait("astromechaState.physics_tick >= "+str(self.state()["physics_tick"]+count),
                          max(40, count/60*8))
 
+    def latest_sample(self):
+        """Read the newest exported physical sample; never call game setters."""
+        return self.page.evaluate("""() => {
+            const b=window.astromechaLabBatches || [];
+            for(let i=b.length-1;i>=0;i--) {
+                const s=b[i].payload.samples || [];
+                if(s.length)return s[s.length-1];
+            }
+            return null;
+        }""")
+
     def action(self, kind, *args):
         if time.monotonic() >= self.deadline and kind not in ("up","mouse_up"):
             raise TimeoutError("scenario wall budget exhausted")
@@ -90,11 +102,25 @@ class Pilot:
                 if self.cursor is None:
                     box = p.locator("#canvas").bounding_box()
                     self.cursor = [box["x"]+box["width"]/2,box["y"]+box["height"]/2]
-                self.cursor = [max(10,min(p.viewport_size["width"]-10,self.cursor[0]+args[0])),
-                               max(70,min(p.viewport_size["height"]-10,self.cursor[1]+args[1]))]
+                # Pointer capture represents an unlimited physical mouse surface.
+                # Clamping requested absolute coordinates to viewport edges had
+                # silently clipped long orbital displacements in Mission 001.
+                locked = p.evaluate("document.pointerLockElement===document.getElementById('canvas')")
+                requested = [self.cursor[0]+args[0],self.cursor[1]+args[1]]
+                if not locked:
+                    requested = [max(10,min(p.viewport_size["width"]-10,requested[0])),
+                                 max(10,min(p.viewport_size["height"]-10,requested[1]))]
+                if any(abs(x)>100000 for x in requested):
+                    raise ValueError("bounded ordinary pointer trajectory exceeded")
+                self.cursor = requested
+                row["pointer_locked_before"] = locked
+                row["requested_absolute_px"] = self.cursor.copy()
                 p.mouse.move(*self.cursor,steps=3)
             elif kind == "wheel":
                 p.mouse.wheel(0,args[0])
+            elif kind == "click":
+                p.mouse.click(*args)
+                self.cursor = list(args[:2])
             else:
                 raise ValueError(kind)
         finally:
@@ -114,7 +140,8 @@ class Pilot:
 
     def checkpoint(self, name):
         s = self.state()
-        self.result["checkpoints"].append({"name":name, "clock":self.clock(), "state":s})
+        self.result["checkpoints"].append({"name":name, "clock":self.clock(), "state":s,
+                                           "instrumented":self.latest_sample()})
         print(name, s["physics_tick"], s["speed"], s["shots"], s["field"]["detached_cells"], flush=True)
         self.page.screenshot(path=str(self.output/(name+".png")), timeout=15000)
 
@@ -132,9 +159,77 @@ class Pilot:
         finally:
             self.action("mouse_up","left")
 
+    def rearm(self):
+        if not self.page.evaluate("document.pointerLockElement===document.getElementById('canvas')"):
+            box=self.page.locator("#canvas").bounding_box()
+            self.page.locator("#canvas").click()
+            self.cursor=[box["x"]+box["width"]/2,box["y"]+box["height"]/2]
+            self.page.wait_for_function("document.pointerLockElement===document.getElementById('canvas')",timeout=20000)
+        self.wait("astromechaState.armed && astromechaState.mouse_captured")
+
+    def setting(self, key, value):
+        """Use the real paused flight console; bounds are read-only observation."""
+        self.action("press","KeyM")
+        self.wait("astromechaState.menu && astromechaState.paused")
+        self.page.wait_for_function("window.astromechaState.menu_controls && Object.keys(window.astromechaState.menu_controls).length")
+        for attempt in range(24):
+            state=self.state()
+            controls=state["menu_controls"]
+            if key not in controls:
+                raise KeyError("setting not exposed by flight console: "+key)
+            item=controls[key]
+            canvas=self.page.evaluate("""() => {const c=document.getElementById('canvas');return {rect:c.getBoundingClientRect().toJSON(),width:c.width,height:c.height};}""")
+            rect=canvas["rect"]
+            scale_x,scale_y=rect["width"]/canvas["width"],rect["height"]/canvas["height"]
+            def screen_rect(raw):
+                return [rect["x"]+raw[0]*scale_x,rect["y"]+raw[1]*scale_y,raw[2]*scale_x,raw[3]*scale_y]
+            x,y,w,h=screen_rect(item["rect"])
+            clip=screen_rect(item.get("clip_rect",[0,0,canvas["width"],canvas["height"]]))
+            if y>=clip[1]+8 and y+h<=clip[1]+clip[3]-8:
+                break
+            # Ordinary scroll within the actual console, not a game-state call.
+            self.page.mouse.move(clip[0]+clip[2]*.5,clip[1]+clip[3]*.5)
+            self.action("wheel",360 if y+h>clip[1]+clip[3]-8 else -360)
+            self.page.wait_for_timeout(240)
+        else:
+            raise RuntimeError("console setting could not be scrolled into view: "+key)
+        self.result.setdefault("setting_interactions",[]).append({"key":key,"requested":value,"observed_control":item,"applied_screen_rect":[x,y,w,h],"canvas_mapping":canvas,"clock":self.clock()})
+        kind=item["type"]
+        if kind in ("option","OptionButton"):
+            options=item["options"]
+            values=[o.get("value",o.get("id")) if isinstance(o,dict) else o for o in options]
+            index=values.index(value)
+            self.action("click",x+w/2,y+h/2)
+            self.action("press","Home")
+            for _ in range(index):self.action("press","ArrowDown")
+            self.action("press","Enter")
+        elif kind in ("toggle","CheckButton","CheckBox"):
+            if bool(item["value"])!=bool(value):self.action("click",x+w/2,y+h/2)
+        elif kind in ("range","slider","HSlider"):
+            # Keyboard range navigation gives exact step values and does not
+            # depend on guessed theme-specific slider grabber widths.
+            minimum=float(item["min"]);step=float(item["step"])
+            count=round((float(value)-minimum)/step)
+            if not 0<=count<=500:raise ValueError("range step limit exceeded")
+            self.action("click",x+w/2,y+h/2)
+            self.action("press","Home")
+            for _ in range(count):self.action("press","ArrowRight")
+        else:
+            raise ValueError("unsupported visible console widget: "+kind)
+        quoted=json.dumps(key)
+        expected=json.dumps(value)
+        self.wait("Math.abs(Number(astromechaState.settings["+quoted+"])-Number("+expected+")) < .0001" if isinstance(value,(int,float)) and not isinstance(value,bool) else
+                  "astromechaState.settings["+quoted+"] === "+expected)
+        self.checkpoint("setting-"+key+"-"+str(value).replace(".","_"))
+        self.action("press","KeyM")
+        self.wait("!astromechaState.menu && !astromechaState.paused")
+        self.rearm()
+
     def execute(self, rows):
         for row in rows:
             op, *args = row
+            bindings={"@align":"KeyF","@tool":"KeyG"} if self.result.get("binding_profile")=="candidate" else {"@align":"KeyG","@tool":"KeyF"}
+            args=[bindings.get(a,a) if isinstance(a,str) else a for a in args]
             if op == "checkpoint":
                 self.checkpoint(*args)
             elif op == "ticks":
@@ -145,6 +240,43 @@ class Pilot:
                 self.fire(*args)
             elif op == "wait":
                 self.wait(*args)
+            elif op == "setting":
+                self.setting(*args)
+            elif op == "orbit":
+                dx,dy,segments,pause_ticks=args
+                self.action("mouse_down","right")
+                try:
+                    for _ in range(segments):
+                        self.action("move",dx/segments,dy/segments)
+                        self.ticks(pause_ticks)
+                finally:
+                    self.action("mouse_up","right")
+            elif op == "pause_resume":
+                self.action("press","KeyM")
+                self.wait("astromechaState.menu && astromechaState.paused")
+                self.checkpoint("menu-paused")
+                self.action("press","KeyM")
+                self.wait("!astromechaState.menu && !astromechaState.paused")
+                self.rearm()
+            elif op == "focus_cycle":
+                # Actual browser tab activation; ordinary focus lifecycle only.
+                self.cleanup()
+                auxiliary=self.page.context.new_page()
+                auxiliary.bring_to_front()
+                self.page.wait_for_timeout(600)
+                self.page.bring_to_front()
+                auxiliary.close()
+                self.wait("!astromechaState.armed || astromechaState.menu",20)
+                self.checkpoint("focus-return")
+                if self.state()["menu"]:
+                    self.action("press","KeyM")
+                    self.wait("!astromechaState.menu")
+                self.rearm()
+            elif op == "check":
+                expression,label=args
+                observed=self.page.evaluate("Boolean("+expression+")")
+                self.result.setdefault("checks",[]).append({"case":label,"pass":observed,"clock":self.clock(),"state":self.state()})
+                if not observed:raise AssertionError(label)
             elif op == "burn":
                 # Feedback-driven real main-engine input, not direct velocity.
                 self.action("down","KeyW")
@@ -170,6 +302,10 @@ def main():
     ap.add_argument("--export-run",required=True)
     ap.add_argument("--browser",choices=["chromium","firefox"],default="chromium")
     ap.add_argument("--scenario",required=True)
+    ap.add_argument("--binding-profile",choices=["reference","candidate"],default="reference")
+    ap.add_argument("--definitions",type=Path,default=Path(__file__).resolve().parents[3]/"tests/astromecha/gameplay_scenarios/initial.json")
+    ap.add_argument("--instrumentation",choices=["true","false"],default="true")
+    ap.add_argument("--sync-marker",choices=["true","false"],default="true")
     ap.add_argument("--record",choices=["true","false"],default="true")
     ap.add_argument("--max-wall",type=int,default=900)
     ap.add_argument("--width",type=int,default=1280)
@@ -178,12 +314,14 @@ def main():
     args = ap.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     args.video.mkdir(parents=True,exist_ok=True)
-    definitions = json.loads((Path(__file__).resolve().parents[3]/"tests/astromecha/gameplay_scenarios/initial.json").read_text())
+    definitions = json.loads(args.definitions.read_text())
     scenario = definitions[args.scenario]
     r = {"schema":1,"source_requested":args.source,"export_run":args.export_run,"scenario":args.scenario,
          "definition":scenario,"status":"FAIL","console":[],"page_errors":[],"request_failures":[],
          "responses":[],"actions":[],"checkpoints":[],"cleanup_errors":[],"recording":args.record,
-         "environment":{"platform":platform.platform(),"cpu_count":os.cpu_count(),
+         "instrumentation_requested":args.instrumentation,"sync_marker_requested":args.sync_marker,
+         "definitions_file":str(args.definitions),"binding_profile":args.binding_profile,
+         "environment":{"platform":platform.platform(),"host":platform.node(),"cpu_count":os.cpu_count(),
                         "cpuinfo":Path("/proc/cpuinfo").read_text().splitlines()[:8],
                         "meminfo":Path("/proc/meminfo").read_text().splitlines()[:4],
                         "playwright":__import__("importlib.metadata",fromlist=["version"]).version("playwright"),
@@ -197,7 +335,9 @@ def main():
             raise RuntimeError("wrong application commit")
         server = ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(args.site)))
         threading.Thread(target=server.serve_forever,daemon=True).start()
-        url = "http://127.0.0.1:"+str(server.server_port)+"/index.html"
+        query=urlencode({"lab":"1" if args.instrumentation=="true" else "0",
+                         "lab_sync":"1" if args.sync_marker=="true" else "0"})
+        url = "http://127.0.0.1:"+str(server.server_port)+"/index.html?"+query
         with sync_playwright() as pw:
             if args.browser=="chromium":
                 browser=pw.chromium.launch(headless=False,args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--disable-dev-shm-usage"])
@@ -224,9 +364,7 @@ def main():
                 r["viewport"]=page.evaluate("""() => ({width:innerWidth,height:innerHeight,dpr:devicePixelRatio,
                     canvas:document.getElementById('canvas').getBoundingClientRect().toJSON(),
                     visibility:document.visibilityState})""")
-                page.locator("#canvas").click()
-                page.wait_for_function("document.pointerLockElement===document.getElementById('canvas')",timeout=20000)
-                p.wait("astromechaState.armed && astromechaState.mouse_captured")
+                p.rearm()
                 p.deadline=time.monotonic()+args.max_wall
                 r["initial_state"]=p.state()
                 if r["initial_state"]["field"]["seed"]!=args.expected_seed:
@@ -247,6 +385,11 @@ def main():
                     r["observation"]=page.evaluate("window.gameplayLab")
                     r["instrumented_batches"]=page.evaluate("window.astromechaLabBatches || null")
                     r["instrumented_browser_drops"]=page.evaluate("window.astromechaLabBrowserDrops || 0")
+                    r["highrate_browser_events"]=page.evaluate("window.astromechaLabBrowserEvents || null")
+                    r["highrate_browser_frames"]=page.evaluate("window.astromechaLabFrames || null")
+                    r["highrate_browser_sync"]=page.evaluate("window.astromechaLabSync || null")
+                    r["highrate_browser_metadata"]=page.evaluate("window.astromechaLabMetadata || null")
+                    r["highrate_browser_drops"]=page.evaluate("window.astromechaLabDrops || null")
                 except Exception as e:
                     r["observation_error"]=repr(e)
                 # Always write evidence before closing the recorder.
