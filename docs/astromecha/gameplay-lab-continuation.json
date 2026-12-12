@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "initial_implementation_pending_actual_campaign",
+  "application": {
+    "commit": "a00f12ead806594a924a041309519d0175f00865",
+    "tree": "daf1df79c5fc4e35c578b319a3876f22b6d2a4e4",
+    "run": 49010184552,
+    "artifact": 16632181732,
+    "sha256": "395154925f8c4ca2fb80ac12a990998e0dc605d5bc58ae044f38f57f1064c6f7"
+  },
+  "scenarios": [
+    "smoke",
+    "flight",
+    "aim",
+    "camera",
+    "excavation",
+    "combined"
+  ],
+  "adverse": {
+    "newer_run": 49012670554,
+    "local": "ERR_BLOCKED_BY_ADMINISTRATOR"
+  },
+  "unresolved": [
+    "actual hosted runs and retrieval",
+    "visual review",
+    "instrumented observer",
+    "geometry-aware targeting",
+    "repeatability",
+    "exact video sync",
+    "cross-browser calibration"
+  ],
+  "next": "ASTROMECHA — AIMING-AND-CAMERA-CHARACTERISATION-002"
+}
