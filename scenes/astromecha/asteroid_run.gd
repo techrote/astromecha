@@ -47,6 +47,14 @@ func _ready() -> void:
             var probe: Node = load("res://tests/astromecha/application_probe.gd").new()
             add_child(probe)
             probe.run(self)
+        elif argument == "--astromecha-stress":
+            # Release templates launch the ordinary scene; they do not support
+            # the editor executable's --script override. Share the same probe
+            # with source qualification and exercise this real application field.
+            rig.set_automation_enabled(true)
+            var stress_probe: Node = load("res://tests/astromecha/asteroid_stress_probe.gd").new()
+            add_child(stress_probe)
+            stress_probe.run(field)
 
 func _authenticate_backend() -> bool:
     var version: Dictionary = Engine.get_version_info()

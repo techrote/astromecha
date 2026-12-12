@@ -62,6 +62,7 @@ def validate_release_stress(result: dict) -> bool:
                 and result.get("rapier_version") == "0.36.1"
                 and result.get("is_exported") is True and result.get("editor_feature") is False
                 and result.get("debug_feature") is False
+                and result.get("execution_entry") == "ordinary_application"
                 and isinstance(result.get("engine"), dict)
                 and result["engine"].get("string") == "4.7.2-stable (official)")
 
@@ -197,10 +198,11 @@ def main() -> int:
         # Measure the full native debris budget with the actual release binary.
         # Source/editor timings are a different workload and are not substituted
         # for this run; neither one is owner-machine rendering acceptance.
+        # The release template ignores --script and launches its ordinary scene.
+        # Enter the shared stress probe through that scene's explicit user flag.
         stress_log = args.output / "extracted-release-debris-stress.log"
         stress_row = run_logged(
-            [str(test_executable), "--headless", "--fixed-fps", "60", "--script",
-             "res://tests/astromecha/asteroid_stress_test.gd"],
+            [str(test_executable), "--headless", "--fixed-fps", "60", "--", "--astromecha-stress"],
             stress_log, timeout=300, cwd=extracted, abort_on_script_error=True)
         report["checks"].append({"step": "extracted-release-debris-stress", **stress_row})
         stress_text = stress_log.read_text(encoding="utf-8", errors="replace")

@@ -14,6 +14,10 @@ Every evaluator contains `PROVENANCE.json`, `SOURCE-FILES.json`, `SOURCE-QUALIFI
 
 `tools/astromecha/render_qualification.py` captures the real Compatibility renderer at 1920×1080 under an owned software-rendered display. It labels the adapter and retains screenshots. No render of the placeholder game is represented as final art or owner GPU acceptance.
 
+The optional `--snapshots` route mode simulates every physics tick and explicitly renders the requested photographs, reducing software-rendering cost. Its reports label this mode; its timing is not continuous rendering performance. The shorter presentation preview runs with the ordinary continuous render loop.
+
+Godot's release export template does not support the editor's `--script` override. Extracted-product qualification therefore enters through the real main scene using explicit `--astromecha-smoke` and `--astromecha-stress` user arguments. The stress gate shares its Node runner and predicates with the source test, and requires proof that it ran in the ordinary exported application.
+
 ## Bounded physics envelope and retained adverse evidence
 
 The original recovered source and physical predicates remain under `tests/physical` and `docs/physics`. Their opposing dynamic CCD, hull/contact angular momentum and magnetic-support failures were not erased or reclassified. ASTROMECHA does not instantiate the donor's EVA, magnetic support or 2D/3D transition authorities in ordinary gameplay.

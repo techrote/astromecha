@@ -158,6 +158,14 @@ origins, actual native ray queries and the production strike path. It fills the
 piece for another 600 native ticks. Its timing monitor is explicitly separate
 from a render/GPU or human-flight claim.
 
+The shared stress implementation is `asteroid_stress_probe.gd`, a Node exposing
+`run(existing_field = null)`. The source SceneTree wrapper creates an owned field;
+the ordinary application can instead pass its already generated field through
+`--astromecha-stress`. The latter is the portable release qualification entry:
+it does not depend on the editor's `--script` command and does not duplicate or
+regenerate the application's field. Reports identify `execution_entry` and
+`is_exported` so those two execution paths cannot be confused.
+
 Inherited high-speed opposing dynamic CCD and angular-momentum evidence remains
 under `docs/physics/`. No claim of universal collision or arbitrary rotating
 contact qualification is made. Asteroid drift and initial rotation are slow;

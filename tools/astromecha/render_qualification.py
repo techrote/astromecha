@@ -25,6 +25,7 @@ def main() -> int:
     parser.add_argument("--timeout", type=int, default=240)
     parser.add_argument("--render-fps", type=int, default=60, help="Scripted simulation clock; not a hardware FPS claim")
     parser.add_argument("--marker", default="ASTROMECHA_RENDER_RESULT ")
+    parser.add_argument("--snapshots", action="store_true", help="Route-only: render requested photographs while simulating every physics tick")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     if not shutil.which("Xorg"):
@@ -81,6 +82,10 @@ EndSection
             command = [args.engine, "--path", str(args.project), "--rendering-method", "gl_compatibility",
                        "--audio-driver", "Dummy", "--resolution", "1920x1080", "--fixed-fps", str(args.render_fps),
                        "--script", args.script, "--", "--capture-directory=" + str(args.output.resolve())]
+            if args.snapshots:
+                if not args.script.endswith("application_route.gd"):
+                    raise ValueError("Snapshot mode requires the route harness")
+                command.append("--render-snapshots")
             with (args.output / "application.log").open("w") as log:
                 result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, env=env, timeout=args.timeout)
             log_text = (args.output / "application.log").read_text(encoding="utf-8", errors="replace")
@@ -100,6 +105,7 @@ EndSection
                           and all(row["valid_1920x1080"] for row in pngs))
             report = {"passed": passed, "returncode": result.returncode, "errors": errors,
                       "result": payload, "screenshots": pngs, "renderer": "host_software",
+                      "rendering_mode": "snapshots" if args.snapshots else "continuous",
                       "owner_hardware_acceptance": False}
             (args.output / "render-qualification.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
             print(json.dumps({"passed": passed, "errors": errors, "screenshots": pngs}), flush=True)

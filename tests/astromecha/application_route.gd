@@ -13,11 +13,16 @@ var distance_travelled_m: float = 0.0
 var last_position := Vector3.ZERO
 var simulation_ticks: int = 0
 var worst_angular_rate: float = 0.0
+var snapshot_rendering: bool = false
 
 func _initialize() -> void:
     for argument: String in OS.get_cmdline_user_args():
         if argument.begins_with("--capture-directory="):
             capture_directory = argument.trim_prefix("--capture-directory=")
+        elif argument == "--render-snapshots":
+            snapshot_rendering = true
+    if snapshot_rendering and DisplayServer.get_name() != "headless":
+        RenderingServer.set_render_loop_enabled(false)
     call_deferred("_run")
 
 func _check(label: String, condition: bool, measured: Variant = null) -> void:
@@ -99,6 +104,8 @@ func _photograph(filename: String) -> void:
         return
     DirAccess.make_dir_recursive_absolute(capture_directory)
     await process_frame
+    if not RenderingServer.is_render_loop_enabled():
+        RenderingServer.force_draw.call_deferred(true, 1.0 / 60.0)
     await RenderingServer.frame_post_draw
     var status: Error = root.get_texture().get_image().save_png(capture_directory.path_join(filename))
     _check("rendered " + filename, status == OK)
@@ -114,7 +121,8 @@ func _run() -> void:
     _check("actual Rapier3D drives application", PhysicsServer3D.get_class() == "RapierPhysicsServer3D")
     _check("manual mode is available in rig", app.rig.has_method("_set_mode"))
     _check("body and camera are independent", app.rig.camera.get_parent() != app.ship)
-    app.capture.start_capture({"evidence": "scripted_route", "fixed_fps": 60, "human_control": false})
+    app.capture.start_capture({"evidence": "scripted_route", "fixed_fps": 60, "human_control": false,
+        "rendering_mode": "snapshots" if snapshot_rendering else "continuous"})
     await _photograph("route-01-arrival.png")
     app.rig._set_mode("manual")
     await _ticks({"main_throttle": 1.0}, 180)
@@ -219,6 +227,7 @@ func _run() -> void:
         "route_ticks": simulation_ticks, "route_simulation_s": float(simulation_ticks) / 60.0,
         "distance_travelled_m": distance_travelled_m, "maximum_angular_rate_rad_s": worst_angular_rate,
         "route": route, "final_field": app.field.get_stats(), "performance": performance,
+        "rendering_mode": "snapshots" if snapshot_rendering else "continuous",
         "evidence": "scripted_physical_commands_not_human_acceptance"}
     print("ASTROMECHA_APPLICATION_RESULT ", JSON.stringify(result))
     quit(0 if failures == 0 else 1)
