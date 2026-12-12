@@ -1,0 +1,15 @@
+{
+  "sample_frames": [
+    1,
+    15,
+    37,
+    58,
+    72
+  ],
+  "retained_actor_nodes_with_bit_exact_world_matrices": 145,
+  "exact_action_curves": 15,
+  "visible_mesh_nodes_before": 118,
+  "visible_mesh_nodes_after": 275,
+  "full_clearance_pass": false,
+  "runtime_asset_export": false
+}
