@@ -1,0 +1,19 @@
+{
+  "actor_objects": 183,
+  "meshes": 160,
+  "source_faces": 3262,
+  "actions": 13,
+  "detachable": {
+    "Detach_RingArc_01": "RingCarrier",
+    "Detach_RingArc_02": "RingCarrier",
+    "Detach_RingArc_03": "RingCarrier",
+    "Detach_RingArc_04": "RingCarrier",
+    "Detach_ThrustRack": "ActorRoot",
+    "Detach_Manipulator": "ActorRoot",
+    "Detach_CoreDrill": "Mount_CorePayload"
+  },
+  "nominal_mass": null,
+  "units": "metres",
+  "basis_blender": "+Y forward/+Z up",
+  "core_proxy": "few convex groups; separate tangential sectors, not disk"
+}
