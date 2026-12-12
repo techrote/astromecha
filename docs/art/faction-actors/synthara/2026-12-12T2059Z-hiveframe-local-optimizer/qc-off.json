@@ -1,0 +1,39 @@
+{
+  "raw_keys": {
+    "control": 90,
+    "quarter": 90
+  },
+  "godot_keys": {
+    "control": 114,
+    "quarter": 114
+  },
+  "imported_shared_times": 114,
+  "comparison_interval": [
+    0.0416666679084301,
+    3.75
+  ],
+  "samples": 10001,
+  "raw_quarter_max_degrees": 1.785715144642097e-07,
+  "imported_quarter_max_degrees": 5.143976422594676e-07,
+  "imported_quarter_worst_seconds": 1.7667833339974284,
+  "raw_vs_imported_max_degrees": {
+    "control": 0.008407121674724613,
+    "quarter": 0.0021017802672867146
+  },
+  "first_five_import_times": {
+    "control": [
+      0.0,
+      0.0333333350718021,
+      0.0666666701436043,
+      0.100000001490116,
+      0.133333340287209
+    ],
+    "quarter": [
+      0.0,
+      0.0333333350718021,
+      0.0666666701436043,
+      0.100000001490116,
+      0.133333340287209
+    ]
+  }
+}
