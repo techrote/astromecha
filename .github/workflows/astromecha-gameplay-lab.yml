@@ -35,22 +35,43 @@ permissions:
   contents: read
   actions: read
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve explicit campaign plan
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_CAMPAIGN: ${{ inputs.campaign }}
+          INPUT_BROWSER: ${{ inputs.browser }}
+          INPUT_SOURCE: ${{ inputs.source }}
+          INPUT_EXPORT_RUN: ${{ inputs.export_run }}
+          INPUT_RECORD: ${{ inputs.record }}
+          INPUT_MAX_WALL: ${{ inputs.max_wall }}
+        run: python tools/astromecha/gameplay_lab/plan.py
   gameplay:
+    needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
       max-parallel: 3
-      matrix:
-        scenario: ${{ fromJSON((inputs.campaign == 'smoke' && '["smoke"]') || (inputs.campaign == 'flight' && '["flight"]') || (inputs.campaign == 'aim' && '["aim"]') || (inputs.campaign == 'camera' && '["camera"]') || (inputs.campaign == 'excavation' && '["excavation"]') || (inputs.campaign == 'combined' && '["combined"]') || '["smoke","flight","aim","camera","excavation","combined"]') }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
-      APP_SHA: ${{ inputs.source || 'a00f12ead806594a924a041309519d0175f00865' }}
-      EXPORT_RUN: ${{ inputs.export_run || '49010184552' }}
-      BROWSER: ${{ inputs.browser || 'chromium' }}
+      APP_SHA: ${{ matrix.source }}
+      EXPORT_RUN: ${{ matrix.export_run }}
+      BROWSER: ${{ matrix.browser }}
       SCENARIO: ${{ matrix.scenario }}
-      RECORD: ${{ github.event_name == 'push' && 'true' || (inputs.record && 'true' || 'false') }}
-      MAX_WALL: ${{ inputs.max_wall || '900' }}
+      RECORD: ${{ matrix.record }}
+      MAX_WALL: ${{ matrix.max_wall }}
+      WIDTH: ${{ matrix.width }}
+      HEIGHT: ${{ matrix.height }}
+      EXPECTED_SEED: ${{ matrix.expected_seed }}
+      LAB_ID: ${{ matrix.id }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -76,10 +97,12 @@ jobs:
           command -v ffprobe
           ffmpeg -version | head -n 1
           ffprobe -version | head -n 1
+      - name: Validate synthetic analytical controls
+        run: python -m unittest discover -s tools/astromecha/gameplay_lab -p "test_*.py"
       - name: Run ordinary browser gameplay and retain partial failures
         run: |
           git log -1 --format='%H %T %s'
-          xvfb-run -a -s '-screen 0 1440x900x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/lab/export/site" --source "$APP_SHA" --export-run "$EXPORT_RUN" --browser "$BROWSER" --scenario "$SCENARIO" --record "$RECORD" --max-wall "$MAX_WALL" --output "$RUNNER_TEMP/lab/evidence" --video "$RUNNER_TEMP/lab/video"
+          xvfb-run -a -s '-screen 0 1440x900x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/lab/export/site" --source "$APP_SHA" --export-run "$EXPORT_RUN" --browser "$BROWSER" --scenario "$SCENARIO" --record "$RECORD" --max-wall "$MAX_WALL" --width "$WIDTH" --height "$HEIGHT" --expected-seed "$EXPECTED_SEED" --output "$RUNNER_TEMP/lab/evidence" --video "$RUNNER_TEMP/lab/video"
       - name: Analyse retained evidence
         if: always()
         run: python tools/astromecha/gameplay_lab/analyse.py "$RUNNER_TEMP/lab/evidence" "$RUNNER_TEMP/lab/video"
@@ -87,7 +110,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ASTROMECHA-lab-${{ matrix.scenario }}-${{ env.BROWSER }}-reports-${{ github.run_attempt }}
+          name: ASTROMECHA-lab-${{ matrix.id }}-${{ env.BROWSER }}-reports-${{ github.run_attempt }}
           path: ${{ runner.temp }}/lab/evidence/
           if-no-files-found: warn
           retention-days: 30
@@ -95,7 +118,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ASTROMECHA-lab-${{ matrix.scenario }}-${{ env.BROWSER }}-footage-${{ github.run_attempt }}
+          name: ASTROMECHA-lab-${{ matrix.id }}-${{ env.BROWSER }}-footage-${{ github.run_attempt }}
           path: ${{ runner.temp }}/lab/video/
           if-no-files-found: warn
           retention-days: 7

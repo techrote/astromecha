@@ -172,6 +172,9 @@ def main():
     ap.add_argument("--scenario",required=True)
     ap.add_argument("--record",choices=["true","false"],default="true")
     ap.add_argument("--max-wall",type=int,default=900)
+    ap.add_argument("--width",type=int,default=1280)
+    ap.add_argument("--height",type=int,default=720)
+    ap.add_argument("--expected-seed",type=int,default=1701)
     args = ap.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     args.video.mkdir(parents=True,exist_ok=True)
@@ -201,9 +204,9 @@ def main():
             else:
                 browser=pw.firefox.launch(headless=False,firefox_user_prefs={"webgl.force-enabled":True})
             r["environment"].update(browser=args.browser,browser_version=browser.version)
-            opts={"viewport":{"width":1280,"height":720},"device_scale_factor":1}
+            opts={"viewport":{"width":args.width,"height":args.height},"device_scale_factor":1}
             if args.record=="true":
-                opts.update(record_video_dir=str(args.video),record_video_size={"width":1280,"height":720})
+                opts.update(record_video_dir=str(args.video),record_video_size={"width":args.width,"height":args.height})
             r["context_created_monotonic_s"]=time.monotonic()
             context=browser.new_context(**opts)
             page=context.new_page()
@@ -226,6 +229,8 @@ def main():
                 p.wait("astromechaState.armed && astromechaState.mouse_captured")
                 p.deadline=time.monotonic()+args.max_wall
                 r["initial_state"]=p.state()
+                if r["initial_state"]["field"]["seed"]!=args.expected_seed:
+                    raise RuntimeError("ordinary field seed differs from requested observed seed")
                 p.checkpoint("00-initial")
                 p.execute(scenario["actions"])
                 p.checkpoint("99-final")
