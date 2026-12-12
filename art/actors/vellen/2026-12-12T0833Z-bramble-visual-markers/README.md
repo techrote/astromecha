@@ -1,0 +1,11 @@
+# V-63 Bramble · native visual hardpoints
+
+[Editable marker revision](bramble-markers.blend) · [direct-import GLB](bramble-markers.glb) · [Godot test](import-test/results.txt). Additive revision of the [published extraction actor](https://github.com/techrote/astromecha/tree/f7666ec958d64fcac5ba06bbf30b73a7c50c4403/art/actors/vellen/2026-12-12T0733Z-v63-bramble), source blend blob `ab002dce489a837219db5542b985941d5813f58b`. Takes the [verified helper packet](https://github.com/techrote/astromecha/commit/6a5a3dcf46573adfd189aaf0842781a9accaac9d) from wrapper to native marker export, no alternative hull. All 145 original visual nodes kept their parent and assigned action. No changes to the existing modular parts, spares, renders or game tree.
+
+- `HP_tool_mount` remains under `Mount_L_payload`; neutral Godot Z −2.03 m.
+- `HP_tool_muzzle` lives on the active terminal and ends at Z −2.75 m neutral. This is a previewed art coordinate, not a gameplay tuning signoff.
+- `HP_camera_target` is hull-owned at Y +0.50 m. `ToolGimbal` intentionally not introduced: reparenting the existing animated payload would require retargeting tracks and an explicit decision about clip versus aim ownership.
+
+Rebuild by putting the exact old file at source.blend and running `blender -b source.blend --python-exit-code 3 --python mark.py`. Godot 4.7.2 imported the **authored GLB directly** and passed the exact current [candidate visual loader](https://github.com/techrote/astromecha/blob/ad506b3e6aae0a56028aa8e8a799e63b9e6ff23f/presentation/astromecha/mecha_visual.gd), blob `869b4f0bd49268124b221a0cf5af9c2f0d875cc2`. It took the external scene rather than the placeholder with 118 meshes and 15 existing actions. Running the imported shoulder action moved the point by 0.4186 m. To reproduce, copy GLB and the pinned visual loader into import-test as bramble-markers.glb and loader.gd; then `godot --headless --path import-test --script verify.gd`.
+
+No actual game scene patched, no chase tracking, aim, projectiles, impact, collisions, or detach-time marker authority tested. Before a product launch, bind the detached/swap state so the hull never consults a released or stale marker, then run an ordinary playtest rather than treating this standalone probe as a game build.

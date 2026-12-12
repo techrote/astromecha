@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS real loader, native GLB: 118 meshes, 15 actions, 3 authored markers admitted, arm moved muzzle 0.4186 m.
+HOLD: no aim animation retarget, projectile, chase camera motion, or damage gameplay check.
