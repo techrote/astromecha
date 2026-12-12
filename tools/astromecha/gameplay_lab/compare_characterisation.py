@@ -171,10 +171,10 @@ if __name__ == "__main__":
     write(args.output/"comparative-summary.json",report)
     lines=["# ASTROMECHA Mission 002 comparative evidence","",
            "These measurements describe automated ordinary-input execution. Human control feel and comfort remain owner decisions.","",
-           "| Scenario | Browser | Source | Script | Shots / physical hits | Camera displacement p95 (m) | Lock error p95 (deg) |","|---|---|---|---|---:|---:|---:|"]
+           "| Scenario | Browser | Source | Script | Shots / physical hits | Spring-state displacement p95 (m) | Actual camera-to-nominal offset max (m) | Lock error p95 (deg) |","|---|---|---|---|---:|---:|---:|---:|"]
     for row in records:
         aim=row.get("aim",{});cam=row.get("camera",{})
-        lines.append("| %s | %s | `%s` | %s | %s / %s | %s | %s |"%(row["scenario"],row.get("browser"),str((row.get("source") or {}).get("commit",""))[:12],row["status"],aim.get("shot_receipts"),aim.get("physical_hit_receipts"),cam.get("spring_displacement_m",{}).get("p95"),cam.get("locked_render_hull_quaternion_error_deg",{}).get("p95")))
+        lines.append("| %s | %s | `%s` | %s | %s / %s | %s | %s | %s |"%(row["scenario"],row.get("browser"),str((row.get("source") or {}).get("commit",""))[:12],row["status"],aim.get("shot_receipts"),aim.get("physical_hit_receipts"),cam.get("spring_displacement_m",{}).get("p95"),cam.get("tether_displacement_m",{}).get("max"),cam.get("locked_render_hull_quaternion_error_deg",{}).get("p95")))
     lines += ["","## Comparison provenance","", "Side-by-side clips, when generated, are explicitly resampled to measured simulation time. Original footage remains necessary for pacing assessment.",""]
     for failure in report["comparison_failures"]:
         lines.append("- Comparison unavailable: "+json.dumps(failure))
