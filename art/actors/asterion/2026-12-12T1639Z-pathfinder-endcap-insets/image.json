@@ -1,0 +1,14 @@
+{
+  "dims": [
+    704,
+    528
+  ],
+  "alpha_membership_changes": 0,
+  "visible_changes_over_12": 232,
+  "bbox_of_gt12": [
+    256,
+    174,
+    412,
+    345
+  ]
+}

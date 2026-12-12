@@ -1,0 +1,356 @@
+{
+  "decisions": [
+    {
+      "cap": "Cap of separable ring root.002",
+      "baseline_seat_mate": [
+        "Closed ivory ring segment.001",
+        "Front pale marbled rim rail.001"
+      ],
+      "variants": [
+        {
+          "factor": 1,
+          "mate": [
+            "Closed ivory ring segment.001",
+            "Front pale marbled rim rail.001"
+          ],
+          "exit_samples": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        {
+          "factor": 0.97,
+          "mate": [
+            "Closed ivory ring segment.001",
+            "Front pale marbled rim rail.001"
+          ],
+          "exit_samples": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "factor": 0.94,
+          "mate": [
+            "Closed ivory ring segment.001",
+            "Front pale marbled rim rail.001"
+          ],
+          "exit_samples": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "factor": 0.91,
+          "mate": [
+            "Closed ivory ring segment.001",
+            "Front pale marbled rim rail.001"
+          ],
+          "exit_samples": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "factor": 0.88,
+          "mate": [
+            "Closed ivory ring segment.001",
+            "Front pale marbled rim rail.001"
+          ],
+          "exit_samples": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "factor": 0.85,
+          "mate": [
+            "Closed ivory ring segment.001",
+            "Front pale marbled rim rail.001"
+          ],
+          "exit_samples": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "factor": 0.82,
+          "mate": [
+            "Closed ivory ring segment.001",
+            "Front pale marbled rim rail.001"
+          ],
+          "exit_samples": [
+            0
+          ]
+        },
+        {
+          "factor": 0.78,
+          "mate": [
+            "Closed ivory ring segment.001"
+          ],
+          "exit_samples": []
+        },
+        {
+          "factor": 0.74,
+          "mate": [
+            "Closed ivory ring segment.001"
+          ],
+          "exit_samples": []
+        },
+        {
+          "factor": 0.7,
+          "mate": [
+            "Closed ivory ring segment.001"
+          ],
+          "exit_samples": []
+        },
+        {
+          "factor": 0.64,
+          "mate": [
+            "Closed ivory ring segment.001"
+          ],
+          "exit_samples": []
+        }
+      ],
+      "selected": {
+        "factor": 0.78,
+        "mate": [
+          "Closed ivory ring segment.001"
+        ],
+        "exit_samples": []
+      }
+    },
+    {
+      "cap": "Cap of separable ring root.007",
+      "baseline_seat_mate": [
+        "Closed ivory ring segment.003",
+        "Front pale marbled rim rail.003"
+      ],
+      "variants": [
+        {
+          "factor": 1,
+          "mate": [
+            "Closed ivory ring segment.003",
+            "Front pale marbled rim rail.003"
+          ],
+          "exit_samples": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        },
+        {
+          "factor": 0.97,
+          "mate": [
+            "Closed ivory ring segment.003",
+            "Front pale marbled rim rail.003"
+          ],
+          "exit_samples": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "factor": 0.94,
+          "mate": [
+            "Closed ivory ring segment.003",
+            "Front pale marbled rim rail.003"
+          ],
+          "exit_samples": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "factor": 0.91,
+          "mate": [
+            "Closed ivory ring segment.003",
+            "Front pale marbled rim rail.003"
+          ],
+          "exit_samples": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "factor": 0.88,
+          "mate": [
+            "Closed ivory ring segment.003",
+            "Front pale marbled rim rail.003"
+          ],
+          "exit_samples": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "factor": 0.85,
+          "mate": [
+            "Closed ivory ring segment.003",
+            "Front pale marbled rim rail.003"
+          ],
+          "exit_samples": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "factor": 0.82,
+          "mate": [
+            "Closed ivory ring segment.003",
+            "Front pale marbled rim rail.003"
+          ],
+          "exit_samples": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "factor": 0.78,
+          "mate": [
+            "Closed ivory ring segment.003"
+          ],
+          "exit_samples": []
+        },
+        {
+          "factor": 0.74,
+          "mate": [
+            "Closed ivory ring segment.003"
+          ],
+          "exit_samples": []
+        },
+        {
+          "factor": 0.7,
+          "mate": [
+            "Closed ivory ring segment.003"
+          ],
+          "exit_samples": []
+        },
+        {
+          "factor": 0.64,
+          "mate": [
+            "Closed ivory ring segment.003"
+          ],
+          "exit_samples": []
+        }
+      ],
+      "selected": {
+        "factor": 0.78,
+        "mate": [
+          "Closed ivory ring segment.003"
+        ],
+        "exit_samples": []
+      }
+    }
+  ],
+  "all_fixed_last_samples_mm": {
+    "Independent carrier strut": 42
+  },
+  "all_object_transforms_intact": 368
+}
