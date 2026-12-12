@@ -1,0 +1,80 @@
+{
+  "bin_sha256": "74ddd143eb4a0776da9b16bfa3c7a3a64c8a6dd654db7b505efe752fcb05c947",
+  "channels": [
+    {
+      "clip": "operate_L_shoulder",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "clip": "operate_L_elbow",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "clip": "operate_L_wrist",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "clip": "operate_Drill_spin",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "clip": "operate_L_nozzle_yaw",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "clip": "operate_L_nozzle_pitch",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "clip": "operate_R_shoulder",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "clip": "operate_R_elbow",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "clip": "operate_R_wrist",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "clip": "operate_Jaw_L",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "clip": "operate_Jaw_R",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "clip": "operate_R_nozzle_yaw",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "clip": "operate_R_nozzle_pitch",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "clip": "operate_Hinge roof hatch",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "clip": "operate_Yaw work sensor",
+      "before": 1,
+      "after": 1
+    }
+  ]
+}
