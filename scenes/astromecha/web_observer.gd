@@ -1,7 +1,8 @@
 extends Node
-## Read-only browser observation. No physics authority and no scripted control path.
+## Browser observation and platform focus safety; no physics authority or scripted gameplay control.
 var app: Node
 var elapsed: float = 0.0
+var focus_epoch: int = 0
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
@@ -16,6 +17,11 @@ func _process(delta: float) -> void:
     var bridge: Object = Engine.get_singleton("JavaScriptBridge")
     var window: Variant = bridge.call("get_interface", "window")
     var rig: Node = app.rig
+    var next_epoch: int = int(window.astromechaFocusEpoch)
+    if next_epoch != focus_epoch:
+        focus_epoch = next_epoch
+        if not rig.automation_enabled and not rig.menu_open:
+            rig._handle_focus_loss()
     var ship: RigidBody3D = app.ship
     var camera: Camera3D = rig.get_camera()
     var centered: float = (-camera.global_basis.z).dot((ship.global_position - camera.global_position).normalized())
@@ -27,7 +33,8 @@ func _process(delta: float) -> void:
         "velocity": [ship.linear_velocity.x, ship.linear_velocity.y, ship.linear_velocity.z],
         "main_throttle": rig.last_command.get("main_throttle", 0.0),
         "brake": rig.last_command.get("brake", false), "centered": centered,
-        "heading_goal": rig._heading_goal.length(), "camera_distance": rig.settings.camera_distance,
+        "heading_goal": rig._heading_goal.length(), "heading_vector": [rig._heading_goal.x, rig._heading_goal.y, rig._heading_goal.z], "camera_distance": rig.settings.camera_distance,
+        "position": [ship.global_position.x, ship.global_position.y, ship.global_position.z],
         "starfield": rig.settings.starfield, "paused": get_tree().paused, "menu": rig.menu_open,
         "armed": rig._input_armed, "shots": rig.tool.shots_fired, "field": app.field.get_stats(),
         "capturing": app.capture.active, "capture_status": app.capture.last_summary.get("save_status", ""),

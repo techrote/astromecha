@@ -128,14 +128,25 @@ def ordinary(browser, url, output, commit):
         page.keyboard.press("Digit2")
         expect_state(page, "window.astromechaState.mode === 'assisted'")
         check(result, "assisted mode accessible", True)
+        # A real mouse button event must reach the mounted tool. The shared
+        # physical probe independently asserts targeted detachment and recoil.
+        before_shots = state(page)["shots"]
+        page.mouse.down(button="left")
+        try:
+            s = expect_state(page, "window.astromechaState.shots > " + str(before_shots), 30000)
+        finally:
+            page.mouse.up(button="left")
+        check(result, "actual browser LMB fires mounted tool", s["shots"] > before_shots, s)
         page.mouse.wheel(0, -120)
         expect_state(page, "window.astromechaState.camera_distance < 24")
         check(result, "mouse wheel changes camera zoom", True, state(page)["camera_distance"])
         # Actual browser relative pointer event; retain measured steering response.
+        before_heading = state(page)["heading_vector"]
         page.mouse.move(650, 355)
         page.mouse.move(670, 350, steps=3)
-        s = expect_state(page, "window.astromechaState.heading_goal > 0.001 || window.astromechaState.angular_speed > 0.005", 20000)
-        check(result, "relative mouse heading response", True, s)
+        heading_changed = "window.astromechaState.heading_vector.some((v,i)=>Math.abs(v-" + str(before_heading) + "[i])>0.001)"
+        s = expect_state(page, heading_changed, 20000)
+        check(result, "relative mouse heading response", True, {"before": before_heading, "after": s["heading_vector"]})
         page.keyboard.press("KeyC")
         # Exercise settings and capture through unreserved browser-safe keys.
         page.keyboard.press("KeyM")
@@ -165,20 +176,40 @@ def ordinary(browser, url, output, commit):
               capture["source"]["commit"] == commit and capture["backend"] == "RapierPhysicsServer3D"
               and capture.get("rapier_version") == "0.36.1" and capture["sample_count"] > 0
               and (output / "capture.csv").stat().st_size > 100, capture)
-        # Focus loss must enter safe pause. Use actual page focus change.
+        # Clicking a real browser toolbar download must restore keyboard focus.
+        page.wait_for_function("document.activeElement === document.getElementById('canvas')", timeout=15000)
+        check(result, "download toolbar returns canvas keyboard focus", True)
         page.keyboard.press("KeyM")
         expect_state(page, "!window.astromechaState.paused")
+        canvas.click()
+        page.wait_for_function("document.pointerLockElement === document.getElementById('canvas')", timeout=20000)
+        expect_state(page, "window.astromechaState.armed && window.astromechaState.mouse_captured")
+        # Use a real tab switch; sample the original page only after returning
+        # because a hidden tab may suspend rendering/telemetry.
         other = context.new_page()
         other.bring_to_front()
-        expect_state(page, "window.astromechaState.paused", 15000)
-        other.close()
+        other.wait_for_timeout(750)
         page.bring_to_front()
-        check(result, "browser focus loss pauses simulation", True)
+        other.close()
+        s = expect_state(page, "window.astromechaState.paused && !window.astromechaState.armed", 15000)
+        check(result, "browser focus loss pauses simulation and disarms input", True, s)
+        page.locator("#focus").click()
+        page.keyboard.press("KeyM")
+        expect_state(page, "!window.astromechaState.paused")
+        canvas.click()
+        page.wait_for_function("document.pointerLockElement === document.getElementById('canvas')", timeout=20000)
+        expect_state(page, "window.astromechaState.armed && window.astromechaState.mouse_captured")
+        check(result, "focus loss recovery with explicit pointer gesture", True)
+        page.keyboard.press("KeyM")
+        expect_state(page, "window.astromechaState.paused")
+        zoom = state(page)["camera_distance"]
+        page.wait_for_timeout(1000)
         page.screenshot(path=str(output / "ordinary.png"))
         # Reload the same immutable directory using the same browser context.
         result["warm_start_ms"] = ready(page, url)
         check(result, "warm reload retains exact build and real backend",
               page.evaluate("astromechaBuild.commit") == commit and state(page)["backend"] == "RapierPhysicsServer3D")
+        check(result, "settings persist on warm reload", abs(state(page)["camera_distance"] - zoom) < .01, {"saved": zoom, "loaded": state(page)["camera_distance"]})
         check(result, "browser uncaught exceptions", not result["page_errors"], result["page_errors"])
         check(result, "runtime HTTP responses", not [r for r in result["responses"] if r["status"] >= 400], result["responses"])
         result["status"] = "PASS"

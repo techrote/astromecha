@@ -6,13 +6,13 @@ This is the same main scene and physical gameplay source as the native applicati
 
 From a clean committed checkout on Linux:
 - python tools/astromecha/package_web.py --output /tmp/astromecha-web --cache /tmp/astromecha-toolchain
-- python -m pip install playwright==1.51.1
+- python -m pip install playwright==1.66.0
 - python -m playwright install --with-deps chromium firefox
 - xvfb-run -a python tools/astromecha/web/qualify.py --site /tmp/astromecha-web/site --output /tmp/astromecha-web/browser
 
 The report must retain the authenticated release archive inventory, non-threaded Rapier digest, exact official export template, full engine and source identity, exported binary custody, and the browser results. A failed build or probe is adverse evidence, not a playable evaluator. The existing native commands and gates remain independent.
 
-Web controls: use M for flight console, H for help, J for diagnostics, P to start/stop performance capture, V to descend. These are alternatives to browser-intercepted Escape/F1/F3/F9/Ctrl. Play initiates loading; click the canvas to request browser pointer lock. Release pointer before selecting download links. Settings remain in user://; persistence and per-directory isolation are to be tested. No service worker or cross-origin isolation is required by this baseline.
+Web controls: use M for flight console, H for help, J for diagnostics, P to start/stop performance capture, V to descend. These are alternatives to browser-intercepted Escape/F1/F3/F9/Ctrl. Play initiates loading; click the canvas to request browser pointer lock. Release pointer before selecting download links. The Web controls schema uses its own user://astromecha_controls-web-v2.cfg; same-directory persistence is tested, and schema compatibility must be reviewed before changes. Use Focus game to restore keyboard focus, then M to resume and click the canvas again for pointer capture. No service worker or cross-origin isolation is required by this baseline.
 
 Qualification must include actual Rapier identity, native probe parity, browser keyboard and mouse events, persistent debris, capture downloads, cold/warm startup, focus recovery and live Pages tests. Hosted renderer timings are not owner GPU acceptance. Keep prior builds immutable.
 

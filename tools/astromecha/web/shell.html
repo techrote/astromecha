@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ASTROMECHA — experimental evaluation</title>
+<link rel="icon" href="data:,">
 $GODOT_HEAD_INCLUDE
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#080c14;color:#e8eef6;font:15px system-ui;overflow:hidden}
@@ -12,7 +13,7 @@ main{position:relative;flex:1;min-height:0}canvas{display:block;width:100%;heigh
 </style>
 </head>
 <body>
-<header><strong>ASTROMECHA</strong><span>EXPERIMENTAL / HOLD</span><span id="identity">Reading build identity…</span><button id="fullscreen">Fullscreen</button><a href="https://techrote.github.io/">Project index</a><a id="json" hidden>Download JSON</a><a id="csv" hidden>Download CSV</a></header>
+<header><strong>ASTROMECHA</strong><span>EXPERIMENTAL / HOLD</span><span id="identity">Reading build identity…</span><button id="fullscreen">Fullscreen</button><button id="focus" title="Return keyboard focus to the game canvas">Focus game</button><a href="https://techrote.github.io/">Project index</a><a id="json" hidden>Download JSON</a><a id="csv" hidden>Download CSV</a></header>
 <main><canvas id="canvas" tabindex="0">WebGL canvas required.</canvas><section id="launch"><h1>ASTROMECHA</h1><button id="play" disabled>Play</button><progress id="progress" hidden></progress><div id="message">Authenticating build identity…</div><small>Click the game canvas to capture the pointer. M: console · H: controls · J: diagnostics · P: capture.</small></section></main>
 <script src="$GODOT_URL"></script>
 <script>
@@ -25,6 +26,17 @@ const play = document.getElementById("play");
 const progress = document.getElementById("progress");
 const message = document.getElementById("message");
 window.astromechaState = null;
+window.astromechaFocusEpoch = 0;
+let wasLocked = false;
+document.addEventListener("pointerlockchange", () => {
+  const locked = document.pointerLockElement === canvas;
+  if (wasLocked && !locked) window.astromechaFocusEpoch++;
+  wasLocked = locked;
+});
+window.addEventListener("blur", () => { if (window.astromechaState) window.astromechaFocusEpoch++; });
+document.addEventListener("visibilitychange", () => { if (document.hidden && window.astromechaState) window.astromechaFocusEpoch++; });
+document.getElementById("focus").addEventListener("click", () => canvas.focus());
+for (const id of ["json","csv"]) document.getElementById(id).addEventListener("click", () => setTimeout(() => canvas.focus(), 0));
 window.astromechaTelemetry = raw => { window.astromechaState = JSON.parse(raw); };
 window.astromechaCapture = (json, csv, stem) => {
   for (const [id, data, type, suffix] of [["json",json,"application/json",".json"],["csv",csv,"text/csv",".csv"]]) {

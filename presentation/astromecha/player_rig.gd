@@ -304,8 +304,10 @@ func _input(event: InputEvent) -> void:
 func _read_command() -> Dictionary:
 	if not _input_armed:
 		var held: bool = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
-		for key in [KEY_SHIFT, KEY_W, KEY_Z, KEY_S, KEY_A, KEY_D, KEY_SPACE, KEY_CTRL, KEY_V, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_Q, KEY_E, KEY_B]:
+		for key in [KEY_SHIFT, KEY_W, KEY_Z, KEY_S, KEY_A, KEY_D, KEY_SPACE, KEY_CTRL, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_Q, KEY_E, KEY_B]:
 			held = held or Input.is_physical_key_pressed(key)
+		if OS.has_feature("web"):
+			held = held or Input.is_physical_key_pressed(KEY_V)
 		var held_pad: int = _controller()
 		if held_pad >= 0:
 			for axis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y, JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y]:
@@ -614,8 +616,10 @@ func _set_menu(open: bool) -> void:
 		_pending_fire = false
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	else:
-		if DisplayServer.get_name() != "headless":
+		if DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		elif OS.has_feature("web"):
+			notify("Click the flight canvas to recapture the pointer.", 4.0)
 		_save_settings()
 
 func _toggle_capture() -> void:
@@ -692,9 +696,13 @@ func _on_tool_fired(receipt: Dictionary) -> void:
 		var action: String = "REWORKED" if float(receipt.get("reworked_mass_kg", 0.0)) > 0.0 else "DETACHED"
 		notify(action + "  %.1f t  /  %d physical chunks" % [float(receipt.get("detached_mass_kg", 0.0)) / 1000.0, int(receipt.detached_count)], 2.0)
 
+func _settings_path() -> String:
+	# Version the Web controls schema independently from native user settings.
+	return "user://astromecha_controls-web-v2.cfg" if OS.has_feature("web") else "user://astromecha_controls.cfg"
+
 func _load_settings() -> void:
 	var config := ConfigFile.new()
-	if config.load("user://astromecha_controls.cfg") != OK:
+	if config.load(_settings_path()) != OK:
 		return
 	for key in DEFAULTS:
 		var value: Variant = config.get_value("flight", key, DEFAULTS[key])
@@ -715,7 +723,7 @@ func _save_settings() -> void:
 	for key in settings:
 		config.set_value("flight", key, settings[key])
 	config.set_value("flight", "controls_revision", 2)
-	config.save("user://astromecha_controls.cfg")
+	config.save(_settings_path())
 
 func _exit_tree() -> void:
 	if menu_open and is_inside_tree():
