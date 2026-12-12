@@ -74,7 +74,7 @@ covered by executable input tests.
 
 ## Reading the machine
 
-The amber circular reticle is the requested aim. The small diamond shows the
+The circular reticle is the requested aim (cyan when ready, amber outside the arc). The small diamond shows the
 actual mounted tool direction within its widened 35-degree cone. **OUT OF ARC**
 means the shot is inhibited; hold G or turn the hull with the arrows. The aim
 cursor is independent from the hull and the physical tool ray. The cyan **TRAVEL** marker shows velocity,

@@ -37,6 +37,26 @@ func _run() -> void:
 	_check("initial command admitted", bool(rig.last_command_receipt.get("accepted", false)), rig.last_command_receipt)
 	_check("initial craft remains stationary", ship.linear_velocity.length() < 0.001, ship.linear_velocity)
 	_check("zero requested thrust means no generic exhaust", rig.get_status().get("main_output", -1.0) == 0.0)
+	# Screen-space mouse aiming must reach the actual mounted ray, not just a
+	# decorative cursor. Exercise two separated points on the visible Anvil.
+	rig.settings.mouse_sensitivity = 1.0
+	rig.settings.invert_y = false
+	var aim_directions: Array[Vector3] = []
+	for point in [Vector3(-8.0, 4.0, -140.0), Vector3(8.0, 4.0, -140.0)]:
+		rig._reset_steering()
+		var cursor_target: Vector2 = rig.camera.unproject_position(point)
+		rig._accumulate_mouse_motion(cursor_target - rig._aim_screen())
+		rig.tool.tick(1.0 / 60.0, false, rig.camera, rig._aim_screen())
+		_check("cursor reaches requested visible asteroid point", rig._aim_screen().distance_to(cursor_target) < 1.0, rig._aim_screen())
+		var ray_hit: Dictionary = rig.tool.current_hit
+		_check("independent aiming actually resolves mounted asteroid ray", not rig.tool.aim_limited and not ray_hit.is_empty() and ray_hit.get("collider") == field.get_landmarks()[0].body, ray_hit.get("position"))
+		if not ray_hit.is_empty():
+			var actual: Vector2 = rig.camera.unproject_position(ray_hit.position)
+			_check("physical impact marker converges on cursor", actual.distance_to(cursor_target) < 8.0, actual.distance_to(cursor_target))
+		aim_directions.append(rig.tool.aim_direction_world)
+	_check("two cursor positions produce distinct physical tool directions", aim_directions[0].angle_to(aim_directions[1]) > 0.04)
+	_check("aim movement alone leaves native hull unpowered", ship.linear_velocity.length() < 0.001 and ship.angular_velocity.length() < 0.001)
+	rig._reset_steering()
 	var key := InputEventKey.new()
 	key.physical_keycode = KEY_SHIFT
 	key.keycode = KEY_SHIFT
@@ -167,7 +187,7 @@ func _run() -> void:
 	_send_key(KEY_Z, true)
 	await physics_frame
 	await physics_frame
-	_check("Z requests forward trim without main engines", float(rig.last_command.main_throttle) == 0.0 and (rig.last_command.translation as Vector3).z < -0.8)
+	_check("Z requests camera-forward trim without main engines", float(rig.last_command.main_throttle) == 0.0 and (ship.global_basis.orthonormalized() * (rig.last_command.translation as Vector3)).dot(-rig._view_frame().z) > 0.8)
 	_send_key(KEY_Z, false)
 	await physics_frame
 	# The old retained heading-control predicates are superseded deliberately:

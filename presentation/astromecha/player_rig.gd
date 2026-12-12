@@ -597,7 +597,6 @@ func _set_mode(next_mode: String) -> void:
 	if not ["manual", "assisted", "precision"].has(next_mode):
 		return
 	mode = next_mode
-	_reset_steering()
 	ship.set_flight_mode(mode)
 	notify(mode.to_upper() + " FLIGHT", 2.5)
 
