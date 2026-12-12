@@ -1,0 +1,311 @@
+{
+  "tested_movable": 24,
+  "tested_fixed": 301,
+  "runs": [
+    {
+      "pre_mm": 0,
+      "y_bias": 0,
+      "pre_overlap_positions": 0,
+      "pre_obstacles": [],
+      "last_hit_mm": {
+        "Independent carrier strut": 42,
+        "Cap of separable ring root.002": 16,
+        "Cap of separable ring root.007": 17
+      },
+      "blocked_counts": {
+        "Independent carrier strut": 43,
+        "Cap of separable ring root.002": 17,
+        "Cap of separable ring root.007": 18
+      }
+    },
+    {
+      "pre_mm": 0,
+      "y_bias": -0.4,
+      "pre_overlap_positions": 0,
+      "pre_obstacles": [],
+      "last_hit_mm": {
+        "Independent carrier strut": 45,
+        "Cap of separable ring root.002": 17,
+        "Cap of separable ring root.007": 18
+      },
+      "blocked_counts": {
+        "Independent carrier strut": 46,
+        "Cap of separable ring root.002": 18,
+        "Cap of separable ring root.007": 19
+      }
+    },
+    {
+      "pre_mm": 0,
+      "y_bias": 0.4,
+      "pre_overlap_positions": 0,
+      "pre_obstacles": [],
+      "last_hit_mm": {
+        "Independent carrier strut": 45,
+        "Cap of separable ring root.002": 17,
+        "Cap of separable ring root.007": 18,
+        "Carrier machined stop": 110
+      },
+      "blocked_counts": {
+        "Independent carrier strut": 46,
+        "Cap of separable ring root.002": 18,
+        "Cap of separable ring root.007": 19,
+        "Carrier machined stop": 67
+      }
+    },
+    {
+      "pre_mm": -10,
+      "y_bias": 0,
+      "pre_overlap_positions": 5,
+      "pre_obstacles": [
+        "Cap of separable ring root.002",
+        "Cap of separable ring root.007",
+        "Independent carrier strut"
+      ],
+      "last_hit_mm": {
+        "Independent carrier strut": 42,
+        "Cap of separable ring root.002": 16,
+        "Cap of separable ring root.007": 17
+      },
+      "blocked_counts": {
+        "Independent carrier strut": 43,
+        "Cap of separable ring root.002": 17,
+        "Cap of separable ring root.007": 18
+      }
+    },
+    {
+      "pre_mm": -10,
+      "y_bias": -0.4,
+      "pre_overlap_positions": 5,
+      "pre_obstacles": [
+        "Cap of separable ring root.002",
+        "Cap of separable ring root.007",
+        "Independent carrier strut"
+      ],
+      "last_hit_mm": {
+        "Independent carrier strut": 45,
+        "Cap of separable ring root.002": 17,
+        "Cap of separable ring root.007": 18
+      },
+      "blocked_counts": {
+        "Independent carrier strut": 46,
+        "Cap of separable ring root.002": 18,
+        "Cap of separable ring root.007": 19
+      }
+    },
+    {
+      "pre_mm": -10,
+      "y_bias": 0.4,
+      "pre_overlap_positions": 5,
+      "pre_obstacles": [
+        "Cap of separable ring root.002",
+        "Cap of separable ring root.007",
+        "Independent carrier strut"
+      ],
+      "last_hit_mm": {
+        "Independent carrier strut": 45,
+        "Cap of separable ring root.002": 17,
+        "Cap of separable ring root.007": 18,
+        "Carrier machined stop": 110
+      },
+      "blocked_counts": {
+        "Independent carrier strut": 46,
+        "Cap of separable ring root.002": 18,
+        "Cap of separable ring root.007": 19,
+        "Carrier machined stop": 40
+      }
+    },
+    {
+      "pre_mm": -20,
+      "y_bias": 0,
+      "pre_overlap_positions": 5,
+      "pre_obstacles": [
+        "Cap of separable ring root.002",
+        "Cap of separable ring root.007",
+        "Independent carrier strut"
+      ],
+      "last_hit_mm": {
+        "Independent carrier strut": 42,
+        "Cap of separable ring root.002": 16,
+        "Cap of separable ring root.007": 17
+      },
+      "blocked_counts": {
+        "Independent carrier strut": 43,
+        "Cap of separable ring root.002": 17,
+        "Cap of separable ring root.007": 18
+      }
+    },
+    {
+      "pre_mm": -20,
+      "y_bias": -0.4,
+      "pre_overlap_positions": 5,
+      "pre_obstacles": [
+        "Cap of separable ring root.002",
+        "Cap of separable ring root.007",
+        "Independent carrier strut"
+      ],
+      "last_hit_mm": {
+        "Independent carrier strut": 45,
+        "Cap of separable ring root.002": 17,
+        "Cap of separable ring root.007": 18
+      },
+      "blocked_counts": {
+        "Independent carrier strut": 46,
+        "Cap of separable ring root.002": 18,
+        "Cap of separable ring root.007": 19
+      }
+    },
+    {
+      "pre_mm": -20,
+      "y_bias": 0.4,
+      "pre_overlap_positions": 5,
+      "pre_obstacles": [
+        "Cap of separable ring root.002",
+        "Cap of separable ring root.007",
+        "Independent carrier strut"
+      ],
+      "last_hit_mm": {
+        "Independent carrier strut": 45,
+        "Cap of separable ring root.002": 17,
+        "Cap of separable ring root.007": 18,
+        "Carrier machined stop": 110
+      },
+      "blocked_counts": {
+        "Independent carrier strut": 46,
+        "Cap of separable ring root.002": 18,
+        "Cap of separable ring root.007": 19,
+        "Carrier machined stop": 14
+      }
+    },
+    {
+      "pre_mm": 10,
+      "y_bias": 0,
+      "pre_overlap_positions": 5,
+      "pre_obstacles": [
+        "Cap of separable ring root.002",
+        "Cap of separable ring root.007",
+        "Independent carrier strut"
+      ],
+      "last_hit_mm": {
+        "Independent carrier strut": 42,
+        "Cap of separable ring root.002": 16,
+        "Cap of separable ring root.007": 17
+      },
+      "blocked_counts": {
+        "Independent carrier strut": 43,
+        "Cap of separable ring root.002": 17,
+        "Cap of separable ring root.007": 18
+      }
+    },
+    {
+      "pre_mm": 10,
+      "y_bias": -0.4,
+      "pre_overlap_positions": 5,
+      "pre_obstacles": [
+        "Cap of separable ring root.002",
+        "Cap of separable ring root.007",
+        "Independent carrier strut"
+      ],
+      "last_hit_mm": {
+        "Independent carrier strut": 45,
+        "Cap of separable ring root.002": 17,
+        "Cap of separable ring root.007": 18
+      },
+      "blocked_counts": {
+        "Independent carrier strut": 46,
+        "Cap of separable ring root.002": 18,
+        "Cap of separable ring root.007": 19
+      }
+    },
+    {
+      "pre_mm": 10,
+      "y_bias": 0.4,
+      "pre_overlap_positions": 5,
+      "pre_obstacles": [
+        "Cap of separable ring root.002",
+        "Cap of separable ring root.007",
+        "Independent carrier strut"
+      ],
+      "last_hit_mm": {
+        "Independent carrier strut": 45,
+        "Cap of separable ring root.002": 17,
+        "Cap of separable ring root.007": 18,
+        "Carrier machined stop": 110
+      },
+      "blocked_counts": {
+        "Independent carrier strut": 46,
+        "Cap of separable ring root.002": 18,
+        "Cap of separable ring root.007": 19,
+        "Carrier machined stop": 94
+      }
+    },
+    {
+      "pre_mm": 20,
+      "y_bias": 0,
+      "pre_overlap_positions": 5,
+      "pre_obstacles": [
+        "Cap of separable ring root.002",
+        "Cap of separable ring root.007",
+        "Carrier machined stop",
+        "Independent carrier strut"
+      ],
+      "last_hit_mm": {
+        "Independent carrier strut": 42,
+        "Cap of separable ring root.002": 16,
+        "Cap of separable ring root.007": 17,
+        "Carrier machined stop": 110
+      },
+      "blocked_counts": {
+        "Independent carrier strut": 43,
+        "Cap of separable ring root.002": 17,
+        "Cap of separable ring root.007": 18,
+        "Carrier machined stop": 111
+      }
+    },
+    {
+      "pre_mm": 20,
+      "y_bias": -0.4,
+      "pre_overlap_positions": 5,
+      "pre_obstacles": [
+        "Cap of separable ring root.002",
+        "Cap of separable ring root.007",
+        "Carrier machined stop",
+        "Independent carrier strut"
+      ],
+      "last_hit_mm": {
+        "Independent carrier strut": 45,
+        "Cap of separable ring root.002": 17,
+        "Cap of separable ring root.007": 18,
+        "Carrier machined stop": 10
+      },
+      "blocked_counts": {
+        "Independent carrier strut": 46,
+        "Cap of separable ring root.002": 18,
+        "Cap of separable ring root.007": 19,
+        "Carrier machined stop": 11
+      }
+    },
+    {
+      "pre_mm": 20,
+      "y_bias": 0.4,
+      "pre_overlap_positions": 5,
+      "pre_obstacles": [
+        "Cap of separable ring root.002",
+        "Cap of separable ring root.007",
+        "Carrier machined stop",
+        "Independent carrier strut"
+      ],
+      "last_hit_mm": {
+        "Independent carrier strut": 45,
+        "Cap of separable ring root.002": 17,
+        "Cap of separable ring root.007": 18,
+        "Carrier machined stop": 110
+      },
+      "blocked_counts": {
+        "Independent carrier strut": 46,
+        "Cap of separable ring root.002": 18,
+        "Cap of separable ring root.007": 19,
+        "Carrier machined stop": 111
+      }
+    }
+  ]
+}
