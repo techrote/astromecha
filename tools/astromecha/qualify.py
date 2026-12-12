@@ -17,6 +17,9 @@ SUITES = [
     ("presentation", "res://tests/astromecha/presentation_test.gd", "ASTROMECHA_PRESENTATION_RESULT "),
     ("camera-control-002", "res://tests/astromecha/control_camera_002_test.gd", "ASTROMECHA_CAMERA002_RESULT "),
     ("camera-lock-transition-002", "res://tests/astromecha/camera_lock_transition_test.gd", "ASTROMECHA_LOCK_TRANSITION_RESULT "),
+    ("camera-reset-path-002", "res://tests/astromecha/camera_reset_path_test.gd", "ASTROMECHA_CAMERA_RESET_PATH_RESULT "),
+    ("camera-obstruction-recovery-002", "res://tests/astromecha/camera_obstruction_recovery_test.gd", "ASTROMECHA_CAMERA_OBSTRUCTION_RECOVERY_RESULT "),
+    ("camera-attitude-acquisition-002", "res://tests/astromecha/camera_attitude_acquisition_test.gd", "ASTROMECHA_CAMERA_ATTITUDE_ACQUISITION_RESULT "),
     ("recoil-comparison", "res://tests/astromecha/presentation_recoil_comparison.gd", "ASTROMECHA_RECOIL_RESULT "),
     ("application", "res://tests/astromecha/application_route.gd", "ASTROMECHA_APPLICATION_RESULT "),
 ]

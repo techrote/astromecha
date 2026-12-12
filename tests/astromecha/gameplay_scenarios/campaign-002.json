@@ -1,82 +1,51 @@
 {
-  "campaign": "002-fourth-bounded-readback-and-console-qualification",
-  "overhead": true,
-  "overhead_scenario": "overhead_idle",
+  "campaign": "002-candidate-c-recovery-and-acquisition-qualification",
+  "disposition": "EXPERIMENTAL / DRAFT / HOLD. Candidate C is selected only for source-matched qualification; owner public evaluator remains unchanged.",
+  "overhead": false,
   "specimens": {
-    "candidate": {
+    "before-recovery": {
       "source": "7d584370ed3580b4ab5fafafabbdf17489a0415f",
-      "export": true,
-      "binding_profile": "candidate"
-    },
-    "uncorrected": {
-      "source": "0d7805f0cce7bf6e66636f949ca3e6e4ccf55f26",
       "export": false,
-      "export_run": 49025505744,
-      "artifact": "ASTROMECHA-camera002-web-candidate-0d7805f0cce7bf6e66636f949ca3e6e4ccf55f26",
+      "export_run": 49029761842,
+      "artifact": "ASTROMECHA-camera002-web-candidate-d22c17a7ddaa6906682fcc24e346230328250c49",
       "binding_profile": "candidate"
     }
   },
+  "candidate_identity_policy": "Candidate source resolves exact publication GITHUB_SHA. Before-recovery source7d is reused from its immutable verified export.",
   "jobs": [
     {
-      "id": "uncorrected-regressions",
-      "specimen": "uncorrected",
-      "scenario": "research_regressions"
-    },
-    {
-      "id": "corrected-regressions",
-      "scenario": "research_regressions"
-    },
-    {
-      "id": "alignment-firefox",
-      "scenario": "alignment"
-    },
-    {
-      "id": "alignment-chromium",
-      "scenario": "alignment",
-      "browser": "chromium"
-    },
-    {
-      "id": "rigid-clean",
-      "scenario": "tether_rigid_clean"
-    },
-    {
-      "id": "radial-soft-clean",
-      "scenario": "tether_radial_soft_clean"
-    },
-    {
-      "id": "elastic3d-clean",
-      "scenario": "tether_elastic_3d_clean"
-    },
-    {
-      "id": "radial-repeat-clean",
-      "scenario": "tether_radial_soft_clean"
-    },
-    {
-      "id": "combined-186s",
-      "scenario": "combined",
+      "id": "before-recovery",
+      "specimen": "before-recovery",
+      "scenario": "camera_recovery_regressions",
       "max_wall": 1500
     },
     {
-      "id": "obstruction",
-      "scenario": "obstruction",
+      "id": "corrected-recovery",
+      "scenario": "camera_recovery_regressions",
       "max_wall": 1500
     },
     {
-      "id": "precision-1080",
-      "scenario": "precision",
-      "width": 1920,
-      "height": 1080,
-      "max_wall": 1500
-    },
-    {
-      "id": "tumble-acquisition",
+      "id": "tumble-acquisition-c",
       "scenario": "manual_roll_tumble_acquisition",
       "max_wall": 1000
     },
     {
-      "id": "sphere-archive-replay",
-      "scenario": "sphere",
+      "id": "combined-186s-c",
+      "scenario": "combined",
+      "max_wall": 1500
+    },
+    {
+      "id": "precision-1080-c",
+      "scenario": "precision_candidate_c",
+      "width": 1920,
+      "height": 1080,
       "max_wall": 1500
     }
+  ],
+  "scope_basis": [
+    "Paired pause and actual obstruction recovery with the existing immutable 7d export reused.",
+    "Severe ordinary finite-actuator Q roll then R acquisition and physical B recovery, followed by an isolated 24 second F+R retained-target window.",
+    "Combined approximately three-minute interaction replay and 1080 precision include changed R acquisition and pause paths. The precision tail shows actual out-of-arc and off-view-heading HUD state.",
+    "No extra inhibition job: current 7d Chromium already geometrically verified 292 requested-fire samples limited/ineligible with zero actual receipts."
   ]
 }

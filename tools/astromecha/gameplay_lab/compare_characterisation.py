@@ -107,7 +107,7 @@ def comparison(a, b, output, seconds=56, checkpoint="tether-origin"):
     finally:
         writer.release();lv.close();rv.close()
     identity=(str(left["source"]["commit"])[:8]+"-vs-"+str(right["source"]["commit"])[:8])
-    target = output/(left["scenario"]+"-vs-"+right["scenario"]+"-"+identity+"-simulation-aligned.mp4")
+    target = output/(left["scenario"]+"-vs-"+right["scenario"]+"-"+identity+"-"+checkpoint+"-simulation-aligned.mp4")
     conversion = subprocess.run(["ffmpeg","-nostdin","-y","-i",str(destination),"-c:v","libx264","-preset","veryfast","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart",str(target)],capture_output=True,text=True,timeout=180)
     if conversion.returncode:
         raise RuntimeError(conversion.stderr[-2000:])
@@ -159,6 +159,15 @@ if __name__ == "__main__":
             report["comparisons"].append(comparison(Path(original["evidence"]),Path(corrected["evidence"]),args.output,60,"transition-origin"))
         except Exception as error:
             report["comparison_failures"].append({"alternative":"correction_regressions","error":repr(error)})
+    recovery=[r for r in records if r["scenario"]=="camera_recovery_regressions" and r["status"]=="SCRIPT_COMPLETE"]
+    before=next((r for r in recovery if "before-recovery" in r["evidence"]),None)
+    after=next((r for r in recovery if "corrected-recovery" in r["evidence"]),None)
+    if before and after:
+        for checkpoint,seconds in (("obstruction-approach",58),("elastic-before-pause",10)):
+            try:
+                report["comparisons"].append(comparison(Path(before["evidence"]),Path(after["evidence"]),args.output,seconds,checkpoint))
+            except Exception as error:
+                report["comparison_failures"].append({"alternative":"recovery_"+checkpoint,"error":repr(error)})
     write(args.output/"comparative-summary.json",report)
     lines=["# ASTROMECHA Mission 002 comparative evidence","",
            "These measurements describe automated ordinary-input execution. Human control feel and comfort remain owner decisions.","",

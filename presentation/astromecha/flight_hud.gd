@@ -90,7 +90,7 @@ func _draw() -> void:
 	else:
 		_text_center(Vector2(size.x * 0.5, size.y - 35.0 * s), "W / SHIFT MAIN   ·   B BRAKE   ·   F ALIGN HULL   ·   LMB FIRE   ·   G TOOL   ·   T TARGET   ·   " + ("H" if OS.has_feature("web") else "F1") + " CONTROLS", 13, MUTED)
 	if bool(state.get("capturing", false)):
-		_text(Vector2(pad + 4.0 * s, pad + 100.0 * s), "● PERFORMANCE CAPTURE  /  F9 STOP", 13, AMBER)
+		_text(Vector2(pad + 4.0 * s, pad + 100.0 * s), "● PERFORMANCE CAPTURE  /  " + ("P" if OS.has_feature("web") else "F9") + " STOP", 13, AMBER)
 	if _notice_time > 0.0:
 		var box := Rect2(size.x * 0.5 - 340.0 * s, size.y * 0.16, 680.0 * s, 43.0 * s)
 		_panel(box)
@@ -124,7 +124,16 @@ func _draw_tool(pad: float, s: float, tool: Dictionary) -> void:
 	_text(Vector2(x + 18.0 * s, y + 26.0 * s), str(tool.get("label", "IMPACT DRIVER")), 18, INK)
 	var readiness: float = float(tool.get("ready_fraction", 1.0))
 	_bar(Rect2(x + 18.0 * s, y + 44.0 * s, width - 36.0 * s, 6.0 * s), readiness, AMBER)
-	_text(Vector2(x + 18.0 * s, y + 76.0 * s), "READY" if bool(tool.get("ready", true)) else "RECHARGING  %.1f s" % float(tool.get("cooldown_s", 0.0)), 13, AMBER)
+	var status: String = "READY"
+	if bool(state.get("retained_target_off_view", false)):
+		status = "TARGET OFF VIEW / FIRE INHIBITED"
+	elif bool(tool.get("aim_limited", false)):
+		status = "OUT OF ARC / F TO ALIGN HULL"
+	elif float(tool.get("cooldown_s", 0.0)) > 0.0:
+		status = "RECHARGING  %.1f s" % float(tool.get("cooldown_s", 0.0))
+	elif not bool(tool.get("ready", true)):
+		status = "FIRING INHIBITED"
+	_text(Vector2(x + 18.0 * s, y + 76.0 * s), status, 13, AMBER)
 	_text(Vector2(x + 18.0 * s, y + 108.0 * s), "%d CHUNKS DETACHED" % int(tool.get("detached_count", 0)), 14, INK)
 	_text(Vector2(x + 18.0 * s, y + 132.0 * s), "%.1f t EXCAVATED" % (float(tool.get("detached_mass_kg", 0.0)) / 1000.0), 12, MUTED)
 	_text(Vector2(x + 230.0 * s, y + 145.0 * s), "G SWITCH TOOL", 10, MUTED)
@@ -162,9 +171,9 @@ func _draw_reticles(s: float, tool: Dictionary) -> void:
 			draw_circle(heading, 4.0 * s, MUTED, false, 1.0, true)
 			_text(heading + Vector2(10.0, -8.0) * s, "HULL", 10, MUTED)
 		else:
-			_text_center(Vector2(center.x, 135.0 * s), "HULL OFF VIEW  /  R LOCK  /  F ALIGN", 11, MUTED)
+			_text_center(Vector2(center.x, 154.0 * s), "HULL HEADING OFF VIEW  /  R LOCK  /  F ALIGN", 11, MUTED)
 	elif bool(state.get("hull_off_view", false)):
-		_text_center(Vector2(center.x, 135.0 * s), "HULL OFF VIEW  /  R LOCK  /  F ALIGN", 11, MUTED)
+		_text_center(Vector2(center.x, 154.0 * s), "HULL HEADING OFF VIEW  /  R LOCK  /  F ALIGN", 11, MUTED)
 	if bool(state.get("retained_target_off_view", false)):
 		_text_center(Vector2(center.x, center.y + 98.0 * s), "WORLD TARGET OFF VIEW / FIRING INHIBITED / MOVE MOUSE TO RETARGET", 11, AMBER)
 	elif bool(state.get("alignment", {}).get("target_retained", false)):
@@ -219,7 +228,7 @@ func _draw_landmarks(s: float) -> void:
 func _draw_diagnostics(pad: float, s: float, tele: Dictionary) -> void:
 	var rect := Rect2(pad, pad + 128.0 * s, 480.0 * s, 382.0 * s)
 	_panel(rect)
-	var rows: Array[String] = ["ENGINEERING / F3", "Rapier 3D  |  fixed %.0f Hz" % float(Engine.physics_ticks_per_second)]
+	var rows: Array[String] = ["ENGINEERING / " + ("J" if OS.has_feature("web") else "F3"), "Rapier 3D  |  fixed %.0f Hz" % float(Engine.physics_ticks_per_second)]
 	var velocity: Vector3 = tele.get("linear_velocity", tele.get("linear_velocity_m_s", Vector3.ZERO))
 	var omega: Vector3 = tele.get("angular_velocity", tele.get("angular_velocity_rad_s", Vector3.ZERO))
 	rows.append("v  [%+.2f %+.2f %+.2f] m/s" % [velocity.x, velocity.y, velocity.z])

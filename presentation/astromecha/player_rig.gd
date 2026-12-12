@@ -708,7 +708,6 @@ func _set_menu(open: bool) -> void:
 		_pending_fire = false
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	else:
-		camera_controller.reset_follow()
 		if DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		elif OS.has_feature("web"):

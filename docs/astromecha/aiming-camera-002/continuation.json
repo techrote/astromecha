@@ -2,7 +2,7 @@
   "schema": "astromecha.camera-characterisation.continuation.v1",
   "mission": "AIMING-AND-CAMERA-CHARACTERISATION-002",
   "status": "ACTIVE_RESEARCH_DRAFT_HOLD",
-  "updated_utc": "2026-12-12T21:25:21Z",
+  "updated_utc": "2026-12-12T22:15:00Z",
   "repository": "https://github.com/techrote/astromecha",
   "research_branch": "research/aiming-and-camera-characterisation-002",
   "draft_pr": "https://github.com/techrote/astromecha/pull/6",
@@ -88,15 +88,52 @@
     {
       "run": 49027072256,
       "runner_commit": "7d584370ed3580b4ab5fafafabbdf17489a0415f",
-      "status": "IN_PROGRESS_WITH_RETAINED_UI_FAILURES",
+      "status": "COMPLETED_WITH_RETAINED_UI_AND_ARCHIVE_FAILURES",
       "valid_findings": [
         "Firefox all-mode independent aiming",
-        "eight balanced same-runner observation/recording control runs"
+        "eight balanced same-runner dynamic observation/recording control runs",
+        "partial precision21physicalhits with exact ray/collider correspondence",
+        "complete sphere video/checkpoints but final high-frequency archive lost"
       ],
       "adverse": [
         "Godot popup initially has no focused item; Home does not focus first; affected mode selections invalidated before workload"
       ],
       "url": "https://github.com/techrote/astromecha/actions/runs/49027072256"
+    },
+    {
+      "run": 49029044603,
+      "runner_commit": "9ead6b500ff9e907ee6b16102d01328ddf5703f7",
+      "status": "SETUP_GUARD_FAILURE_NO_GAMEPLAY",
+      "adverse": [
+        "quoted scalar source output rejected by unchanged source guard before browser gameplay"
+      ],
+      "url": "https://github.com/techrote/astromecha/actions/runs/49029044603"
+    },
+    {
+      "run": 49029761842,
+      "runner_commit": "d22c17a7ddaa6906682fcc24e346230328250c49",
+      "application_commit": "7d584370ed3580b4ab5fafafabbdf17489a0415f",
+      "status": "ALL_WORKFLOW_JOBS_COMPLETE_WITH_SCIENTIFIC_ADVERSE_RESULTS",
+      "gameplay_jobs_completed": 13,
+      "valid_findings": [
+        "all-mode independent aim and predictable F activation in Firefox and Chromium",
+        "same-source held-F matched398-sample physical response",
+        "complete sphere archive15245physics11617renders1729inputs",
+        "rigid/radial/3D andradialrepeat complete",
+        "1080precision24physicalhits from25admittedshots",
+        "combined255.35seconds actualphysicalsimulation41admittedshots25hits",
+        "longF+Rtargetfixed andnoheadingrunaway",
+        "ordinary outofarc firinginhibition292samples0receipts",
+        "stationary8-run observation/recording overhead controls"
+      ],
+      "adverse": [
+        "close-obstruction orbit traps camera with876unprojectable-centre renders",
+        "severe-tumble acquisition reverses angular rate abruptly",
+        "exactastern hulloccludescentralworldaim",
+        "HUD headinghint overlapscamera label; outofarc status misleadingly saysrecharging0"
+      ],
+      "comparison_artifact": 16641453166,
+      "url": "https://github.com/techrote/astromecha/actions/runs/49029761842"
     }
   ],
   "recommended_initial_controls": {
@@ -111,7 +148,7 @@
       "damping_ratio": 1.0,
       "max_displacement_m": 3.0,
       "rest_distance_m": 24.0,
-      "owner_selection": "PENDING_VALID_ACTUAL_COMPARISON"
+      "owner_selection": "MEASURED_INITIAL_COMPARISON_PROPOSAL_OWNER_ACCEPTANCE_PENDING"
     }
   },
   "measurement_boundaries": [
@@ -123,19 +160,30 @@
     "physical hit and intended camera-selected collider correspondence are distinct"
   ],
   "pending": [
-    "repair ordinary popup focus and replay affected scenarios without changing application7d",
-    "validate spherical replay actual delivered inputs and release state",
-    "complete combined F+R actual-state-qualified run",
-    "obtain matched rigid/radial/3D camera gameplay",
-    "inspect extended combined gameplay, obstruction and precision footage",
-    "compare source-matched old/new manual damping and elastic-to-lock acquisition",
-    "compile final plots, contact sheets, comparative footage and all artifact index",
-    "final report and Mission003 priorities"
+    "source-matched candidateC browser and Windows/Linux qualification",
+    "paired ordinary obstruction/pause recovery replay",
+    "bounded angularacquisition actualbrowser comparison",
+    "final evidence pack, source identities and Mission003 report"
   ],
   "known_product_followups": [
-    "HULL OFF VIEW label actually describes hull heading, even when body is visible; clarify wording in future selected source",
-    "human comfort and centred locked-view reticle/model occlusion remain owner decisions",
-    "optional camera-relative attitude controls not implemented"
+    "candidateC corrects recorded pause, path trapping, abruptobstruction return, acquisitionangularacceleration andHUDmessaging; qualificationpending",
+    "exactastern hull/reticleocclusion remainsownerdecision",
+    "darkfreevieworientationcues andclosed-loop retargeting remainMission003 work",
+    "optional camera-relative attitude controls notimplemented"
   ],
-  "next_mission": "ASTROMECHA — AUTONOMOUS-GAMEPLAY-EXPLORATION-003"
+  "next_mission": "ASTROMECHA \u2014 AUTONOMOUS-GAMEPLAY-EXPLORATION-003",
+  "candidate_c_build_checkpoint": {
+    "status": "IMPLEMENTED_AWAITING_SOURCE_MATCHED_BROWSER_QUALIFICATION",
+    "exact_source_authority": "The export source manifest and current PR6; a final tested identity is entered after CI completion.",
+    "qualified_comparison_application": "7d584370ed3580b4ab5fafafabbdf17489a0415f",
+    "changes": [
+      "preserve camera elastic state across pause",
+      "sweep ordinary reset paths",
+      "bounded contact-tangent sliding and obstruction return",
+      "separate inhibited tool states and readable camera/heading HUD",
+      "bounded angular acceleration during R acquisition with pose/rate-compatible exacthandoff",
+      "read-only actual camera integration delta for acquisition measurement"
+    ],
+    "public_selection_changed": false
+  }
 }
