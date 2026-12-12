@@ -81,7 +81,9 @@ jobs:
           set -o pipefail
           python -m playwright install --with-deps ${{ matrix.browser }} 2>&1 | tee "${{ runner.temp }}/astromecha-browser/install-browser.log"
       - name: Verify source checkout identity
-        run: git log -1 --format="%H %T %s"
+        run: |
+          git log -1 --format="%H %T %s"
+          python --version
       - name: Browser qualification on ordinary static server
         run: xvfb-run -a python tools/astromecha/web/qualify.py --site "${{ runner.temp }}/astromecha-web/site" --output "${{ runner.temp }}/astromecha-browser" --browser ${{ matrix.browser }}
       - name: Retain exact browser evidence
