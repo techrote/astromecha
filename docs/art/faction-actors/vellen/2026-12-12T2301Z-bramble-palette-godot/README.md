@@ -1,0 +1,7 @@
+# Bramble · Godot palette import check
+
+The optional corrected GLB restores the six palette factors **in Godot 4.7.2**, not only in the Blender reimport renders. Godot applied them to **167 of 279** mesh instances; all 279 mesh surface counts, AABBs and rest world transforms matched the control. All **15** imported clips matched, including track paths, modes, key times and key values in the digest. This is a standalone import check, not a gameplay or animation-behavior test. It neither replaces the existing rig nor modifies game import settings.
+
+- [Original GLB](https://github.com/techrote/astromecha/tree/f23ab2776920dfcf68d002b21d90891628f32719/art/actors/vellen/2026-12-12T1233Z-bramble-corrected-body-export) blob `2f95a33c37bae37a0316a91c7ab4c9c72e41b7c1` as `control.glb`.
+- [Patched GLB and same-light Blender reference](https://github.com/techrote/astromecha/commit/c71240c49ea928a8ce80ce1ea6409e59d8b7330d), patched blob `25293e9358b34eff5550c1d4cf3b37db92066ec1` as `palette.glb`.
+- [Godot project](project.godot) and [witness](witness.gd). Run `godot --headless --editor --import --path . --quit`, then `godot --headless --path . --script witness.gd`. Use writable XDG config/data/cache paths. [Six before/after albedos and exact clip digests](godot-witness.log). The preview still uses constant base colors; procedural roughness or weathering parity and dynamic detach/collision are not established. Prefer one small weathering bake on the slate housing next rather than a broad import-policy change.
