@@ -1,0 +1,131 @@
+{
+  "arcs": [
+    {
+      "root": "Detach_RingArc_01",
+      "removed_nodes": 19,
+      "retained_under_carrier": 65,
+      "caps_and_shell": [
+        {
+          "name": "Cap of separable ring root",
+          "vertices": 20,
+          "faces": 12,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "signed_m3": 0.00708619
+        },
+        {
+          "name": "Cap of separable ring root.001",
+          "vertices": 20,
+          "faces": 12,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "signed_m3": 0.00708619
+        },
+        {
+          "name": "Closed ivory ring segment",
+          "vertices": 84,
+          "faces": 82,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "signed_m3": 0.35376301
+        }
+      ]
+    },
+    {
+      "root": "Detach_RingArc_02",
+      "removed_nodes": 19,
+      "retained_under_carrier": 65,
+      "caps_and_shell": [
+        {
+          "name": "Cap of separable ring root.002",
+          "vertices": 20,
+          "faces": 12,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "signed_m3": 0.00708619
+        },
+        {
+          "name": "Cap of separable ring root.003",
+          "vertices": 20,
+          "faces": 12,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "signed_m3": 0.00708619
+        },
+        {
+          "name": "Closed ivory ring segment.001",
+          "vertices": 84,
+          "faces": 82,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "signed_m3": 0.35376301
+        }
+      ]
+    },
+    {
+      "root": "Detach_RingArc_03",
+      "removed_nodes": 19,
+      "retained_under_carrier": 65,
+      "caps_and_shell": [
+        {
+          "name": "Cap of separable ring root.004",
+          "vertices": 20,
+          "faces": 12,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "signed_m3": 0.00708619
+        },
+        {
+          "name": "Cap of separable ring root.005",
+          "vertices": 20,
+          "faces": 12,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "signed_m3": 0.00708619
+        },
+        {
+          "name": "Closed ivory ring segment.002",
+          "vertices": 84,
+          "faces": 82,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "signed_m3": 0.35376301
+        }
+      ]
+    },
+    {
+      "root": "Detach_RingArc_04",
+      "removed_nodes": 19,
+      "retained_under_carrier": 65,
+      "caps_and_shell": [
+        {
+          "name": "Cap of separable ring root.006",
+          "vertices": 20,
+          "faces": 12,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "signed_m3": 0.00708619
+        },
+        {
+          "name": "Cap of separable ring root.007",
+          "vertices": 20,
+          "faces": 12,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "signed_m3": 0.00708619
+        },
+        {
+          "name": "Closed ivory ring segment.003",
+          "vertices": 84,
+          "faces": 82,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "signed_m3": 0.35376301
+        }
+      ]
+    }
+  ],
+  "shell_and_cap_manifold": 12,
+  "erased_face_controls_detected": 4,
+  "wrong_carrier_root_prohibited": true
+}
