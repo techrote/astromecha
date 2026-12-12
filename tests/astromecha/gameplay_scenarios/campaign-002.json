@@ -1,7 +1,13 @@
 {
-  "campaign": "002-second-evidence-refinement-and-extended-play",
+  "campaign": "002-third-verified-popup-replays-and-comparative-qualification",
   "overhead": true,
+  "overhead_scenario": "overhead_idle",
   "specimens": {
+    "candidate": {
+      "source": "7d584370ed3580b4ab5fafafabbdf17489a0415f",
+      "export": true,
+      "binding_profile": "candidate"
+    },
     "uncorrected": {
       "source": "0d7805f0cce7bf6e66636f949ca3e6e4ccf55f26",
       "export": false,
@@ -30,15 +36,6 @@
       "browser": "chromium"
     },
     {
-      "id": "combined-186s",
-      "scenario": "combined",
-      "max_wall": 1500
-    },
-    {
-      "id": "independence-firefox",
-      "scenario": "independence"
-    },
-    {
       "id": "rigid-clean",
       "scenario": "tether_rigid_clean"
     },
@@ -47,19 +44,34 @@
       "scenario": "tether_radial_soft_clean"
     },
     {
+      "id": "elastic3d-clean",
+      "scenario": "tether_elastic_3d_clean"
+    },
+    {
+      "id": "radial-repeat-clean",
+      "scenario": "tether_radial_soft_clean"
+    },
+    {
+      "id": "combined-186s",
+      "scenario": "combined",
+      "max_wall": 1500
+    },
+    {
       "id": "obstruction",
       "scenario": "obstruction",
       "max_wall": 1500
     },
     {
-      "id": "precision",
+      "id": "precision-1080",
       "scenario": "precision",
+      "width": 1920,
+      "height": 1080,
       "max_wall": 1500
     },
     {
-      "id": "sphere-replay",
-      "scenario": "sphere",
-      "max_wall": 1500
+      "id": "tumble-acquisition",
+      "scenario": "manual_roll_tumble_acquisition",
+      "max_wall": 1000
     }
   ]
 }

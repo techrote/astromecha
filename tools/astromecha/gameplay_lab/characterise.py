@@ -112,7 +112,7 @@ def characterise(run):
         "shot_receipts": len(shots), "physical_hit_receipts": sum(bool(s.get("hit")) for s in shots),
         "physical_hit_fraction_of_admitted_shots": sum(bool(s.get("hit")) for s in shots) / len(shots) if shots else None,
         "completed_hit_cursor_error_px": stats(actual_errors),
-        "error_pixel_basis":"Godot logical viewport pixels; conversion to CSS/encoded pixels requires retained viewport and canvas dimensions.",
+        "error_pixel_basis":"Godot logical viewport pixels against actual requested tool aim_screen. During retained-world alignment this is the reprojected anchor, not underlying free cursor or last-drawn HUD. Conversion to CSS/encoded pixels requires retained viewport and canvas dimensions.",
         "shot_error_basis": "Actual receipt impact_position projected synchronously in tool fired-signal callback; requires completed physical hit. No substitute from a reticle/predicted intersection.",
         "out_of_arc_fire_requested_samples": sum(s.get("fire_requested", False) and s.get("aim_limited", False) for s in samples),
         "inhibited_fire_samples": sum(s.get("fire_requested", False) and not s.get("fire_eligible", False) for s in samples),
@@ -137,6 +137,16 @@ def characterise(run):
         steps=[distance(a,b) for a,b in zip(offsets,offsets[1:])]
         report["lock_transition"]={"rendered_frames":len(transition),"camera_relative_position_step_m":stats(steps),
             "basis":"Adjacent rendered camera-minus-interpolated-hull positions during ordinary R transition; includes intended height acquisition and varies with rendered cadence."}
+    if run["scenario"]=="manual_roll_tumble_acquisition":
+        receipt=next((e for e in data["inputs"] if e.get("class")=="InputEventKey" and e.get("physical_keycode")==82 and e.get("pressed") and not e.get("echo")),None)
+        before=[s for s in samples if receipt and s["engine_us"]<=receipt["engine_us"]]
+        after=[s for s in samples if receipt and s["engine_us"]>=receipt["engine_us"]]
+        bracket=[before[-1],after[0]] if before and after else []
+        rates=[norm(s["angular_velocity"]) for s in bracket]
+        report["severe_tumble_stimulation"]={"status":"ACHIEVED" if rates and min(rates)>=1.5 else "NOT_ACHIEVED",
+            "delivered_R_receipt":receipt,"bracket_angular_speed_rad_s":rates,
+            "bracket_engine_us":[s["engine_us"] for s in bracket],"threshold_rad_s":1.5,
+            "basis":"Adjacent actual physics observations bracketing delivered engine R press, not the earlier pilot wait predicate."}
     report["camera"] = {
         "lock_state_counts": {key: sum(c.get("lock_state") == key for _, c in cam_samples)
                               for key in ("free", "acquiring", "locked", "obstructed")},
@@ -183,6 +193,13 @@ def characterise(run):
                 "hull_path_deg": sum(quaternion_angle(x["hull_quaternion"], y["hull_quaternion"]) for x, y in zip(rows, rows[1:])),
                 "alignment_first": rows[0].get("alignment") if rows else None,
                 "alignment_last": rows[-1].get("alignment") if rows else None}
+            if first=="combined-fr-first":
+                retained=[s for s in rows if s.get("alignment",{}).get("active") and s["alignment"].get("target_retained") and s.get("camera_experimental",{}).get("lock_requested") and not s["camera_experimental"].get("orbit_input_active")]
+                report["interaction_windows"][first+"_to_"+last].update(
+                    actual_active_retained_lock_samples=len(retained),
+                    active_interval_status="VERIFIED_ACTIVE" if rows and len(retained)==len(rows) else "INACTIVE_OR_PARTIAL",
+                    aim_revision_count=len({s.get("alignment",{}).get("aim_revision") for s in rows}),
+                    retained_target_displacement_m=distance(retained[0]["alignment"]["target_world"],retained[-1]["alignment"]["target_world"]) if retained else None)
     return report, data
 
 

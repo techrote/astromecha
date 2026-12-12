@@ -68,6 +68,19 @@ class CharacterisationControls(unittest.TestCase):
             self.assertLess(abs(result["sync"]["browser_s_minus_video_s"]-5),.06)
             self.assertEqual(result["optical_flow"]["status"],"INSUFFICIENT_FEATURES")
 
+    def test_known_mouse_camera_coupling_is_detected_without_hull_command(self):
+        import math
+        a={"tick":10,"hull_quaternion":[0,0,0,1],"camera_quaternion":[0,0,0,1],"requested_rotation":[0,0,0],"aim_limited":True}
+        b={**a,"tick":20,"camera_quaternion":[0,math.sin(.15),0,math.cos(.15)]}
+        run={"scenario":"control","status":"SCRIPT_COMPLETE","checkpoints":[
+            {"name":"manual-before","state":{"physics_tick":10,"aim_cursor":[0,0]},"instrumented":a},
+            {"name":"manual-after","state":{"physics_tick":20,"aim_cursor":[1,0]},"instrumented":b}],
+            "instrumented_batches":[{"payload":{"samples":[a,b]}}]}
+        row=characterise(run)[0]["independent_mouse_windows"][0]
+        self.assertEqual(row["requested_rotation_magnitude"]["max"],0)
+        self.assertEqual(row["hull_orientation_change_deg"],0)
+        self.assertGreater(row["camera_orientation_change_deg"],17)
+
     def test_simulation_video_mapping_interpolates_irregular_pacing(self):
         self.assertEqual(interpolate([(0,10),(1,12),(2,20)],1.5),16)
         self.assertEqual(interpolate([(0,10),(1,12)],-1),10)

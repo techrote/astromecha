@@ -145,11 +145,12 @@ if __name__ == "__main__":
                 report["comparisons"].append(comparison(paths["tether_rigid"],paths[alternative],args.output))
             except Exception as error:
                 report["comparison_failures"].append({"alternative":alternative,"error":repr(error)})
-    if "tether_rigid_clean" in paths and "tether_radial_soft_clean" in paths:
-        try:
-            report["comparisons"].append(comparison(paths["tether_rigid_clean"],paths["tether_radial_soft_clean"],args.output))
-        except Exception as error:
-            report["comparison_failures"].append({"alternative":"radial_soft_clean","error":repr(error)})
+    for alternative in ("tether_radial_soft_clean","tether_elastic_3d_clean"):
+        if "tether_rigid_clean" in paths and alternative in paths:
+            try:
+                report["comparisons"].append(comparison(paths["tether_rigid_clean"],paths[alternative],args.output))
+            except Exception as error:
+                report["comparison_failures"].append({"alternative":alternative,"error":repr(error)})
     regressions=[r for r in records if r["scenario"]=="research_regressions" and r["status"]=="SCRIPT_COMPLETE"]
     original=next((r for r in regressions if "uncorrected-regressions" in r["evidence"]),None)
     corrected=next((r for r in regressions if "uncorrected-regressions" not in r["evidence"]),None)

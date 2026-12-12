@@ -38,10 +38,22 @@ if (out/"run.json").exists():
                 "matches":actual==requested})
     report["command_roundtrip_ms"]=stats([x["end"]["browser_ms"]-x["start"]["browser_ms"] for x in r.get("actions",[]) if "end" in x])
     if samples:
-        a,b=samples[0]["state"],samples[-1]["state"]
+        a=samples[0]["state"]
+        b=r.get("final_workload_state") or r.get("last_state") or samples[-1]["state"]
         speed=[x["state"]["speed"] for x in samples]
         first=r.get("initial_state") or a
-        duration=(b["physics_tick"]-first["physics_tick"])/60
+        engine_tick_seconds=(b["physics_tick"]-first["physics_tick"])/60
+        physical=[s for batch in r.get("instrumented_batches",[]) for s in batch["payload"].get("samples",[])
+                  if first["physics_tick"]<=s["tick"]<=b["physics_tick"] and "simulation_s" in s]
+        if len(physical)>1:
+            duration=physical[-1]["simulation_s"]-physical[0]["simulation_s"]
+            duration_basis="Delta-integrated physical simulation clock within workload bounds; pause excluded. Endpoint observation-phase uncertainty remains."
+        else:
+            bounded=[s for s in samples if first["physics_tick"]<=s["state"]["physics_tick"]<=b["physics_tick"]]
+            duration=sum(max(0,y["state"]["physics_tick"]-x["state"]["physics_tick"])/60
+                         for x,y in zip(bounded,bounded[1:]) if not x["state"].get("paused") and not y["state"].get("paused"))
+            duration_basis="Low-frequency observed unpaused intervals only; conservative boundary omissions up to observation cadence. Engine ticks can continue during pause."
+        report.update(engine_tick_elapsed_seconds=engine_tick_seconds,simulation_duration_basis=duration_basis)
         report.update(simulated_seconds=duration,target_seconds=r["definition"]["target_s"],duration_floor_met=duration>=r["definition"]["target_s"],
                       path_sampled_m=sum(distance(x["state"]["position"],y["state"]["position"]) for x,y in zip(samples,samples[1:])),
                       speed_m_s=stats(speed),final_speed_m_s=b["speed"],shots=b["shots"]-first["shots"],

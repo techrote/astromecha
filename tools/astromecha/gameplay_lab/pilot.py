@@ -14,7 +14,7 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlencode
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "web"))
 from qualify import Handler, verify_site, ready, observe, write_json
 
@@ -225,16 +225,36 @@ class Pilot:
             self.page.wait_for_timeout(240)
         else:
             raise RuntimeError("console setting could not be scrolled into view: "+key)
-        self.result.setdefault("setting_interactions",[]).append({"key":key,"requested":value,"observed_control":item,"applied_screen_rect":[x,y,w,h],"canvas_mapping":canvas,"clock":self.clock()})
+        interaction={"key":key,"requested":value,"observed_control":item,"applied_screen_rect":[x,y,w,h],"canvas_mapping":canvas,"clock":self.clock(),"attempts":[]}
+        self.result.setdefault("setting_interactions",[]).append(interaction)
         kind=item["type"]
         if kind in ("option","OptionButton"):
             options=item["options"]
             values=[o.get("value",o.get("id")) if isinstance(o,dict) else o for o in options]
             index=values.index(value)
-            self.action("click",x+w/2,y+h/2)
-            self.action("press","Home")
-            for _ in range(index):self.action("press","ArrowDown")
-            self.action("press","Enter")
+            # Recorded Godot popup evidence: opening starts without a focused
+            # row; Home does not focus row zero. The first Down focuses row0.
+            # Preserve every failed selection and retry only ordinary input.
+            predicate="astromechaState.settings["+json.dumps(key)+"] === "+json.dumps(value)
+            if item["value"]==value:
+                interaction["already_selected"]=True
+            else:
+                for attempt in range(3):
+                    self.action("click",x+w/2,y+h/2)
+                    for _ in range(index+1):
+                        self.action("press","ArrowDown")
+                        self.page.wait_for_timeout(120)
+                    self.action("press","Enter")
+                    try:
+                        selected=self.wait(predicate,limit=5)
+                        interaction["attempts"].append({"attempt":attempt+1,"observed":selected["settings"][key],"success":True,"clock":self.clock()})
+                        break
+                    except PlaywrightTimeoutError:
+                        actual=self.state().get("settings",{}).get(key)
+                        interaction["attempts"].append({"attempt":attempt+1,"observed":actual,"success":False,"clock":self.clock()})
+                        self.checkpoint("setting-retry-"+key+"-"+str(attempt+1))
+                else:
+                    raise RuntimeError("ordinary popup selection did not reach "+key+"="+str(value)+"; observed "+str(actual))
         elif kind in ("toggle","CheckButton","CheckBox"):
             if bool(item["value"])!=bool(value):self.action("click",x+w/2,y+h/2)
         elif kind in ("range","slider","HSlider"):
@@ -251,7 +271,7 @@ class Pilot:
         quoted=json.dumps(key)
         expected=json.dumps(value)
         self.wait("Math.abs(Number(astromechaState.settings["+quoted+"])-Number("+expected+")) < .0001" if isinstance(value,(int,float)) and not isinstance(value,bool) else
-                  "astromechaState.settings["+quoted+"] === "+expected)
+                  "astromechaState.settings["+quoted+"] === "+expected,limit=8)
         self.checkpoint("setting-"+key+"-"+str(value).replace(".","_"))
         self.action("press","KeyM")
         self.wait("!astromechaState.menu && !astromechaState.paused")

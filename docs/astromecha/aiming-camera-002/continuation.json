@@ -1,0 +1,141 @@
+{
+  "schema": "astromecha.camera-characterisation.continuation.v1",
+  "mission": "AIMING-AND-CAMERA-CHARACTERISATION-002",
+  "status": "ACTIVE_RESEARCH_DRAFT_HOLD",
+  "updated_utc": "2026-12-12T21:25:21Z",
+  "repository": "https://github.com/techrote/astromecha",
+  "research_branch": "research/aiming-and-camera-characterisation-002",
+  "draft_pr": "https://github.com/techrote/astromecha/pull/6",
+  "owner_authority": "https://github.com/techrote/astromecha/issues/4",
+  "selection": {
+    "public_unchanged": true,
+    "public_url": "https://techrote.github.io/astromecha/evaluation/",
+    "owner_reference_commit": "a00f12ead806594a924a041309519d0175f00865",
+    "owner_reference_tree": "daf1df79c5fc4e35c578b319a3876f22b6d2a4e4",
+    "intake_live_selection_verified_date": "2026-12-12",
+    "experimental_application_commit": "7d584370ed3580b4ab5fafafabbdf17489a0415f",
+    "experimental_application_tree": "5131dea95edaeafd57ac40496ba142be31095730",
+    "owner_acceptance": "NOT_RUN",
+    "mainline_merge_authorized": false
+  },
+  "provenance": {
+    "laboratory_donor_commit": "6411963e37bcfe6dccbb51a844449921f3b35374",
+    "laboratory_pr3_results_commit": "98ac0a6a44d94f0c19807efd6e9c4bb1b527d1b8",
+    "instrumented_original_commit": "816b75099bdc54089ccfd51d8979886b6f2e4904",
+    "instrumented_original_tree": "b4893e9d97b3b00ff20a025410eca66ce4537268",
+    "instrumented_local_equivalent": "9cd58a7bfb706960d410485189433a2469cb92cc",
+    "first_experimental_commit": "0d7805f0cce7bf6e66636f949ca3e6e4ccf55f26",
+    "first_experimental_tree": "53775c41896ae1145ae8a2c498c5d997566f4817",
+    "second_local_equivalent": "2a2fcff90093caa0e4a9ce582daa8611a09cb77a",
+    "historical_adverse_commit": "7113d0ad4093291851ba0555b0d46bc0d70c9896",
+    "historical_adverse_tree": "4e3abb250ad362e5bcf3747389ebeb09d7622503"
+  },
+  "native": {
+    "run": 49027071981,
+    "windows_status": "PASS",
+    "linux_status": "PASS",
+    "source_checks_per_platform": 579,
+    "extracted_product_checks": 26,
+    "extracted_debris_stress_checks": 9,
+    "scope": "actual Rapier, native source and extracted release products; headless, not owner rendering acceptance"
+  },
+  "evaluator_artifacts": [
+    {
+      "kind": "web",
+      "run": 49027072256,
+      "id": 16639098219,
+      "sha256": "20cb1cb9c59fde7116416c3ca8cc0010d3ac0d13d1877bb391363dead55274f2",
+      "retrieved_and_hash_verified": true,
+      "url": "https://github.com/techrote/astromecha/actions/runs/49027072256/artifacts/16639098219"
+    },
+    {
+      "kind": "windows",
+      "run": 49027071981,
+      "id": 16638539531,
+      "sha256": "ce0befd55a3622592ba4f539652411a4d1950d490ce208bb802a6f91d5536ca6",
+      "retrieved_and_hash_verified": true,
+      "url": "https://github.com/techrote/astromecha/actions/runs/49027071981/artifacts/16638539531"
+    },
+    {
+      "kind": "linux",
+      "run": 49027071981,
+      "id": 16639122202,
+      "sha256": "c543c9e76d8a14cc03a4cfaf2bc85a7ca96984f470fa7531230610998afb7ed5",
+      "retrieved_and_hash_verified": true,
+      "url": "https://github.com/techrote/astromecha/actions/runs/49027071981/artifacts/16639122202"
+    }
+  ],
+  "campaigns": [
+    {
+      "run": 49025505744,
+      "runner_commit": "0d7805f0cce7bf6e66636f949ca3e6e4ccf55f26",
+      "status": "COMPLETED_WITH_FAILURES",
+      "artifacts_verified": 18,
+      "adverse": [
+        "wrong logical-to-CSS menu mapping prevented elastic selection",
+        "long absolute captured-pointer paths distorted delivered mouse input",
+        "missing delivered RMB release invalidated intended F+R workload",
+        "continued unmeasured gameplay during final stream extraction"
+      ],
+      "valid_findings": [
+        "Chromium all-mode independent aiming",
+        "exact acquired R geometry",
+        "independent camera roll",
+        "free camera attitude unaffected by physical collision-induced hull tumble"
+      ],
+      "url": "https://github.com/techrote/astromecha/actions/runs/49025505744"
+    },
+    {
+      "run": 49027072256,
+      "runner_commit": "7d584370ed3580b4ab5fafafabbdf17489a0415f",
+      "status": "IN_PROGRESS_WITH_RETAINED_UI_FAILURES",
+      "valid_findings": [
+        "Firefox all-mode independent aiming",
+        "eight balanced same-runner observation/recording control runs"
+      ],
+      "adverse": [
+        "Godot popup initially has no focused item; Home does not focus first; affected mode selections invalidated before workload"
+      ],
+      "url": "https://github.com/techrote/astromecha/actions/runs/49027072256"
+    }
+  ],
+  "recommended_initial_controls": {
+    "alignment": "hold",
+    "camera": "free independent attitude",
+    "translation_reference": "hull",
+    "attitude_reference": "hull",
+    "follow_default": "rigid",
+    "tether_comparison": {
+      "model": "radial",
+      "omega_rad_s": 2.0,
+      "damping_ratio": 1.0,
+      "max_displacement_m": 3.0,
+      "rest_distance_m": 24.0,
+      "owner_selection": "PENDING_VALID_ACTUAL_COMPARISON"
+    }
+  },
+  "measurement_boundaries": [
+    "physics time, actual postdraw, input arrival, browser event creation and video PTS are distinct",
+    "Firefox timestamps quantized at observed1ms; zero measured cost means below resolution",
+    "video synchronization is bounded by visible marker observations, not frame accurate",
+    "high-frequency observer off leaves low-frequency pilot observer enabled",
+    "short two-repeat matched overhead controls are descriptive",
+    "physical hit and intended camera-selected collider correspondence are distinct"
+  ],
+  "pending": [
+    "repair ordinary popup focus and replay affected scenarios without changing application7d",
+    "validate spherical replay actual delivered inputs and release state",
+    "complete combined F+R actual-state-qualified run",
+    "obtain matched rigid/radial/3D camera gameplay",
+    "inspect extended combined gameplay, obstruction and precision footage",
+    "compare source-matched old/new manual damping and elastic-to-lock acquisition",
+    "compile final plots, contact sheets, comparative footage and all artifact index",
+    "final report and Mission003 priorities"
+  ],
+  "known_product_followups": [
+    "HULL OFF VIEW label actually describes hull heading, even when body is visible; clarify wording in future selected source",
+    "human comfort and centred locked-view reticle/model occlusion remain owner decisions",
+    "optional camera-relative attitude controls not implemented"
+  ],
+  "next_mission": "ASTROMECHA — AUTONOMOUS-GAMEPLAY-EXPLORATION-003"
+}
