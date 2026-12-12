@@ -1,0 +1,14 @@
+{
+  "checks": 180,
+  "as_articulated_shell_collisions": [],
+  "adverse_side_shift_m": [
+    0.2,
+    0,
+    0.04
+  ],
+  "adverse_pair_overlap": 60
+}
+Blender 4.3.2
+Read blend: "hiveframe.blend"
+
+Blender quit
