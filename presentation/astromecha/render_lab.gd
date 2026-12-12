@@ -1,6 +1,6 @@
 extends Node
 ## Presentation-only, reversible settings. Never owns a camera, collider or simulation.
-const PROFILES := ["standard", "fast", "laboratory", "shadows-off", "half-scale", "single-light"]
+const PROFILES := ["standard", "fast", "laboratory", "shadows-off", "half-scale", "single-light", "laboratory-batched"]
 const USER_PROFILES := ["standard", "fast", "laboratory"]
 const SCALES := [1.0, 0.75, 0.5, 0.375, 0.25]
 var app: Node
@@ -74,7 +74,7 @@ func apply_profile(requested: String, override_scale: float = -1.0) -> void:
 	scale = original_scale
 	if profile == "fast":
 		scale = 0.75
-	elif profile in ["laboratory", "half-scale"]:
+	elif profile in ["laboratory", "half-scale", "laboratory-batched"]:
 		scale = 0.5
 	if override_scale in SCALES:
 		scale = override_scale
@@ -82,8 +82,9 @@ func apply_profile(requested: String, override_scale: float = -1.0) -> void:
 	# Camera and CanvasLayer stay in original coordinate space.
 	viewport.scaling_3d_mode = original_mode if profile == "standard" and scale == original_scale else Viewport.SCALING_3D_MODE_BILINEAR
 	viewport.scaling_3d_scale = scale
-	key_light.shadow_enabled = original_shadow and profile not in ["fast", "laboratory", "shadows-off"]
-	rim_light.visible = original_rim and profile not in ["laboratory", "single-light"]
+	key_light.shadow_enabled = original_shadow and profile not in ["fast", "laboratory", "shadows-off", "laboratory-batched"]
+	rim_light.visible = original_rim and profile not in ["laboratory", "single-light", "laboratory-batched"]
+	apply_artwork_profile()
 	var after: Array = _projection()
 	var max_origin_error: float = 0.0
 	var max_direction_error: float = 0.0
@@ -93,6 +94,10 @@ func apply_profile(requested: String, override_scale: float = -1.0) -> void:
 	projection_check = {"same_viewport": before[0] == after[0],
 		"max_ray_origin_error_m": max_origin_error, "max_ray_direction_delta": max_direction_error}
 	print("ASTROMECHA_RENDER_PROFILE ", JSON.stringify(snapshot()))
+
+func apply_artwork_profile() -> void:
+	if is_instance_valid(app.rig) and is_instance_valid(app.rig.artwork):
+		app.rig.artwork.set_render_batching(profile == "laboratory-batched")
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -135,6 +140,8 @@ func snapshot() -> Dictionary:
 		"telemetry_stride": telemetry_stride, "measuring": measuring,
 		"projection_check": projection_check, "adapter": adapter,
 		"physics_hz": Engine.physics_ticks_per_second}
+	if is_instance_valid(app.rig) and is_instance_valid(app.rig.artwork):
+		result["batching"] = app.rig.artwork.render_batch_receipt()
 	if measuring:
 		result["draw_calls"] = viewport.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME)
 		result["primitives"] = viewport.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE, Viewport.RENDER_INFO_PRIMITIVES_IN_FRAME)

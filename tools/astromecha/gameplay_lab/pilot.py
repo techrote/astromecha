@@ -175,7 +175,7 @@ def main():
     ap.add_argument("--width",type=int,default=1280)
     ap.add_argument("--height",type=int,default=720)
     ap.add_argument("--expected-seed",type=int,default=1701)
-    ap.add_argument("--render-profile",choices=["standard","fast","laboratory","shadows-off","half-scale","single-light"])
+    ap.add_argument("--render-profile",choices=["standard","fast","laboratory","shadows-off","half-scale","single-light","laboratory-batched"])
     ap.add_argument("--render-scale",choices=["1","0.75","0.5","0.375","0.25"])
     ap.add_argument("--render-telemetry",choices=["off","low","high","normal"],default="normal")
     args = ap.parse_args()
@@ -266,7 +266,11 @@ def main():
                     observed=p.state().get("render_lab",{})
                     if observed.get("profile")!=args.render_profile or not observed.get("measuring"):
                         raise RuntimeError("requested rendering profile not active: "+repr(observed))
-                    expected_scale=float(args.render_scale) if args.render_scale else {"fast":.75,"laboratory":.5,"half-scale":.5}.get(args.render_profile,1.)
+                    expected_scale=float(args.render_scale) if args.render_scale else {"fast":.75,"laboratory":.5,"half-scale":.5,"laboratory-batched":.5}.get(args.render_profile,1.)
+                    if args.render_profile == "laboratory-batched":
+                        batch=observed.get("batching",{})
+                        if not batch.get("requested") or batch.get("sources",0)<=batch.get("batches",0) or batch.get("triangles",0)<=0:
+                            raise RuntimeError(f"Placeholder batch not active: {batch}")
                     if abs(observed.get("scale_readback",-1)-expected_scale)>1e-5:
                         raise RuntimeError("viewport scale readback mismatch")
                     if observed.get("physics_hz")!=60:

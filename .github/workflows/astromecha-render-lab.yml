@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: astromecha-render-lab-${{ github.ref }}
+  group: astromecha-render-lab-stage2-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   export:
@@ -44,149 +44,49 @@ jobs:
     timeout-minutes: 50
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 2
       matrix:
         include:
-          - id: shadows
+          - id: batch-idle
             scenario: "render-idle"
             browser: "chromium"
-            candidate: "shadows-off"
-            reference: "standard"
+            candidate: "laboratory-batched"
+            reference: "laboratory"
             ref_record: "false"
             record: "false"
             ref_telemetry: "normal"
             telemetry: "normal"
             reverse: false
-          - id: scale
-            scenario: "render-idle"
-            browser: "chromium"
-            candidate: "half-scale"
-            reference: "standard"
-            ref_record: "false"
-            record: "false"
-            ref_telemetry: "normal"
-            telemetry: "normal"
-            reverse: false
-          - id: lighting
-            scenario: "render-idle"
-            browser: "chromium"
-            candidate: "single-light"
-            reference: "standard"
-            ref_record: "false"
-            record: "false"
-            ref_telemetry: "normal"
-            telemetry: "normal"
-            reverse: false
-          - id: fast
-            scenario: "render-idle"
-            browser: "chromium"
-            candidate: "fast"
-            reference: "standard"
-            ref_record: "false"
-            record: "false"
-            ref_telemetry: "normal"
-            telemetry: "normal"
-            reverse: false
-          - id: lab-idle
-            scenario: "render-idle"
-            browser: "chromium"
-            candidate: "laboratory"
-            reference: "standard"
-            ref_record: "false"
-            record: "false"
-            ref_telemetry: "normal"
-            telemetry: "normal"
-            reverse: false
-          - id: lab-smoke-a
+          - id: batch-smoke
             scenario: "smoke"
             browser: "chromium"
-            candidate: "laboratory"
-            reference: "standard"
+            candidate: "laboratory-batched"
+            reference: "laboratory"
             ref_record: "true"
             record: "true"
             ref_telemetry: "normal"
             telemetry: "normal"
             reverse: false
-          - id: lab-smoke-b
-            scenario: "smoke"
-            browser: "chromium"
-            candidate: "laboratory"
-            reference: "standard"
-            ref_record: "true"
-            record: "true"
-            ref_telemetry: "normal"
-            telemetry: "normal"
-            reverse: true
-          - id: lab-smoke-c
-            scenario: "smoke"
-            browser: "chromium"
-            candidate: "laboratory"
-            reference: "standard"
-            ref_record: "true"
-            record: "true"
-            ref_telemetry: "normal"
-            telemetry: "normal"
-            reverse: false
-          - id: firefox
+          - id: batch-firefox
             scenario: "smoke"
             browser: "firefox"
-            candidate: "laboratory"
-            reference: "standard"
-            ref_record: "true"
-            record: "true"
-            ref_telemetry: "normal"
-            telemetry: "normal"
-            reverse: false
-          - id: aim
-            scenario: "aim"
-            browser: "chromium"
-            candidate: "laboratory"
-            reference: "standard"
-            ref_record: "true"
-            record: "true"
-            ref_telemetry: "normal"
-            telemetry: "normal"
-            reverse: false
-          - id: camera
-            scenario: "camera"
-            browser: "chromium"
-            candidate: "laboratory"
-            reference: "standard"
+            candidate: "laboratory-batched"
+            reference: "laboratory"
             ref_record: "true"
             record: "true"
             ref_telemetry: "normal"
             telemetry: "normal"
             reverse: true
-          - id: excavation
+          - id: batch-excavation
             scenario: "excavation"
             browser: "chromium"
-            candidate: "laboratory"
-            reference: "standard"
+            candidate: "laboratory-batched"
+            reference: "laboratory"
             ref_record: "true"
             record: "true"
             ref_telemetry: "normal"
             telemetry: "normal"
-            reverse: false
-          - id: record-overhead
-            scenario: "smoke"
-            browser: "chromium"
-            candidate: "laboratory"
-            reference: "laboratory"
-            ref_record: "true"
-            record: "false"
-            ref_telemetry: "normal"
-            telemetry: "normal"
             reverse: true
-          - id: telemetry-overhead
-            scenario: "smoke"
-            browser: "chromium"
-            candidate: "laboratory"
-            reference: "laboratory"
-            ref_record: "false"
-            record: "false"
-            ref_telemetry: "normal"
-            telemetry: "off"
-            reverse: false
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
       SCENARIO: ${{ matrix.scenario }}

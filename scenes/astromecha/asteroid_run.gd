@@ -104,6 +104,8 @@ func _spawn_player(profile_id: String) -> void:
     rig.name = "PlayerExperience"
     add_child(rig)
     rig.setup(ship, field)
+    if is_instance_valid(render_lab):
+        render_lab.apply_artwork_profile()
     if rig.has_signal("reset_requested"):
         rig.connect("reset_requested", _request_field_restart)
     if rig.has_signal("profile_requested"):
