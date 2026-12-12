@@ -1,0 +1,13 @@
+# Asterion Concord · AC-74 Pathfinder production packet
+
+**Draft/HOLD.** Legless frontier utility actor, not another Vellen salvage bruiser. [Game foundation](https://github.com/techrote/astromecha/tree/bffbec9367ed7c1b5cc8e444d320a2b7406580be). Owner concept is private; not reproduced here. Depth, parts and dimensions beyond the visible views are provisional.
+
+- **Front:** ochre truss shoulders, real gaps through the lattice, one teal pressure-glazed cab; forward work tool defines the silhouette, no neck or legs.
+- **Side:** short pressurised fuselage, active rail below midpoint, projecting drill. Teal glass only over the cab, insulated cables under cheeks, cream recessed panels, warm worn hardware, restrained red fabric cue with no signage.
+- **Rear:** large open pale ring is the faction signature, not a closed turbine disk. Ring carrier and independent thruster rack are separate. After section loss, show capped frame roots, open gaps and a useful coherent pressure spine.
+
+Use metres. Blender +Y front/+Z up to Godot −Z front/+Y up. Export separate closed ring quarters, individually named and seated on locked radial clevises. Ring carrier gets a pitch axis; L/R bells get independent yaw and pitch and don't inherit ring trim. Separate dish yaw, hatch hinge, docking dogs, short-reach tool rail and manipulator joints. Carrier retains attached tool unless it has already detached; the pressure shell stays fully capped. Neutral basis and socket witness preferable to a convention forced on all factions.
+
+**First two loadouts:** tall forward sampling drill plus gripper; exchange the drill for a short wide ivory survey-retort cassette with a visible shutter, maintaining the same seat and gripper clearance. Keep tool rotor separate from carriage and tool body. Visual proxy suggestions only: coarse convex boxes for cell and tool rail, separate tangential convex sectors for the ring (never fill its opening), simple convex/capsule bell and arm groups. Asset sets no physical loads or authority.
+
+**Planned acceptance poses:** f1 front/rear neutral; f24 tilted ring and opposing bells; f48 articulated grip and open hatch; f72 cassette swapped; f96 two ring bays off; f120 ring carrier and one nozzle off. Check closed detachables and matching reveal caps, clear joints across transitions, GLB separate node identity and actual import, neutral meter/unit axes and preserved world pose on detach. Exactly one attached or detached visual per module, never a duplicate; a detached assembly carries attached children only. No .blend, export, engine, simulation or collision test exists in this packet.
