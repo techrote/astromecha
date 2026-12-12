@@ -41,5 +41,8 @@ func _process(delta: float) -> void:
         "armed": rig._input_armed, "shots": rig.tool.shots_fired, "field": app.field.get_stats(),
         "capturing": app.capture.active, "capture_status": app.capture.last_summary.get("save_status", ""),
         "fps": Engine.get_frames_per_second(), "profile": app.selected_profile, "density": app.selected_density,
+        "audio_stream_active": rig.machinery_audio.playing and rig.machinery_audio._playback != null,
+        "audio_generated_frames": rig.machinery_audio.generated_frames,
+        "audio_peak_db": AudioServer.get_bus_peak_volume_left_db(0, 0),
         "mouse_captured": Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
     }))

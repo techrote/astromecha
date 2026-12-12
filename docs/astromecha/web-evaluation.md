@@ -21,3 +21,5 @@ Publication: place the complete qualified site payload under astromecha/builds/<
 ## Development convergence
 
 The donor includes authoritative gameplay revision `964aea589f6b49028a97d10d6415c7fe48e28fdd` (independent aim and view). Mouse moves the aim cursor only; arrows or held G rotate the hull. The browser tests exercise this actual new input behaviour, not the superseded mouse-heading model.
+
+Web audio uses stream playback for the native procedural machinery generator because Web sample playback cannot sample a live generator. The browser gate checks that the actual generator obtains playback and pushes frames after Play; audible quality still requires human evaluation on real hardware.

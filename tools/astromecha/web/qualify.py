@@ -117,6 +117,9 @@ def ordinary(browser, url, output, commit):
         s = expect_state(page, "window.astromechaState.speed > 1 && window.astromechaState.main_throttle > .99", 60000)
         page.keyboard.up("KeyW")
         check(result, "physical W propulsion", s["velocity"][2] < -1, s)
+        check(result, "procedural audio generator streams actual frames after Play",
+              s["audio_stream_active"] and s["audio_generated_frames"] > 0,
+              {"generated": s["audio_generated_frames"], "peak_db": s["audio_peak_db"]})
         ticks(page, 90)
         coast = state(page)["speed"]
         s = ticks(page, 90)
@@ -137,6 +140,7 @@ def ordinary(browser, url, output, commit):
         finally:
             page.mouse.up(button="left")
         check(result, "actual browser LMB fires mounted tool", s["shots"] > before_shots, s)
+        check(result, "actual browser LMB detaches physical asteroid material", s["field"]["fragment_count"] > 0 and s["field"]["detached_mass_kg"] > 0, s["field"])
         page.mouse.wheel(0, -120)
         expect_state(page, "window.astromechaState.camera_distance < 24")
         check(result, "mouse wheel changes camera zoom", True, state(page)["camera_distance"])
@@ -225,6 +229,7 @@ def ordinary(browser, url, output, commit):
               page.evaluate("astromechaBuild.commit") == commit and state(page)["backend"] == "RapierPhysicsServer3D")
         check(result, "settings persist on warm reload", abs(state(page)["camera_distance"] - zoom) < .01, {"saved": zoom, "loaded": state(page)["camera_distance"]})
         check(result, "browser uncaught exceptions", not result["page_errors"], result["page_errors"])
+        check(result, "no procedural sample-playback rejection", not [r for r in result["console"] if "stream that cannot be sampled" in r["text"]], result["console"][-15:])
         check(result, "runtime HTTP responses", not [r for r in result["responses"] if r["status"] >= 400], result["responses"])
         result["status"] = "PASS"
     except Exception as error:

@@ -12,6 +12,7 @@ var _noise_filtered: float = 0.0
 var _rng := RandomNumberGenerator.new()
 var _playback: AudioStreamGeneratorPlayback
 var _sample_rate: float = 22050.0
+var generated_frames: int = 0
 
 func _ready() -> void:
 	name = "ProceduralMachineryAudio"
@@ -20,6 +21,9 @@ func _ready() -> void:
 	generator.mix_rate = _sample_rate
 	generator.buffer_length = 0.12
 	stream = generator
+	# A procedural stream cannot use the Web default sample playback path.
+	if OS.has_feature("web"):
+		playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	volume_db = -15.0
 	if DisplayServer.get_name() != "headless":
 		play()
@@ -69,4 +73,5 @@ func _process(_delta: float) -> void:
 		_shot_envelope = maxf(0.0, _shot_envelope - (2.4 if _shot_heavy else 9.0) / _sample_rate)
 		var sample: float = clampf((machinery + jets + pulse) * master_level, -0.85, 0.85)
 		samples[index] = Vector2(sample, sample)
-	_playback.push_buffer(samples)
+	if _playback.push_buffer(samples):
+		generated_frames += count
