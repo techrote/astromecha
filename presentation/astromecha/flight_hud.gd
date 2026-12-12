@@ -305,7 +305,7 @@ func _build_menu() -> void:
 	for density in ["sparse", "standard", "dense"]:
 		_button(fields, density.to_upper() + " FIELD", "density", density)
 	_button(column, "START / STOP PERFORMANCE CAPTURE  ·  F9", "capture", true)
-	_button(column, "OPEN CAPTURES FOLDER", "open_captures", true)
+	_button(column, "DOWNLOAD CAPTURES: BROWSER TOOLBAR" if OS.has_feature("web") else "OPEN CAPTURES FOLDER", "open_captures", true)
 	_button(column, "SHOW / HIDE ENGINEERING DIAGNOSTICS  ·  F3", "diagnostics", true)
 	_button(column, "RESTORE CONTROL DEFAULTS", "defaults", true)
 	_label(column, "Manual release preserves momentum. Assistance and braking use finite physical thrusters.", 13, MUTED)

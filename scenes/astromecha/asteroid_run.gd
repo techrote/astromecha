@@ -37,6 +37,10 @@ func _ready() -> void:
     capture.capture_saved.connect(_capture_finished)
     capture.capture_failed.connect(_capture_failed)
     startup_ms = float(Time.get_ticks_usec() - begin) / 1000.0
+    if OS.has_feature("web"):
+        var observer: Node = load("res://scenes/astromecha/web_observer.gd").new()
+        observer.app = self
+        add_child(observer)
     application_ready.emit()
     print("ASTROMECHA_READY ", JSON.stringify({"backend": PhysicsServer3D.get_class(),
         "rapier": str(PhysicsServer3D.call("get_version")), "engine": Engine.get_version_info().string,
@@ -140,6 +144,14 @@ func _set_capture(enabled: bool) -> void:
         capture.stop_capture()
 
 func _capture_finished(_path: String, _summary: Dictionary) -> void:
+    if OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge"):
+        var bridge: Object = Engine.get_singleton("JavaScriptBridge")
+        var window: Variant = bridge.call("get_interface", "window")
+        var csv_path: String = str(_summary.get("files", {}).get("csv", ""))
+        window.astromechaCapture(FileAccess.get_file_as_string(_path), FileAccess.get_file_as_string(csv_path), _path.get_file().get_basename())
+        if is_instance_valid(rig):
+            rig.set_capture_state(false, "Capture prepared. Release pointer and download JSON / CSV from the browser toolbar.")
+        return
     if is_instance_valid(rig) and rig.has_method("set_capture_state"):
         rig.set_capture_state(false, "Capture saved. Open captures from the Flight Console.")
 

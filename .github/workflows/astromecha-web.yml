@@ -1,0 +1,109 @@
+name: ASTROMECHA Web export and actual browser qualification
+
+on:
+  push:
+    branches: ["platform/web-evaluation-foundation-001"]
+    paths-ignore: ["docs/**", "README.md"]
+  pull_request:
+    branches: ["renaissance/inertial-mecha-flight-001"]
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: astromecha-web-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  export:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'platform/web-evaluation-foundation-001')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache authenticated archives and notices
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/astromecha-toolchain
+          key: astromecha-${{ runner.os }}-472-0361-${{ hashFiles('addons/rapier/*.lock.json') }}
+      - name: Preserve donor tooling regression checks
+        run: python -m unittest discover -s tests/physical -p "test_*.py"
+      - name: Authenticate WASM and export actual Web application
+        run: python tools/astromecha/package_web.py --output "${{ runner.temp }}/astromecha-web" --cache "${{ runner.temp }}/astromecha-toolchain"
+      - name: Retain export and adverse evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/astromecha-web/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+  browser:
+    needs: export
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/astromecha-web
+      - name: Create browser evidence directory
+        run: mkdir -p "${{ runner.temp }}/astromecha-browser"
+      - name: Install pinned Playwright
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pip install playwright==1.66.0 2>&1 | tee "${{ runner.temp }}/astromecha-browser/install-playwright.log"
+      - name: Install browser
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m playwright install --with-deps ${{ matrix.browser }} 2>&1 | tee "${{ runner.temp }}/astromecha-browser/install-browser.log"
+      - name: Provision real browser audio processing on the headless runner
+        shell: bash
+        run: |
+          set -euxo pipefail
+          if ! command -v pulseaudio >/dev/null || ! command -v pactl >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y pulseaudio pulseaudio-utils
+          fi
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=astromecha_ci sink_properties=device.description=ASTROMECHA_CI
+          pactl set-default-sink astromecha_ci
+          pactl info | tee "${{ runner.temp }}/astromecha-browser/audio-server.log"
+          pactl list short sinks | tee -a "${{ runner.temp }}/astromecha-browser/audio-server.log"
+      - name: Verify source checkout identity
+        run: |
+          git log -1 --format="%H %T %s"
+          python --version
+      - name: Browser qualification on ordinary static server
+        run: xvfb-run -a python tools/astromecha/web/qualify.py --site "${{ runner.temp }}/astromecha-web/site" --output "${{ runner.temp }}/astromecha-browser" --browser ${{ matrix.browser }}
+      - name: Retain exact browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ASTROMECHA-Web-${{ matrix.browser }}-evidence-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/astromecha-browser/
+          if-no-files-found: error
+          retention-days: 30

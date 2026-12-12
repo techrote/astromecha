@@ -2,7 +2,7 @@ name: ASTROMECHA native qualification and portable evaluators
 
 on:
   push:
-    branches: ["renaissance/inertial-mecha-flight-001"]
+    branches: ["renaissance/inertial-mecha-flight-001", "platform/web-evaluation-foundation-001"]
     paths-ignore: ["docs/**", "README.md"]
   workflow_dispatch:
 

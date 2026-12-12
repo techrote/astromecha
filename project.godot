@@ -25,10 +25,12 @@ common/physics_interpolation=true
 rapier/solver/length_unit_3d=1.0
 rapier/solver/max_ccd_substeps=8
 rapier/solver/num_threads=2
+rapier/solver/num_threads.web=1
 rapier/solver/normalized_max_linear_velocity=10000.0
 
 [threading]
 worker_pool/max_threads=4
+worker_pool/max_threads.web=1
 
 [rendering]
 renderer/rendering_method="gl_compatibility"
