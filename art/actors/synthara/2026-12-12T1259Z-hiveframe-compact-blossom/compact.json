@@ -1,0 +1,27 @@
+{
+  "scale_in_petal_pivot_space": [
+    0.81,
+    0.81,
+    0.91
+  ],
+  "frame29_petal_group_aabb_m_before": [
+    1.0715210437774658,
+    1.0583486557006836,
+    0.5139282941818237
+  ],
+  "frame29_petal_group_aabb_m_after": [
+    0.9156146049499512,
+    0.9048464298248291,
+    0.45574212074279785
+  ],
+  "petal_and_membrane_meshes": 14,
+  "all_original_actor_matrices_exact": 292,
+  "pose_frames": [
+    1,
+    15,
+    37,
+    58,
+    72
+  ],
+  "actions": 22
+}
