@@ -1,0 +1,64 @@
+{
+  "placements_per_direction": 111,
+  "step_mm": 1,
+  "runs": [
+    {
+      "relative_y": 0,
+      "obstacles": {
+        "Cap of separable ring root.007": {
+          "last_mm": 17,
+          "triangle_candidates": 280,
+          "moving_polygon_y": [
+            -2.119999885559082,
+            -1.7699999809265137
+          ]
+        },
+        "Cap of separable ring root.002": {
+          "last_mm": 16,
+          "triangle_candidates": 301,
+          "moving_polygon_y": [
+            -2.119999885559082,
+            -1.7699999809265137
+          ]
+        },
+        "Independent carrier strut": {
+          "last_mm": 88,
+          "triangle_candidates": 3740,
+          "moving_polygon_y": [
+            -2.107999801635742,
+            -1.746000051498413
+          ]
+        }
+      }
+    },
+    {
+      "relative_y": -0.4,
+      "obstacles": {
+        "Cap of separable ring root.007": {
+          "last_mm": 18,
+          "triangle_candidates": 388,
+          "moving_polygon_y": [
+            -2.122971011161804,
+            -1.7699999809265137
+          ]
+        },
+        "Cap of separable ring root.002": {
+          "last_mm": 17,
+          "triangle_candidates": 373,
+          "moving_polygon_y": [
+            -2.1216845886707305,
+            -1.7699999809265137
+          ]
+        },
+        "Independent carrier strut": {
+          "last_mm": 80,
+          "triangle_candidates": 3678,
+          "moving_polygon_y": [
+            -2.1373396669626237,
+            -1.746000051498413
+          ]
+        }
+      }
+    }
+  ]
+}
