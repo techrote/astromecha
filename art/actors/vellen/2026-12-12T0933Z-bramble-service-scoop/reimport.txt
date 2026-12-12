@@ -1,0 +1,11 @@
+Extensions: writing cache failed ([Errno 30] Read-only file system: '/home/agent/.config/blender').
+09:37:50 | INFO: Data are loaded, start creating Blender stuff
+09:37:50 | INFO: Blender create Mesh node Scoop closed replaceable shell
+09:37:50 | INFO: Blender create Mesh node Cylinder.054
+09:37:50 | INFO: Blender create Mesh node Cylinder.055
+09:37:50 | INFO: Blender create Mesh node Cylinder.056
+09:37:50 | INFO: glTF import finished in 0.01s
+Reimport PASS (0.0, 1.0252578258514404, -0.15000000596046448)
+Blender 4.3.2
+
+Blender quit
