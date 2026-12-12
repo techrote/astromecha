@@ -1,0 +1,225 @@
+{
+  "test": "static triangle surface intersection, no containment or physics",
+  "world_retraction": [
+    0,
+    0.1,
+    0
+  ],
+  "keeper_release_sampled_steps": 21,
+  "keeper_initial_contacts": [
+    "Closed ivory ring segment",
+    "Front pale marbled rim rail",
+    "Independent carrier strut"
+  ],
+  "keeper_new_contact_names": [],
+  "keeper_remaining_contact_names": [
+    "Independent carrier strut"
+  ],
+  "arc_samples": 251,
+  "arc_step_metres": 0.005,
+  "arc_last_contact_metres": 0.085,
+  "arc_contacts_first_100mm": {
+    "0": [
+      [
+        "Cap of separable ring root",
+        "Cap of separable ring root.007"
+      ],
+      [
+        "Cap of separable ring root.001",
+        "Cap of separable ring root.002"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ]
+    ],
+    "1": [
+      [
+        "Cap of separable ring root",
+        "Cap of separable ring root.007"
+      ],
+      [
+        "Cap of separable ring root.001",
+        "Cap of separable ring root.002"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ]
+    ],
+    "2": [
+      [
+        "Cap of separable ring root",
+        "Cap of separable ring root.007"
+      ],
+      [
+        "Cap of separable ring root.001",
+        "Cap of separable ring root.002"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ]
+    ],
+    "3": [
+      [
+        "Cap of separable ring root",
+        "Cap of separable ring root.007"
+      ],
+      [
+        "Cap of separable ring root.001",
+        "Cap of separable ring root.002"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ]
+    ],
+    "4": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ]
+    ],
+    "5": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ]
+    ],
+    "6": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ]
+    ],
+    "7": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ]
+    ],
+    "8": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ]
+    ],
+    "9": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ]
+    ],
+    "10": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ]
+    ],
+    "11": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ]
+    ],
+    "12": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ]
+    ],
+    "13": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ]
+    ],
+    "14": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ]
+    ],
+    "15": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ]
+    ],
+    "16": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ]
+    ],
+    "17": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ]
+    ]
+  },
+  "arc_inward_negative_control_pairs": 24,
+  "original_action_count": 13
+}

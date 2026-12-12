@@ -1,0 +1,515 @@
+[
+  {
+    "axis": "X",
+    "m": 0,
+    "counts": [
+      6,
+      4,
+      4,
+      3,
+      2,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    "last": 0.17500000000000002,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "X",
+    "m": -0.05,
+    "counts": [
+      6,
+      4,
+      4,
+      3,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "last": 0.125,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "X",
+    "m": 0.05,
+    "counts": [
+      6,
+      4,
+      4,
+      3,
+      2,
+      2,
+      2,
+      2,
+      1,
+      0,
+      0
+    ],
+    "last": 0.2,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "X",
+    "m": -0.1,
+    "counts": [
+      6,
+      4,
+      4,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "last": 0.1,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "X",
+    "m": 0.1,
+    "counts": [
+      7,
+      4,
+      4,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      0
+    ],
+    "last": 0.225,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "X",
+    "m": -0.15,
+    "counts": [
+      6,
+      4,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "last": 0.07500000000000001,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "X",
+    "m": 0.15,
+    "counts": [
+      8,
+      6,
+      5,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "last": 0.25,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "X",
+    "m": -0.2,
+    "counts": [
+      6,
+      3,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "last": 0.07500000000000001,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "X",
+    "m": 0.2,
+    "counts": [
+      8,
+      5,
+      4,
+      4,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "last": 0.25,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Y",
+    "m": 0,
+    "counts": [
+      6,
+      4,
+      4,
+      3,
+      2,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    "last": 0.17500000000000002,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Y",
+    "m": -0.05,
+    "counts": [
+      6,
+      4,
+      4,
+      3,
+      2,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    "last": 0.17500000000000002,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Y",
+    "m": 0.05,
+    "counts": [
+      6,
+      4,
+      4,
+      3,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "last": 0.15000000000000002,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Y",
+    "m": -0.1,
+    "counts": [
+      6,
+      4,
+      4,
+      3,
+      2,
+      2,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "last": 0.17500000000000002,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Y",
+    "m": 0.1,
+    "counts": [
+      4,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "last": 0.07500000000000001,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Y",
+    "m": -0.15,
+    "counts": [
+      5,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "last": 0.17500000000000002,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Y",
+    "m": 0.15,
+    "counts": [
+      4,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "last": 0.07500000000000001,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Y",
+    "m": -0.2,
+    "counts": [
+      5,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "last": 0.17500000000000002,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Y",
+    "m": 0.2,
+    "counts": [
+      4,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "last": 0.07500000000000001,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Z",
+    "m": 0,
+    "counts": [
+      6,
+      4,
+      4,
+      3,
+      2,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    "last": 0.17500000000000002,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Z",
+    "m": -0.05,
+    "counts": [
+      6,
+      4,
+      4,
+      3,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "last": 0.125,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Z",
+    "m": 0.05,
+    "counts": [
+      7,
+      4,
+      4,
+      3,
+      2,
+      2,
+      2,
+      2,
+      1,
+      0,
+      0
+    ],
+    "last": 0.2,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Z",
+    "m": -0.1,
+    "counts": [
+      6,
+      4,
+      4,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "last": 0.1,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Z",
+    "m": 0.1,
+    "counts": [
+      6,
+      5,
+      5,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      0
+    ],
+    "last": 0.225,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Z",
+    "m": -0.15,
+    "counts": [
+      6,
+      4,
+      4,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "last": 0.07500000000000001,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Z",
+    "m": 0.15,
+    "counts": [
+      6,
+      4,
+      4,
+      4,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "last": 0.25,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Z",
+    "m": -0.2,
+    "counts": [
+      6,
+      3,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "last": 0.07500000000000001,
+    "new_keeper_surface_contacts": []
+  },
+  {
+    "axis": "Z",
+    "m": 0.2,
+    "counts": [
+      6,
+      4,
+      4,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "last": 0.25,
+    "new_keeper_surface_contacts": []
+  }
+]
