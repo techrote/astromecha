@@ -110,6 +110,13 @@ func stop_capture() -> Dictionary:
         "context": _context, "owner_hardware_acceptance": false,
         "final_field": app.field.get_stats(), "profile": app.selected_profile,
         "density": app.selected_density, "seed": app.field_seed}
+    if OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge"):
+        var bridge: Object = Engine.get_singleton("JavaScriptBridge")
+        var window: Variant = bridge.call("get_interface", "window")
+        last_summary["browser"] = str(window.navigator.userAgent)
+        last_summary["cross_origin_isolated"] = bool(window.crossOriginIsolated)
+        last_summary["rapier_version"] = str(PhysicsServer3D.call("get_version"))
+        last_summary["settings"] = app.rig.settings.duplicate(true)
     var directory: String = ProjectSettings.globalize_path(output_directory)
     var directory_status: Error = DirAccess.make_dir_recursive_absolute(directory)
     if directory_status != OK:

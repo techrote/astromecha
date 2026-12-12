@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTROMECHA — experimental evaluation</title>
+$GODOT_HEAD_INCLUDE
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#080c14;color:#e8eef6;font:15px system-ui;overflow:hidden}
+body{display:flex;flex-direction:column}header{min-height:42px;display:flex;align-items:center;gap:12px;padding:6px 12px;background:#101a29;flex-wrap:wrap}header span{color:#aec4da}a{color:#9dd6fa}button{font:inherit;color:inherit;background:#263d53;border:1px solid #56728a;border-radius:3px;padding:5px 12px;cursor:pointer}button:disabled{opacity:.5}
+main{position:relative;flex:1;min-height:0}canvas{display:block;width:100%;height:100%;outline:none}#launch{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#080c14;gap:12px;padding:20px}#launch[hidden],a[hidden]{display:none}progress{width:100%}#message{white-space:pre-wrap;color:#bfd1e2;max-width:640px}#identity{font:12px monospace}
+</style>
+</head>
+<body>
+<header><strong>ASTROMECHA</strong><span>EXPERIMENTAL / HOLD</span><span id="identity">Reading build identity…</span><button id="fullscreen">Fullscreen</button><a href="https://techrote.github.io/">Project index</a><a id="json" hidden>Download JSON</a><a id="csv" hidden>Download CSV</a></header>
+<main><canvas id="canvas" tabindex="0">WebGL canvas required.</canvas><section id="launch"><h1>ASTROMECHA</h1><button id="play" disabled>Play</button><progress id="progress" hidden></progress><div id="message">Authenticating build identity…</div><small>Click the game canvas to capture the pointer. M: console · H: controls · J: diagnostics · P: capture.</small></section></main>
+<script src="$GODOT_URL"></script>
+<script>
+"use strict";
+const config = $GODOT_CONFIG;
+const threads = $GODOT_THREADS_ENABLED;
+const canvas = document.getElementById("canvas");
+const launch = document.getElementById("launch");
+const play = document.getElementById("play");
+const progress = document.getElementById("progress");
+const message = document.getElementById("message");
+window.astromechaState = null;
+window.astromechaTelemetry = raw => { window.astromechaState = JSON.parse(raw); };
+window.astromechaCapture = (json, csv, stem) => {
+  for (const [id, data, type, suffix] of [["json",json,"application/json",".json"],["csv",csv,"text/csv",".csv"]]) {
+    const link = document.getElementById(id);
+    if (link.href.startsWith("blob:")) URL.revokeObjectURL(link.href);
+    link.href = URL.createObjectURL(new Blob([data], {type}));
+    link.download = stem + suffix;
+    link.hidden = false;
+  }
+};
+const fail = error => { launch.hidden = false; play.disabled = true; progress.hidden = true; message.textContent = String(error); console.error(error); };
+const engine = new Engine(config);
+const probe = new URLSearchParams(location.search).get("probe");
+fetch("./build.json", {cache:"no-store"}).then(r => {
+  if (!r.ok) throw Error("Build identity HTTP " + r.status);
+  return r.json();
+}).then(build => {
+  if (!/^[0-9a-f]{40}$/.test(build.commit) || build.dirty !== false) throw Error("Invalid build identity");
+  document.getElementById("identity").textContent = build.commit.slice(0,12) + " / " + build.engine + " / Rapier " + build.rapier;
+  window.astromechaBuild = build;
+  const missing = Engine.getMissingFeatures({threads});
+  if (missing.length) throw Error("Missing browser features: " + missing.join(", "));
+  message.textContent = "Ready to load the experimental evaluator.";
+  play.disabled = false;
+}).catch(fail);
+play.addEventListener("click", () => {
+  play.disabled = true;
+  progress.hidden = false;
+  message.textContent = "Loading engine and physical game…";
+  canvas.focus();
+  const args = probe === "smoke" ? ["--","--astromecha-smoke"] : probe === "stress" ? ["--","--astromecha-stress"] : [];
+  engine.startGame({canvas, args, onProgress(current,total) {
+    if (total > 0) { progress.max=total; progress.value=current; }
+  }, onPrint(...values) {
+    const line = values.join(" ");
+    console.log(line);
+    if (line.includes("ASTROMECHA_BACKEND_REJECTED")) fail(line);
+    if (line.includes("ASTROMECHA_READY ")) { launch.hidden = true; canvas.focus(); }
+  }, onPrintError(...values) {
+    const line = values.join(" ");
+    console.error(line);
+    if (line.includes("ASTROMECHA_BACKEND_REJECTED")) fail(line);
+  }}).catch(fail);
+});
+document.getElementById("fullscreen").addEventListener("click", async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch(e) { message.textContent = String(e); console.warn(e); }
+});
+canvas.addEventListener("contextmenu", event => event.preventDefault());
+canvas.addEventListener("wheel", event => event.preventDefault(), {passive:false});
+</script>
+</body></html>

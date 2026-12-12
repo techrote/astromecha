@@ -124,7 +124,7 @@ func _finish_setup() -> void:
 	_apply_tuning()
 	ship.set_flight_mode(mode)
 	_update_camera(0.0)
-	if DisplayServer.get_name() != "headless":
+	if DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	hud.show_notice("W / SHIFT main thrust  ·  B brake  ·  F1 controls  ·  ESC flight console", 8.0)
 
@@ -205,6 +205,12 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+		if OS.has_feature("web"):
+			match key:
+				KEY_M: key = KEY_ESCAPE
+				KEY_H: key = KEY_F1
+				KEY_J: key = KEY_F3
+				KEY_P: key = KEY_F9
 		if key == KEY_ESCAPE:
 			_set_menu(not menu_open)
 			get_viewport().set_input_as_handled()
@@ -274,6 +280,8 @@ func _input(event: InputEvent) -> void:
 					settings.camera_distance = clampf(float(settings.camera_distance) - step * 1.5, 13.0, 45.0)
 					_save_due = 0.5
 			elif event.button_index == MOUSE_BUTTON_LEFT and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+				if OS.has_feature("web"):
+					_input_armed = false
 				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseMotion and not menu_open and not automation_enabled and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		if _freelook:
@@ -296,7 +304,7 @@ func _input(event: InputEvent) -> void:
 func _read_command() -> Dictionary:
 	if not _input_armed:
 		var held: bool = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
-		for key in [KEY_SHIFT, KEY_W, KEY_Z, KEY_S, KEY_A, KEY_D, KEY_SPACE, KEY_CTRL, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_Q, KEY_E, KEY_B]:
+		for key in [KEY_SHIFT, KEY_W, KEY_Z, KEY_S, KEY_A, KEY_D, KEY_SPACE, KEY_CTRL, KEY_V, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_Q, KEY_E, KEY_B]:
 			held = held or Input.is_physical_key_pressed(key)
 		var held_pad: int = _controller()
 		if held_pad >= 0:
@@ -309,8 +317,9 @@ func _read_command() -> Dictionary:
 			return {"translation": Vector3.ZERO, "rotation": Vector3.ZERO, "main_throttle": 0.0, "brake": false,
 				"translation_assist": bool(settings.translation_assist), "rotation_assist": bool(settings.rotation_assist)}
 		_input_armed = true
+	var descend: bool = Input.is_physical_key_pressed(KEY_CTRL) or (OS.has_feature("web") and Input.is_physical_key_pressed(KEY_V))
 	var translation := Vector3(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
-		float(Input.is_physical_key_pressed(KEY_SPACE)) - float(Input.is_physical_key_pressed(KEY_CTRL)),
+		float(Input.is_physical_key_pressed(KEY_SPACE)) - float(descend),
 		float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_Z)))
 	var rotation := Vector3(float(Input.is_physical_key_pressed(KEY_UP)) - float(Input.is_physical_key_pressed(KEY_DOWN)),
 		float(Input.is_physical_key_pressed(KEY_LEFT)) - float(Input.is_physical_key_pressed(KEY_RIGHT)),
@@ -633,6 +642,9 @@ func _on_console_action(action: String, value: Variant) -> void:
 		"capture":
 			_toggle_capture()
 		"open_captures":
+			if OS.has_feature("web"):
+				notify("Use the JSON and CSV download links in the browser toolbar after stopping a capture.", 6.0)
+				return
 			var directory: String = ProjectSettings.globalize_path("user://captures")
 			DirAccess.make_dir_recursive_absolute(directory)
 			var result: Error = OS.shell_open(directory)

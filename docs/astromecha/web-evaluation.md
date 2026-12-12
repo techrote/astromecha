@@ -1,0 +1,19 @@
+# Web evaluation foundation — Draft / HOLD
+
+This is the same main scene and physical gameplay source as the native application, not a separate browser game. The non-threaded dynamic-linking export is the initial candidate. No public selection is permitted on export alone.
+
+## Commands
+
+From a clean committed checkout on Linux:
+- python tools/astromecha/package_web.py --output /tmp/astromecha-web --cache /tmp/astromecha-toolchain
+- python -m pip install playwright==1.51.1
+- python -m playwright install --with-deps chromium firefox
+- xvfb-run -a python tools/astromecha/web/qualify.py --site /tmp/astromecha-web/site --output /tmp/astromecha-web/browser
+
+The report must retain the authenticated release archive inventory, non-threaded Rapier digest, exact official export template, full engine and source identity, exported binary custody, and the browser results. A failed build or probe is adverse evidence, not a playable evaluator. The existing native commands and gates remain independent.
+
+Web controls: use M for flight console, H for help, J for diagnostics, P to start/stop performance capture, V to descend. These are alternatives to browser-intercepted Escape/F1/F3/F9/Ctrl. Play initiates loading; click the canvas to request browser pointer lock. Release pointer before selecting download links. Settings remain in user://; persistence and per-directory isolation are to be tested. No service worker or cross-origin isolation is required by this baseline.
+
+Qualification must include actual Rapier identity, native probe parity, browser keyboard and mouse events, persistent debris, capture downloads, cold/warm startup, focus recovery and live Pages tests. Hosted renderer timings are not owner GPU acceptance. Keep prior builds immutable.
+
+Publication: place the complete qualified site payload under astromecha/builds/<full-commit>/ in the IO repository; never mix files from separate exports. Point astromecha/evaluation/index.html at the chosen immutable build only after qualification and verify the actual public URL. Rollback changes only the landing-page target. Do not change unrelated Pages or service-worker infrastructure. Publication is withheld until a valid candidate is available.
