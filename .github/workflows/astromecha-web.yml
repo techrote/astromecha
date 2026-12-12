@@ -4,6 +4,9 @@ on:
   push:
     branches: ["platform/web-evaluation-foundation-001"]
     paths-ignore: ["docs/**", "README.md"]
+  pull_request:
+    branches: ["renaissance/inertial-mecha-flight-001"]
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
 
 permissions:
@@ -15,12 +18,14 @@ concurrency:
 
 jobs:
   export:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'platform/web-evaluation-foundation-001')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -37,7 +42,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.sha }}
+          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/astromecha-web/
           if-no-files-found: error
           retention-days: 30
@@ -53,12 +58,14 @@ jobs:
       LIBGL_ALWAYS_SOFTWARE: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - uses: actions/download-artifact@v4
         with:
-          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.sha }}
+          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/astromecha-web
       - run: python -m pip install playwright==1.51.1
       - run: python -m playwright install --with-deps ${{ matrix.browser }}
@@ -68,7 +75,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ASTROMECHA-Web-${{ matrix.browser }}-evidence-${{ github.sha }}
+          name: ASTROMECHA-Web-${{ matrix.browser }}-evidence-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/astromecha-browser/
           if-no-files-found: error
           retention-days: 30
