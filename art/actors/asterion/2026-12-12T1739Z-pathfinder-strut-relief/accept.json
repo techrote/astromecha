@@ -1,0 +1,12 @@
+{
+  "control_hits": 169,
+  "control_last_mm": 42.0,
+  "candidate_hits": 0,
+  "checked_count": 241,
+  "moved_vertices": 16,
+  "other_end_preserved": true,
+  "fixed": 301,
+  "moving": 24,
+  "fixed_transforms": 368,
+  "closed": true
+}

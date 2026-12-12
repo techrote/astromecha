@@ -1,0 +1,481 @@
+{
+  "control": {
+    "fixed_mates": [
+      "Carrier machined stop",
+      "Closed central pressure canister"
+    ],
+    "last_mm": 42,
+    "start_pairs": [
+      [
+        "Closed ivory ring segment",
+        44
+      ],
+      [
+        "Front pale marbled rim rail",
+        60
+      ]
+    ],
+    "sample_contacts": 43
+  },
+  "trials": [
+    {
+      "end": "positive",
+      "shift_m": 0.008,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": 35,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          44
+        ],
+        [
+          "Front pale marbled rim rail",
+          57
+        ]
+      ],
+      "sample_contacts": 36
+    },
+    {
+      "end": "positive",
+      "shift_m": 0.012,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": 32,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          44
+        ],
+        [
+          "Front pale marbled rim rail",
+          56
+        ]
+      ],
+      "sample_contacts": 33
+    },
+    {
+      "end": "positive",
+      "shift_m": 0.016,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": 29,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          44
+        ],
+        [
+          "Front pale marbled rim rail",
+          52
+        ]
+      ],
+      "sample_contacts": 30
+    },
+    {
+      "end": "positive",
+      "shift_m": 0.02,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": 26,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          50
+        ],
+        [
+          "Front pale marbled rim rail",
+          39
+        ]
+      ],
+      "sample_contacts": 27
+    },
+    {
+      "end": "positive",
+      "shift_m": 0.025,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": 22,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          52
+        ]
+      ],
+      "sample_contacts": 23
+    },
+    {
+      "end": "positive",
+      "shift_m": 0.035,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": 14,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          53
+        ]
+      ],
+      "sample_contacts": 15
+    },
+    {
+      "end": "positive",
+      "shift_m": 0.05,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": 2,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          47
+        ]
+      ],
+      "sample_contacts": 3
+    },
+    {
+      "end": "positive",
+      "shift_m": 0.065,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": -1,
+      "start_pairs": [],
+      "sample_contacts": 0
+    },
+    {
+      "end": "positive",
+      "shift_m": 0.08,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": -1,
+      "start_pairs": [],
+      "sample_contacts": 0
+    },
+    {
+      "end": "positive",
+      "shift_m": 0.1,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": -1,
+      "start_pairs": [],
+      "sample_contacts": 0
+    },
+    {
+      "end": "positive",
+      "shift_m": 0.125,
+      "fixed_mates": [
+        "Closed central pressure canister"
+      ],
+      "last_mm": -1,
+      "start_pairs": [],
+      "sample_contacts": 0
+    },
+    {
+      "end": "positive",
+      "shift_m": 0.15,
+      "fixed_mates": [
+        "Closed central pressure canister"
+      ],
+      "last_mm": -1,
+      "start_pairs": [],
+      "sample_contacts": 0
+    },
+    {
+      "end": "positive",
+      "shift_m": 0.18,
+      "fixed_mates": [
+        "Closed central pressure canister"
+      ],
+      "last_mm": -1,
+      "start_pairs": [],
+      "sample_contacts": 0
+    },
+    {
+      "end": "negative",
+      "shift_m": 0.008,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": 42,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          44
+        ],
+        [
+          "Front pale marbled rim rail",
+          60
+        ]
+      ],
+      "sample_contacts": 43
+    },
+    {
+      "end": "negative",
+      "shift_m": 0.012,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": 42,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          44
+        ],
+        [
+          "Front pale marbled rim rail",
+          60
+        ]
+      ],
+      "sample_contacts": 43
+    },
+    {
+      "end": "negative",
+      "shift_m": 0.016,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": 42,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          44
+        ],
+        [
+          "Front pale marbled rim rail",
+          60
+        ]
+      ],
+      "sample_contacts": 43
+    },
+    {
+      "end": "negative",
+      "shift_m": 0.02,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": 42,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          44
+        ],
+        [
+          "Front pale marbled rim rail",
+          60
+        ]
+      ],
+      "sample_contacts": 43
+    },
+    {
+      "end": "negative",
+      "shift_m": 0.025,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": 42,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          44
+        ],
+        [
+          "Front pale marbled rim rail",
+          60
+        ]
+      ],
+      "sample_contacts": 43
+    },
+    {
+      "end": "negative",
+      "shift_m": 0.035,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": 42,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          44
+        ],
+        [
+          "Front pale marbled rim rail",
+          60
+        ]
+      ],
+      "sample_contacts": 43
+    },
+    {
+      "end": "negative",
+      "shift_m": 0.05,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": 42,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          44
+        ],
+        [
+          "Front pale marbled rim rail",
+          60
+        ]
+      ],
+      "sample_contacts": 43
+    },
+    {
+      "end": "negative",
+      "shift_m": 0.065,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": 42,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          44
+        ],
+        [
+          "Front pale marbled rim rail",
+          60
+        ]
+      ],
+      "sample_contacts": 43
+    },
+    {
+      "end": "negative",
+      "shift_m": 0.08,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": 42,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          44
+        ],
+        [
+          "Front pale marbled rim rail",
+          60
+        ]
+      ],
+      "sample_contacts": 43
+    },
+    {
+      "end": "negative",
+      "shift_m": 0.1,
+      "fixed_mates": [
+        "Carrier machined stop",
+        "Closed central pressure canister"
+      ],
+      "last_mm": 42,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          44
+        ],
+        [
+          "Front pale marbled rim rail",
+          60
+        ]
+      ],
+      "sample_contacts": 43
+    },
+    {
+      "end": "negative",
+      "shift_m": 0.125,
+      "fixed_mates": [
+        "Carrier machined stop"
+      ],
+      "last_mm": 42,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          44
+        ],
+        [
+          "Front pale marbled rim rail",
+          60
+        ]
+      ],
+      "sample_contacts": 43
+    },
+    {
+      "end": "negative",
+      "shift_m": 0.15,
+      "fixed_mates": [
+        "Carrier machined stop"
+      ],
+      "last_mm": 42,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          44
+        ],
+        [
+          "Front pale marbled rim rail",
+          60
+        ]
+      ],
+      "sample_contacts": 43
+    },
+    {
+      "end": "negative",
+      "shift_m": 0.18,
+      "fixed_mates": [
+        "Carrier machined stop"
+      ],
+      "last_mm": 42,
+      "start_pairs": [
+        [
+          "Closed ivory ring segment",
+          44
+        ],
+        [
+          "Front pale marbled rim rail",
+          60
+        ]
+      ],
+      "sample_contacts": 43
+    }
+  ],
+  "eligible": {
+    "end": "positive",
+    "shift_m": 0.065,
+    "fixed_mates": [
+      "Carrier machined stop",
+      "Closed central pressure canister"
+    ],
+    "last_mm": -1,
+    "start_pairs": [],
+    "sample_contacts": 0
+  }
+}
