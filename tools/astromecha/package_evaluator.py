@@ -154,7 +154,13 @@ def main() -> int:
                                            ("controls-and-first-flight.md", "CONTROLS.md"), ("qualification.md", "QUALIFICATION-NOTES.md")]:
             source = stage / "docs/astromecha" / source_name
             if source.exists():
-                shutil.copy2(source, product / product_name)
+                if product_name == "START-HERE.md":
+                    # The portable guide's local link follows the packaged name.
+                    guide = source.read_text(encoding="utf-8").replace(
+                        "(controls-and-first-flight.md)", "(CONTROLS.md)")
+                    (product / product_name).write_text(guide, encoding="utf-8")
+                else:
+                    shutil.copy2(source, product / product_name)
         if target == "windows":
             (product / "000PLAY.bat").write_bytes(b'@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\nstart "ASTROMECHA" /wait "%~dp0ASTROMECHA.exe" %*\r\nexit /b %errorlevel%\r\n')
         else:
