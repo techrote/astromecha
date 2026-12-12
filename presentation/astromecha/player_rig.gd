@@ -157,6 +157,15 @@ func get_tool() -> Node3D:
 func get_status() -> Dictionary:
 	return _last_status.duplicate()
 
+func get_effective_settings() -> Dictionary:
+	# Render controls are session presentation state, not persisted flight tuning.
+	var effective: Dictionary = settings.duplicate()
+	var lab: Node = get_parent().get_node_or_null("RenderLab")
+	if is_instance_valid(lab):
+		effective["render_profile"] = lab.profile
+		effective["render_scale"] = lab.scale
+	return effective
+
 func get_settings_observation() -> Dictionary:
 	return hud.get_settings_observation() if is_instance_valid(hud) else {}
 
@@ -570,7 +579,7 @@ func _update_camera(delta: float) -> void:
 	_camera_initialized = true
 
 func _make_status(telemetry: Dictionary) -> Dictionary:
-	var result: Dictionary = {"telemetry": telemetry, "tool": tool.get_status(), "settings": settings,
+	var result: Dictionary = {"telemetry": telemetry, "tool": tool.get_status(), "settings": get_effective_settings(),
 		"mode": mode, "speed_m_s": ship.linear_velocity.length(), "main_throttle": float(telemetry.get("main_throttle", 0.0)),
 		"main_output": float(telemetry.get("main_output", 0.0)), "braking": bool(telemetry.get("brake", false)),
 		"frame_ms": _frame_ms, "capturing": capturing, "freelook": _freelook, "camera_blocked": _camera_blocked,
@@ -757,13 +766,20 @@ func _on_console_action(action: String, value: Variant) -> void:
 			hud.diagnostics_visible = not hud.diagnostics_visible
 		"camera_lock":
 			_request_camera_recenter()
+		"render_profile", "render_scale":
+			var lab: Node = get_parent().get_node_or_null("RenderLab")
+			if is_instance_valid(lab):
+				if action == "render_profile":
+					lab.apply_profile(str(value))
+				else:
+					lab.apply_profile(lab.profile, float(value))
 		"defaults":
 			_clear_alignment()
 			if camera_controller.is_lock_requested():
 				camera_controller.toggle_lock()
 			settings = DEFAULTS.duplicate(true)
 			_apply_tuning()
-			hud.state.settings = settings
+			hud.state.settings = get_effective_settings()
 			hud.set_menu_open(true)
 			_save_settings()
 		_:

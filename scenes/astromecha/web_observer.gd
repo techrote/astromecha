@@ -46,6 +46,8 @@ func _process(delta: float) -> void:
         "armed": rig._input_armed, "shots": rig.tool.shots_fired, "field": app.field.get_stats(),
         "capturing": app.capture.active, "capture_status": app.capture.last_summary.get("save_status", ""),
         "fps": Engine.get_frames_per_second(), "profile": app.selected_profile, "density": app.selected_density,
+        "render_lab": app.render_lab.snapshot(), "render_engine_us": Time.get_ticks_usec(),
+        "spawn_generation": app.spawn_generation,
         "mouse_captured": Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
     }
     # Low-frequency pilot decisions remain separate from high-rate measurement.
@@ -57,10 +59,12 @@ func _process(delta: float) -> void:
     elif is_instance_valid(rig.hud) and rig.hud.has_method("get_settings_observation"):
         state["settings_observation"] = laboratory.serial(rig.hud.get_settings_observation())
         state["menu_controls"] = state["settings_observation"]
-    state["settings"] = laboratory.serial(rig.settings)
+    state["settings"] = laboratory.serial(rig.get_effective_settings())
     var controller: Variant = rig.get("camera_controller") if "camera_controller" in rig else null
     if is_instance_valid(controller) and controller.has_method("get_observation"):
         state["camera"] = laboratory.serial(controller.get_observation())
     state["lab_enabled"] = laboratory.enabled
     state["lab_totals"] = laboratory.totals
     window.astromechaTelemetry(JSON.stringify(state))
+    if app.render_lab.measuring:
+        window.astromechaRenderBatch(JSON.stringify(app.render_lab.take_batch()))

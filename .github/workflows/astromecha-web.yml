@@ -2,7 +2,7 @@ name: ASTROMECHA Web export and actual browser qualification
 
 on:
   push:
-    branches: ["platform/web-evaluation-foundation-001"]
+    branches: ["platform/web-evaluation-foundation-001", "integration/camera-and-rendering-003"]
     paths-ignore: ["docs/**", "README.md"]
   pull_request:
     branches: ["renaissance/inertial-mecha-flight-001"]
@@ -91,4 +91,156 @@ jobs:
           name: ASTROMECHA-Web-${{ matrix.browser }}-evidence-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/astromecha-browser/
           if-no-files-found: error
+          retention-days: 30
+
+  integration-canary:
+    if: github.ref == 'refs/heads/integration/camera-and-rendering-003'
+    needs: [export, browser]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, chromium]
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.sha }}
+          path: ${{ runner.temp }}/specimen
+      - name: Provision pinned actual browser and analysis
+        run: |
+          python -m pip install playwright==1.66.0 matplotlib==3.10.8 opencv-python-headless==4.11.0.86
+          python -m playwright install --with-deps "$BROWSER"
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
+      - name: Qualify ordinary visible controls before broader gameplay
+        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/characterisation-002.json --binding-profile candidate --instrumentation true --sync-marker true --record true --scenario integrated_settings_canary --max-wall 900 --output "$RUNNER_TEMP/canary/evidence" --video "$RUNNER_TEMP/canary/video"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-003-canary-${{ matrix.browser }}-${{ github.sha }}
+          path: ${{ runner.temp }}/canary/
+          if-no-files-found: warn
+          retention-days: 30
+  integration-gameplay:
+    if: github.ref == 'refs/heads/integration/camera-and-rendering-003'
+    needs: [export, integration-canary]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: independence, browser: chromium, scenario: independence, profile: standard}
+          - {id: lock, browser: chromium, scenario: lock, profile: laboratory}
+          - {id: sphere, browser: firefox, scenario: sphere, profile: laboratory}
+          - {id: tumble, browser: firefox, scenario: manual_roll_tumble_acquisition, profile: laboratory}
+          - {id: elastic, browser: firefox, scenario: tether_radial_soft_clean, profile: laboratory}
+          - {id: obstruction, browser: firefox, scenario: camera_recovery_regressions, profile: laboratory}
+          - {id: switching, browser: firefox, scenario: integrated_render_switch, profile: standard}
+          - {id: combined-standard, browser: firefox, scenario: combined, profile: standard}
+          - {id: combined-accelerated, browser: firefox, scenario: combined, profile: laboratory-batched}
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      BROWSER: ${{ matrix.browser }}
+      SCENARIO: ${{ matrix.scenario }}
+      PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.sha }}
+          path: ${{ runner.temp }}/specimen
+      - name: Provision pinned actual browser and analysis
+        run: |
+          python -m pip install playwright==1.66.0 matplotlib==3.10.8 opencv-python-headless==4.11.0.86
+          python -m playwright install --with-deps "$BROWSER"
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
+      - name: Replay ordinary input on exact integrated source
+        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/characterisation-002.json --binding-profile candidate --instrumentation true --sync-marker true --record true --scenario "$SCENARIO" --render-profile "$PROFILE" --max-wall 1500 --output "$RUNNER_TEMP/gameplay/evidence" --video "$RUNNER_TEMP/gameplay/video"
+      - name: Analyse preserved camera and input streams
+        if: always()
+        run: |
+          python tools/astromecha/gameplay_lab/analyse.py "$RUNNER_TEMP/gameplay/evidence" "$RUNNER_TEMP/gameplay/video"
+          python tools/astromecha/gameplay_lab/characterise.py "$RUNNER_TEMP/gameplay/evidence" "$RUNNER_TEMP/gameplay/video"
+          python tools/astromecha/gameplay_lab/highrate_analysis.py "$RUNNER_TEMP/gameplay/evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-003-${{ matrix.id }}-${{ github.sha }}
+          path: ${{ runner.temp }}/gameplay/
+          if-no-files-found: warn
+          retention-days: 30
+  integration-performance:
+    if: github.ref == 'refs/heads/integration/camera-and-rendering-003'
+    needs: [export, integration-canary]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: smoke, scenario: integrated_perf_smoke, candidate: laboratory-batched}
+          - {id: combined, scenario: integrated_perf_combined, candidate: laboratory}
+          - {id: excavation, scenario: integrated_perf_excavation, candidate: laboratory-batched}
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      BROWSER: firefox
+      SCENARIO: ${{ matrix.scenario }}
+      CANDIDATE: ${{ matrix.candidate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.sha }}
+          path: ${{ runner.temp }}/specimen
+      - name: Provision pinned actual browser and analysis
+        run: |
+          python -m pip install playwright==1.66.0 matplotlib==3.10.8 opencv-python-headless==4.11.0.86
+          python -m playwright install --with-deps "$BROWSER"
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
+      - name: Same-runner Standard and accelerated recorded comparisons
+        shell: bash
+        run: |
+          set -uo pipefail
+          base="$RUNNER_TEMP/comparison"
+          mkdir -p "$base"
+          failed=0
+          for profile in standard "$CANDIDATE"; do
+            mkdir -p "$base/$profile/evidence" "$base/$profile/video"
+            xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/characterisation-002.json --binding-profile candidate --instrumentation true --sync-marker true --record true --scenario "$SCENARIO" --render-profile "$profile" --render-telemetry normal --max-wall 1350 --output "$base/$profile/evidence" --video "$base/$profile/video" || failed=1
+            python tools/astromecha/gameplay_lab/render_metrics.py "$base/$profile/evidence" || failed=1
+          done
+          python tools/astromecha/gameplay_lab/render_metrics.py "$base/standard/evidence" "$base/$CANDIDATE/evidence" "$base" || failed=1
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-003-performance-${{ matrix.id }}-${{ github.sha }}
+          path: ${{ runner.temp }}/comparison/
+          if-no-files-found: warn
           retention-days: 30

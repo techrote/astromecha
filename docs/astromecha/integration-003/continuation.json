@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "mission": "CAMERA-AND-RENDERING-INTEGRATION-003",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD_UNQUALIFIED_INTEGRATION",
+  "branch": "integration/camera-and-rendering-003",
+  "ancestor": "6411963e37bcfe6dccbb51a844449921f3b35374",
+  "camera": {
+    "application": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+    "tree": "28621f3150e9044d3559a5d19d42cdc5f2b5df98",
+    "handoff": "4dc7c333336c9c4bcb7427e0042e76dbb2a96129",
+    "native_run": 49033592495,
+    "browser_run": 49033592524,
+    "web_artifact": 16641568509
+  },
+  "rendering": {
+    "application": "9e60b19b0c59b3f363de97ababd26ba246593dde",
+    "tree": "26b8e2f1d4e2a6888247de1c3f6c5296db5aa41d",
+    "handoff": "3d48d45a6a902f97c121bd4d69c5897d8d0d586c",
+    "qualification_run": 49029196557,
+    "extended_run": 49028558852,
+    "web_artifact": 16640355789
+  },
+  "selection": {
+    "state": "UNCHANGED",
+    "rollback": "a00f12ead806594a924a041309519d0175f00865",
+    "url": "https://techrote.github.io/astromecha/evaluation/"
+  },
+  "qualification": {
+    "native": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "live": "NOT_RUN"
+  },
+  "notes": [
+    "Candidate C is the application foundation; documentation heads are merge parents, not qualified application identities.",
+    "C observer and bounded snapshot are retained; compact render frame timestamps are collected only when explicitly measured.",
+    "Normal observation preserves C's full physical tick cadence; low/off thin only the physics sample stream, not its simulation clock.",
+    "K preserves original three-profile cycling; console also offers Laboratory-batched and scale selection. Rendering state is session-scoped; Standard default remains.",
+    "Firefox bounded pointer strokes and first-event priming retained; quantitative equivalence not yet established.",
+    "Do not publish until native, exact integrated browser and source-matched performance evidence reviewed."
+  ]
+}
