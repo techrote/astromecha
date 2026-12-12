@@ -33,6 +33,17 @@ var _effect_rng := RandomNumberGenerator.new()
 var _muzzle_flash: MeshInstance3D
 var _suppressed: bool = false
 
+# Research observer only. These values never participate in game authority.
+var lab_requested_fire: bool = false
+var lab_fire_eligible: bool = false
+var lab_requested_screen: Vector2 = Vector2.ZERO
+var lab_view_direction: Vector3 = Vector3.FORWARD
+var lab_view_target: Vector3 = Vector3.ZERO
+var lab_muzzle_origin: Vector3 = Vector3.ZERO
+var lab_view_hit_id: int = 0
+var lab_muzzle_hit_id: int = 0
+var lab_last_shot_tick: int = -1
+
 func setup(body: RigidBody3D, asteroid_field: Node3D, craft_artwork: Node3D) -> void:
 	ship = body
 	field = asteroid_field
@@ -61,9 +72,12 @@ func cycle_mode() -> void:
 func tick(delta: float, requested_fire: bool, camera: Camera3D, aim_screen: Vector2, suppressed: bool = false) -> void:
 	cooldown_s = maxf(0.0, cooldown_s - delta)
 	_suppressed = suppressed
+	lab_requested_fire = requested_fire
+	lab_fire_eligible = false
 	if not is_instance_valid(ship) or not is_instance_valid(field) or not is_instance_valid(camera):
 		return
 	_update_aim(camera, aim_screen)
+	lab_fire_eligible = not suppressed and not aim_limited and cooldown_s <= 0.0
 	if requested_fire and not suppressed and not aim_limited and cooldown_s <= 0.0:
 		_fire()
 
@@ -77,6 +91,11 @@ func _update_aim(camera: Camera3D, aim_screen: Vector2) -> void:
 	view_query.hit_from_inside = false
 	var view_hit: Dictionary = world.intersect_ray(view_query)
 	var view_target: Vector3 = view_hit.get("position", view_origin + view_direction * range_m)
+	var lab_view_body: Object = view_hit.get("collider", null)
+	lab_view_hit_id = lab_view_body.get_instance_id() if is_instance_valid(lab_view_body) else 0
+	lab_requested_screen = aim_screen
+	lab_view_direction = view_direction
+	lab_view_target = view_target
 	if aim_override_enabled:
 		view_target = aim_override_world
 	var mount: Node3D = artwork.get_hardpoint("tool_mount")
@@ -102,6 +121,9 @@ func _update_aim(camera: Camera3D, aim_screen: Vector2) -> void:
 	query.exclude = [ship.get_rid()]
 	query.hit_from_inside = true
 	current_hit = world.intersect_ray(query)
+	var lab_muzzle_body: Object = current_hit.get("collider", null)
+	lab_muzzle_hit_id = lab_muzzle_body.get_instance_id() if is_instance_valid(lab_muzzle_body) else 0
+	lab_muzzle_origin = origin
 	aim_point_world = current_hit.get("position", origin + aim_direction_world * range_m)
 
 func _fire() -> void:
@@ -121,6 +143,7 @@ func _fire() -> void:
 		receipt = field.apply_tool_hit(current_hit, shot)
 		receipt["ray_hit"] = true
 	shots_fired += 1
+	lab_last_shot_tick = Engine.get_physics_frames()
 	total_detached_count += int(receipt.get("detached_count", 0))
 	# Subdividing an already detached obstruction does not excavate the same
 	# material a second time. Keep first removal and subsequent work distinct.

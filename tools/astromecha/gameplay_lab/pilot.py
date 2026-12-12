@@ -245,6 +245,8 @@ def main():
                     r["last_state"]=p.state()
                     r["clock_end"]=p.clock()
                     r["observation"]=page.evaluate("window.gameplayLab")
+                    r["instrumented_batches"]=page.evaluate("window.astromechaLabBatches || null")
+                    r["instrumented_browser_drops"]=page.evaluate("window.astromechaLabBrowserDrops || 0")
                 except Exception as e:
                     r["observation_error"]=repr(e)
                 # Always write evidence before closing the recorder.

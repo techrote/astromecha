@@ -26,6 +26,14 @@ const play = document.getElementById("play");
 const progress = document.getElementById("progress");
 const message = document.getElementById("message");
 window.astromechaState = null;
+// Research-only bounded read-only sample archive. No control functions.
+window.astromechaLabBatches = [];
+window.astromechaLabBrowserDrops = 0;
+window.astromechaLabBatch = raw => {
+  if (window.astromechaLabBatches.length < 10000)
+    window.astromechaLabBatches.push({browser_ms:performance.now(),payload:JSON.parse(raw)});
+  else window.astromechaLabBrowserDrops++;
+};
 window.astromechaFocusEpoch = 0;
 let wasLocked = false;
 document.addEventListener("pointerlockchange", () => {
