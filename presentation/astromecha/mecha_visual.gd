@@ -253,6 +253,8 @@ func _material(color: Color, roughness: float, metallic: float, emission: Color 
 	mat.albedo_color = color
 	mat.roughness = roughness
 	mat.metallic = metallic
+	if ProjectSettings.get_setting("astromecha/lab_vertex_materials", false):
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
 	if energy > 0.0:
 		mat.emission_enabled = true
 		mat.emission = emission

@@ -1,6 +1,6 @@
 extends Node
 ## Presentation-only, reversible settings. Never owns a camera, collider or simulation.
-const PROFILES := ["standard", "fast", "laboratory", "shadows-off", "half-scale", "single-light", "laboratory-batched"]
+const PROFILES := ["standard", "fast", "laboratory", "shadows-off", "half-scale", "single-light", "laboratory-batched", "laboratory-vertex", "laboratory-audio-off", "diagnostic-hud-hidden", "diagnostic-minimal", "laboratory-nearest"]
 const USER_PROFILES := ["standard", "fast", "laboratory"]
 const SCALES := [1.0, 0.75, 0.5, 0.375, 0.25]
 var app: Node
@@ -19,6 +19,13 @@ var drops: int = 0
 var pre_draw_us: int = -1
 var adapter: Dictionary = {}
 var projection_check: Dictionary = {}
+var _scene_generation: int = -1
+var _original_camera_mask: int = 0
+var _original_hud_visible: bool = true
+var _vertex_active: bool = false
+var _audio_disabled: bool = false
+var _hud_hidden: bool = false
+var _world_hidden: bool = false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -74,17 +81,19 @@ func apply_profile(requested: String, override_scale: float = -1.0) -> void:
 	scale = original_scale
 	if profile == "fast":
 		scale = 0.75
-	elif profile in ["laboratory", "half-scale", "laboratory-batched"]:
+	elif profile in ["half-scale"] or _is_laboratory_profile():
 		scale = 0.5
 	if override_scale in SCALES:
 		scale = override_scale
 	var viewport: Viewport = get_viewport()
 	# Camera and CanvasLayer stay in original coordinate space.
 	viewport.scaling_3d_mode = original_mode if profile == "standard" and scale == original_scale else Viewport.SCALING_3D_MODE_BILINEAR
+	if profile == "laboratory-nearest":
+		viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_NEAREST
 	viewport.scaling_3d_scale = scale
-	key_light.shadow_enabled = original_shadow and profile not in ["fast", "laboratory", "shadows-off", "laboratory-batched"]
-	rim_light.visible = original_rim and profile not in ["laboratory", "single-light", "laboratory-batched"]
-	apply_artwork_profile()
+	key_light.shadow_enabled = original_shadow and not _is_laboratory_profile() and profile not in ["fast", "shadows-off"]
+	rim_light.visible = original_rim and not _is_laboratory_profile() and profile != "single-light"
+	apply_scene_profile()
 	var after: Array = _projection()
 	var max_origin_error: float = 0.0
 	var max_direction_error: float = 0.0
@@ -95,9 +104,57 @@ func apply_profile(requested: String, override_scale: float = -1.0) -> void:
 		"max_ray_origin_error_m": max_origin_error, "max_ray_direction_delta": max_direction_error}
 	print("ASTROMECHA_RENDER_PROFILE ", JSON.stringify(snapshot()))
 
-func apply_artwork_profile() -> void:
-	if is_instance_valid(app.rig) and is_instance_valid(app.rig.artwork):
-		app.rig.artwork.set_render_batching(profile == "laboratory-batched")
+func _is_laboratory_profile() -> bool:
+	return profile.begins_with("laboratory") or profile.begins_with("diagnostic-")
+
+# Separate experimental render costs. Diagnostic profiles are deliberately NOT playable representations.
+func apply_scene_profile() -> void:
+	if not is_instance_valid(app.rig) or not is_instance_valid(app.rig.artwork):
+		return
+	var camera: Camera3D = app.rig.get_camera()
+	if _scene_generation != app.spawn_generation:
+		_scene_generation = app.spawn_generation
+		_original_camera_mask = camera.cull_mask
+		_original_hud_visible = app.rig.hud.visible
+		_audio_disabled = false
+		_hud_hidden = false
+		_world_hidden = false
+	app.rig.artwork.set_render_batching(profile == "laboratory-batched")
+	var vertex: bool = profile == "laboratory-vertex"
+	# Transient runtime presentation flag used only by material constructors.
+	ProjectSettings.set_setting("astromecha/lab_vertex_materials", vertex)
+	if vertex or _vertex_active:
+		_update_material_lighting(app.field, vertex)
+		if app.rig.artwork.render_batch_receipt().placeholder:
+			_update_material_lighting(app.rig.artwork, vertex)
+	_vertex_active = vertex
+	var audio_off: bool = profile == "laboratory-audio-off"
+	if audio_off != _audio_disabled:
+		app.rig.machinery_audio.set_lab_synthesis_enabled(not audio_off)
+		_audio_disabled = audio_off
+	var hud_hidden: bool = profile in ["diagnostic-hud-hidden", "diagnostic-minimal"]
+	if hud_hidden != _hud_hidden:
+		app.rig.hud.visible = false if hud_hidden else _original_hud_visible
+		_hud_hidden = hud_hidden
+	var world_hidden: bool = profile == "diagnostic-minimal"
+	if world_hidden != _world_hidden:
+		camera.cull_mask = 0 if world_hidden else _original_camera_mask
+		_world_hidden = world_hidden
+
+func _update_material_lighting(root: Node, vertex: bool) -> void:
+	for child: Node in root.find_children("*", "MeshInstance3D", true, false):
+		var part: MeshInstance3D = child as MeshInstance3D
+		_update_material(part.material_override, vertex)
+		if part.mesh != null:
+			for index: int in range(part.mesh.get_surface_count()):
+				_update_material(part.get_surface_override_material(index), vertex)
+
+func _update_material(material: Material, vertex: bool) -> void:
+	if material is StandardMaterial3D:
+		var standard: StandardMaterial3D = material as StandardMaterial3D
+		# Preserve explicitly emissive/unshaded propulsion effects.
+		if standard.shading_mode != BaseMaterial3D.SHADING_MODE_UNSHADED:
+			standard.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX if vertex else BaseMaterial3D.SHADING_MODE_PER_PIXEL
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -139,7 +196,11 @@ func snapshot() -> Dictionary:
 		"shadows": key_light.shadow_enabled, "rim": rim_light.visible,
 		"telemetry_stride": telemetry_stride, "measuring": measuring,
 		"projection_check": projection_check, "adapter": adapter,
-		"physics_hz": Engine.physics_ticks_per_second}
+		"physics_hz": Engine.physics_ticks_per_second,
+		"scaling_mode": viewport.scaling_3d_mode,
+		"vertex_lighting": _vertex_active, "audio_synthesis": not _audio_disabled,
+		"hud_visible": not _hud_hidden, "world_visible": not _world_hidden,
+		"diagnostic_only": profile.begins_with("diagnostic-")}
 	if is_instance_valid(app.rig) and is_instance_valid(app.rig.artwork):
 		result["batching"] = app.rig.artwork.render_batch_receipt()
 	if measuring:
@@ -149,6 +210,8 @@ func snapshot() -> Dictionary:
 	return result
 
 func _exit_tree() -> void:
+	if _vertex_active:
+		ProjectSettings.set_setting("astromecha/lab_vertex_materials", false)
 	if measuring:
 		RenderingServer.frame_pre_draw.disconnect(_pre_draw)
 		RenderingServer.frame_post_draw.disconnect(_post_draw)

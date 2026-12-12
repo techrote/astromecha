@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: astromecha-render-lab-stage2-${{ github.ref }}
+  group: astromecha-render-lab-stage3-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   export:
@@ -44,49 +44,177 @@ jobs:
     timeout-minutes: 50
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 3
       matrix:
         include:
-          - id: batch-idle
+          - id: ff-full-scale
             scenario: "render-idle"
-            browser: "chromium"
-            candidate: "laboratory-batched"
+            browser: "firefox"
+            candidate: "laboratory"
             reference: "laboratory"
             ref_record: "false"
             record: "false"
             ref_telemetry: "normal"
             telemetry: "normal"
             reverse: false
-          - id: batch-smoke
+            scale: "1"
+            ref_scale: "0.5"
+          - id: ff-threequarters
+            scenario: "render-idle"
+            browser: "firefox"
+            candidate: "laboratory"
+            reference: "laboratory"
+            ref_record: "false"
+            record: "false"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: true
+            scale: "0.75"
+            ref_scale: "0.5"
+          - id: ff-375
+            scenario: "render-idle"
+            browser: "firefox"
+            candidate: "laboratory"
+            reference: "laboratory"
+            ref_record: "false"
+            record: "false"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: false
+            scale: "0.375"
+            ref_scale: "0.5"
+          - id: ff-quarter
+            scenario: "render-idle"
+            browser: "firefox"
+            candidate: "laboratory"
+            reference: "laboratory"
+            ref_record: "false"
+            record: "false"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: true
+            scale: "0.25"
+            ref_scale: "0.5"
+          - id: ff-nearest
+            scenario: "render-idle"
+            browser: "firefox"
+            candidate: "laboratory-nearest"
+            reference: "laboratory"
+            ref_record: "false"
+            record: "false"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: false
+            scale: "0.5"
+            ref_scale: "0.5"
+          - id: ff-vertex
             scenario: "smoke"
-            browser: "chromium"
-            candidate: "laboratory-batched"
+            browser: "firefox"
+            candidate: "laboratory-vertex"
             reference: "laboratory"
             ref_record: "true"
             record: "true"
             ref_telemetry: "normal"
             telemetry: "normal"
             reverse: false
-          - id: batch-firefox
+            scale: "0.5"
+            ref_scale: "0.5"
+          - id: chromium-vertex
+            scenario: "smoke"
+            browser: "chromium"
+            candidate: "laboratory-vertex"
+            reference: "laboratory"
+            ref_record: "true"
+            record: "true"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: true
+            scale: "0.5"
+            ref_scale: "0.5"
+          - id: ff-audio
             scenario: "smoke"
             browser: "firefox"
-            candidate: "laboratory-batched"
+            candidate: "laboratory-audio-off"
             reference: "laboratory"
-            ref_record: "true"
-            record: "true"
+            ref_record: "false"
+            record: "false"
             ref_telemetry: "normal"
             telemetry: "normal"
-            reverse: true
-          - id: batch-excavation
-            scenario: "excavation"
+            reverse: false
+            scale: "0.5"
+            ref_scale: "0.5"
+          - id: chromium-hud
+            scenario: "render-idle"
             browser: "chromium"
-            candidate: "laboratory-batched"
+            candidate: "diagnostic-hud-hidden"
             reference: "laboratory"
+            ref_record: "false"
+            record: "false"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: false
+            scale: "0.5"
+            ref_scale: "0.5"
+          - id: chromium-minimal
+            scenario: "render-idle"
+            browser: "chromium"
+            candidate: "diagnostic-minimal"
+            reference: "laboratory"
+            ref_record: "false"
+            record: "false"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: true
+            scale: "0.5"
+            ref_scale: "0.5"
+          - id: ff-flight
+            scenario: "flight"
+            browser: "firefox"
+            candidate: "laboratory"
+            reference: "standard"
+            ref_record: "true"
+            record: "true"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: false
+            scale: "0.5"
+            ref_scale: "1"
+          - id: ff-combined
+            scenario: "combined"
+            browser: "firefox"
+            candidate: "laboratory"
+            reference: "standard"
             ref_record: "true"
             record: "true"
             ref_telemetry: "normal"
             telemetry: "normal"
             reverse: true
+            scale: "0.5"
+            ref_scale: "1"
+          - id: ff-high-telemetry
+            scenario: "camera"
+            browser: "firefox"
+            candidate: "laboratory"
+            reference: "laboratory"
+            ref_record: "false"
+            record: "false"
+            ref_telemetry: "normal"
+            telemetry: "high"
+            reverse: false
+            scale: "0.5"
+            ref_scale: "0.5"
+          - id: ff-excavation
+            scenario: "excavation"
+            browser: "firefox"
+            candidate: "laboratory"
+            reference: "standard"
+            ref_record: "true"
+            record: "true"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: false
+            scale: "0.5"
+            ref_scale: "1"
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
       SCENARIO: ${{ matrix.scenario }}
@@ -98,6 +226,8 @@ jobs:
       REF_TELEMETRY: ${{ matrix.ref_telemetry }}
       TELEMETRY: ${{ matrix.telemetry }}
       REVERSE: ${{ matrix.reverse }}
+      SCALE: ${{ matrix.scale }}
+      REF_SCALE: ${{ matrix.ref_scale }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -121,21 +251,21 @@ jobs:
           set +e
           status=0
           run_one() {
-            local role="$1" preset="$2" recording="$3" telemetry="$4"
+            local role="$1" preset="$2" recording="$3" telemetry="$4" scale="$5"
             local dest="$RUNNER_TEMP/render/reports/$role"
             local video="$RUNNER_TEMP/render/video/$role"
             xvfb-run -a -s '-screen 0 1440x900x24' /usr/bin/time -v -o "$dest/process-resource.txt" \
               python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/render/export/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" \
                 --browser "$BROWSER" --scenario "$SCENARIO" --record "$recording" --max-wall 900 --output "$dest" --video "$video" \
-                --render-profile "$preset" --render-telemetry "$telemetry"
+                --render-profile "$preset" --render-telemetry "$telemetry" --render-scale "$scale"
             if [ $? -ne 0 ]; then status=1; fi
           }
           if [ "$REVERSE" = "true" ]; then
-            run_one candidate "$CANDIDATE" "$RECORD" "$TELEMETRY"
-            run_one reference "$REFERENCE" "$REF_RECORD" "$REF_TELEMETRY"
+            run_one candidate "$CANDIDATE" "$RECORD" "$TELEMETRY" "$SCALE"
+            run_one reference "$REFERENCE" "$REF_RECORD" "$REF_TELEMETRY" "$REF_SCALE"
           else
-            run_one reference "$REFERENCE" "$REF_RECORD" "$REF_TELEMETRY"
-            run_one candidate "$CANDIDATE" "$RECORD" "$TELEMETRY"
+            run_one reference "$REFERENCE" "$REF_RECORD" "$REF_TELEMETRY" "$REF_SCALE"
+            run_one candidate "$CANDIDATE" "$RECORD" "$TELEMETRY" "$SCALE"
           fi
           exit "$status"
       - name: Analyse separately from gameplay and preserve failures
