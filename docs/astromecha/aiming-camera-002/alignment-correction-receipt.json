@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "reference_application": "0d7805f0cce7bf6e66636f949ca3e6e4ccf55f26",
+  "reference_player_rig_blob": "ef335ea",
+  "corrected_source": "second-campaign commit recorded by continuation manifest",
+  "scope": "isolated native real-Rapier prescribed input response; not browser gameplay or comfort qualification",
+  "physical_state_writes": "only initial craft spawn; all response thereafter uses parsed F input and finite actuator commands",
+  "input_note": "cursor offset configured via rig helper, separately replayed through ordinary browser input in second campaign",
+  "files": [
+    {
+      "file": "alignment-response-first.json.gz",
+      "raw_sha256": "ba03f75ededd446600168d6655a518a528e69cf7a9a6cd60f5cca76207e37fe7",
+      "compressed_sha256": "89a505c385a9cc9ad381983299f077f1e5b64b60ab6ed32172171b10901b75b8",
+      "raw_bytes": 1373355
+    },
+    {
+      "file": "alignment-response-damped.json.gz",
+      "raw_sha256": "e00a6f1e4603dd66ab5f9df20bbd811c803b0e0efe73eb24fcb0fc6ee0e61b23",
+      "compressed_sha256": "fce6cc0e41021cf7fed71fd31936eb15afd4b19aa1daefdf769d47c65611942a",
+      "raw_bytes": 1389683
+    }
+  ],
+  "development_overlay_check": {
+    "checks": 34,
+    "failures": 0,
+    "not_source_matched_evaluator": true
+  },
+  "fixture_adverse": {
+    "cause": "First regression extension left prior world alive, spawning a second craft at occupied coordinates and duplicating field geometry",
+    "failed_error_rad": 1.73516190052032,
+    "failed_angular_speed_rad_s": 2.90069437026978,
+    "correction": "retire prior world before independent fresh-world response fixture",
+    "not_a_product_failure": true
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "campaign": "002-second-evidence-refinement-and-extended-play",
+  "overhead": true,
+  "specimens": {
+    "uncorrected": {
+      "source": "0d7805f0cce7bf6e66636f949ca3e6e4ccf55f26",
+      "export": false,
+      "export_run": 49025505744,
+      "artifact": "ASTROMECHA-camera002-web-candidate-0d7805f0cce7bf6e66636f949ca3e6e4ccf55f26",
+      "binding_profile": "candidate"
+    }
+  },
+  "jobs": [
+    {
+      "id": "uncorrected-regressions",
+      "specimen": "uncorrected",
+      "scenario": "research_regressions"
+    },
+    {
+      "id": "corrected-regressions",
+      "scenario": "research_regressions"
+    },
+    {
+      "id": "alignment-firefox",
+      "scenario": "alignment"
+    },
+    {
+      "id": "alignment-chromium",
+      "scenario": "alignment",
+      "browser": "chromium"
+    },
+    {
+      "id": "combined-186s",
+      "scenario": "combined",
+      "max_wall": 1500
+    },
+    {
+      "id": "independence-firefox",
+      "scenario": "independence"
+    },
+    {
+      "id": "rigid-clean",
+      "scenario": "tether_rigid_clean"
+    },
+    {
+      "id": "radial-soft-clean",
+      "scenario": "tether_radial_soft_clean"
+    },
+    {
+      "id": "obstruction",
+      "scenario": "obstruction",
+      "max_wall": 1500
+    },
+    {
+      "id": "precision",
+      "scenario": "precision",
+      "max_wall": 1500
+    },
+    {
+      "id": "sphere-replay",
+      "scenario": "sphere",
+      "max_wall": 1500
+    }
+  ]
+}

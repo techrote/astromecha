@@ -179,6 +179,9 @@ func _run() -> void:
 	rig.settings.responsive_rotation = true
 	rig.settings.rotation_assist = true
 	rig.settings.follow_hull = false
+	# Explicitly test the hold contract even if a previous console test persisted
+	# the separately qualified optional toggle preference in this user profile.
+	rig.settings.alignment_activation = "hold"
 	_send_key(KEY_W, true)
 	await physics_frame
 	await physics_frame
@@ -210,17 +213,19 @@ func _run() -> void:
 	rig._set_mode("assisted")
 	rig._reset_steering()
 	rig._accumulate_mouse_motion(Vector2(140, 60))
-	_send_key(KEY_G, true)
+	_send_key(KEY_F, true)
 	var align: Dictionary = rig._read_command()
-	_check("explicit G requests finite hull alignment", (align.rotation as Vector3).length() > 0.05 and (align.rotation as Vector3).length() <= 1.001)
-	_send_key(KEY_G, false)
+	_check("explicit F requests finite hull alignment", (align.rotation as Vector3).length() > 0.05 and (align.rotation as Vector3).length() <= 1.001)
+	_send_key(KEY_F, false)
 	_check("releasing alignment cancels its turn request", (rig._read_command().rotation as Vector3).length() < 0.000001)
-	var orbit_before: float = 0.42
-	rig._orbit_yaw = orbit_before
+	# Mission002 replaces private Euler-yaw storage with a quaternion contract.
+	# The original predicate and passing baseline remain at instrumented9cd58a7.
+	rig.camera_controller.orbit(Vector2(-140.0, 0.0))
+	var orbit_before: Quaternion = rig.camera_controller.orientation
 	rig._freelook = false
 	rig._update_camera(0.016)
-	_check("releasing orbit does not spring back", absf(rig._orbit_yaw - orbit_before) < 0.000001)
-	rig._orbit_yaw = 0.0
+	_check("releasing orbit does not spring back", rig.camera_controller.quaternion_angle(orbit_before, rig.camera_controller.orientation) < 0.000001)
+	rig.camera_controller.orbit(Vector2(140.0, 0.0))
 	rig._update_camera(0.016)
 	rig._reset_steering()
 	rig.set_automation_enabled(true)

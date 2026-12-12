@@ -11,6 +11,7 @@ const VISUAL = preload("res://presentation/astromecha/mecha_visual.gd")
 const HUD = preload("res://presentation/astromecha/flight_hud.gd")
 const TOOL = preload("res://presentation/astromecha/blast_tool.gd")
 const AUDIO = preload("res://presentation/astromecha/flight_audio.gd")
+const CAMERA_CONTROLLER = preload("res://presentation/astromecha/camera_controller.gd")
 const DEFAULTS: Dictionary = {
 	"invert_y": false, "mouse_sensitivity": 1.0, "follow_hull": false,
 	"controller_deadzone": 0.14, "controller_curve": 1.55, "controller_invert_y": false,
@@ -19,6 +20,8 @@ const DEFAULTS: Dictionary = {
 	"camera_distance": 24.0, "orbit_sensitivity": 1.0,
 	"audio_level": 0.65, "landmark_markers": true, "translation_frame": "camera",
 	"responsive_rotation": true, "starfield": false, "wheel_throttle": false,
+	"alignment_activation": "hold", "camera_follow": "rigid",
+	"camera_omega": 3.5, "camera_damping": 1.0, "camera_max_displacement": 3.0,
 }
 
 var ship: RigidBody3D
@@ -27,6 +30,7 @@ var artwork: Node3D
 var tool: Node3D
 var hud: Control
 var camera: Camera3D
+var camera_controller: RefCounted
 var machinery_audio: AudioStreamPlayer
 var settings: Dictionary = DEFAULTS.duplicate(true)
 var mode: String = "assisted"
@@ -59,6 +63,18 @@ var _main_inhibited: bool = false
 var _camera_recenter_pending: bool = false
 var _camera_recenter_goal: Basis = Basis.IDENTITY
 var _camera_arm_length: float = 0.0
+var _alignment_latched: bool = false
+var _alignment_active: bool = false
+var _alignment_release_required: bool = false
+var _alignment_interrupted: bool = false
+var _alignment_status: String = "INACTIVE"
+var _alignment_target_world: Vector3 = Vector3.ZERO
+var _alignment_target_valid: bool = false
+var _alignment_target_retained: bool = false
+var _alignment_direction: Vector3 = Vector3.FORWARD
+var _alignment_error: float = 0.0
+var _aim_revision: int = 0
+var _alignment_target_revision: int = -1
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _initialized and not automation_enabled:
@@ -69,6 +85,8 @@ func _handle_focus_loss() -> void:
 	_reset_steering()
 	_pending_fire = false
 	_freelook = false
+	if camera_controller != null:
+		camera_controller.clear_transient_input()
 	_input_armed = false
 	_main_inhibited = true
 	if is_instance_valid(tool):
@@ -106,6 +124,8 @@ func _finish_setup() -> void:
 	camera.current = true
 	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(camera)
+	camera_controller = CAMERA_CONTROLLER.new()
+	camera_controller.initialize(camera, ship)
 	tool = TOOL.new()
 	tool.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(tool)
@@ -126,7 +146,7 @@ func _finish_setup() -> void:
 	_update_camera(0.0)
 	if DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	hud.show_notice("Mouse aims only  ·  LMB fire  ·  Arrows turn hull  ·  G align  ·  RMB view  ·  F1 controls", 8.0)
+	hud.show_notice("Mouse aims only  ·  F align  ·  G tool  ·  R view lock  ·  RMB orbit  ·  H / F1 controls", 8.0)
 
 func get_camera() -> Camera3D:
 	return camera
@@ -136,6 +156,9 @@ func get_tool() -> Node3D:
 
 func get_status() -> Dictionary:
 	return _last_status.duplicate()
+
+func get_settings_observation() -> Dictionary:
+	return hud.get_settings_observation() if is_instance_valid(hud) else {}
 
 func set_automation_enabled(enabled: bool) -> void:
 	automation_enabled = enabled
@@ -182,7 +205,9 @@ func _physics_process(delta: float) -> void:
 		var pad: int = _controller()
 		fire = fire or (pad >= 0 and Input.is_joy_button_pressed(pad, JOY_BUTTON_A))
 	_pending_fire = false
-	tool.tick(delta, fire, camera, _aim_screen(), _freelook)
+	var retained_target: Variant = _alignment_target_world if _alignment_target_retained and _alignment_target_valid else null
+	var target_off_view: bool = retained_target != null and not _retained_target_visible()
+	tool.tick(delta, fire, camera, _aim_screen(), _freelook or target_off_view, retained_target)
 
 func _process(delta: float) -> void:
 	if not _initialized or not is_instance_valid(ship):
@@ -237,6 +262,15 @@ func _input(event: InputEvent) -> void:
 			KEY_R:
 				_request_camera_recenter()
 			KEY_F:
+				if _input_armed and not _freelook and str(settings.alignment_activation) == "toggle":
+					if _alignment_latched:
+						_clear_alignment()
+					else:
+						_alignment_latched = true
+						_alignment_target_valid = false
+						_alignment_interrupted = false
+						_alignment_release_required = false
+			KEY_G:
 				tool.cycle_mode()
 				notify(str(tool.get_status().label), 2.0)
 			KEY_T:
@@ -268,6 +302,9 @@ func _input(event: InputEvent) -> void:
 			_freelook = event.pressed
 			if _freelook:
 				_camera_recenter_pending = false
+				var alignment_was_requested: bool = _alignment_active or _alignment_latched or Input.is_physical_key_pressed(KEY_F)
+				_clear_alignment(alignment_was_requested)
+			camera_controller.set_orbit_active(_freelook)
 		if event.pressed:
 			if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 				var step: float = 1.0 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -1.0
@@ -284,8 +321,7 @@ func _input(event: InputEvent) -> void:
 				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseMotion and not menu_open and not automation_enabled and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		if _freelook:
-			_orbit_yaw = wrapf(_orbit_yaw - event.relative.x * 0.003 * float(settings.orbit_sensitivity), -PI, PI)
-			_orbit_pitch = clampf(_orbit_pitch + event.relative.y * 0.003 * float(settings.orbit_sensitivity), -1.22, 1.05)
+			camera_controller.orbit(event.relative, float(settings.orbit_sensitivity))
 		else:
 			_accumulate_mouse_motion(event.relative)
 	if event is InputEventJoypadButton and event.pressed:
@@ -303,7 +339,7 @@ func _input(event: InputEvent) -> void:
 func _read_command() -> Dictionary:
 	if not _input_armed:
 		var held: bool = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
-		for key in [KEY_SHIFT, KEY_W, KEY_Z, KEY_S, KEY_A, KEY_D, KEY_SPACE, KEY_CTRL, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_Q, KEY_E, KEY_B, KEY_G]:
+		for key in [KEY_SHIFT, KEY_W, KEY_Z, KEY_S, KEY_A, KEY_D, KEY_SPACE, KEY_CTRL, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_Q, KEY_E, KEY_B, KEY_F]:
 			held = held or Input.is_physical_key_pressed(key)
 		if OS.has_feature("web"):
 			held = held or Input.is_physical_key_pressed(KEY_V)
@@ -324,7 +360,7 @@ func _read_command() -> Dictionary:
 		float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_Z)))
 	var rotation := Vector3(float(Input.is_physical_key_pressed(KEY_UP)) - float(Input.is_physical_key_pressed(KEY_DOWN)),
 		float(Input.is_physical_key_pressed(KEY_LEFT)) - float(Input.is_physical_key_pressed(KEY_RIGHT)),
-		float(Input.is_physical_key_pressed(KEY_Q)) - float(Input.is_physical_key_pressed(KEY_E)))
+		0.0 if _freelook else float(Input.is_physical_key_pressed(KEY_Q)) - float(Input.is_physical_key_pressed(KEY_E)))
 	var main_key: bool = Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_SHIFT)
 	var throttle: float = maxf(main_throttle, 1.0 if main_key else 0.0)
 	var brake: bool = Input.is_physical_key_pressed(KEY_B)
@@ -340,10 +376,22 @@ func _read_command() -> Dictionary:
 		main_trigger = clampf(Input.get_joy_axis(pad, JOY_AXIS_TRIGGER_RIGHT), 0.0, 1.0)
 		throttle = maxf(throttle, main_trigger)
 		brake = brake or Input.get_joy_axis(pad, JOY_AXIS_TRIGGER_LEFT) > 0.12
-	# Free aim NEVER supplies physical rotation. Alignment is a separate,
-	# momentary, deliberately held command, subordinate to keyboard/pad turning.
-	if Input.is_physical_key_pressed(KEY_G) and not _freelook and Vector2(rotation.x, rotation.y).length() < 0.001:
-		rotation += _alignment_rotation()
+	# Ordinary aiming supplies no attitude command. Any manual attitude input
+	# cancels a latch and requires a fresh F press, avoiding surprise re-engagement.
+	var align_held: bool = Input.is_physical_key_pressed(KEY_F)
+	if not align_held:
+		_alignment_release_required = false
+	if rotation.length_squared() > 0.000001:
+		if _alignment_active or _alignment_latched or align_held:
+			_clear_alignment(true)
+	elif not _freelook:
+		var requested_alignment: bool = _alignment_latched if str(settings.alignment_activation) == "toggle" else align_held
+		if requested_alignment and not _alignment_release_required:
+			_alignment_active = true
+			_alignment_interrupted = false
+			rotation += _alignment_rotation(brake)
+		elif _alignment_active:
+			_clear_alignment()
 	if _main_inhibited:
 		throttle = 0.0
 		if not main_key and main_trigger < 0.05:
@@ -360,56 +408,133 @@ func _read_command() -> Dictionary:
 		"rotation_assist": bool(settings.rotation_assist), "responsive_rotation": bool(settings.responsive_rotation)}
 
 func _reset_steering() -> void:
-	# C centers the independent aim cursor. It does not rotate the hull or view.
+	# Reset only the control intent. Physical pose and momentum remain authoritative.
+	_clear_alignment()
 	aim_stick = Vector2.ZERO
+	_aim_revision += 1
+
+func _clear_alignment(interrupted: bool = false) -> void:
+	_release_retained_target_to_cursor()
+	_alignment_latched = false
+	_alignment_active = false
+	_alignment_target_valid = false
+	_alignment_target_retained = false
+	_alignment_interrupted = interrupted
+	_alignment_release_required = interrupted and Input.is_physical_key_pressed(KEY_F)
+	_alignment_status = "INTERRUPTED / PRESS F AGAIN" if interrupted else "INACTIVE"
+
+func _release_retained_target_to_cursor() -> void:
+	# Preserve the visible aim when deliberate alignment or locking ends.
+	if _alignment_target_retained and _alignment_target_valid and _retained_target_visible():
+		var view: Vector2 = get_viewport().get_visible_rect().size
+		var projected: Vector2 = camera.unproject_position(_alignment_target_world)
+		aim_stick = ((projected - view * 0.5) / (view * 0.5)).clamp(Vector2(-0.92, -0.92), Vector2(0.92, 0.92))
 
 func _accumulate_mouse_motion(relative: Vector2) -> void:
+	if relative.length_squared() <= 0.0:
+		return
+	# In locked alignment the reticle follows the world anchor. Deliberate mouse
+	# movement starts at that visible reticle, then requests a fresh physical ray.
+	_release_retained_target_to_cursor()
 	var invert: float = -1.0 if bool(settings.invert_y) else 1.0
 	var view: Vector2 = get_viewport().get_visible_rect().size
 	var half_view := Vector2(maxf(view.x * 0.5, 1.0), maxf(view.y * 0.5, 1.0))
-	# Immediate screen-space cursor, one input pixel per viewport pixel at 1x.
-	# No smoothing, virtual-stick turn request, or heading backlog.
 	var motion := Vector2(relative.x, relative.y * invert)
 	aim_stick = (aim_stick + motion * float(settings.mouse_sensitivity) / half_view).clamp(Vector2(-0.92, -0.92), Vector2(0.92, 0.92))
+	_aim_revision += 1
 
-func _alignment_rotation() -> Vector3:
-	var frame: Basis = ship.global_basis.orthonormalized()
-	var forward: Vector3 = -frame.z
-	var from: Vector3 = camera.project_ray_origin(_aim_screen())
-	var to: Vector3 = from + camera.project_ray_normal(_aim_screen()) * float(tool.MODES[tool.mode].range_m)
+func _capture_alignment_target() -> void:
+	var screen: Vector2 = _cursor_screen()
+	var from: Vector3 = camera.project_ray_origin(screen)
+	var to: Vector3 = from + camera.project_ray_normal(screen) * float(tool.MODES[tool.mode].range_m)
 	var query := PhysicsRayQueryParameters3D.create(from, to)
 	query.exclude = [ship.get_rid()]
+	query.hit_from_inside = false
 	var hit: Dictionary = ship.get_world_3d().direct_space_state.intersect_ray(query)
-	var target: Vector3 = hit.get("position", to)
-	var desired: Vector3 = (target - ship.global_position).normalized()
-	if desired.length_squared() < 0.5:
+	_alignment_target_world = hit.get("position", to)
+	_alignment_target_valid = true
+	_alignment_target_revision = _aim_revision
+
+func _alignment_rotation(brake_requested: bool = false) -> Vector3:
+	var retain: bool = camera_controller != null and camera_controller.is_lock_requested()
+	if not retain or not _alignment_target_retained or not _alignment_target_valid or _alignment_target_revision != _aim_revision:
+		_capture_alignment_target()
+	_alignment_target_retained = retain
+	var frame: Basis = ship.global_basis.orthonormalized()
+	var forward: Vector3 = -frame.z
+	_alignment_direction = (_alignment_target_world - ship.global_position).normalized()
+	if _alignment_direction.length_squared() < 0.5:
+		_alignment_status = "UNAVAILABLE / TARGET TOO CLOSE"
 		return Vector3.ZERO
-	var angle: float = forward.angle_to(desired)
-	if angle < 0.003:
-		return Vector3.ZERO
-	var axis: Vector3 = forward.cross(desired)
+	_alignment_error = forward.angle_to(_alignment_direction)
+	_alignment_status = "ALIGNED" if _alignment_error < deg_to_rad(1.0) and ship.angular_velocity.length() < 0.05 else "ACQUIRING"
+	if retain and not _retained_target_visible():
+		_alignment_status = "ACTIVE / TARGET OFF VIEW"
+	var axis: Vector3 = forward.cross(_alignment_direction)
 	if axis.length_squared() < 0.00000001:
+		# Resolve the antipode in hull coordinates, never a privileged world up.
 		axis = frame.y
 	var local_axis: Vector3 = frame.transposed() * axis.normalized()
-	return Vector3(local_axis.x, local_axis.y, 0.0) * minf(1.0, angle * 4.0)
+	if (mode == "manual" or not bool(settings.rotation_assist)) and not brake_requested:
+		# In manual mode the normalized command requests torque, not angular rate.
+		# Explicit alignment must therefore supply its own damping through the same
+		# finite RCS. The manual coast contract resumes immediately on F release.
+		var profile: Dictionary = ship.propulsion.profile
+		var acceleration: Vector3 = profile.angular_acceleration_rad_s2
+		if bool(settings.responsive_rotation):
+			acceleration = (profile.brake_angular_acceleration_rad_s2 as Vector3) * 0.55
+		if mode == "precision":
+			acceleration *= float(ship.propulsion.tuning.precision_scale)
+		var local_rate: Vector3 = frame.transposed() * ship.angular_velocity
+		var proportional: Vector3 = Vector3(local_axis.x, local_axis.y, 0.0) * _alignment_error * 4.0
+		var result := Vector3.ZERO
+		for component in range(2):
+			# Critical small-angle damping: alpha=a*(4*error-d*omega).
+			var damping: float = 4.0 / sqrt(maxf(acceleration[component], 0.0001))
+			result[component] = clampf(proportional[component] - damping * local_rate[component], -1.0, 1.0)
+		return result
+	if _alignment_error < 0.003:
+		return Vector3.ZERO
+	return Vector3(local_axis.x, local_axis.y, 0.0) * minf(1.0, _alignment_error * 4.0)
+
+func get_alignment_observation() -> Dictionary:
+	return {"active": _alignment_active, "latched": _alignment_latched,
+		"status": _alignment_status, "activation_policy": str(settings.alignment_activation),
+		"target_world": _alignment_target_world, "target_valid": _alignment_target_valid,
+		"requested_direction": _alignment_direction, "error_rad": _alignment_error,
+		"target_retained": _alignment_target_retained, "manual_interrupted": _alignment_interrupted,
+		"release_required": _alignment_release_required, "aim_revision": _aim_revision,
+		"target_revision": _alignment_target_revision,
+		"target_visible": _retained_target_visible() if _alignment_target_valid else false}
 
 func _view_frame() -> Basis:
-	return (_camera_reference_basis * Basis(Vector3.UP, _orbit_yaw) * Basis(Vector3.RIGHT, _orbit_pitch)).orthonormalized()
+	return camera_controller.basis() if camera_controller != null else _camera_reference_basis
 
 func _request_camera_recenter() -> void:
-	# Fold the orbit into its actual current reference before clearing it, so
-	# recentering cannot snap the viewpoint. Only explicit R starts this move.
-	_camera_reference_basis = _view_frame()
-	_orbit_yaw = 0.0
-	_orbit_pitch = 0.0
-	var forward: Vector3 = -ship.global_basis.orthonormalized().z
-	var up: Vector3 = Vector3.UP
-	if absf(forward.dot(up)) > 0.98:
-		up = _camera_reference_basis.y
-		if absf(forward.dot(up)) > 0.98:
-			up = _camera_reference_basis.x
-	_camera_recenter_goal = Basis.looking_at(forward, up)
-	_camera_recenter_pending = true
+	# Compatibility method name retained for native callers. R now explicitly
+	# toggles full attitude lock; there is no passive heading-follow mode.
+	if camera_controller == null:
+		return
+	_release_retained_target_to_cursor()
+	var was_locked: bool = camera_controller.is_lock_requested()
+	camera_controller.toggle_lock()
+	settings.follow_hull = camera_controller.is_lock_requested()
+	if was_locked:
+		_alignment_target_retained = false
+		_alignment_target_valid = false
+	elif _alignment_active:
+		_capture_alignment_target()
+		_alignment_target_retained = true
+	notify("Hull lock requested" if camera_controller.is_lock_requested() else "Free view selected", 2.0)
+
+func _cursor_screen() -> Vector2:
+	var view: Vector2 = get_viewport().get_visible_rect().size
+	return view * 0.5 + aim_stick * view * 0.5
+
+func _retained_target_visible() -> bool:
+	if not is_instance_valid(camera) or not _alignment_target_valid or camera.is_position_behind(_alignment_target_world):
+		return false
+	return get_viewport().get_visible_rect().has_point(camera.unproject_position(_alignment_target_world))
 
 func _pad_axis(value: float) -> float:
 	var deadzone: float = float(settings.controller_deadzone)
@@ -420,71 +545,28 @@ func _controller() -> int:
 	return pads[0] if not pads.is_empty() else -1
 
 func _aim_screen() -> Vector2:
-	var view: Vector2 = get_viewport().get_visible_rect().size
-	return view * 0.5 + aim_stick * view * 0.5
+	if _alignment_target_retained and _alignment_target_valid and _alignment_target_revision == _aim_revision and _retained_target_visible():
+		return camera.unproject_position(_alignment_target_world)
+	return _cursor_screen()
 
 func _update_camera(delta: float) -> void:
-	if not is_instance_valid(camera) or not is_instance_valid(ship):
+	if not is_instance_valid(camera) or not is_instance_valid(ship) or camera_controller == null:
 		return
-	var body_pose: Transform3D = ship.get_global_transform_interpolated()
-	var body_basis: Basis = body_pose.basis.orthonormalized()
-	var forward: Vector3 = -body_basis.z
 	var spin: float = ship.angular_velocity.length()
 	if spin > 1.1:
 		_recovery_camera = true
 	elif spin < 0.3:
 		_recovery_camera = false
-	if not _camera_initialized:
-		var up: Vector3 = Vector3.UP if absf(forward.dot(Vector3.UP)) < 0.98 else body_basis.y
-		_camera_reference_basis = Basis.looking_at(forward, up)
-	elif _camera_recenter_pending and not _freelook:
-		var angle: float = _camera_reference_basis.get_rotation_quaternion().angle_to(_camera_recenter_goal.get_rotation_quaternion())
-		if angle < 0.002:
-			_camera_reference_basis = _camera_recenter_goal
-			_camera_recenter_pending = false
-		else:
-			_camera_reference_basis = _camera_reference_basis.slerp(_camera_recenter_goal, minf(1.0, 1.2 * delta / angle)).orthonormalized()
-	elif bool(settings.follow_hull) and not _recovery_camera and not _freelook:
-		# Opt-in chase mode only. Default orientation is independent of all hull
-		# rotation, including recoil and slow drift; roll is never inherited here.
-		var old_forward: Vector3 = -_camera_reference_basis.z
-		var angle: float = old_forward.angle_to(forward)
-		if angle > 0.000001:
-			var axis: Vector3 = old_forward.cross(forward)
-			if axis.length_squared() < 0.00000001:
-				axis = _camera_reference_basis.y
-			var step: float = minf(angle, 1.2 * maxf(delta, 0.0))
-			_camera_reference_basis = (Basis(axis.normalized(), step) * _camera_reference_basis).orthonormalized()
-	var basis: Basis = _view_frame()
-	var camera_anchor := Vector3(0.0, 1.5, 0.0)
-	var camera_marker: Node3D = artwork.get_hardpoint("camera_target")
-	if is_instance_valid(camera_marker):
-		camera_anchor = ship.to_local(camera_marker.global_position)
-	var pivot: Vector3 = body_pose.origin + basis * camera_anchor
-	var offset: Vector3 = basis * Vector3(0.0, 3.0, float(settings.camera_distance))
-	var desired_position: Vector3 = pivot + offset
-	# Identical framing during orbit and after release: no spring-back or
-	# change of look target as a side effect of releasing the mouse button.
-	var look_target: Vector3 = pivot + basis * Vector3(0.0, 0.0, -32.0)
-	var query := PhysicsRayQueryParameters3D.create(pivot, desired_position)
-	query.exclude = [ship.get_rid()]
-	query.hit_from_inside = false
-	var hit: Dictionary = ship.get_world_3d().direct_space_state.intersect_ray(query)
-	_camera_blocked = not hit.is_empty()
-	var safe_arm: float = offset.length()
-	if _camera_blocked:
-		safe_arm = clampf(pivot.distance_to(hit.position) - 0.7, 0.25, safe_arm)
-	if not _camera_initialized or safe_arm < _camera_arm_length:
-		_camera_arm_length = safe_arm
-	else:
-		_camera_arm_length = lerpf(_camera_arm_length, safe_arm, 1.0 - exp(-12.0 * minf(delta, 0.1)))
-	camera.global_position = pivot + offset.normalized() * _camera_arm_length
-	var direction: Vector3 = look_target - camera.global_position
-	if direction.length_squared() > 0.01:
-		var view_up: Vector3 = basis.y
-		if absf(direction.normalized().dot(view_up)) > 0.995:
-			view_up = basis.z
-		camera.global_basis = Basis.looking_at(direction.normalized(), view_up)
+	var camera_roll: float = 0.0
+	if _freelook and _input_armed:
+		camera_roll = float(Input.is_physical_key_pressed(KEY_Q)) - float(Input.is_physical_key_pressed(KEY_E))
+	camera_controller.step(delta, settings, camera_roll)
+	_camera_reference_basis = camera_controller.basis()
+	var observation: Dictionary = camera_controller.get_observation()
+	_camera_blocked = bool(observation.get("blocked", false))
+	_camera_arm_length = float(observation.get("separation", settings.camera_distance))
+	_camera_recenter_pending = camera_controller.status_label() == "ACQUIRING LOCK"
+	settings.follow_hull = camera_controller.is_lock_requested()
 	_camera_initialized = true
 
 func _make_status(telemetry: Dictionary) -> Dictionary:
@@ -492,7 +574,9 @@ func _make_status(telemetry: Dictionary) -> Dictionary:
 		"mode": mode, "speed_m_s": ship.linear_velocity.length(), "main_throttle": float(telemetry.get("main_throttle", 0.0)),
 		"main_output": float(telemetry.get("main_output", 0.0)), "braking": bool(telemetry.get("brake", false)),
 		"frame_ms": _frame_ms, "capturing": capturing, "freelook": _freelook, "camera_blocked": _camera_blocked,
-		"recovery_camera": _recovery_camera,
+		"recovery_camera": _recovery_camera, "alignment": get_alignment_observation(),
+		"camera_state": camera_controller.get_observation(), "camera_label": camera_controller.status_label(),
+		"retained_target_off_view": _alignment_target_retained and not _retained_target_visible(),
 		"aim_screen": _aim_screen(), "world": field.get_stats(), "reference_assist": reference_assist,
 		"automation_enabled": automation_enabled, "menu_open": menu_open, "input_sequence": _sequence,
 		"input_armed": _input_armed}
@@ -617,6 +701,7 @@ func _set_menu(open: bool) -> void:
 	hud.set_menu_open(open)
 	machinery_audio.stream_paused = open
 	_freelook = false
+	camera_controller.clear_transient_input()
 	_reset_steering()
 	if open:
 		_input_armed = false
@@ -670,7 +755,12 @@ func _on_console_action(action: String, value: Variant) -> void:
 			get_tree().quit()
 		"diagnostics":
 			hud.diagnostics_visible = not hud.diagnostics_visible
+		"camera_lock":
+			_request_camera_recenter()
 		"defaults":
+			_clear_alignment()
+			if camera_controller.is_lock_requested():
+				camera_controller.toggle_lock()
 			settings = DEFAULTS.duplicate(true)
 			_apply_tuning()
 			hud.state.settings = settings
@@ -679,8 +769,10 @@ func _on_console_action(action: String, value: Variant) -> void:
 		_:
 			if DEFAULTS.has(action):
 				settings[action] = value
-				if action == "follow_hull":
-					_camera_recenter_pending = false
+				if action == "alignment_activation":
+					_clear_alignment()
+				if action in ["camera_follow", "camera_omega", "camera_damping", "camera_max_displacement"]:
+					camera_controller.reset_follow()
 				_apply_tuning()
 				_save_due = 0.4
 
@@ -705,7 +797,7 @@ func _on_tool_fired(receipt: Dictionary) -> void:
 
 func _settings_path() -> String:
 	# Version the Web controls schema independently from native user settings.
-	return "user://astromecha_controls-web-v3.cfg" if OS.has_feature("web") else "user://astromecha_controls.cfg"
+	return "user://astromecha_controls-research-002-web.cfg" if OS.has_feature("web") else "user://astromecha_controls-research-002.cfg"
 
 func _load_settings() -> void:
 	var config := ConfigFile.new()
@@ -722,6 +814,14 @@ func _load_settings() -> void:
 		settings.starfield = false
 		settings.mouse_sensitivity = 1.0
 		settings.invert_y = false
+	settings.follow_hull = false # Lock activation is deliberately never restored.
+	if not str(settings.alignment_activation) in ["hold", "toggle"]:
+		settings.alignment_activation = "hold"
+	if not str(settings.camera_follow) in ["rigid", "radial", "elastic_3d"]:
+		settings.camera_follow = "rigid"
+	settings.camera_omega = clampf(float(settings.camera_omega), 1.0, 10.0)
+	settings.camera_damping = clampf(float(settings.camera_damping), 0.5, 2.0)
+	settings.camera_max_displacement = clampf(float(settings.camera_max_displacement), 0.0, 8.0)
 	settings.camera_distance = clampf(float(settings.camera_distance), 13.0, 45.0)
 	settings.mouse_sensitivity = clampf(float(settings.mouse_sensitivity), 0.2, 2.5)
 	settings.controller_deadzone = clampf(float(settings.controller_deadzone), 0.05, 0.35)
@@ -733,7 +833,7 @@ func _save_settings() -> void:
 	var config := ConfigFile.new()
 	for key in settings:
 		config.set_value("flight", key, settings[key])
-	config.set_value("flight", "controls_revision", 3)
+	config.set_value("flight", "controls_revision", 4)
 	config.save(_settings_path())
 
 func _exit_tree() -> void:

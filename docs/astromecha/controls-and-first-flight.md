@@ -19,16 +19,16 @@ while the actual engines have finite force and spool.
 | **Mouse** | Independent, immediate screen-space aim in every flight mode |
 | **C** | Centre the aim cursor without rotating the hull or camera |
 | **Arrow keys** | Direct hull pitch/yaw commands |
-| Hold **G** | Explicit finite hull alignment toward the aimed point; release to cancel |
-| **Q / E** | Roll left/right |
+| Hold **F** | Explicit finite hull alignment toward the aimed point; release to cancel |
+| **Q / E** | Roll the hull; while RMB is held, roll only the camera |
 | Hold **B** | Cut latched main throttle and request strong finite braking/recovery; deliberate rotation remains available |
 | **Tab** | Cycle manual, assisted and precision modes |
 | **1 / 2 / 3** | Select manual, assisted or precision directly |
 | Hold **right mouse** | Independent camera orbit; release to keep the new view |
-| **R** | Explicitly recenter the view behind the hull; no physical pose reset |
+| **R** | Toggle full hull attitude lock with smooth acquisition; unlock retains the view |
 | **+ / −** | Move the chase camera closer/farther |
 | **Left mouse** | Fire the mounted tool at its actual cadence |
-| **F** | Switch impact driver / excavation pulse |
+| **G** | Switch impact driver / excavation pulse |
 | **T** | Select the object under the tool ray, or the nearest suitable forward landmark |
 | **Y** | Toggle target-relative translational damping against the selected body |
 | **F4 / F5** | Toggle translation / rotation damping independently |
@@ -40,10 +40,10 @@ while the actual engines have finite force and spool.
 Mouse movement controls only the free aiming cursor, regardless of flight mode.
 It never requests hull rotation or camera motion. The default view follows craft
 translation but not hull pitch, yaw, roll or recoil. Hold RMB to orbit the camera,
-then release to retain the view. R explicitly recenters it behind the hull.
-Arrow keys and Q/E control the physical attitude; holding G deliberately aligns
-the craft toward the current aimed point using finite actuators. Release G to
-cancel alignment. The optional follow-hull camera setting defaults off.
+then release to retain the view. R smoothly acquires full hull attitude lock, including roll; pressing R again retains the current independent view.
+Arrow keys and Q/E control the physical attitude; holding F deliberately aligns
+the craft toward the current aimed point using finite actuators. Release F to
+cancel held alignment. The console also offers F toggle operation. Manual attitude input or independent orbit cancels alignment; press F again to resume. Alignment activation is cleared on focus loss, pause, recovery and control reset, and never restored from saved preferences.
 Camera-relative trim is the default; main thrust is always hull-forward.
 The moving starfield remains off by default.
 
@@ -76,7 +76,7 @@ covered by executable input tests.
 
 The circular reticle is the requested aim (cyan when ready, amber outside the arc). The small diamond shows the
 actual mounted tool direction within its widened 35-degree cone. **OUT OF ARC**
-means the shot is inhibited; hold G or turn the hull with the arrows. The aim
+means the shot is inhibited; hold F or turn the hull with the arrows. The aim
 cursor is independent from the hull and the physical tool ray. The cyan **TRAVEL** marker shows velocity,
 which can differ substantially from where the craft points. If it is outside
 the view, an edge indicator shows the direction.
@@ -131,7 +131,7 @@ the **Underway** shelf below-left for vertical manoeuvring, and the **Cathedral*
 or **Iron Crown** for a longer committed burn. A bad collision can tumble the
 craft. The default camera remains independent even at low angular speeds, so
 recoil and tumbles do not drag the view. B recovers the physical machine through
-real thrusters. R explicitly recenters the view without teleporting the machine.
+real thrusters. R toggles explicit hull attitude lock; unlock returns to independent view without a rotation snap.
 
 ## Tuning, reset and evidence
 
@@ -164,3 +164,32 @@ a 10,000 m/s safety ceiling, while 600 m/s has been exercised only in empty-spac
 flight qualification. Representative collision testing covers speeds up to
 40 m/s. That empty-space result is not a claim that high-speed asteroid impacts
 are qualified or safely navigable.
+
+## Camera experiment 002
+
+In the flight console (**M** in Web, **Esc** natively), choose **Rigid reference**,
+**Radial elastic tether**, or **Three-dimensional elastic centre**. Wheel zoom
+sets the rest distance. Spring response, damping ratio and maximum displacement
+are available alongside the ordinary control and environment settings. Rigid is
+the conservative startup default. For a noticeable initial elastic comparison,
+try radial following, 2 rad/s response, damping ratio 1.0, maximum displacement
+3 m and rest distance 24 m; this is an experimental suggestion, not owner acceptance.
+
+The view has no pole or horizon limits. Hold RMB and sweep repeatedly upward
+or downward for a complete orbit. RMB+Q/E rolls the view without rolling the
+hull. Starting an independent orbit explicitly disengages R lock. The HUD shows
+FREE VIEW, ACQUIRING LOCK, HULL LOCKED, or a reported obstruction. Exact lock
+means the full camera quaternion matches the rendered hull and its position is
+straight astern. Elastic modes become axial while locked.
+
+With F and R together, the requested aim point is retained in world space and
+its marker is reprojected as the hull turns. Deliberate mouse movement retargets it.
+The physical muzzle aims toward that same point and still hits the first real
+obstruction. The diamond remains the predicted physical impact, not a promise
+of a completed hit. An off-screen retained target inhibits firing and displays
+a notice. No camera movement writes a spacecraft force, pose or velocity.
+
+Use the unchanged [public reference](https://techrote.github.io/astromecha/evaluation/)
+for the original G-held alignment and former orbit behaviour. Experiment002
+saves its preferences separately. Historical reports retain their original
+bindings; current instructions on this branch describe F alignment / G tool.

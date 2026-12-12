@@ -1,0 +1,43 @@
+"""Source-matched camera obstruction and receipt-adjacent pause analysis.
+Usage: python analyse-obstruction-pause-report.py REPORT_DIR OUTPUT_JSON
+"""
+import argparse,json,hashlib
+from pathlib import Path
+import numpy as np
+
+def stats(a):
+ a=np.array(a,dtype=float);a=a[np.isfinite(a)]
+ return {'n':len(a),'min':float(min(a)),'median':float(np.median(a)),'p95':float(np.quantile(a,.95)),'max':float(max(a))} if len(a) else {'n':0}
+def analyse(F):
+ raw=F/'run.json';d=json.loads(raw.read_text());cp={x['name']:x for x in d['checkpoints']};states={};inputs=[];pairs=[]
+ for b in d['instrumented_batches']:
+  inputs.extend(b['payload']['inputs']);pairs.extend(b['payload']['clock_pairs'])
+  for r in b['payload']['renders']:states[r['camera_experimental']['state_process_frame']]=r
+ rows=sorted(states.values(),key=lambda r:r['camera_experimental']['state_engine_us']);c=lambda r:r['camera_experimental'];stamp=lambda name:cp[name]['instrumented']['camera_experimental']['state_engine_us'];ob=[r for r in rows if stamp('obstruction-approach')<=c(r)['state_engine_us']<=stamp('obstruction-recovered')];sync=json.loads((F/'sync-validation.json').read_text());offset=float(np.median([x['browser_ms']/1000-(x['engine_before_us']+x['engine_after_us'])/2e6 for x in pairs]));video=lambda us:us/1e6+offset-sync['browser_s_minus_video_s'];unprojectable=[];first=None
+ for i,r in enumerate(ob):
+  if not c(r)['projected_ship_visible'] and first is None:first=i
+  if c(r)['projected_ship_visible'] and first is not None:
+   a=ob[first];z=ob[i-1];unprojectable.append({'start_camera_engine_us':c(a)['state_engine_us'],'end_camera_engine_us':c(z)['state_engine_us'],'observed_span_s':(c(z)['state_engine_us']-c(a)['state_engine_us'])*1e-6,'video_s':[video(c(a)['state_engine_us']),video(c(z)['state_engine_us'])]});first=None
+ if first is not None:unprojectable.append({'start_camera_engine_us':c(ob[first])['state_engine_us'],'end_camera_engine_us':c(ob[-1])['state_engine_us'],'video_s':[video(c(ob[first])['state_engine_us']),video(c(ob[-1])['state_engine_us'])]})
+ oc={'rendered_camera_states':len(ob),'craft_simulation_span_s':ob[-1]['craft_simulation_s']-ob[0]['craft_simulation_s'],'camera_wall_span_s':(c(ob[-1])['state_engine_us']-c(ob[0])['state_engine_us'])*1e-6,'camera_state_interval_s':stats(np.diff([c(r)['state_engine_us']*1e-6 for r in ob])),'blocked_states':sum(c(r)['blocked'] for r in ob),'path_blocked_states':sum(c(r)['path_blocked'] for r in ob),'endpoint_overlap_failure_states':sum(c(r)['clearance_failed'] for r in ob),'behind_camera_hull_states':sum(not c(r)['projected_ship_visible'] for r in ob),'cropped_conservative_envelope_states':sum(not c(r)['model_bounds']['within_viewport'] for r in ob),'actual_camera_to_nominal_offset_m':stats([np.linalg.norm(c(r)['tether_displacement']) for r in ob]),'spring_state_displacement_m':stats([np.linalg.norm(c(r)['spring_displacement']) for r in ob]),'camera_hull_separation_m':stats([c(r)['separation'] for r in ob]),'model_near_clearance_m':stats([c(r)['model_bounds']['near_plane_clearance_m'] for r in ob]),'visible_envelope_fraction':stats([c(r)['model_bounds']['visible_envelope_fraction'] for r in ob]),'maximum_slide_contacts_per_step':max(c(r).get('path_slide_count',0) for r in ob),'total_observed_slide_contacts':sum(c(r).get('path_slide_count',0) for r in ob),'recovering_states':sum(c(r).get('obstruction_recovering',False) for r in ob),'behind_camera_intervals':unprojectable,'end':{k:c(ob[-1])[k] for k in ['actual_position','nominal_position','tether_displacement','blocked','path_blocked','projected_ship_visible']}}
+ recovery_rates=[];slide_video_times=[]
+ for i in range(1,len(ob)):
+  prev=c(ob[i-1]);now=c(ob[i]);dt=now.get('step_delta_s')
+  if now.get('path_slide_count',0)>0:slide_video_times.append(video(now['state_engine_us']))
+  if prev.get('obstruction_recovering') and not now['blocked'] and dt is not None and dt>0 and now['state_process_frame']==prev['state_process_frame']+1:
+   residual=(np.array(now['actual_position'])-prev['actual_position'])-(np.array(now['nominal_position'])-prev['nominal_position'])
+   recovery_rates.append(np.linalg.norm(residual)/min(dt,.25))
+ oc['unblocked_obstruction_restoration_rate_m_s']=stats(recovery_rates);oc['slide_video_times_s']=slide_video_times
+ peak=max(ob,key=lambda r:np.linalg.norm(c(r)['tether_displacement']));oc['maximum_offset_video_s']=video(c(peak)['state_engine_us'])
+ opening=next(x for x in inputs if x.get('physical_keycode')==77 and x.get('pressed') and not x.get('menu') and x['engine_us']>=stamp('elastic-before-pause'))
+ closing=next(x for x in inputs if x.get('physical_keycode')==77 and x.get('pressed') and x.get('menu') and x['engine_us']>opening['engine_us'])
+ before=max((r for r in rows if c(r)['state_engine_us']<=opening['engine_us']),key=lambda r:c(r)['state_engine_us']);after=next(r for r in rows if c(r)['state_engine_us']>=closing['engine_us']);bc=c(before);ac=c(after)
+ fields=['state_engine_us','state_process_frame','step_delta_s','spring_displacement','spring_relative_velocity','target_velocity','actual_position','nominal_position','tether_displacement','discontinuity_resets','follow_model','effective_follow_model','blocked','path_blocked','obstruction_recovering']
+ pause={'M_open_input':opening,'M_close_input':closing,'menu_input_interval_s':(closing['engine_us']-opening['engine_us'])*1e-6,'last_camera_update_before_open_ms':(opening['engine_us']-bc['state_engine_us'])/1000,'first_camera_update_after_close_ms':(ac['state_engine_us']-closing['engine_us'])/1000,'before':{k:bc.get(k) for k in fields},'after':{k:ac.get(k) for k in fields},'spring_state_change_m':float(np.linalg.norm(np.array(ac['spring_displacement'])-bc['spring_displacement'])),'actual_offset_change_m':float(np.linalg.norm(np.array(ac['tether_displacement'])-bc['tether_displacement'])),'reset_count_change':ac['discontinuity_resets']-bc['discontinuity_resets'],'physical_gameplay_clock_step_s':after['craft_simulation_s']-before['craft_simulation_s'],'video_open_s':video(opening['engine_us']),'video_close_s':video(closing['engine_us']),'checkpoint_caveat':'Later resumed checkpoint follows ordinary rearming and several seconds of simulation; it is not the immediate post-resume state.'}
+ if ac.get('step_delta_s') is not None:
+  dt=min(ac['step_delta_s'],.25);omega=1.;x=np.array(bc['spring_displacement']);vel=np.array(bc['spring_relative_velocity']);a=(np.array(ac['target_velocity'])-bc['target_velocity'])/dt;part=-a/(omega**2);y=x-part;predict=part+(y+(vel+omega*y)*dt)*np.exp(-omega*dt);pause['critical_spring_first_resume_prediction_m']=predict.tolist();pause['prediction_to_observed_error_m']=float(np.linalg.norm(predict-ac['spring_displacement']));pause['prediction_scope']='Independent critical-spring closed form, actual retained pre-state, actual target-velocity difference and first resumed step delta; omega1 stress configuration.'
+ result={'schema':1,'source':d['source'],'report_artifact':(json.loads((F/'retrieval-receipt.json').read_text())['url'] if (F/'retrieval-receipt.json').exists() else None),'run_json_sha256':hashlib.sha256(raw.read_bytes()).hexdigest(),'obstruction':oc,'pause':pause,'video_alignment_uncertainty_s':sync['conservative_observed_alignment_uncertainty_s'],'limitations':['Same ordinary-input scenario definition; actual input arrival, physical exposure and host/render cadence differ. Native replay supplies the controlled same-pose mechanism comparison.','Conservative mesh/tool envelope and projectable centre are not complete silhouette/occlusion guarantees. Actual video inspection remains required.','Endpoint overlap failure is the camera observer flag from actual clearance query, not independent mesh reconstruction.']}
+ series=[{'time':r['craft_simulation_s']-ob[0]['craft_simulation_s'],'engine_s':c(r)['state_engine_us']*1e-6,'lag':np.linalg.norm(c(r)['tether_displacement']),'near':c(r)['model_bounds']['near_plane_clearance_m'],'fraction':c(r)['model_bounds']['visible_envelope_fraction'],'separation':c(r)['separation'],'blocked':c(r)['blocked'],'visible':c(r)['projected_ship_visible']} for r in ob]
+ return result,series
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('report_dir',type=Path);p.add_argument('output_json',type=Path);a=p.parse_args();result,series=analyse(a.report_dir);a.output_json.write_text(json.dumps(result,indent=2)+'\n');a.output_json.with_suffix('.series.json').write_text(json.dumps(series)+'\n');print(json.dumps({'source':result['source']['commit'],'obstruction':result['obstruction'],'pause':result['pause'],'video_alignment_uncertainty_s':result['video_alignment_uncertainty_s']},indent=2))

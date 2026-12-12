@@ -1,0 +1,51 @@
+{
+  "campaign": "002-candidate-c-recovery-and-acquisition-qualification",
+  "disposition": "PROPOSED HOLD: supervisor must explicitly select C application identity before replacing campaign-002.json or publication.",
+  "overhead": false,
+  "specimens": {
+    "before-recovery": {
+      "source": "7d584370ed3580b4ab5fafafabbdf17489a0415f",
+      "export": false,
+      "export_run": 49029761842,
+      "artifact": "ASTROMECHA-camera002-web-candidate-d22c17a7ddaa6906682fcc24e346230328250c49",
+      "binding_profile": "candidate"
+    }
+  },
+  "candidate_identity_policy": "Candidate omitted intentionally: plan resolves exact publication GITHUB_SHA only after supervisor selects and publishes C. No approximate branch ref or hidden app override.",
+  "jobs": [
+    {
+      "id": "before-recovery",
+      "specimen": "before-recovery",
+      "scenario": "camera_recovery_regressions",
+      "max_wall": 1500
+    },
+    {
+      "id": "corrected-recovery",
+      "scenario": "camera_recovery_regressions",
+      "max_wall": 1500
+    },
+    {
+      "id": "tumble-acquisition-c",
+      "scenario": "manual_roll_tumble_acquisition",
+      "max_wall": 1000
+    },
+    {
+      "id": "combined-186s-c",
+      "scenario": "combined",
+      "max_wall": 1500
+    },
+    {
+      "id": "precision-1080-c",
+      "scenario": "precision_candidate_c",
+      "width": 1920,
+      "height": 1080,
+      "max_wall": 1500
+    }
+  ],
+  "scope_basis": [
+    "Paired pause and actual obstruction recovery with the existing immutable 7d export reused.",
+    "Severe ordinary finite-actuator Q roll then R acquisition and physical B recovery, followed by an isolated 24 second F+R retained-target window.",
+    "Combined approximately three-minute interaction replay and 1080 precision include changed R acquisition and pause paths. The precision tail shows actual out-of-arc and off-view-heading HUD state.",
+    "No extra inhibition job: current 7d Chromium already geometrically verified 292 requested-fire samples limited/ineligible with zero actual receipts."
+  ]
+}

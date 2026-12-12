@@ -22,8 +22,7 @@ func _run() -> void:
 	app.rig.set_automation_enabled(true)
 	await _photograph("01-refined-arrival.png")
 	app.rig._freelook = true
-	app.rig._orbit_yaw = 2.45
-	app.rig._orbit_pitch = -0.18
+	app.rig.camera_controller.orbit(Vector2(-2.45 / 0.003, -0.18 / 0.003))
 	app.rig.settings.camera_distance = 18.0
 	for tick in range(60):
 		await physics_frame
