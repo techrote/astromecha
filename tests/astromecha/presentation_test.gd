@@ -1,0 +1,169 @@
+extends SceneTree
+
+const BODY = preload("res://gameplay/astromecha/flight/mecha_body.gd")
+const FIELD = preload("res://gameplay/astromecha/world/asteroid_field.gd")
+const RIG = preload("res://presentation/astromecha/player_rig.gd")
+
+var checks: Array[Dictionary] = []
+var failures: int = 0
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _check(label: String, condition: bool, detail: Variant = null) -> void:
+	checks.append({"check": label, "pass": condition, "detail": detail})
+	if not condition:
+		failures += 1
+		push_error(label + ": " + str(detail))
+
+func _run() -> void:
+	var world := Node3D.new()
+	root.add_child(world)
+	var field = FIELD.new()
+	world.add_child(field)
+	field.generate(1701, "sparse")
+	var ship = BODY.new()
+	ship.configure("industrial")
+	ship.position = Vector3(0, 0, 45)
+	world.add_child(ship)
+	var rig = RIG.new()
+	world.add_child(rig)
+	rig.setup(ship, field)
+	for tick in range(8):
+		await physics_frame
+	_check("actual Rapier3D", PhysicsServer3D.get_class() == "RapierPhysicsServer3D", PhysicsServer3D.get_class())
+	_check("rig has independent camera", rig.get_camera() is Camera3D and rig.get_camera().get_parent() == rig)
+	_check("required replaceable hardpoints", rig.artwork.hardpoints.has_all(["tool_muzzle", "tool_mount", "camera_target"]), rig.artwork.hardpoints.keys())
+	_check("initial command admitted", bool(rig.last_command_receipt.get("accepted", false)), rig.last_command_receipt)
+	_check("initial craft remains stationary", ship.linear_velocity.length() < 0.001, ship.linear_velocity)
+	_check("zero requested thrust means no generic exhaust", rig.get_status().get("main_output", -1.0) == 0.0)
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_SHIFT
+	key.keycode = KEY_SHIFT
+	key.pressed = true
+	Input.parse_input_event(key.duplicate())
+	Input.flush_buffered_events()
+	for tick in range(8):
+		await physics_frame
+	_check("Shift actual input requests main thrust", float(rig.last_command.get("main_throttle", 0.0)) == 1.0, rig.last_command)
+	_check("main command produces actual output", float(ship.get_telemetry().main_output) > 0.05, ship.get_telemetry().main_output)
+	key.pressed = false
+	Input.parse_input_event(key.duplicate())
+	Input.flush_buffered_events()
+	for tick in range(4):
+		await physics_frame
+	_check("Shift release removes request", float(rig.last_command.get("main_throttle", -1.0)) == 0.0, rig.last_command)
+	var tab := InputEventKey.new()
+	tab.physical_keycode = KEY_TAB
+	tab.keycode = KEY_TAB
+	tab.pressed = true
+	Input.parse_input_event(tab.duplicate())
+	Input.flush_buffered_events()
+	await physics_frame
+	_check("Tab event changes actual flight mode", ship.flight_mode == "precision", ship.flight_mode)
+	tab.pressed = false
+	Input.parse_input_event(tab.duplicate())
+	Input.flush_buffered_events()
+	rig._set_mode("assisted")
+	rig.set_automation_enabled(true)
+	ship.submit_command({"main_throttle": 0.0, "brake": true, "sequence": 1000})
+	for tick in range(60):
+		await physics_frame
+	var shots_before: int = rig.tool.shots_fired
+	rig.request_fire_at(Vector3(0, 0, -140))
+	for tick in range(5):
+		await physics_frame
+	_check("queued tool fires once on fixed tick", rig.tool.shots_fired == shots_before + 1, rig.tool.shots_fired)
+	_check("offset cannon recoil is bounded", ship.angular_velocity.length() > 0.005 and ship.angular_velocity.length() < 0.12, ship.angular_velocity)
+	_check("physical muzzle defines firing origin", (rig.tool.last_receipt.get("firing_origin", Vector3.ZERO) as Vector3).distance_to(ship.global_position) > 3.0, rig.tool.last_receipt.get("firing_origin"))
+	_check("shot receipt records exact configured recoil", absf((rig.tool.last_receipt.get("shooter_recoil_ns", Vector3.ZERO) as Vector3).length() - float(rig.tool.MODES.impact.impulse_ns)) < 0.01, rig.tool.last_receipt.get("shooter_recoil_ns"))
+	_check("tool ray hits curated work asteroid", bool(rig.tool.last_receipt.get("ray_hit", false)), rig.tool.last_receipt.get("reason"))
+	_check("mount-limited aiming retains hull importance", rig.tool.max_gimbal_degrees <= 15.0)
+	var position_before_pause: Vector3 = ship.global_position
+	rig._set_menu(true)
+	for frame in range(5):
+		await process_frame
+	_check("console pauses simulation without pose write", paused and ship.global_position.distance_to(position_before_pause) < 0.00001)
+	_check("console remains accessible while paused", rig.hud.settings_panel.visible)
+	rig._set_menu(false)
+	_check("resume restores ordinary simulation", not paused)
+	rig.set_automation_enabled(false)
+	for tick in range(3):
+		await physics_frame
+	_check("manual control resumes after automation", bool(rig.last_command_receipt.get("accepted", false)), rig.last_command_receipt)
+	rig.main_throttle = 0.7
+	_send_key(KEY_B, true)
+	for tick in range(3):
+		await physics_frame
+	_check("B cuts latched throttle while requesting finite brake", rig.main_throttle == 0.0 and float(rig.last_command.main_throttle) == 0.0 and bool(rig.last_command.brake), rig.last_command)
+	_send_key(KEY_B, false)
+	await physics_frame
+	_check("releasing brake never resumes stale throttle", rig.main_throttle == 0.0)
+	rig.aim_stick = Vector2(0.5, 0.25)
+	_send_key(KEY_C, true)
+	await physics_frame
+	_send_key(KEY_C, false)
+	_check("C centres persistent mouse steering without physical reset", rig.aim_stick == Vector2.ZERO)
+	var old_translation_assist: bool = bool(rig.settings.translation_assist)
+	_send_key(KEY_F4, true)
+	await physics_frame
+	_send_key(KEY_F4, false)
+	_check("translation assist toggle reaches command path", bool(rig.last_command.translation_assist) != old_translation_assist)
+	rig.settings.translation_assist = old_translation_assist
+	_send_key(KEY_SHIFT, true)
+	rig.main_throttle = 0.8
+	rig._handle_focus_loss()
+	for tick in range(3):
+		await physics_frame
+	_check("focus loss neutralises held main and latched throttle", rig.main_throttle == 0.0 and float(rig.last_command.main_throttle) == 0.0 and not bool(rig.get_status().input_armed), rig.last_command)
+	_send_key(KEY_SHIFT, false)
+	for tick in range(3):
+		await physics_frame
+	_check("controls rearm after held keys are released", bool(rig.get_status().input_armed))
+	_send_key(KEY_SHIFT, true)
+	for tick in range(3):
+		await physics_frame
+	_send_key(KEY_X, true)
+	for tick in range(3):
+		await physics_frame
+	_check("X cuts a still-held main command", float(rig.last_command.main_throttle) == 0.0, rig.last_command)
+	_send_key(KEY_X, false)
+	for tick in range(3):
+		await physics_frame
+	_check("cut main stays inhibited until input is released", float(rig.last_command.main_throttle) == 0.0)
+	_send_key(KEY_SHIFT, false)
+	for tick in range(3):
+		await physics_frame
+	# Deliberately inject a physical angular impulse, rather than writing angular
+	# velocity, to verify that a bad collision cannot spin the view uncontrollably.
+	rig.set_automation_enabled(true)
+	ship.submit_command({"rotation": Vector3.ZERO, "main_throttle": 0.0, "brake": false, "sequence": 2000})
+	ship.apply_torque_impulse(Vector3(0.0, 130000.0, 0.0))
+	for tick in range(8):
+		await physics_frame
+	_check("recovery camera decouples a real physical tumble", bool(rig.get_status().recovery_camera) and ship.angular_velocity.length() > 0.8, ship.angular_velocity)
+	var camera_basis_before: Basis = rig.get_camera().global_basis
+	for tick in range(45):
+		await physics_frame
+	var camera_rotation: float = camera_basis_before.get_rotation_quaternion().angle_to(rig.get_camera().global_basis.get_rotation_quaternion())
+	_check("tumbling craft does not force nausea-speed chase spin", camera_rotation < 0.3, camera_rotation)
+	ship.submit_command({"main_throttle": 0.0, "brake": true, "sequence": 2001})
+	for tick in range(540):
+		await physics_frame
+	_check("finite B recovery restores controllable angular speed", ship.angular_velocity.length() < 0.3, ship.angular_velocity)
+	_check("camera leaves recovery mode after finite braking", not bool(rig.get_status().recovery_camera))
+	var report: Dictionary = {"suite": "ASTROMECHA presentation and actual input smoke", "engine": Engine.get_version_info(),
+		"backend": PhysicsServer3D.get_class(), "checks": checks.size(), "assertions": checks, "failures": failures,
+		"qualification_boundary": "Scripted input and integration; no human feel or physical owner GPU performance claim."}
+	print("ASTROMECHA_PRESENTATION_RESULT " + JSON.stringify(report))
+	world.queue_free()
+	await process_frame
+	quit(0 if failures == 0 else 1)
+
+func _send_key(key: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = key
+	event.keycode = key
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()

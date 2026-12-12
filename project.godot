@@ -1,10 +1,11 @@
-; ENTROPY STATION — ES-FOUNDATION-000 bootstrap
+; ASTROMECHA — native inertial mecha / asteroid gameplay
 config_version=5
 
 [application]
 config/name="ASTROMECHA"
-run/main_scene="res://scenes/foundation/bootstrap.tscn"
-config/features=PackedStringArray("4.7", "Forward Plus")
+run/main_scene="res://scenes/astromecha/asteroid_run.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/description="Operate a heavy orbital mecha. Navigate, brake, excavate."
 
 [display]
 window/size/viewport_width=1920
@@ -15,7 +16,22 @@ window/stretch/mode="canvas_items"
 
 [physics]
 common/physics_ticks_per_second=60
+common/physics_interpolation=true
+3d/physics_engine="Rapier3D"
+3d/default_gravity=0.0
+3d/default_linear_damp=0.0
+3d/default_angular_damp=0.0
+3d/run_on_separate_thread=false
+rapier/solver/length_unit_3d=1.0
+rapier/solver/max_ccd_substeps=8
+rapier/solver/num_threads=2
+rapier/solver/normalized_max_linear_velocity=10000.0
+
+[threading]
+worker_pool/max_threads=4
 
 [rendering]
-renderer/rendering_method="forward_plus"
-environment/defaults/default_clear_color=Color(0.025, 0.035, 0.045, 1)
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.008, 0.012, 0.025, 1)
+textures/default_filters/use_nearest_mipmap_filter=false

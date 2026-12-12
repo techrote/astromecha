@@ -1,0 +1,327 @@
+{
+  "assertions": [
+    {
+      "check": "Rapier3D is the actual solver",
+      "pass": true
+    },
+    {
+      "check": "historical recoil trial exceeds routine corrective budget",
+      "pass": true
+    },
+    {
+      "check": "selected repeated firing remains bounded",
+      "pass": true
+    },
+    {
+      "check": "B bracing materially reduces peak recoil speed",
+      "pass": true
+    },
+    {
+      "check": "B bracing materially reduces accumulated attitude drift",
+      "pass": true
+    },
+    {
+      "check": "selected recoil is physically nonzero",
+      "pass": true
+    }
+  ],
+  "backend": "RapierPhysicsServer3D",
+  "boundary": "Scripted physical hardpoint recoil comparison; not human subjective feel acceptance.",
+  "cases": [
+    {
+      "braced": false,
+      "cadence_s": 1.35,
+      "case": "historical_trial_4000Ns_assisted",
+      "final_angular_speed_rad_s": 0.681210935115814,
+      "final_orientation_degrees": 115.128493857198,
+      "impulse_ns": 4000.0,
+      "peak_angular_speed_rad_s": 1.06651484966278,
+      "peak_speed_m_s": 0.536370038986206,
+      "samples": [
+        {
+          "angular_speed_rad_s": 0.215045690536499,
+          "speed_m_s": 0.285714268684387,
+          "time_s": 0.0
+        },
+        {
+          "angular_speed_rad_s": 0.152089133858681,
+          "speed_m_s": 0.191221043467522,
+          "time_s": 1.0
+        },
+        {
+          "angular_speed_rad_s": 0.299531608819962,
+          "speed_m_s": 0.344291150569916,
+          "time_s": 2.0
+        },
+        {
+          "angular_speed_rad_s": 0.444899320602417,
+          "speed_m_s": 0.467357486486435,
+          "time_s": 3.0
+        },
+        {
+          "angular_speed_rad_s": 0.376583635807037,
+          "speed_m_s": 0.304247587919235,
+          "time_s": 4.0
+        },
+        {
+          "angular_speed_rad_s": 0.520734250545502,
+          "speed_m_s": 0.361558467149734,
+          "time_s": 5.0
+        },
+        {
+          "angular_speed_rad_s": 0.664803326129913,
+          "speed_m_s": 0.387726098299026,
+          "time_s": 6.0
+        },
+        {
+          "angular_speed_rad_s": 0.808815956115723,
+          "speed_m_s": 0.377895295619965,
+          "time_s": 7.0
+        },
+        {
+          "angular_speed_rad_s": 0.742411732673645,
+          "speed_m_s": 0.246042668819427,
+          "time_s": 8.0
+        },
+        {
+          "angular_speed_rad_s": 0.886160671710968,
+          "speed_m_s": 0.224704682826996,
+          "time_s": 9.0
+        },
+        {
+          "angular_speed_rad_s": 1.03004193305969,
+          "speed_m_s": 0.214890748262405,
+          "time_s": 10.0
+        },
+        {
+          "angular_speed_rad_s": 0.964292645454407,
+          "speed_m_s": 0.139823630452156,
+          "time_s": 11.0
+        },
+        {
+          "angular_speed_rad_s": 0.900326192378998,
+          "speed_m_s": 0.090965136885643,
+          "time_s": 12.0
+        },
+        {
+          "angular_speed_rad_s": 0.838681697845459,
+          "speed_m_s": 0.0592117607593536,
+          "time_s": 13.0
+        },
+        {
+          "angular_speed_rad_s": 0.780629813671112,
+          "speed_m_s": 0.0384921692311764,
+          "time_s": 14.0
+        },
+        {
+          "angular_speed_rad_s": 0.724595963954926,
+          "speed_m_s": 0.0250157304108143,
+          "time_s": 15.0
+        }
+      ],
+      "shots": 8
+    },
+    {
+      "braced": false,
+      "cadence_s": 1.35,
+      "case": "selected_1200Ns_assisted",
+      "final_angular_speed_rad_s": 0.0027548826765269,
+      "final_orientation_degrees": 51.5779412909195,
+      "impulse_ns": 1200.0,
+      "peak_angular_speed_rad_s": 0.118856310844421,
+      "peak_speed_m_s": 0.193069085478783,
+      "samples": [
+        {
+          "angular_speed_rad_s": 0.0645137056708336,
+          "speed_m_s": 0.0857142880558968,
+          "time_s": 0.0
+        },
+        {
+          "angular_speed_rad_s": 0.0368671305477619,
+          "speed_m_s": 0.057359766215086,
+          "time_s": 1.0
+        },
+        {
+          "angular_speed_rad_s": 0.0656894221901894,
+          "speed_m_s": 0.103912651538849,
+          "time_s": 2.0
+        },
+        {
+          "angular_speed_rad_s": 0.0921440050005913,
+          "speed_m_s": 0.144805520772934,
+          "time_s": 3.0
+        },
+        {
+          "angular_speed_rad_s": 0.0506233684718609,
+          "speed_m_s": 0.0942194163799286,
+          "time_s": 4.0
+        },
+        {
+          "angular_speed_rad_s": 0.0660003796219826,
+          "speed_m_s": 0.11948648840189,
+          "time_s": 5.0
+        },
+        {
+          "angular_speed_rad_s": 0.0835498794913292,
+          "speed_m_s": 0.14513835310936,
+          "time_s": 6.0
+        },
+        {
+          "angular_speed_rad_s": 0.10427276045084,
+          "speed_m_s": 0.172520160675049,
+          "time_s": 7.0
+        },
+        {
+          "angular_speed_rad_s": 0.0573325492441654,
+          "speed_m_s": 0.112259730696678,
+          "time_s": 8.0
+        },
+        {
+          "angular_speed_rad_s": 0.071157768368721,
+          "speed_m_s": 0.131978631019592,
+          "time_s": 9.0
+        },
+        {
+          "angular_speed_rad_s": 0.0880388021469116,
+          "speed_m_s": 0.154269561171532,
+          "time_s": 10.0
+        },
+        {
+          "angular_speed_rad_s": 0.0483640506863594,
+          "speed_m_s": 0.100372090935707,
+          "time_s": 11.0
+        },
+        {
+          "angular_speed_rad_s": 0.0265687126666307,
+          "speed_m_s": 0.0653046891093254,
+          "time_s": 12.0
+        },
+        {
+          "angular_speed_rad_s": 0.0145954675972462,
+          "speed_m_s": 0.0424888953566551,
+          "time_s": 13.0
+        },
+        {
+          "angular_speed_rad_s": 0.00801791157573462,
+          "speed_m_s": 0.0276443995535374,
+          "time_s": 14.0
+        },
+        {
+          "angular_speed_rad_s": 0.00440442329272628,
+          "speed_m_s": 0.017986286431551,
+          "time_s": 15.0
+        }
+      ],
+      "shots": 8
+    },
+    {
+      "braced": true,
+      "cadence_s": 1.35,
+      "case": "selected_1200Ns_B_braced",
+      "final_angular_speed_rad_s": 1.47827516894239e-09,
+      "final_orientation_degrees": 12.7876833622257,
+      "impulse_ns": 1200.0,
+      "peak_angular_speed_rad_s": 0.0663348659873009,
+      "peak_speed_m_s": 0.117545060813427,
+      "samples": [
+        {
+          "angular_speed_rad_s": 0.0645137056708336,
+          "speed_m_s": 0.0857142880558968,
+          "time_s": 0.0
+        },
+        {
+          "angular_speed_rad_s": 0.00477659655734897,
+          "speed_m_s": 0.033626064658165,
+          "time_s": 1.0
+        },
+        {
+          "angular_speed_rad_s": 0.0130658224225044,
+          "speed_m_s": 0.0600473880767822,
+          "time_s": 2.0
+        },
+        {
+          "angular_speed_rad_s": 0.0349350795149803,
+          "speed_m_s": 0.0897617936134338,
+          "time_s": 3.0
+        },
+        {
+          "angular_speed_rad_s": 0.00209765508770943,
+          "speed_m_s": 0.0329235792160034,
+          "time_s": 4.0
+        },
+        {
+          "angular_speed_rad_s": 0.00562066538259387,
+          "speed_m_s": 0.0473731234669685,
+          "time_s": 5.0
+        },
+        {
+          "angular_speed_rad_s": 0.0150459473952651,
+          "speed_m_s": 0.0675207898020744,
+          "time_s": 6.0
+        },
+        {
+          "angular_speed_rad_s": 0.040112279355526,
+          "speed_m_s": 0.0959443897008896,
+          "time_s": 7.0
+        },
+        {
+          "angular_speed_rad_s": 0.0024150728713721,
+          "speed_m_s": 0.035203292965889,
+          "time_s": 8.0
+        },
+        {
+          "angular_speed_rad_s": 0.00646951980888844,
+          "speed_m_s": 0.0500236079096794,
+          "time_s": 9.0
+        },
+        {
+          "angular_speed_rad_s": 0.0173187684267759,
+          "speed_m_s": 0.0710712969303131,
+          "time_s": 10.0
+        },
+        {
+          "angular_speed_rad_s": 0.00103676319122314,
+          "speed_m_s": 0.0260606352239847,
+          "time_s": 11.0
+        },
+        {
+          "angular_speed_rad_s": 6.2197374063544e-05,
+          "speed_m_s": 0.00955573190003633,
+          "time_s": 12.0
+        },
+        {
+          "angular_speed_rad_s": 3.7323598007788e-06,
+          "speed_m_s": 0.0035038348287344,
+          "time_s": 13.0
+        },
+        {
+          "angular_speed_rad_s": 2.23938954491132e-07,
+          "speed_m_s": 0.00128476321697235,
+          "time_s": 14.0
+        },
+        {
+          "angular_speed_rad_s": 1.34274351637487e-08,
+          "speed_m_s": 0.000471088889753446,
+          "time_s": 15.0
+        }
+      ],
+      "shots": 8
+    }
+  ],
+  "checks": 6,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "evidence_kind": "working-tree scripted qualification; candidate source identity is supplied by the final parent CI artifact",
+  "command": "godot --headless --fixed-fps 60 --path . --script res://tests/astromecha/presentation_recoil_comparison.gd",
+  "execution_source_identity": "Uncommitted development checkout; final source-matched CI is the immutable candidate authority."
+}

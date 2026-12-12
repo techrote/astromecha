@@ -1,0 +1,153 @@
+{
+  "backend": "RapierPhysicsServer3D",
+  "checks": 133,
+  "disposition": "FAIL",
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "evidence_kind": "analytic_and_real_headless_rigidbody_functional_not_owner_control_feel_or_hardware_performance",
+  "failed_checks": [
+    "principal_axis_angular_momentum_preserved",
+    "finite_braking_eventually_settles"
+  ],
+  "failures": 2,
+  "metrics": {
+    "braking_12mps": {
+      "distance_after_15s_m": 75.1239166259766,
+      "first_second_distance_m": 11.3704986572266,
+      "speed_after_15s_m_s": 0.24893319606781,
+      "speed_after_one_second_m_s": 11.0858116149902
+    },
+    "coast_linear_momentum_relative_error": 0.0,
+    "industrial_10mps_stopping_bound_m": 50.0,
+    "loadouts": {
+      "balanced": {
+        "authority_ratio": 8.125,
+        "inertia_kg_m2": [
+          38000.0,
+          42000.0,
+          47000.0
+        ],
+        "lateral_acceleration_m_s2": 0.8,
+        "main_acceleration_m_s2": 6.5,
+        "mass_kg": 10000.0,
+        "reverse_braking_m_s2": 1.5
+      },
+      "industrial": {
+        "authority_ratio": 10.0,
+        "inertia_kg_m2": [
+          58000.0,
+          65000.0,
+          72000.0
+        ],
+        "lateral_acceleration_m_s2": 0.4,
+        "main_acceleration_m_s2": 4.0,
+        "mass_kg": 14000.0,
+        "reverse_braking_m_s2": 1.0
+      },
+      "survey": {
+        "authority_ratio": 5.33333333333333,
+        "inertia_kg_m2": [
+          22000.0,
+          25000.0,
+          28000.0
+        ],
+        "lateral_acceleration_m_s2": 1.5,
+        "main_acceleration_m_s2": 8.0,
+        "mass_kg": 6500.0,
+        "reverse_braking_m_s2": 2.0
+      }
+    },
+    "main_burn_impulse_analytic_ns": 144498.5923324,
+    "main_burn_impulses_by_hz_ns": {
+      "120": 144498.625,
+      "240": 144498.578125,
+      "30": 144498.625,
+      "60": 144498.59375
+    },
+    "principal_axis_angular_momentum_relative_error": 0.000150073325593178,
+    "runtime_force_cases": {
+      "lateral": {
+        "angular_velocity_rad_s": [
+          -8.17426553112455e-07,
+          -5.6578210205771e-07,
+          -1.58488234092147e-07
+        ],
+        "elapsed_s": 2.99999999999999,
+        "force_integral_error_m_s": 0.00666797161102295,
+        "linear_velocity_m_s": [
+          1.16727900505066,
+          -1.41020518640289e-06,
+          -1.1528936738614e-07
+        ],
+        "mean_control_cost_us": 352.838888888889,
+        "pending_phase_bound_m_s": 0.00666636672247024
+      },
+      "main": {
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "elapsed_s": 2.99999999999999,
+        "force_integral_error_m_s": 0.066619873046875,
+        "linear_velocity_m_s": [
+          0.0,
+          0.0,
+          -10.2547092437744
+        ],
+        "mean_control_cost_us": 333.35,
+        "pending_phase_bound_m_s": 0.0666129092261905
+      },
+      "rotation": {
+        "angular_velocity_rad_s": [
+          8.90467366509995e-10,
+          0.160514980554581,
+          -3.19752513355809e-09
+        ],
+        "elapsed_s": 2.99999999999999,
+        "force_integral_error_m_s": 8.44977510183753e-09,
+        "linear_velocity_m_s": [
+          4.42969394498505e-09,
+          1.23713636557277e-10,
+          2.02089722733945e-09
+        ],
+        "mean_control_cost_us": 386.461111111111,
+        "pending_phase_bound_m_s": 1.08993645837819e-10
+      }
+    },
+    "unpowered_anisotropic_tumble_observation": {
+      "duration_s": 10.0,
+      "general_tumble_qualified": true,
+      "initial_spin_rad_s": [
+        0.2,
+        0.15,
+        0.1
+      ],
+      "max_world_angular_momentum_relative_drift": 0.00024456002451285,
+      "status": "MEASURED_BOUNDARY_NOT_GENERAL_BACKEND_ACCEPTANCE"
+    }
+  },
+  "mission": "ASTROMECHA-INERTIAL-001",
+  "rapier_version": "0.36.1",
+  "schema_version": 1,
+  "suite": "flight",
+  "custody": {
+    "source": "ASTROMECHA001 shared working tree before brake gain correction; exact initial file SHA256 below",
+    "source_base_commit": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "files": {
+      "gameplay/astromecha/flight/handling_profiles.gd": "7332578fadb95b25ae1cd2278499ea452db535eabdc4b572f21b0efa7a3185a7",
+      "gameplay/astromecha/flight/thruster_system.gd": "a0e6d93105b450c68dec18fcdaab2b275031ed59cddd855c3ae585f92781bbdf",
+      "gameplay/astromecha/flight/mecha_body.gd": "068766034f3981751b93bb1e672416dab87eaa904ef1b9a9ed4b76632480189b",
+      "tests/astromecha/flight_test.gd": "80d4cab3033ff8b8a4cad4f8117090523c866d69a2e4998f1f5681031dccaaa2"
+    }
+  }
+}
