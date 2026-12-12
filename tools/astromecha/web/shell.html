@@ -8,19 +8,33 @@
 $GODOT_HEAD_INCLUDE
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#080c14;color:#e8eef6;font:15px system-ui;overflow:hidden}
-body{display:flex;flex-direction:column}header{min-height:42px;display:flex;align-items:center;gap:12px;padding:6px 12px;background:#101a29;flex-wrap:wrap}header span{color:#aec4da}a{color:#9dd6fa}button{font:inherit;color:inherit;background:#263d53;border:1px solid #56728a;border-radius:3px;padding:5px 12px;cursor:pointer}button:disabled{opacity:.5}
-main{position:relative;flex:1;min-height:0}canvas{display:block;width:100%;height:100%;outline:none}#launch{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#080c14;gap:12px;padding:20px}#launch[hidden],a[hidden]{display:none}progress{width:100%}#message{white-space:pre-wrap;color:#bfd1e2;max-width:640px}#identity{font:12px monospace}
+body{display:flex;flex-direction:column}header{flex:0 0 auto;min-height:42px;display:flex;align-items:center;gap:12px;padding:6px 12px;background:#101a29;flex-wrap:wrap}header span{color:#aec4da}a{color:#9dd6fa}button{font:inherit;color:inherit;background:#263d53;border:1px solid #56728a;border-radius:3px;padding:5px 12px;cursor:pointer}button:disabled{opacity:.5}
+main{position:relative;flex:1 1 auto;min-height:0;min-width:0;overflow:hidden}canvas{position:absolute;inset:0;display:block;width:100%;height:100%;outline:none}#launch{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#080c14;gap:12px;padding:20px}#launch[hidden],a[hidden]{display:none}progress{width:100%}#message{white-space:pre-wrap;color:#bfd1e2;max-width:640px}#identity{font:12px monospace}
 </style>
 </head>
 <body>
 <header><strong>ASTROMECHA</strong><span>EXPERIMENTAL / HOLD</span><span id="identity">Reading build identity…</span><button id="fullscreen">Fullscreen</button><button id="focus" title="Return keyboard focus to the game canvas">Focus game</button><a href="https://techrote.github.io/">Project index</a><a id="json" hidden>Download JSON</a><a id="csv" hidden>Download CSV</a></header>
-<main><canvas id="canvas" tabindex="0">WebGL canvas required.</canvas><section id="launch"><h1>ASTROMECHA</h1><button id="play" disabled>Play</button><progress id="progress" hidden></progress><div id="message">Authenticating build identity…</div><small>Click the game canvas to capture the pointer. M: console · H: controls · J: diagnostics · P: capture.</small></section></main>
+<main><canvas id="canvas" tabindex="0">WebGL canvas required.</canvas><section id="launch"><h1>ASTROMECHA</h1><button id="play" disabled>Play</button><progress id="progress" hidden></progress><div id="message">Authenticating build identity…</div><small>Click the game canvas to capture the pointer. M: console · H: controls · J: diagnostics · P: capture. Pause to use the toolbar.</small></section></main>
 <script src="$GODOT_URL"></script>
 <script>
 "use strict";
 const config = $GODOT_CONFIG;
 const threads = $GODOT_THREADS_ENABLED;
 const canvas = document.getElementById("canvas");
+// Godot resize policy 0: the shell, not the engine, owns canvas layout.
+function resizeCanvas() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const scale = window.devicePixelRatio || 1;
+  const width = Math.max(1, Math.round(rect.width * scale));
+  const height = Math.max(1, Math.round(rect.height * scale));
+  if (canvas.width !== width) canvas.width = width;
+  if (canvas.height !== height) canvas.height = height;
+}
+const canvasResizeObserver = new ResizeObserver(resizeCanvas);
+canvasResizeObserver.observe(canvas.parentElement);
+window.addEventListener("resize", resizeCanvas);
+document.addEventListener("fullscreenchange", resizeCanvas);
+resizeCanvas();
 const launch = document.getElementById("launch");
 const play = document.getElementById("play");
 const progress = document.getElementById("progress");
@@ -35,8 +49,8 @@ document.addEventListener("pointerlockchange", () => {
 });
 window.addEventListener("blur", () => { if (window.astromechaState) window.astromechaFocusEpoch++; });
 document.addEventListener("visibilitychange", () => { if (document.hidden && window.astromechaState) window.astromechaFocusEpoch++; });
-document.getElementById("focus").addEventListener("click", () => canvas.focus());
-for (const id of ["json","csv"]) document.getElementById(id).addEventListener("click", () => setTimeout(() => canvas.focus(), 0));
+document.getElementById("focus").addEventListener("click", () => canvas.focus({preventScroll:true}));
+for (const id of ["json","csv"]) document.getElementById(id).addEventListener("click", () => setTimeout(() => canvas.focus({preventScroll:true}), 0));
 window.astromechaTelemetry = raw => { window.astromechaState = JSON.parse(raw); };
 window.astromechaCapture = (json, csv, stem) => {
   for (const [id, data, type, suffix] of [["json",json,"application/json",".json"],["csv",csv,"text/csv",".csv"]]) {
@@ -66,7 +80,7 @@ play.addEventListener("click", () => {
   play.disabled = true;
   progress.hidden = false;
   message.textContent = "Loading engine and physical game…";
-  canvas.focus();
+  canvas.focus({preventScroll:true});
   const args = probe === "smoke" ? ["--","--astromecha-smoke"] : probe === "stress" ? ["--","--astromecha-stress"] : [];
   engine.startGame({canvas, args, onProgress(current,total) {
     if (total > 0) { progress.max=total; progress.value=current; }
@@ -74,7 +88,7 @@ play.addEventListener("click", () => {
     const line = values.join(" ");
     console.log(line);
     if (line.includes("ASTROMECHA_BACKEND_REJECTED")) fail(line);
-    if (line.includes("ASTROMECHA_READY ")) { launch.hidden = true; canvas.focus(); }
+    if (line.includes("ASTROMECHA_READY ")) { launch.hidden = true; canvas.focus({preventScroll:true}); }
   }, onPrintError(...values) {
     const line = values.join(" ");
     console.error(line);

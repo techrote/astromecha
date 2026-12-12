@@ -66,6 +66,35 @@ def check(result, label, passed, measured=None):
     if not passed:
         raise AssertionError(label + ": " + repr(measured))
 
+def shell_geometry(page, result, label):
+    # DOM visibility alone can accept an off-screen control. Require the entire
+    # toolbar and canvas to fit the window without implicit Playwright scrolling.
+    script = """() => {
+        const header = document.querySelector('header').getBoundingClientRect();
+        const canvas = document.querySelector('canvas');
+        const rect = canvas.getBoundingClientRect();
+        const scale = window.devicePixelRatio || 1;
+        const controls = [...document.querySelectorAll('header button, header a:not([hidden])')];
+        const visible = controls.every(control => {
+            const r = control.getBoundingClientRect();
+            const x = r.left + r.width/2, y = r.top + r.height/2;
+            return r.width > 0 && r.height > 0 && r.top >= -1 && r.left >= -1 &&
+                r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1 &&
+                control.contains(document.elementFromPoint(x,y));
+        });
+        return {ok: visible && header.top >= -1 && rect.top >= header.bottom - 1 &&
+            rect.bottom <= innerHeight + 1 && rect.right <= innerWidth + 1 &&
+            rect.height > 100 && rect.width > 100 && Math.abs(scrollY) < 1 &&
+            Math.abs(canvas.width - rect.width * scale) <= 1 &&
+            Math.abs(canvas.height - rect.height * scale) <= 1,
+            viewport: [innerWidth, innerHeight], backing: [canvas.width, canvas.height],
+            toolbar: [header.top, header.bottom], canvas: [rect.top, rect.bottom],
+            scroll: scrollY, visible, fullscreen: Boolean(document.fullscreenElement)};
+    }"""
+    page.wait_for_function("(" + script + ")().ok", timeout=15000)
+    measured = page.evaluate(script)
+    check(result, label, measured["ok"], measured)
+
 def marker(result, name):
     matches = []
     for row in result["console"]:
@@ -106,6 +135,7 @@ def ordinary(browser, url, output, commit):
         check(result, "displayed immutable identity", page.evaluate("astromechaBuild.commit") == commit)
         check(result, "curated field and centered comfort defaults",
               s["field"]["asteroids"] >= 14 and s["starfield"] is False and s["follow_hull"] is False and s["centered"] > .98, s)
+        shell_geometry(page, result, "visible toolbar and correctly sized canvas after startup")
         canvas = page.locator("#canvas")
         canvas.click()
         page.wait_for_function("document.pointerLockElement === document.getElementById('canvas')", timeout=20000)
@@ -187,6 +217,17 @@ def ordinary(browser, url, output, commit):
         expect_state(page, "!window.astromechaState.capturing && window.astromechaState.capture_status === 'SAVED'")
         page.keyboard.press("KeyM")
         expect_state(page, "window.astromechaState.paused")
+        shell_geometry(page, result, "download links remain visible with canvas resized to available area")
+        page.set_viewport_size({"width": 1600, "height": 900})
+        shell_geometry(page, result, "desktop window resize keeps toolbar visible and canvas fitted")
+        page.set_viewport_size({"width": 1280, "height": 720})
+        shell_geometry(page, result, "desktop window resize restoration")
+        page.locator("#fullscreen").click()
+        page.wait_for_function("Boolean(document.fullscreenElement)", timeout=15000)
+        shell_geometry(page, result, "actual fullscreen retains accessible toolbar")
+        page.locator("#fullscreen").click()
+        page.wait_for_function("!document.fullscreenElement", timeout=15000)
+        shell_geometry(page, result, "fullscreen exit restores fitted window")
         for name in ("json", "csv"):
             link = page.locator("#" + name)
             with page.expect_download(timeout=30000) as event:
@@ -230,6 +271,7 @@ def ordinary(browser, url, output, commit):
         result["warm_start_ms"] = ready(page, url)
         check(result, "warm reload retains exact build and real backend",
               page.evaluate("astromechaBuild.commit") == commit and state(page)["backend"] == "RapierPhysicsServer3D")
+        shell_geometry(page, result, "warm reload retains toolbar and canvas layout")
         check(result, "settings persist on warm reload", abs(state(page)["camera_distance"] - zoom) < .01, {"saved": zoom, "loaded": state(page)["camera_distance"]})
         check(result, "browser uncaught exceptions", not result["page_errors"], result["page_errors"])
         check(result, "no procedural sample-playback rejection", not [r for r in result["console"] if "stream that cannot be sampled" in r["text"]], result["console"][-15:])

@@ -85,7 +85,7 @@ def main():
             'custom_template/release=' + json.dumps((template_dir / names[1]).as_posix()) + '\n'
             'variant/extensions_support=true\nvariant/thread_support=false\n'
             'html/custom_html_shell=' + json.dumps(shell.as_posix()) + '\n'
-            'html/canvas_resize_policy=2\nhtml/focus_canvas_on_start=true\nhtml/export_icon=false\n'
+            'html/canvas_resize_policy=0\nhtml/focus_canvas_on_start=true\nhtml/export_icon=false\n'
             'vram_texture_compression/for_desktop=true\nvram_texture_compression/for_mobile=false\n'
             'progressive_web_app/enabled=false\n'
         )
