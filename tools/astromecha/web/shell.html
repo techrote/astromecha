@@ -26,14 +26,90 @@ const play = document.getElementById("play");
 const progress = document.getElementById("progress");
 const message = document.getElementById("message");
 window.astromechaState = null;
-// Research-only bounded read-only sample archive. No control functions.
+// Research-only bounded observation, enabled before engine startup with ?lab=1.
+// These switches select observation cost only; they never issue gameplay input.
+const labQuery = new URLSearchParams(location.search);
+window.astromechaLabEnabled = labQuery.get("lab") === "1";
+window.astromechaLabSyncEnabled = window.astromechaLabEnabled && labQuery.get("lab_sync") === "1";
 window.astromechaLabBatches = [];
 window.astromechaLabBrowserDrops = 0;
+window.astromechaLabBrowserEvents = [];
+window.astromechaLabFrames = [];
+window.astromechaLabSync = [];
+window.astromechaLabDrops = {batches:0,events:0,frames:0,sync:0};
+window.astromechaLabMetadata = {schema:2,enabled:window.astromechaLabEnabled,
+  sync_enabled:window.astromechaLabSyncEnabled, time_origin_ms:performance.timeOrigin,
+  max_batches:6000,max_events:100000,max_frames:100000,
+  frame_clock:"requestAnimationFrame callback; distinct from engine rendered frames",
+  video_clock:"not assigned by application; recover marker in recorded video"};
 window.astromechaLabBatch = raw => {
-  if (window.astromechaLabBatches.length < 10000)
-    window.astromechaLabBatches.push({browser_ms:performance.now(),payload:JSON.parse(raw)});
-  else window.astromechaLabBrowserDrops++;
+  const received = performance.now();
+  if (!window.astromechaLabEnabled) return received;
+  if (window.astromechaLabBatches.length < window.astromechaLabMetadata.max_batches) {
+    const payload = JSON.parse(raw);
+    window.astromechaLabBatches.push({browser_ms:received,parsed_ms:performance.now(),payload});
+  } else {
+    window.astromechaLabBrowserDrops++;
+    window.astromechaLabDrops.batches++;
+  }
+  return received;
 };
+if (window.astromechaLabEnabled) {
+  const pushBounded = (array,item,cap,kind) => {
+    if (array.length < cap) array.push(item); else window.astromechaLabDrops[kind]++;
+  };
+  let eventSequence=0, frameSequence=0, previousFrame=null, lastMarker=-1;
+  for (const type of ["keydown","keyup","mousemove","mousedown","mouseup","wheel","pointerlockchange","visibilitychange"]) {
+    document.addEventListener(type, event => pushBounded(window.astromechaLabBrowserEvents,{
+      sequence:++eventSequence,type, browser_ms:performance.now(),event_timestamp_ms:event.timeStamp,
+      trusted:event.isTrusted,code:event.code,key:event.key,repeat:event.repeat,
+      dx:event.movementX,dy:event.movementY,x:event.clientX,y:event.clientY,
+      button:event.button,buttons:event.buttons,wheel_y:event.deltaY,
+      locked:document.pointerLockElement===canvas,visible:document.visibilityState,
+      canvas: type==="mousemove" ? null : {width:canvas.width,height:canvas.height,
+        css_width:canvas.clientWidth,css_height:canvas.clientHeight,dpr:devicePixelRatio}
+    },window.astromechaLabMetadata.max_events,"events"), true);
+  }
+  for (const type of ["focus","blur"]) window.addEventListener(type,event => pushBounded(
+    window.astromechaLabBrowserEvents,{sequence:++eventSequence,type,browser_ms:performance.now(),
+      event_timestamp_ms:event.timeStamp,trusted:event.isTrusted},window.astromechaLabMetadata.max_events,"events"),true);
+  let marker=null, markerContext=null;
+  if (window.astromechaLabSyncEnabled) {
+    marker=document.createElement("canvas");marker.id="lab-timecode";
+    marker.width=304;marker.height=48;
+    Object.assign(marker.style,{position:"fixed",right:"8px",bottom:"8px",width:"304px",height:"48px",
+      zIndex:"9999",pointerEvents:"none",outline:"1px solid #e8eef6"});
+    document.body.appendChild(marker);markerContext=marker.getContext("2d");
+  }
+  function labFrame(rafTimestamp) {
+    const callbackMs=performance.now();
+    const sample={sequence:++frameSequence,raf_timestamp_ms:rafTimestamp,browser_ms:callbackMs,
+      dt_ms:previousFrame===null?null:rafTimestamp-previousFrame,latest_event_sequence:eventSequence,
+      last_batch_sequence:window.astromechaLabBatches.length,
+      latest_physics_tick:window.astromechaState?.physics_tick??null};
+    previousFrame=rafTimestamp;
+    pushBounded(window.astromechaLabFrames,sample,window.astromechaLabMetadata.max_frames,"frames");
+    // 100 ms intervals survive the 25 fps Mission001 encoder. Binary code plus
+    // labelled time supports objective frame decoding; DOM paint is not scanout.
+    const code=Math.floor(callbackMs/100)%65536;
+    if (markerContext && code!==lastMarker) {
+      lastMarker=code;
+      markerContext.fillStyle="#000";markerContext.fillRect(0,0,304,48);
+      markerContext.fillStyle="#fff";markerContext.font="12px monospace";
+      markerContext.fillText("LAB "+String(code).padStart(5,"0")+" | "+callbackMs.toFixed(1)+" ms",6,15);
+      for(let bit=0;bit<16;bit++) {
+        markerContext.fillStyle=(code & (1<<bit))?"#fff":"#161616";
+        markerContext.fillRect(7+bit*18,24,14,17);
+      }
+      pushBounded(window.astromechaLabSync,{code,browser_ms:callbackMs,raf_timestamp_ms:rafTimestamp,
+        frame_sequence:frameSequence,latest_physics_tick:sample.latest_physics_tick,
+        layout:{right:8,bottom:8,width:304,height:48,binary_x:7,binary_y:24,bit_pitch:18,bit_width:14,bit_height:17}},
+        window.astromechaLabMetadata.max_frames,"sync");
+    }
+    requestAnimationFrame(labFrame);
+  }
+  requestAnimationFrame(labFrame);
+}
 window.astromechaFocusEpoch = 0;
 let wasLocked = false;
 document.addEventListener("pointerlockchange", () => {

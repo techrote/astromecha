@@ -38,6 +38,10 @@ var lab_requested_fire: bool = false
 var lab_fire_eligible: bool = false
 var lab_requested_screen: Vector2 = Vector2.ZERO
 var lab_view_direction: Vector3 = Vector3.FORWARD
+var lab_view_origin: Vector3 = Vector3.ZERO
+var lab_aim_tick: int = -1
+var lab_aim_us: int = -1
+var lab_aim_render_frame: int = -1
 var lab_view_target: Vector3 = Vector3.ZERO
 var lab_muzzle_origin: Vector3 = Vector3.ZERO
 var lab_view_hit_id: int = 0
@@ -84,6 +88,10 @@ func tick(delta: float, requested_fire: bool, camera: Camera3D, aim_screen: Vect
 func _update_aim(camera: Camera3D, aim_screen: Vector2) -> void:
 	var range_m: float = float(MODES[mode].range_m)
 	var view_origin: Vector3 = camera.project_ray_origin(aim_screen)
+	lab_view_origin = view_origin
+	lab_aim_tick = Engine.get_physics_frames()
+	lab_aim_us = Time.get_ticks_usec()
+	lab_aim_render_frame = Engine.get_process_frames()
 	var view_direction: Vector3 = camera.project_ray_normal(aim_screen)
 	var world: PhysicsDirectSpaceState3D = ship.get_world_3d().direct_space_state
 	var view_query := PhysicsRayQueryParameters3D.create(view_origin, view_origin + view_direction * range_m)
