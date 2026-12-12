@@ -1,0 +1,41 @@
+{
+  "name": "V-63 Bramble",
+  "orientation_blender": "+Y forward, +Z up",
+  "units": "metres",
+  "actor_objects": 145,
+  "source_faces": 1612,
+  "breakable": {
+    "Detach_L_warning_cheek": {
+      "parent": "ActorRoot"
+    },
+    "Detach_L_bell_module": {
+      "parent": "ActorRoot"
+    },
+    "Detach_L_arm": {
+      "parent": "ActorRoot"
+    },
+    "Detach_L_tool": {
+      "parent": "Detach_L_arm"
+    },
+    "Detach_R_warning_cheek": {
+      "parent": "ActorRoot"
+    },
+    "Detach_R_bell_module": {
+      "parent": "ActorRoot"
+    },
+    "Detach_R_arm": {
+      "parent": "ActorRoot"
+    },
+    "Detach_R_tool": {
+      "parent": "Detach_R_arm"
+    }
+  },
+  "authoritative_mass": null,
+  "core_proxy": "few convex shapes",
+  "tool_proxy": "coarse hull/capsules",
+  "animation": [
+    1,
+    36,
+    72
+  ]
+}
