@@ -1,0 +1,22 @@
+{
+  "front": {
+    "dimensions": [
+      640,
+      480
+    ],
+    "source_support": 50070,
+    "import_support": 49387,
+    "iou": 0.9706552537201054,
+    "mean_abs_channel_inside_both": 48.45626139734901
+  },
+  "side": {
+    "dimensions": [
+      640,
+      480
+    ],
+    "source_support": 54676,
+    "import_support": 54579,
+    "iou": 0.9907255566488101,
+    "mean_abs_channel_inside_both": 40.86983735800244
+  }
+}
