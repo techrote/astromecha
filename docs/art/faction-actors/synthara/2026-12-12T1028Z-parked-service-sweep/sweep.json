@@ -1,0 +1,910 @@
+{
+  "visible_moving": 8,
+  "visible_obstacles": 118,
+  "parked_flower_obstacle_meshes": 16,
+  "frames": 267,
+  "initial": [
+    [
+      "Keyed service terminal",
+      "Ribbed diaphragm segment"
+    ],
+    [
+      "Keyed service terminal",
+      "Capped cassette saddle"
+    ],
+    [
+      "Keyed service terminal.001",
+      "Ribbed diaphragm segment.005"
+    ],
+    [
+      "Keyed service terminal.001",
+      "Capped cassette saddle B"
+    ],
+    [
+      "Sealed teal exchange capsule",
+      "Ribbed diaphragm segment.001"
+    ],
+    [
+      "Sealed teal exchange capsule",
+      "Ribbed diaphragm segment.002"
+    ],
+    [
+      "Sealed teal exchange capsule",
+      "Ribbed diaphragm segment.003"
+    ],
+    [
+      "Sealed teal exchange capsule",
+      "Ribbed diaphragm segment.004"
+    ],
+    [
+      "Sealed teal exchange capsule",
+      "Ribbed diaphragm segment.005"
+    ],
+    [
+      "Sealed teal exchange capsule",
+      "Capped cassette saddle"
+    ],
+    [
+      "Sealed teal exchange capsule",
+      "Capped cassette saddle B"
+    ]
+  ],
+  "negative_plus_y_offset": [
+    [
+      "Keyed service terminal",
+      "Ribbed diaphragm segment.002"
+    ],
+    [
+      "Keyed service terminal",
+      "Capped cassette saddle"
+    ],
+    [
+      "Keyed service terminal.001",
+      "Capped forward pressure cabin"
+    ],
+    [
+      "Sealed teal exchange capsule",
+      "Ribbed diaphragm segment.003"
+    ],
+    [
+      "Sealed teal exchange capsule",
+      "Ribbed diaphragm segment.004"
+    ],
+    [
+      "Sealed teal exchange capsule",
+      "Ribbed diaphragm segment.005"
+    ],
+    [
+      "Sealed teal exchange capsule",
+      "Ribbed diaphragm segment.006"
+    ],
+    [
+      "Sealed teal exchange capsule",
+      "Capped cassette saddle B"
+    ]
+  ],
+  "contact_ranges": [
+    [
+      1.0,
+      10.0
+    ],
+    [
+      125.0,
+      134.0
+    ]
+  ],
+  "contacts": {
+    "1.0": [
+      [
+        "Keyed service terminal",
+        "Ribbed diaphragm segment"
+      ],
+      [
+        "Keyed service terminal",
+        "Capped cassette saddle"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Ribbed diaphragm segment.005"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.001"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.002"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.003"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.004"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.005"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "1.5": [
+      [
+        "Keyed service terminal",
+        "Ribbed diaphragm segment"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Ribbed diaphragm segment.005"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.001"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.002"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.003"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.004"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "2.0": [
+      [
+        "Keyed service terminal",
+        "Ribbed diaphragm segment"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Ribbed diaphragm segment.005"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.001"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.002"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.003"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.004"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "2.5": [
+      [
+        "Keyed service terminal",
+        "Ribbed diaphragm segment"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Ribbed diaphragm segment.005"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.001"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.002"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.003"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.004"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "3.0": [
+      [
+        "Keyed service terminal",
+        "Ribbed diaphragm segment"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Ribbed diaphragm segment.005"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.002"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.003"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.004"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "3.5": [
+      [
+        "Keyed service terminal",
+        "Ribbed diaphragm segment"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Ribbed diaphragm segment.005"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.002"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.003"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.004"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "4.0": [
+      [
+        "Keyed service terminal",
+        "Ribbed diaphragm segment"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Ribbed diaphragm segment.005"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.002"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.003"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "4.5": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.002"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.003"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "5.0": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "5.5": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "6.0": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "6.5": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "7.0": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "7.5": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ]
+    ],
+    "8.0": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ]
+    ],
+    "8.5": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ]
+    ],
+    "9.0": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ]
+    ],
+    "9.5": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ]
+    ],
+    "10.0": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "125.0": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "125.5": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ]
+    ],
+    "126.0": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ]
+    ],
+    "126.5": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ]
+    ],
+    "127.0": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ]
+    ],
+    "127.5": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ]
+    ],
+    "128.0": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "128.5": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "129.0": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "129.5": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "130.0": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "130.5": [
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.002"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.003"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "131.0": [
+      [
+        "Keyed service terminal",
+        "Ribbed diaphragm segment"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Ribbed diaphragm segment.005"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.002"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.003"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "131.5": [
+      [
+        "Keyed service terminal",
+        "Ribbed diaphragm segment"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Ribbed diaphragm segment.005"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.002"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.003"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.004"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "132.0": [
+      [
+        "Keyed service terminal",
+        "Ribbed diaphragm segment"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Ribbed diaphragm segment.005"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.002"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.003"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.004"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "132.5": [
+      [
+        "Keyed service terminal",
+        "Ribbed diaphragm segment"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Ribbed diaphragm segment.005"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.001"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.002"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.003"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.004"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "133.0": [
+      [
+        "Keyed service terminal",
+        "Ribbed diaphragm segment"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Ribbed diaphragm segment.005"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.001"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.002"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.003"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.004"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "133.5": [
+      [
+        "Keyed service terminal",
+        "Ribbed diaphragm segment"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Ribbed diaphragm segment.005"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.001"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.002"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.003"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.004"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ],
+    "134.0": [
+      [
+        "Keyed service terminal",
+        "Ribbed diaphragm segment"
+      ],
+      [
+        "Keyed service terminal",
+        "Capped cassette saddle"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Ribbed diaphragm segment.005"
+      ],
+      [
+        "Keyed service terminal.001",
+        "Capped cassette saddle B"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.001"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.002"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.003"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.004"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Ribbed diaphragm segment.005"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle"
+      ],
+      [
+        "Sealed teal exchange capsule",
+        "Capped cassette saddle B"
+      ]
+    ]
+  }
+}
