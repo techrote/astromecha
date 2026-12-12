@@ -44,6 +44,7 @@ jobs:
         with:
           name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/astromecha-web/
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
   browser:
@@ -67,8 +68,18 @@ jobs:
         with:
           name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/astromecha-web
-      - run: python -m pip install playwright==1.51.1
-      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Create browser evidence directory
+        run: mkdir -p "${{ runner.temp }}/astromecha-browser"
+      - name: Install pinned Playwright
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pip install playwright==1.66.0 2>&1 | tee "${{ runner.temp }}/astromecha-browser/install-playwright.log"
+      - name: Install browser
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m playwright install --with-deps ${{ matrix.browser }} 2>&1 | tee "${{ runner.temp }}/astromecha-browser/install-browser.log"
       - name: Browser qualification on ordinary static server
         run: xvfb-run -a python tools/astromecha/web/qualify.py --site "${{ runner.temp }}/astromecha-web/site" --output "${{ runner.temp }}/astromecha-browser" --browser ${{ matrix.browser }}
       - name: Retain exact browser evidence
