@@ -30,6 +30,7 @@ jobs:
           name: ASTROMECHA-lab-instrumented-export-${{ github.sha }}
           path: ${{ runner.temp }}/instrumented/
           retention-days: 14
+          include-hidden-files: true
           if-no-files-found: error
   gameplay:
     needs: export
