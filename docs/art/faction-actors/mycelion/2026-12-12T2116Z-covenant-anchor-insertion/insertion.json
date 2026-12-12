@@ -1,0 +1,73 @@
+{
+  "poses": 75,
+  "step_mm": 4,
+  "sampled_travel_mm": 120,
+  "witnesses": 9300,
+  "radius_mm": 30,
+  "nearest": {
+    "front": {
+      "worst_clearance_mm": 36.66091710329056,
+      "poses_hit30": 0,
+      "poses_certified": 75,
+      "poses_hit36": 0,
+      "poses_hit40": 27,
+      "worst": {
+        "phases": [
+          0,
+          0.5,
+          0
+        ],
+        "mesh": "Closed chitin grab member.001",
+        "offset_mm": 0.0
+      }
+    },
+    "rear": {
+      "worst_clearance_mm": 36.5886390209198,
+      "poses_hit30": 0,
+      "poses_certified": 75,
+      "poses_hit36": 0,
+      "poses_hit40": 75,
+      "worst": {
+        "phases": [
+          0,
+          0.5,
+          0.5
+        ],
+        "mesh": "Closed chitin grab member.001",
+        "offset_mm": 120.0
+      }
+    },
+    "upper": {
+      "worst_clearance_mm": 36.66091710329056,
+      "poses_hit30": 0,
+      "poses_certified": 75,
+      "poses_hit36": 0,
+      "poses_hit40": 27,
+      "worst": {
+        "phases": [
+          0,
+          0.5,
+          0
+        ],
+        "mesh": "Closed chitin grab member.001",
+        "offset_mm": 0.0
+      }
+    },
+    "lower": {
+      "worst_clearance_mm": 36.66091710329056,
+      "poses_hit30": 0,
+      "poses_certified": 75,
+      "poses_hit36": 0,
+      "poses_hit40": 27,
+      "worst": {
+        "phases": [
+          0,
+          0.5,
+          0
+        ],
+        "mesh": "Closed chitin grab member.001",
+        "offset_mm": 0.0
+      }
+    }
+  }
+}

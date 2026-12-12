@@ -1,0 +1,7 @@
+# Covenant: approach to the committed wrist anchor
+
+[Exact placed anchor](https://github.com/techrote/astromecha/commit/64ce18de18483c09045c46331b014b70c8ecd2f2), GLB blob `d6980a49f53b1d4aeca32dc2403432607fc4b8cf`. Reopened in Blender 4.3.2. The marker agrees with the original neutral jaw center within 1 µm. No geometry, clips, rig or engine code changed.
+
+At 75 separate combinations of left jaw, right jaw and wrist positions, evaluated four straight approaches along the wrist's ±Y and ±Z for 120 mm to the marker. All 9,300 center witnesses retain **≥36.59 mm** clearance from the selected actor surfaces. A 30 mm radius rigid proxy clears at every sample, and the observed minimum also leaves enough margin for a 2 mm interval bound between 4 mm samples, for these **frozen** poses. A 40 mm radius adverse control hits 27/75 front/upper/lower paths and 75/75 rear. Mesh centers are classified against closed surfaces; the fixture filters farther meshes by world AABB and preserves an inside positive control.
+
+[Test and fixture](insertion.json) · [reproducer](insertion.py) with the pinned asset as `covenant-socket.glb`. This concerns a local spherical proxy, not continuous motion of the arm, physics/collision acceptance, insertion of a non-spherical prop, or clearance outside the 120 mm neighborhood. Next worthwhile control: non-spherical replacement with authored contact axes; don't infer that from this sphere test.
