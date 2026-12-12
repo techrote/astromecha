@@ -80,6 +80,19 @@ jobs:
         run: |
           set -o pipefail
           python -m playwright install --with-deps ${{ matrix.browser }} 2>&1 | tee "${{ runner.temp }}/astromecha-browser/install-browser.log"
+      - name: Provision real browser audio processing on the headless runner
+        shell: bash
+        run: |
+          set -euxo pipefail
+          if ! command -v pulseaudio >/dev/null || ! command -v pactl >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y pulseaudio pulseaudio-utils
+          fi
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=astromecha_ci sink_properties=device.description=ASTROMECHA_CI
+          pactl set-default-sink astromecha_ci
+          pactl info | tee "${{ runner.temp }}/astromecha-browser/audio-server.log"
+          pactl list short sinks | tee -a "${{ runner.temp }}/astromecha-browser/audio-server.log"
       - name: Verify source checkout identity
         run: |
           git log -1 --format="%H %T %s"
