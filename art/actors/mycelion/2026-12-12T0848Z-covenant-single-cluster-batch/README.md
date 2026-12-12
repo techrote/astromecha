@@ -1,0 +1,10 @@
+# MC-9 Covenant · one-cluster mesh batch
+
+[Editable model](covenant-batched.blend) · [Godot GLB](covenant-batched.glb) · [rest/active comparison](proof.jpg) · [metric comparison](compare.json). [Exact original](https://github.com/techrote/astromecha/tree/80499525e270b1ddb71aafceace890091364a014/art/actors/mycelion/2026-12-12T0748Z-mc9-covenant), source Blender blob `c4b892f381e51b4cbbd5968bde0155ba008f2dbb`; follows the [custody budget helper](https://github.com/techrote/astromecha/commit/4c5ee611d82907efec586b364c3666d89b984ba5). One curatorial change on the existing actor: combine only nine static carbon nodules sharing the same material and the same animated carrier `ClusterTrim_01`. No other part reparented. The carrier and its detach root stay separate; the trim action is not baked away or replaced.
+
+- Exported surfaces **153 → 145**, triangles unchanged (4,584), file 468,988 → 463,748 bytes. This is a surface count, not a measured draw-call or FPS estimate.
+- For the nine nodules, both rest and active positions preserve 108 vertices and 180 source faces. Worst measured world vertex error <0.00000026 m.
+- Exact alpha occupancy, and no RGB channel difference >5 in either matching Cycles 34-sample camera frame. Active frame exact in this render. Separate assets, source/action integrity retained; no general all-view optical equality claim.
+- Godot 4.7.2 reopened 145 meshes and 18 actions. The imported trim clip moved the cluster; detaching its parent retained world pose, and the original survey spare still seats at the intact exchange interface. [Actual output](import-test/results.txt).
+
+Rebuild on the original file with `blender -b covenant.blend --python-exit-code 3 --python merge-nodules.py`. To repeat the Godot test, copy covenant-batched.glb as covenant.glb into import-test, plus the unchanged original package’s satellite.glb, then run `godot --headless --path import-test --script verify.gd`. No main or game modification. More batching should stop at joints/damage ownership; compare across several actors before calling this a runtime optimization.

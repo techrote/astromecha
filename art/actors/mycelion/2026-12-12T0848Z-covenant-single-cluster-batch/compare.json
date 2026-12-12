@@ -1,0 +1,24 @@
+{
+  "render": {
+    "1": {
+      "alpha_xor_nonzero": 0,
+      "pixels_rgb_channel_gt_5": 0,
+      "mean_abs_rgb_error": 2.2979393229121784e-06
+    },
+    "31": {
+      "alpha_xor_nonzero": 0,
+      "pixels_rgb_channel_gt_5": 0,
+      "mean_abs_rgb_error": 0.0
+    }
+  },
+  "original": {
+    "surfaces": 153,
+    "triangles": 4584,
+    "bytes": 468988
+  },
+  "batched": {
+    "surfaces": 145,
+    "triangles": 4584,
+    "bytes": 463748
+  }
+}
