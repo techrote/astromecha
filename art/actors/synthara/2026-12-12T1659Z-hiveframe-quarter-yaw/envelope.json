@@ -1,0 +1,361 @@
+{
+  "meshes_total": 205,
+  "bell": 20,
+  "flower_fold": 16,
+  "other": 169,
+  "nominal": [
+    [
+      "Broad central exposed belly bell brace.002",
+      "Ribbed diaphragm segment.006"
+    ],
+    [
+      "Broad central exposed belly bell brace.003",
+      "Ribbed diaphragm segment.006"
+    ],
+    [
+      "Broad central exposed belly bell brace.004",
+      "Ribbed diaphragm segment.006"
+    ],
+    [
+      "Broad central exposed belly bell brace.008",
+      "Ribbed diaphragm segment.002"
+    ],
+    [
+      "Broad central exposed belly bell brace.009",
+      "Capped axial hull"
+    ],
+    [
+      "Broad central exposed belly bell brace.009",
+      "Ribbed diaphragm segment.002"
+    ],
+    [
+      "Broad central exposed belly bell brace.010",
+      "Ribbed diaphragm segment.002"
+    ],
+    [
+      "Broad central exposed belly bell collar 0",
+      "Capped axial hull"
+    ],
+    [
+      "Broad central exposed belly bell collar 0",
+      "Ribbed diaphragm segment.002"
+    ],
+    [
+      "Broad central exposed belly bell collar 0",
+      "Ribbed diaphragm segment.003"
+    ],
+    [
+      "Broad central exposed belly bell collar 0",
+      "Ribbed diaphragm segment.004"
+    ],
+    [
+      "Broad central exposed belly bell collar 0",
+      "Ribbed diaphragm segment.005"
+    ],
+    [
+      "Broad central exposed belly bell collar 0",
+      "Ribbed diaphragm segment.006"
+    ],
+    [
+      "Lower-profile rear coupling pack 0",
+      "Capped axial hull"
+    ]
+  ],
+  "coarse": [
+    {
+      "factor": 1,
+      "phases": 225,
+      "peak_angle_rad": 0.2498178631067276,
+      "poses_with_contacts": 225,
+      "novel_poses": 54,
+      "novel_examples": [
+        [
+          0,
+          0,
+          0.25,
+          0,
+          14,
+          [
+            [
+              "Broad central exposed belly bell brace.010",
+              "Capped axial hull"
+            ],
+            [
+              "Broad central exposed belly bell brace.011",
+              "Ribbed diaphragm segment.003"
+            ]
+          ]
+        ],
+        [
+          0,
+          0,
+          0.25,
+          1,
+          14,
+          [
+            [
+              "Broad central exposed belly bell brace.010",
+              "Capped axial hull"
+            ],
+            [
+              "Broad central exposed belly bell brace.011",
+              "Ribbed diaphragm segment.003"
+            ]
+          ]
+        ],
+        [
+          0,
+          0,
+          0.5,
+          0,
+          15,
+          [
+            [
+              "Broad central exposed belly bell brace",
+              "Capped axial hull"
+            ],
+            [
+              "Broad central exposed belly bell brace",
+              "Ribbed diaphragm segment.004"
+            ],
+            [
+              "Broad central exposed belly bell brace.001",
+              "Ribbed diaphragm segment.005"
+            ],
+            [
+              "Broad central exposed belly bell brace.010",
+              "Capped axial hull"
+            ],
+            [
+              "Broad central exposed belly bell brace.011",
+              "Capped axial hull"
+            ],
+            [
+              "Broad central exposed belly bell brace.011",
+              "Ribbed diaphragm segment.003"
+            ]
+          ]
+        ],
+        [
+          0,
+          0,
+          0.5,
+          1,
+          15,
+          [
+            [
+              "Broad central exposed belly bell brace",
+              "Capped axial hull"
+            ],
+            [
+              "Broad central exposed belly bell brace",
+              "Ribbed diaphragm segment.004"
+            ],
+            [
+              "Broad central exposed belly bell brace.001",
+              "Ribbed diaphragm segment.005"
+            ],
+            [
+              "Broad central exposed belly bell brace.010",
+              "Capped axial hull"
+            ],
+            [
+              "Broad central exposed belly bell brace.011",
+              "Capped axial hull"
+            ],
+            [
+              "Broad central exposed belly bell brace.011",
+              "Ribbed diaphragm segment.003"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "factor": 0.5,
+      "phases": 225,
+      "peak_angle_rad": 0.12490962445735931,
+      "poses_with_contacts": 225,
+      "novel_poses": 18,
+      "novel_examples": [
+        [
+          0,
+          0,
+          0.5,
+          0,
+          14,
+          [
+            [
+              "Broad central exposed belly bell brace.010",
+              "Capped axial hull"
+            ],
+            [
+              "Broad central exposed belly bell brace.011",
+              "Ribbed diaphragm segment.003"
+            ]
+          ]
+        ],
+        [
+          0,
+          0,
+          0.5,
+          1,
+          14,
+          [
+            [
+              "Broad central exposed belly bell brace.010",
+              "Capped axial hull"
+            ],
+            [
+              "Broad central exposed belly bell brace.011",
+              "Ribbed diaphragm segment.003"
+            ]
+          ]
+        ],
+        [
+          0,
+          0.5,
+          0.5,
+          0,
+          14,
+          [
+            [
+              "Broad central exposed belly bell brace.010",
+              "Capped axial hull"
+            ],
+            [
+              "Broad central exposed belly bell brace.011",
+              "Ribbed diaphragm segment.003"
+            ]
+          ]
+        ],
+        [
+          0,
+          0.5,
+          0.5,
+          1,
+          14,
+          [
+            [
+              "Broad central exposed belly bell brace.010",
+              "Capped axial hull"
+            ],
+            [
+              "Broad central exposed belly bell brace.011",
+              "Ribbed diaphragm segment.003"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "factor": 0.35,
+      "phases": 225,
+      "peak_angle_rad": 0.08743248879909515,
+      "poses_with_contacts": 225,
+      "novel_poses": 18,
+      "novel_examples": [
+        [
+          0,
+          0,
+          0.5,
+          0,
+          13,
+          [
+            [
+              "Broad central exposed belly bell brace.010",
+              "Capped axial hull"
+            ]
+          ]
+        ],
+        [
+          0,
+          0,
+          0.5,
+          1,
+          13,
+          [
+            [
+              "Broad central exposed belly bell brace.010",
+              "Capped axial hull"
+            ]
+          ]
+        ],
+        [
+          0,
+          0.5,
+          0.5,
+          0,
+          13,
+          [
+            [
+              "Broad central exposed belly bell brace.010",
+              "Capped axial hull"
+            ]
+          ]
+        ],
+        [
+          0,
+          0.5,
+          0.5,
+          1,
+          13,
+          [
+            [
+              "Broad central exposed belly bell brace.010",
+              "Capped axial hull"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "factor": 0.25,
+      "phases": 225,
+      "peak_angle_rad": 0.062452927231788635,
+      "poses_with_contacts": 225,
+      "novel_poses": 0,
+      "novel_examples": []
+    },
+    {
+      "factor": 0.15,
+      "phases": 225,
+      "peak_angle_rad": 0.03746798262000084,
+      "poses_with_contacts": 225,
+      "novel_poses": 0,
+      "novel_examples": []
+    },
+    {
+      "factor": 0.1,
+      "phases": 225,
+      "peak_angle_rad": 0.02496466040611267,
+      "poses_with_contacts": 225,
+      "novel_poses": 0,
+      "novel_examples": []
+    },
+    {
+      "factor": 0,
+      "phases": 225,
+      "peak_angle_rad": 0,
+      "poses_with_contacts": 225,
+      "novel_poses": 0,
+      "novel_examples": []
+    }
+  ],
+  "selected": {
+    "factor": 0.25,
+    "phases": 225,
+    "peak_angle_rad": 0.062452927231788635,
+    "poses_with_contacts": 225,
+    "novel_poses": 0,
+    "novel_examples": []
+  },
+  "fine": {
+    "factor": 0.25,
+    "phases": 945,
+    "peak_angle_rad": 0.062452927231788635,
+    "poses_with_contacts": 945,
+    "novel_poses": 0,
+    "novel_examples": []
+  }
+}

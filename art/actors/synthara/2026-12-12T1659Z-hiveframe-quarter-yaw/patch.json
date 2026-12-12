@@ -1,0 +1,12 @@
+{
+  "accessor_id": 632,
+  "quaternion_keys": 90,
+  "byte_window": [
+    865188,
+    866628
+  ],
+  "bytes_changed": 471,
+  "source_sha256": "4cf540298af492f2147b1fd686c3e9711f864bcadeb4c3448530ff244103badc",
+  "output_sha256": "b238bac57d36f8d64cf2bfc6499aa5d8f1b9340161bb95e8703673a2c7b3548d",
+  "file_bytes": 896868
+}
