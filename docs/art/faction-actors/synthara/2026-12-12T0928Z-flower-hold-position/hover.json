@@ -1,0 +1,92 @@
+{
+  "flower_meshes": 16,
+  "fixed_obstacles": 35,
+  "seated_alt_cassette_parts": 8,
+  "lift_step_m": 0.02,
+  "seated_pairs": [
+    [
+      "Raised articulating dish mast",
+      "Keyed service terminal"
+    ],
+    [
+      "Raised articulating dish mast",
+      "Sealed teal exchange capsule"
+    ]
+  ],
+  "new_lift_pairs": [],
+  "last_lift_hit_z_m": 0.41999998688697815,
+  "park_options": [
+    {
+      "park_m": [
+        0.0,
+        -0.6000000238418579,
+        1.2000000476837158
+      ],
+      "move_track_max_pairs": 0,
+      "cassette_park_overlap_events": 0
+    },
+    {
+      "park_m": [
+        0.0,
+        -0.6000000238418579,
+        1.600000023841858
+      ],
+      "move_track_max_pairs": 0,
+      "cassette_park_overlap_events": 0
+    },
+    {
+      "park_m": [
+        0.0,
+        -0.6000000238418579,
+        2.0
+      ],
+      "move_track_max_pairs": 0,
+      "cassette_park_overlap_events": 0
+    },
+    {
+      "park_m": [
+        0.0,
+        -0.6000000238418579,
+        2.4000000953674316
+      ],
+      "move_track_max_pairs": 0,
+      "cassette_park_overlap_events": 0
+    },
+    {
+      "park_m": [
+        0.0,
+        0.6000000238418579,
+        1.2000000476837158
+      ],
+      "move_track_max_pairs": 0,
+      "cassette_park_overlap_events": 294
+    },
+    {
+      "park_m": [
+        0.0,
+        0.6000000238418579,
+        1.600000023841858
+      ],
+      "move_track_max_pairs": 0,
+      "cassette_park_overlap_events": 50
+    },
+    {
+      "park_m": [
+        0.0,
+        0.6000000238418579,
+        2.0
+      ],
+      "move_track_max_pairs": 0,
+      "cassette_park_overlap_events": 5
+    },
+    {
+      "park_m": [
+        0.0,
+        0.6000000238418579,
+        2.4000000953674316
+      ],
+      "move_track_max_pairs": 0,
+      "cassette_park_overlap_events": 0
+    }
+  ]
+}
