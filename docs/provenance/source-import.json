@@ -1,0 +1,1233 @@
+{
+  "source_repository": "techrote/ENTROPY-STATION",
+  "source_commit": "d8ffd76e46248f51ccffbf2d2e2f374ec29ae956",
+  "source_tree": "2ee8ad6636bf8766c001bd63aed931f2b9ddea06",
+  "source_files": [
+    {
+      "source_path": ".gitattributes",
+      "destination_path": ".gitattributes",
+      "blob_sha": "a03184b280e5188037299bc2c5d6185e43f3cae6",
+      "mode": "100644",
+      "bytes": 206
+    },
+    {
+      "source_path": ".github/workflows/foundation.yml",
+      "destination_path": "docs/provenance/upstream/.github/workflows/foundation.yml",
+      "blob_sha": "aa4105563819844efed7d72ff7ea147925e5574b",
+      "mode": "100644",
+      "bytes": 559
+    },
+    {
+      "source_path": ".github/workflows/physical-foundation.yml",
+      "destination_path": "docs/provenance/upstream/.github/workflows/physical-foundation.yml",
+      "blob_sha": "f8ae05a68cb0318d47c315371cce3de423e28caf",
+      "mode": "100644",
+      "bytes": 4065
+    },
+    {
+      "source_path": ".gitignore",
+      "destination_path": ".gitignore",
+      "blob_sha": "9834838bb47c0552300db5a8e1df1a0ea1174cc1",
+      "mode": "100644",
+      "bytes": 371
+    },
+    {
+      "source_path": "AGENTS.md",
+      "destination_path": "docs/provenance/upstream/AGENTS.md",
+      "blob_sha": "c54d0012b7092b20321f54662a50c9cd606c99ee",
+      "mode": "100644",
+      "bytes": 2298
+    },
+    {
+      "source_path": "CONTRIBUTING.md",
+      "destination_path": "docs/provenance/upstream/CONTRIBUTING.md",
+      "blob_sha": "d8c885618a07bb8243c22786df381bcb2694bddc",
+      "mode": "100644",
+      "bytes": 757
+    },
+    {
+      "source_path": "LICENSE_STATUS.md",
+      "destination_path": "LICENSE_STATUS.md",
+      "blob_sha": "d8fd01f317410328729b619a59c51584a6e08873",
+      "mode": "100644",
+      "bytes": 840
+    },
+    {
+      "source_path": "README.md",
+      "destination_path": "docs/provenance/upstream/README.md",
+      "blob_sha": "90e4811eb9c900ec44c885004e8f42c3a3479cfa",
+      "mode": "100644",
+      "bytes": 2669
+    },
+    {
+      "source_path": "THIRD_PARTY_NOTICES.md",
+      "destination_path": "THIRD_PARTY_NOTICES.md",
+      "blob_sha": "4686b4114fb0302bf465604b563345a7c18f76d4",
+      "mode": "100644",
+      "bytes": 947
+    },
+    {
+      "source_path": "addons/README.md",
+      "destination_path": "addons/README.md",
+      "blob_sha": "8cabfd24cfb62fdd7cd6a1d57ec45247ffda46e1",
+      "mode": "100644",
+      "bytes": 170
+    },
+    {
+      "source_path": "addons/rapier/LICENSE.Rapier.txt",
+      "destination_path": "addons/rapier/LICENSE.Rapier.txt",
+      "blob_sha": "556baa8c51b8ca4cfc2ba930418dd7ff7baff6e0",
+      "mode": "100644",
+      "bytes": 1102
+    },
+    {
+      "source_path": "addons/rapier/dependencies.physical.lock.json",
+      "destination_path": "addons/rapier/dependencies.physical.lock.json",
+      "blob_sha": "bcd2976afd090e08c3b172c871de49c94b00c056",
+      "mode": "100644",
+      "bytes": 5605
+    },
+    {
+      "source_path": "addons/rapier/license-sources.lock.json",
+      "destination_path": "addons/rapier/license-sources.lock.json",
+      "blob_sha": "b43cb7e644baea8070bd99b21ab9dfb52ab523a8",
+      "mode": "100644",
+      "bytes": 140257
+    },
+    {
+      "source_path": "art_source/README.md",
+      "destination_path": "art_source/README.md",
+      "blob_sha": "06ce370b3ac6585294dda8711899f0e256034e96",
+      "mode": "100644",
+      "bytes": 185
+    },
+    {
+      "source_path": "content/README.md",
+      "destination_path": "content/README.md",
+      "blob_sha": "625977bb805775365363575b630f6621051f8348",
+      "mode": "100644",
+      "bytes": 195
+    },
+    {
+      "source_path": "core/README.md",
+      "destination_path": "core/README.md",
+      "blob_sha": "7046cd25e296150e43655e38a1f86e5e646a6045",
+      "mode": "100644",
+      "bytes": 168
+    },
+    {
+      "source_path": "core/contracts/foundation_contracts.gd",
+      "destination_path": "core/contracts/foundation_contracts.gd",
+      "blob_sha": "1eb6d74488b448afd6b7cbaed0eedd4bd8782c83",
+      "mode": "100644",
+      "bytes": 1161
+    },
+    {
+      "source_path": "core/physics_domains/backend_identity.gd",
+      "destination_path": "core/physics_domains/backend_identity.gd",
+      "blob_sha": "9d22538ac3948955733865c3d97852486332393a",
+      "mode": "100644",
+      "bytes": 1381
+    },
+    {
+      "source_path": "core/physics_domains/body_adapter.gd",
+      "destination_path": "core/physics_domains/body_adapter.gd",
+      "blob_sha": "cbd6cbaba7deed24ce9f61b8491c3a2e826d7d37",
+      "mode": "100644",
+      "bytes": 10175
+    },
+    {
+      "source_path": "core/physics_domains/domain_coordinator.gd",
+      "destination_path": "core/physics_domains/domain_coordinator.gd",
+      "blob_sha": "a976611d78d78fe653c928921d8971d7f135bf75",
+      "mode": "100644",
+      "bytes": 25958
+    },
+    {
+      "source_path": "core/physics_domains/physical_units.gd",
+      "destination_path": "core/physics_domains/physical_units.gd",
+      "blob_sha": "392ddb177667643292536fbd691b888c90019f4a",
+      "mode": "100644",
+      "bytes": 6757
+    },
+    {
+      "source_path": "core/physics_domains/pose_history.gd",
+      "destination_path": "core/physics_domains/pose_history.gd",
+      "blob_sha": "269f1e8ac750f364b29bbe159c0ddc76e08b5d1e",
+      "mode": "100644",
+      "bytes": 4613
+    },
+    {
+      "source_path": "core/physics_domains/reference_frame.gd",
+      "destination_path": "core/physics_domains/reference_frame.gd",
+      "blob_sha": "b1391d0731ece4c766e6be4de678eb5be2f0e6c7",
+      "mode": "100644",
+      "bytes": 4995
+    },
+    {
+      "source_path": "dependencies.lock.json",
+      "destination_path": "dependencies.lock.json",
+      "blob_sha": "519d699a9b15d06c25e7b2ae372a4fe215cc950b",
+      "mode": "100644",
+      "bytes": 2078
+    },
+    {
+      "source_path": "docs/architecture/ES-FOUNDATION-000.md",
+      "destination_path": "docs/architecture/ES-FOUNDATION-000.md",
+      "blob_sha": "4f9fd4b76bc0a74af5ae7acf9dbc08f92f9d7d69",
+      "mode": "100644",
+      "bytes": 3372
+    },
+    {
+      "source_path": "docs/architecture/contracts.md",
+      "destination_path": "docs/architecture/contracts.md",
+      "blob_sha": "6ae9d29f27bd4481a44fa9ed1dc54275f3add408",
+      "mode": "100644",
+      "bytes": 3627
+    },
+    {
+      "source_path": "docs/architecture/layered-environments.md",
+      "destination_path": "docs/architecture/layered-environments.md",
+      "blob_sha": "b5b9240599881442afc77a96f1762f78709555ee",
+      "mode": "100644",
+      "bytes": 2585
+    },
+    {
+      "source_path": "docs/design/ES-DESIGN-001.md",
+      "destination_path": "docs/design/ES-DESIGN-001.md",
+      "blob_sha": "586a25c754c1acdd68f6b2783dabac9557c407f9",
+      "mode": "100644",
+      "bytes": 4206
+    },
+    {
+      "source_path": "docs/development/parallel-foundation.md",
+      "destination_path": "docs/development/parallel-foundation.md",
+      "blob_sha": "b4dc9732ca2f5a1f5104aa03abec51ddb5533486",
+      "mode": "100644",
+      "bytes": 4486
+    },
+    {
+      "source_path": "docs/evidence/ES-FOUNDATION-000.md",
+      "destination_path": "docs/evidence/ES-FOUNDATION-000.md",
+      "blob_sha": "636e09e0740f8fd62274ad7e21d42e2dfabdaff0",
+      "mode": "100644",
+      "bytes": 1206
+    },
+    {
+      "source_path": "docs/physics/README.md",
+      "destination_path": "docs/physics/README.md",
+      "blob_sha": "f058abc7533061aadd66ec8ada91844cc1bb2424",
+      "mode": "100644",
+      "bytes": 12049
+    },
+    {
+      "source_path": "docs/physics/actors-coordinate-boundary.md",
+      "destination_path": "docs/physics/actors-coordinate-boundary.md",
+      "blob_sha": "b0b7afa3c3e0ed58b986943415d2f546ec5f10fa",
+      "mode": "100644",
+      "bytes": 3271
+    },
+    {
+      "source_path": "docs/physics/actors-donor-provenance.json",
+      "destination_path": "docs/physics/actors-donor-provenance.json",
+      "blob_sha": "15b851c8a6fea9f47d3937fd56e87e3cf62d34e0",
+      "mode": "100644",
+      "bytes": 3963
+    },
+    {
+      "source_path": "docs/physics/actors-lab-gravity-review.md",
+      "destination_path": "docs/physics/actors-lab-gravity-review.md",
+      "blob_sha": "38cb3a3beaf79e4ed9ad0f3d714eb404ecaca59c",
+      "mode": "100644",
+      "bytes": 1884
+    },
+    {
+      "source_path": "docs/physics/actors-recovery-status.json",
+      "destination_path": "docs/physics/actors-recovery-status.json",
+      "blob_sha": "64c974e8f4403b0771aa28f2087d782a82958861",
+      "mode": "100644",
+      "bytes": 2379
+    },
+    {
+      "source_path": "docs/physics/actors-support-angular-investigation.md",
+      "destination_path": "docs/physics/actors-support-angular-investigation.md",
+      "blob_sha": "4b73a49022a0b71c9f95e8550b88fe323b1c1699",
+      "mode": "100644",
+      "bytes": 19961
+    },
+    {
+      "source_path": "docs/physics/actors-support-exchange-experiment.md",
+      "destination_path": "docs/physics/actors-support-exchange-experiment.md",
+      "blob_sha": "a20d65c94858dac9f2a46bb7dbb8aaeed9cd8b00",
+      "mode": "100644",
+      "bytes": 1190
+    },
+    {
+      "source_path": "docs/physics/actors.md",
+      "destination_path": "docs/physics/actors.md",
+      "blob_sha": "84c5dc108df9abcd46dccf1d838e43ea619b5ed8",
+      "mode": "100644",
+      "bytes": 23169
+    },
+    {
+      "source_path": "docs/physics/delivery-index.json",
+      "destination_path": "docs/physics/delivery-index.json",
+      "blob_sha": "8f2f969a636a08a2a4f0810307ce3ce6e0fd6f3e",
+      "mode": "100644",
+      "bytes": 7736
+    },
+    {
+      "source_path": "docs/physics/donor-intake-closure.md",
+      "destination_path": "docs/physics/donor-intake-closure.md",
+      "blob_sha": "59510d31b3c9294d9fd482227832c005dbe82d09",
+      "mode": "100644",
+      "bytes": 3941
+    },
+    {
+      "source_path": "docs/physics/engine-collision-recovery-report.md",
+      "destination_path": "docs/physics/engine-collision-recovery-report.md",
+      "blob_sha": "6bf010d833c9da449cb97951cdca3c7037243a35",
+      "mode": "100644",
+      "bytes": 8412
+    },
+    {
+      "source_path": "docs/physics/engine-qualification.md",
+      "destination_path": "docs/physics/engine-qualification.md",
+      "blob_sha": "bb9b7b3de81dd1f95c0f65a070b4adf7d0677278",
+      "mode": "100644",
+      "bytes": 7243
+    },
+    {
+      "source_path": "docs/physics/evidence/500300-selected-evaluator.json",
+      "destination_path": "docs/physics/evidence/500300-selected-evaluator.json",
+      "blob_sha": "812b7eb882458525fdc6f1190d4855f5e799e65f",
+      "mode": "100644",
+      "bytes": 4285
+    },
+    {
+      "source_path": "docs/physics/evidence/518fdd-selected-evaluator.json",
+      "destination_path": "docs/physics/evidence/518fdd-selected-evaluator.json",
+      "blob_sha": "0c2d2d394eb94edadf2b4edf3733926209f86bcd",
+      "mode": "100644",
+      "bytes": 9007
+    },
+    {
+      "source_path": "docs/physics/evidence/57654-rendered-review.json",
+      "destination_path": "docs/physics/evidence/57654-rendered-review.json",
+      "blob_sha": "c9fa9e9906e0391cb44c6e197f7a950c1b49cb7a",
+      "mode": "100644",
+      "bytes": 2220
+    },
+    {
+      "source_path": "docs/physics/evidence/a93d8aa-qualified-runtime.json",
+      "destination_path": "docs/physics/evidence/a93d8aa-qualified-runtime.json",
+      "blob_sha": "ba2e9c5089aa9970c3f2acb487ae54f7024bcc40",
+      "mode": "100644",
+      "bytes": 15798
+    },
+    {
+      "source_path": "docs/physics/evidence/actors-0be4f57-both-platforms.json",
+      "destination_path": "docs/physics/evidence/actors-0be4f57-both-platforms.json",
+      "blob_sha": "4e1162a1c6a0ae9e35f2b4ae52dfbc9501e2685e",
+      "mode": "100644",
+      "bytes": 265756
+    },
+    {
+      "source_path": "docs/physics/evidence/actors-57654da-both-platforms.json",
+      "destination_path": "docs/physics/evidence/actors-57654da-both-platforms.json",
+      "blob_sha": "ffdec89beb5e3738dd5335f2c89a4e47cc99e774",
+      "mode": "100644",
+      "bytes": 278373
+    },
+    {
+      "source_path": "docs/physics/evidence/actors-612490-both-platforms.json",
+      "destination_path": "docs/physics/evidence/actors-612490-both-platforms.json",
+      "blob_sha": "5ac4c31aa94226a7f56d6dee4533d8966772240a",
+      "mode": "100644",
+      "bytes": 72151
+    },
+    {
+      "source_path": "docs/physics/evidence/actors-a93d8aa-both-platforms.json",
+      "destination_path": "docs/physics/evidence/actors-a93d8aa-both-platforms.json",
+      "blob_sha": "223b9b957c1e531b787f2af9f897c81f026e4f88",
+      "mode": "100644",
+      "bytes": 286524
+    },
+    {
+      "source_path": "docs/physics/evidence/actors-a93d8aa-process-stall.json",
+      "destination_path": "docs/physics/evidence/actors-a93d8aa-process-stall.json",
+      "blob_sha": "81c10eeb30dbe261052ff97a65ab3ff555ea0c3d",
+      "mode": "100644",
+      "bytes": 17496
+    },
+    {
+      "source_path": "docs/physics/evidence/actors-beb369-both-platforms.json",
+      "destination_path": "docs/physics/evidence/actors-beb369-both-platforms.json",
+      "blob_sha": "963bdf9ee7d26b107be8ee87764a8462547eef5b",
+      "mode": "100644",
+      "bytes": 197733
+    },
+    {
+      "source_path": "docs/physics/evidence/actors-e220-linux472.json",
+      "destination_path": "docs/physics/evidence/actors-e220-linux472.json",
+      "blob_sha": "2cc049e4467b4a605bdb906cdd092dee6511982e",
+      "mode": "100644",
+      "bytes": 29265
+    },
+    {
+      "source_path": "docs/physics/evidence/actors-e220-windows472.json",
+      "destination_path": "docs/physics/evidence/actors-e220-windows472.json",
+      "blob_sha": "1f3bddb730b68881b9c24569ac7d01d36fc4308d",
+      "mode": "100644",
+      "bytes": 29377
+    },
+    {
+      "source_path": "docs/physics/evidence/actors-evidence-index-reconstruction-historical.json",
+      "destination_path": "docs/physics/evidence/actors-evidence-index-reconstruction-historical.json",
+      "blob_sha": "686cab78517aad6da59688172185962b0fced228",
+      "mode": "100644",
+      "bytes": 4703
+    },
+    {
+      "source_path": "docs/physics/evidence/actors-evidence-index.json",
+      "destination_path": "docs/physics/evidence/actors-evidence-index.json",
+      "blob_sha": "d386a050dde10de6926dd57091b1c341c4741401",
+      "mode": "100644",
+      "bytes": 10369
+    },
+    {
+      "source_path": "docs/physics/evidence/beb3691-rendered-review.json",
+      "destination_path": "docs/physics/evidence/beb3691-rendered-review.json",
+      "blob_sha": "9f0243dc406ac5970d0ccad3df8bb256c2f3e8ff",
+      "mode": "100644",
+      "bytes": 3923
+    },
+    {
+      "source_path": "docs/physics/evidence/collision/recovery-provenance.json",
+      "destination_path": "docs/physics/evidence/collision/recovery-provenance.json",
+      "blob_sha": "8f9935a78b90109eb33b6193920db92db761e49e",
+      "mode": "100644",
+      "bytes": 929
+    },
+    {
+      "source_path": "docs/physics/evidence/domains-a93d8aa-both-platforms.json",
+      "destination_path": "docs/physics/evidence/domains-a93d8aa-both-platforms.json",
+      "blob_sha": "7933ebd8f1bd05d14c2f4260931d21d546f422a6",
+      "mode": "100644",
+      "bytes": 245856
+    },
+    {
+      "source_path": "docs/physics/evidence/donor-intake-live.json",
+      "destination_path": "docs/physics/evidence/donor-intake-live.json",
+      "blob_sha": "2b54ff9690dc89915ee72904e197a5deb422038f",
+      "mode": "100644",
+      "bytes": 6968
+    },
+    {
+      "source_path": "docs/physics/evidence/godot-48-editor-incompatibility.json",
+      "destination_path": "docs/physics/evidence/godot-48-editor-incompatibility.json",
+      "blob_sha": "5d64772bdbf835be6226df1a4eb2819ac59092e1",
+      "mode": "100644",
+      "bytes": 1506
+    },
+    {
+      "source_path": "docs/physics/evidence/native-ccd-controls-9490.json",
+      "destination_path": "docs/physics/evidence/native-ccd-controls-9490.json",
+      "blob_sha": "7d86b68ec2475d8fdb655625dc225be63b4e9ce5",
+      "mode": "100644",
+      "bytes": 346206
+    },
+    {
+      "source_path": "docs/physics/evidence/native-ccd-hit-gate-24ff.json",
+      "destination_path": "docs/physics/evidence/native-ccd-hit-gate-24ff.json",
+      "blob_sha": "d2251bcb0e782a9fef86e63239266ade56a9c9f7",
+      "mode": "100644",
+      "bytes": 294142
+    },
+    {
+      "source_path": "docs/physics/evidence/native-momentum-c139cd8.json",
+      "destination_path": "docs/physics/evidence/native-momentum-c139cd8.json",
+      "blob_sha": "c20c4c7a766487e041be758cc4bf370109dfc687",
+      "mode": "100644",
+      "bytes": 482276
+    },
+    {
+      "source_path": "docs/physics/evidence/spacecraft/500300-functional.json",
+      "destination_path": "docs/physics/evidence/spacecraft/500300-functional.json",
+      "blob_sha": "d61fe1008c3fcf6805fcd9f51ba141d3ec75c7c1",
+      "mode": "100644",
+      "bytes": 15164
+    },
+    {
+      "source_path": "docs/physics/evidence/spacecraft/518fdd-functional-scaling.json",
+      "destination_path": "docs/physics/evidence/spacecraft/518fdd-functional-scaling.json",
+      "blob_sha": "0c637f77f97a9a41ac75dbad324eaa26cfe26ffa",
+      "mode": "100644",
+      "bytes": 50016
+    },
+    {
+      "source_path": "docs/physics/integration.md",
+      "destination_path": "docs/physics/integration.md",
+      "blob_sha": "f6b9cc33be111d8b80f3e5f7132ec718a510a3fd",
+      "mode": "100644",
+      "bytes": 8484
+    },
+    {
+      "source_path": "docs/physics/mission-report.md",
+      "destination_path": "docs/physics/mission-report.md",
+      "blob_sha": "6b73113b38920e58f109df247cb2422e39f649c0",
+      "mode": "100644",
+      "bytes": 16853
+    },
+    {
+      "source_path": "docs/physics/nanoserde-notice-recovery.md",
+      "destination_path": "docs/physics/nanoserde-notice-recovery.md",
+      "blob_sha": "5f8138730c073f2811297e16d02c81004f8fc7e6",
+      "mode": "100644",
+      "bytes": 2268
+    },
+    {
+      "source_path": "docs/physics/native-admission-boundaries.md",
+      "destination_path": "docs/physics/native-admission-boundaries.md",
+      "blob_sha": "b7ca523436e588857e7ee36c55a93a581a7df1f6",
+      "mode": "100644",
+      "bytes": 2495
+    },
+    {
+      "source_path": "docs/physics/native-ccd-experiment-001.md",
+      "destination_path": "docs/physics/native-ccd-experiment-001.md",
+      "blob_sha": "233b2f7802e1e482c42aad3e3e2f8a260d6d1a34",
+      "mode": "100644",
+      "bytes": 21735
+    },
+    {
+      "source_path": "docs/physics/native-momentum-probe-001.md",
+      "destination_path": "docs/physics/native-momentum-probe-001.md",
+      "blob_sha": "56eba46b53bc6aaf08fc4b0c29614001754268aa",
+      "mode": "100644",
+      "bytes": 9529
+    },
+    {
+      "source_path": "docs/physics/owner-evaluation.md",
+      "destination_path": "docs/physics/owner-evaluation.md",
+      "blob_sha": "ac7010fd4680345139dd41dd658f65fd7a0f2135",
+      "mode": "100644",
+      "bytes": 8457
+    },
+    {
+      "source_path": "docs/physics/physical-observation-boundary.md",
+      "destination_path": "docs/physics/physical-observation-boundary.md",
+      "blob_sha": "889382983c68c9150751d50cda537e4530f24fb3",
+      "mode": "100644",
+      "bytes": 3214
+    },
+    {
+      "source_path": "docs/physics/pose-publication-boundary.md",
+      "destination_path": "docs/physics/pose-publication-boundary.md",
+      "blob_sha": "8f558767fc54a1c33b4de51573d7ff1278ddacdc",
+      "mode": "100644",
+      "bytes": 1673
+    },
+    {
+      "source_path": "docs/physics/recovery/capture-precision-and-input-fixtures.md",
+      "destination_path": "docs/physics/recovery/capture-precision-and-input-fixtures.md",
+      "blob_sha": "89adbf054b75c45f29b87881e8ee90ae541c99bc",
+      "mode": "100644",
+      "bytes": 3460
+    },
+    {
+      "source_path": "docs/physics/recovery/combined-source-inventory.json",
+      "destination_path": "docs/physics/recovery/combined-source-inventory.json",
+      "blob_sha": "16ee37e1ab22f8750db2d29c7b1879d6839e93a1",
+      "mode": "100644",
+      "bytes": 12234
+    },
+    {
+      "source_path": "docs/physics/recovery/cumulative-reconstruction.json",
+      "destination_path": "docs/physics/recovery/cumulative-reconstruction.json",
+      "blob_sha": "31894608843e345f92588ba73014e6a65c89c94c",
+      "mode": "100644",
+      "bytes": 749
+    },
+    {
+      "source_path": "docs/physics/recovery/executor-interruption-001.json",
+      "destination_path": "docs/physics/recovery/executor-interruption-001.json",
+      "blob_sha": "b745c6bc4b06cba43eb4f80a15baa0fffefd1636",
+      "mode": "100644",
+      "bytes": 5178
+    },
+    {
+      "source_path": "docs/physics/recovery/native-mass-publication-failure.json",
+      "destination_path": "docs/physics/recovery/native-mass-publication-failure.json",
+      "blob_sha": "0ef181efb7e7b9fed0e959285377c341c0da2e61",
+      "mode": "100644",
+      "bytes": 3325
+    },
+    {
+      "source_path": "docs/physics/recovery/native-rapier-source-identity.json",
+      "destination_path": "docs/physics/recovery/native-rapier-source-identity.json",
+      "blob_sha": "626902b72700d6b3f50c819f457f5518878c83f3",
+      "mode": "100644",
+      "bytes": 3031
+    },
+    {
+      "source_path": "docs/physics/recovery/qualification-revision-002.json",
+      "destination_path": "docs/physics/recovery/qualification-revision-002.json",
+      "blob_sha": "fb17270c59acc66c46515d0bcf984eab3aa4539d",
+      "mode": "100644",
+      "bytes": 1070
+    },
+    {
+      "source_path": "docs/physics/recovery/spacecraft-ccd-contact-review.json",
+      "destination_path": "docs/physics/recovery/spacecraft-ccd-contact-review.json",
+      "blob_sha": "247120a704148266b332829c5899e3e64b535d52",
+      "mode": "100644",
+      "bytes": 58902
+    },
+    {
+      "source_path": "docs/physics/recovery/spacecraft-ccd-contact-review.md",
+      "destination_path": "docs/physics/recovery/spacecraft-ccd-contact-review.md",
+      "blob_sha": "8781aa7ebdb17fc064c5477b81081e6f634f003e",
+      "mode": "100644",
+      "bytes": 7082
+    },
+    {
+      "source_path": "docs/physics/recovery/spacecraft-ccd-source-review.md",
+      "destination_path": "docs/physics/recovery/spacecraft-ccd-source-review.md",
+      "blob_sha": "a5d1205d4b69b1572bc69d82ca92af23bbad76c4",
+      "mode": "100644",
+      "bytes": 4104
+    },
+    {
+      "source_path": "docs/physics/recovery/spacecraft-reconstruction.md",
+      "destination_path": "docs/physics/recovery/spacecraft-reconstruction.md",
+      "blob_sha": "bd1e543d2c129ffe4d54c8b50543c1ed31b72b0e",
+      "mode": "100644",
+      "bytes": 3647
+    },
+    {
+      "source_path": "docs/physics/recovery/stage-configuration-v2.md",
+      "destination_path": "docs/physics/recovery/stage-configuration-v2.md",
+      "blob_sha": "78cf58b949fe5016cc2502c3e18a676ef2c38782",
+      "mode": "100644",
+      "bytes": 2717
+    },
+    {
+      "source_path": "docs/physics/recovery/stage-import-metadata-failure.json",
+      "destination_path": "docs/physics/recovery/stage-import-metadata-failure.json",
+      "blob_sha": "fc3980f86a1e481a8c4387a4050069bb2820c1aa",
+      "mode": "100644",
+      "bytes": 1002
+    },
+    {
+      "source_path": "docs/physics/shape-transfer-admission.md",
+      "destination_path": "docs/physics/shape-transfer-admission.md",
+      "blob_sha": "be069973f2d5e92cf1cabe75cff0f261f1851362",
+      "mode": "100644",
+      "bytes": 1900
+    },
+    {
+      "source_path": "docs/physics/spacecraft-laboratory.md",
+      "destination_path": "docs/physics/spacecraft-laboratory.md",
+      "blob_sha": "08810b8ce251ce21443f518c0ecccd76489f922b",
+      "mode": "100644",
+      "bytes": 7840
+    },
+    {
+      "source_path": "docs/physics/spacecraft.md",
+      "destination_path": "docs/physics/spacecraft.md",
+      "blob_sha": "2e8da290182224274385d45e71608bd82c35868a",
+      "mode": "100644",
+      "bytes": 28180
+    },
+    {
+      "source_path": "docs/physics/transfer-contract.md",
+      "destination_path": "docs/physics/transfer-contract.md",
+      "blob_sha": "e1a9bd10e904c3f98bd37c51f86c6802de0b0ab9",
+      "mode": "100644",
+      "bytes": 9694
+    },
+    {
+      "source_path": "docs/research/cybersand-donors.md",
+      "destination_path": "docs/research/cybersand-donors.md",
+      "blob_sha": "1132d43580c39d9f7606a8325fc039956bc7a6e9",
+      "mode": "100644",
+      "bytes": 2017
+    },
+    {
+      "source_path": "gameplay/README.md",
+      "destination_path": "gameplay/README.md",
+      "blob_sha": "b716e4887c64bda146697b1625334e18fdb19c5f",
+      "mode": "100644",
+      "bytes": 170
+    },
+    {
+      "source_path": "gameplay/actors/actor_input.gd",
+      "destination_path": "gameplay/actors/actor_input.gd",
+      "blob_sha": "d5ddc744f9ccf4c0dd5adcf4542dab2fb6e2156b",
+      "mode": "100644",
+      "bytes": 4028
+    },
+    {
+      "source_path": "gameplay/actors/actor_session.gd",
+      "destination_path": "gameplay/actors/actor_session.gd",
+      "blob_sha": "8661a6a924612727b588b7c333d73d4b6b0a36de",
+      "mode": "100644",
+      "bytes": 7213
+    },
+    {
+      "source_path": "gameplay/actors/astronaut_2d.gd",
+      "destination_path": "gameplay/actors/astronaut_2d.gd",
+      "blob_sha": "e122eff7a4455b9e73ba6189d0d1f8a952e537fe",
+      "mode": "100644",
+      "bytes": 29273
+    },
+    {
+      "source_path": "gameplay/actors/astronaut_3d.gd",
+      "destination_path": "gameplay/actors/astronaut_3d.gd",
+      "blob_sha": "6102d58bc4dbd3a7e0b3e40487d9b65a7e98f97f",
+      "mode": "100644",
+      "bytes": 27496
+    },
+    {
+      "source_path": "gameplay/actors/astronaut_motor.gd",
+      "destination_path": "gameplay/actors/astronaut_motor.gd",
+      "blob_sha": "62bc339136b0143eb45fd9cfee196b3e6ee60138",
+      "mode": "100644",
+      "bytes": 6717
+    },
+    {
+      "source_path": "gameplay/actors/control_profile.gd",
+      "destination_path": "gameplay/actors/control_profile.gd",
+      "blob_sha": "9bc2587a6ccd4f41b73891e94ca9f11edc3243d3",
+      "mode": "100644",
+      "bytes": 1604
+    },
+    {
+      "source_path": "gameplay/actors/experimental/mass_publication_2d.gd",
+      "destination_path": "gameplay/actors/experimental/mass_publication_2d.gd",
+      "blob_sha": "cb74ac5d68f797ea5065dc0601a0c96021690d97",
+      "mode": "100644",
+      "bytes": 1565
+    },
+    {
+      "source_path": "gameplay/actors/experimental/mass_publication_3d.gd",
+      "destination_path": "gameplay/actors/experimental/mass_publication_3d.gd",
+      "blob_sha": "ae6be5bdf595e1c35aea89562a03332577930d31",
+      "mode": "100644",
+      "bytes": 1598
+    },
+    {
+      "source_path": "gameplay/actors/experimental/support_exchange_2d.gd",
+      "destination_path": "gameplay/actors/experimental/support_exchange_2d.gd",
+      "blob_sha": "b96a451b94e0369b43e85eea6934bffe35bdc696",
+      "mode": "100644",
+      "bytes": 31959
+    },
+    {
+      "source_path": "gameplay/actors/experimental/support_exchange_3d.gd",
+      "destination_path": "gameplay/actors/experimental/support_exchange_3d.gd",
+      "blob_sha": "8a16fc6e82b265261001c132e883fca610425bf5",
+      "mode": "100644",
+      "bytes": 30151
+    },
+    {
+      "source_path": "gameplay/equipment/physical_tether.gd",
+      "destination_path": "gameplay/equipment/physical_tether.gd",
+      "blob_sha": "0ffc2eec49c434f4d8884768993c18a4a41423ee",
+      "mode": "100644",
+      "bytes": 3069
+    },
+    {
+      "source_path": "gameplay/spacecraft/crew_payload.gd",
+      "destination_path": "gameplay/spacecraft/crew_payload.gd",
+      "blob_sha": "299c2bed1056447cb7cf25a4d61cac55632d42e6",
+      "mode": "100644",
+      "bytes": 9948
+    },
+    {
+      "source_path": "gameplay/spacecraft/mechanical_hatch.gd",
+      "destination_path": "gameplay/spacecraft/mechanical_hatch.gd",
+      "blob_sha": "998c3e6e8c7cda09fca1c104f375c4cd28593c5d",
+      "mode": "100644",
+      "bytes": 7027
+    },
+    {
+      "source_path": "gameplay/spacecraft/mechanical_links.gd",
+      "destination_path": "gameplay/spacecraft/mechanical_links.gd",
+      "blob_sha": "e48bc0326162dbecdacee07cd2fbd4830fb30fcf",
+      "mode": "100644",
+      "bytes": 15837
+    },
+    {
+      "source_path": "gameplay/spacecraft/spacecraft_body_2d.gd",
+      "destination_path": "gameplay/spacecraft/spacecraft_body_2d.gd",
+      "blob_sha": "f184e9e6cc11385c5d20bb9384aceb2f4ae4e35b",
+      "mode": "100644",
+      "bytes": 18126
+    },
+    {
+      "source_path": "gameplay/spacecraft/spacecraft_body_3d.gd",
+      "destination_path": "gameplay/spacecraft/spacecraft_body_3d.gd",
+      "blob_sha": "5e9cc3b20011ddcf10ba291c4159ebc47c2de827",
+      "mode": "100644",
+      "bytes": 25943
+    },
+    {
+      "source_path": "gameplay/spacecraft/spacecraft_definition.gd",
+      "destination_path": "gameplay/spacecraft/spacecraft_definition.gd",
+      "blob_sha": "d7e6c316b72534a9c2e65bca7b9ef0cbc55a0ff9",
+      "mode": "100644",
+      "bytes": 7046
+    },
+    {
+      "source_path": "gameplay/spacecraft/spacecraft_input.gd",
+      "destination_path": "gameplay/spacecraft/spacecraft_input.gd",
+      "blob_sha": "9f8f470a0dc0945f5e4627787437a8aea1dbabb4",
+      "mode": "100644",
+      "bytes": 2586
+    },
+    {
+      "source_path": "gameplay/spacecraft/spacecraft_model.gd",
+      "destination_path": "gameplay/spacecraft/spacecraft_model.gd",
+      "blob_sha": "4888b304ff60b45659772b539a91c6236e866d79",
+      "mode": "100644",
+      "bytes": 14834
+    },
+    {
+      "source_path": "gameplay/spacecraft/spacecraft_state_codec.gd",
+      "destination_path": "gameplay/spacecraft/spacecraft_state_codec.gd",
+      "blob_sha": "547c98e3f2099ec7c9835415d1110e75fa72b0f8",
+      "mode": "100644",
+      "bytes": 12061
+    },
+    {
+      "source_path": "presentation/README.md",
+      "destination_path": "presentation/README.md",
+      "blob_sha": "5a191e696d2f68c64ee0e1d03b586dd2671640cc",
+      "mode": "100644",
+      "bytes": 184
+    },
+    {
+      "source_path": "project.godot",
+      "destination_path": "docs/provenance/upstream/project.godot",
+      "blob_sha": "657355743b3595423f3617b088098be855e80d4d",
+      "mode": "100644",
+      "bytes": 585
+    },
+    {
+      "source_path": "scenes/foundation/bootstrap.gd",
+      "destination_path": "scenes/foundation/bootstrap.gd",
+      "blob_sha": "65b3693b44bfa8d9480736beefb4935e16337215",
+      "mode": "100644",
+      "bytes": 2080
+    },
+    {
+      "source_path": "scenes/foundation/bootstrap.tscn",
+      "destination_path": "scenes/foundation/bootstrap.tscn",
+      "blob_sha": "2dd6814a6d16f9229efc69499b8fbfa13debaf32",
+      "mode": "100644",
+      "bytes": 303
+    },
+    {
+      "source_path": "scenes/laboratories/README.md",
+      "destination_path": "scenes/laboratories/README.md",
+      "blob_sha": "5a53221e8cc59bb3db28babd7a7be45f8f4cbed4",
+      "mode": "100644",
+      "bytes": 136
+    },
+    {
+      "source_path": "scenes/laboratories/physical/actors_lab.gd",
+      "destination_path": "scenes/laboratories/physical/actors_lab.gd",
+      "blob_sha": "623d01ed5fea0713cfa4b9c7b6169abf8d6ed85d",
+      "mode": "100644",
+      "bytes": 15178
+    },
+    {
+      "source_path": "scenes/laboratories/physical/actors_lab.tscn",
+      "destination_path": "scenes/laboratories/physical/actors_lab.tscn",
+      "blob_sha": "bb2777cd324fa853f5af1dda4a3a0301d541ab75",
+      "mode": "100644",
+      "bytes": 199
+    },
+    {
+      "source_path": "scenes/laboratories/physical/expedition.gd",
+      "destination_path": "scenes/laboratories/physical/expedition.gd",
+      "blob_sha": "623c03862931f9d16046a7fe727efc1c64e8d00d",
+      "mode": "100644",
+      "bytes": 41282
+    },
+    {
+      "source_path": "scenes/laboratories/physical/expedition.tscn",
+      "destination_path": "scenes/laboratories/physical/expedition.tscn",
+      "blob_sha": "174a5486a7e1c339b51bd9213bf4ba5dadbe5bb7",
+      "mode": "100644",
+      "bytes": 198
+    },
+    {
+      "source_path": "scenes/laboratories/physical/input_bridge.gd",
+      "destination_path": "scenes/laboratories/physical/input_bridge.gd",
+      "blob_sha": "a0d56ce04da014bd9bf1f6b69709033abe7ce53a",
+      "mode": "100644",
+      "bytes": 4624
+    },
+    {
+      "source_path": "scenes/laboratories/physical/lab_geometry.gd",
+      "destination_path": "scenes/laboratories/physical/lab_geometry.gd",
+      "blob_sha": "da2c60399dfbb62cf97a2f797f678c0db8193f83",
+      "mode": "100644",
+      "bytes": 10483
+    },
+    {
+      "source_path": "scenes/laboratories/physical/performance_capture.gd",
+      "destination_path": "scenes/laboratories/physical/performance_capture.gd",
+      "blob_sha": "68268977b4747797b4c31b5b85532df44541b03a",
+      "mode": "100644",
+      "bytes": 9248
+    },
+    {
+      "source_path": "scenes/laboratories/physical/spacecraft_lab.gd",
+      "destination_path": "scenes/laboratories/physical/spacecraft_lab.gd",
+      "blob_sha": "e6c1f99de9329bc95e89288ac3a610b65871cc18",
+      "mode": "100644",
+      "bytes": 10192
+    },
+    {
+      "source_path": "scenes/laboratories/physical/spacecraft_lab.tscn",
+      "destination_path": "scenes/laboratories/physical/spacecraft_lab.tscn",
+      "blob_sha": "d8496252c9426bbe22b62cc66889e202a06d682d",
+      "mode": "100644",
+      "bytes": 199
+    },
+    {
+      "source_path": "schemas/entity.schema.json",
+      "destination_path": "schemas/entity.schema.json",
+      "blob_sha": "7bcc98e08cae24f22c8222e890253f07b43650f0",
+      "mode": "100644",
+      "bytes": 1671
+    },
+    {
+      "source_path": "schemas/environment.schema.json",
+      "destination_path": "schemas/environment.schema.json",
+      "blob_sha": "8270765e1743ea32d0350be63b3ff66f493fa1eb",
+      "mode": "100644",
+      "bytes": 3265
+    },
+    {
+      "source_path": "schemas/habitat.schema.json",
+      "destination_path": "schemas/habitat.schema.json",
+      "blob_sha": "3ddcdc3dae09c0e7a5ec2a532e8566bb6b6585a2",
+      "mode": "100644",
+      "bytes": 1983
+    },
+    {
+      "source_path": "simulation/README.md",
+      "destination_path": "simulation/README.md",
+      "blob_sha": "a191a9a5e0d451b1da5b2b29e8f42d01bd0d4f84",
+      "mode": "100644",
+      "bytes": 133
+    },
+    {
+      "source_path": "tests/fixtures/entity.json",
+      "destination_path": "tests/fixtures/entity.json",
+      "blob_sha": "b7530f8c9b62cdfe99e71b8d82854807b821d823",
+      "mode": "100644",
+      "bytes": 488
+    },
+    {
+      "source_path": "tests/fixtures/environment.json",
+      "destination_path": "tests/fixtures/environment.json",
+      "blob_sha": "2f455f7f4d56b408662566aebfdadb09444b56bf",
+      "mode": "100644",
+      "bytes": 453
+    },
+    {
+      "source_path": "tests/fixtures/habitat.json",
+      "destination_path": "tests/fixtures/habitat.json",
+      "blob_sha": "a6c953db0fedc945d485c330f4a27c1426d76fca",
+      "mode": "100644",
+      "bytes": 630
+    },
+    {
+      "source_path": "tests/fixtures/layer.svg",
+      "destination_path": "tests/fixtures/layer.svg",
+      "blob_sha": "130a5d9c81609769db233001e0c608d36f1519a2",
+      "mode": "100644",
+      "bytes": 166
+    },
+    {
+      "source_path": "tests/foundation/smoke.gd",
+      "destination_path": "tests/foundation/smoke.gd",
+      "blob_sha": "8044b3f3e746c385ce21980c72a74883ffdd6363",
+      "mode": "100644",
+      "bytes": 1414
+    },
+    {
+      "source_path": "tests/physical/actors_exchange_sweep_driver.gd",
+      "destination_path": "tests/physical/actors_exchange_sweep_driver.gd",
+      "blob_sha": "803dca04877aebc497751c3672d55e03f96ac21d",
+      "mode": "100644",
+      "bytes": 4842
+    },
+    {
+      "source_path": "tests/physical/actors_lab_smoke.gd",
+      "destination_path": "tests/physical/actors_lab_smoke.gd",
+      "blob_sha": "139215b838b5ca18d046cb696184bedc7fcff081",
+      "mode": "100644",
+      "bytes": 4372
+    },
+    {
+      "source_path": "tests/physical/actors_pair_force_driver.gd",
+      "destination_path": "tests/physical/actors_pair_force_driver.gd",
+      "blob_sha": "dbd044958d8daeba3e6f4d53f01da1a8b3f4e640",
+      "mode": "100644",
+      "bytes": 1690
+    },
+    {
+      "source_path": "tests/physical/actors_soak.gd",
+      "destination_path": "tests/physical/actors_soak.gd",
+      "blob_sha": "025f7ca401dbecc59b50c0c6bc5577ad6203cf1c",
+      "mode": "100644",
+      "bytes": 13827
+    },
+    {
+      "source_path": "tests/physical/actors_support_exchange_experiment.gd",
+      "destination_path": "tests/physical/actors_support_exchange_experiment.gd",
+      "blob_sha": "e0a28d50608738cd473fad9bf7e73ed5ae068e39",
+      "mode": "100644",
+      "bytes": 43532
+    },
+    {
+      "source_path": "tests/physical/actors_support_momentum.gd",
+      "destination_path": "tests/physical/actors_support_momentum.gd",
+      "blob_sha": "e054b7ffeb10b14322f6ed0f2e8d877b10525378",
+      "mode": "100644",
+      "bytes": 3338
+    },
+    {
+      "source_path": "tests/physical/actors_test.gd",
+      "destination_path": "tests/physical/actors_test.gd",
+      "blob_sha": "03f4529e01ac608a86a8edd779bcf5001dfb7ae1",
+      "mode": "100644",
+      "bytes": 59715
+    },
+    {
+      "source_path": "tests/physical/domains_test.gd",
+      "destination_path": "tests/physical/domains_test.gd",
+      "blob_sha": "f5123f786f67a58d876cea559f1048f2762d1b06",
+      "mode": "100644",
+      "bytes": 40903
+    },
+    {
+      "source_path": "tests/physical/engine_collision_adverse.gd",
+      "destination_path": "tests/physical/engine_collision_adverse.gd",
+      "blob_sha": "651725c3dfc641054118cc11525b542fc04fce30",
+      "mode": "100644",
+      "bytes": 19750
+    },
+    {
+      "source_path": "tests/physical/engine_test.gd",
+      "destination_path": "tests/physical/engine_test.gd",
+      "blob_sha": "fd1386378506a46c004f49559225ee542e1a4d2b",
+      "mode": "100644",
+      "bytes": 11070
+    },
+    {
+      "source_path": "tests/physical/expedition_test.gd",
+      "destination_path": "tests/physical/expedition_test.gd",
+      "blob_sha": "6b8c922acf6833349ec697f328fd5da3b69788df",
+      "mode": "100644",
+      "bytes": 11187
+    },
+    {
+      "source_path": "tests/physical/expedition_variants_test.gd",
+      "destination_path": "tests/physical/expedition_variants_test.gd",
+      "blob_sha": "629238492c97c4c1c138a78edf4f54f9df3182dc",
+      "mode": "100644",
+      "bytes": 18224
+    },
+    {
+      "source_path": "tests/physical/export_smoke.gd",
+      "destination_path": "tests/physical/export_smoke.gd",
+      "blob_sha": "b43ecdff6ddc354fcab70c0187a3abffa5ac7bf8",
+      "mode": "100644",
+      "bytes": 1088
+    },
+    {
+      "source_path": "tests/physical/fixtures/exported-main-472.json",
+      "destination_path": "tests/physical/fixtures/exported-main-472.json",
+      "blob_sha": "76bad6d119dd0f3c060da0e435a5473e8b8a4777",
+      "mode": "100644",
+      "bytes": 352
+    },
+    {
+      "source_path": "tests/physical/fixtures/rapier_logo_square_3d_import.txt",
+      "destination_path": "tests/physical/fixtures/rapier_logo_square_3d_import.txt",
+      "blob_sha": "03087d72a160f2bd33a3db45c35650b2223f7cb5",
+      "mode": "100644",
+      "bytes": 798
+    },
+    {
+      "source_path": "tests/physical/fixtures/spacecraft_uncached_model.gd",
+      "destination_path": "tests/physical/fixtures/spacecraft_uncached_model.gd",
+      "blob_sha": "cf5570c596588a4f5a6de5f50fc6f37b0cefcb15",
+      "mode": "100644",
+      "bytes": 2173
+    },
+    {
+      "source_path": "tests/physical/interpolation_test.gd",
+      "destination_path": "tests/physical/interpolation_test.gd",
+      "blob_sha": "27baa45d74629b6f0d2f8e987366abeb3ed116be",
+      "mode": "100644",
+      "bytes": 7596
+    },
+    {
+      "source_path": "tests/physical/spacecraft_assembly_test.gd",
+      "destination_path": "tests/physical/spacecraft_assembly_test.gd",
+      "blob_sha": "da4b0bc322ba6e8f496882f5ac116ce4cd23d8a2",
+      "mode": "100644",
+      "bytes": 11869
+    },
+    {
+      "source_path": "tests/physical/spacecraft_crew_test.gd",
+      "destination_path": "tests/physical/spacecraft_crew_test.gd",
+      "blob_sha": "8d0d459d8265115dc51ea64b39a3055f969fae03",
+      "mode": "100644",
+      "bytes": 23645
+    },
+    {
+      "source_path": "tests/physical/spacecraft_hatch_test.gd",
+      "destination_path": "tests/physical/spacecraft_hatch_test.gd",
+      "blob_sha": "34e1e268b463ae37ec75160de7477cd88cc617c8",
+      "mode": "100644",
+      "bytes": 4242
+    },
+    {
+      "source_path": "tests/physical/spacecraft_scaling_test.gd",
+      "destination_path": "tests/physical/spacecraft_scaling_test.gd",
+      "blob_sha": "7d2bd3027bf730924cbdb21a324930df3e00f533",
+      "mode": "100644",
+      "bytes": 13763
+    },
+    {
+      "source_path": "tests/physical/spacecraft_state_test.gd",
+      "destination_path": "tests/physical/spacecraft_state_test.gd",
+      "blob_sha": "727a29ede5d55ad40bedd43d8862ced658b26d03",
+      "mode": "100644",
+      "bytes": 18285
+    },
+    {
+      "source_path": "tests/physical/spacecraft_test.gd",
+      "destination_path": "tests/physical/spacecraft_test.gd",
+      "blob_sha": "7da5e6097640a66e9dad220132d3e377bdbbe56f",
+      "mode": "100644",
+      "bytes": 18094
+    },
+    {
+      "source_path": "tests/physical/test_export_result.py",
+      "destination_path": "tests/physical/test_export_result.py",
+      "blob_sha": "deb5fda25b70a859970621e0502009bbb968a7d7",
+      "mode": "100644",
+      "bytes": 1920
+    },
+    {
+      "source_path": "tests/physical/test_run_logged.py",
+      "destination_path": "tests/physical/test_run_logged.py",
+      "blob_sha": "3c85bc7b74805162e3c3cb87ba49297985a54b79",
+      "mode": "100644",
+      "bytes": 1910
+    },
+    {
+      "source_path": "tests/physical/test_stage_integrity.py",
+      "destination_path": "tests/physical/test_stage_integrity.py",
+      "blob_sha": "547dc41d40372b989b82f357c21e7df1871fc3df",
+      "mode": "100644",
+      "bytes": 30482
+    },
+    {
+      "source_path": "tools/physical/audit_licenses.py",
+      "destination_path": "tools/physical/audit_licenses.py",
+      "blob_sha": "e95c04b1046941a27ad3530360120cb8fe4d1961",
+      "mode": "100644",
+      "bytes": 19842
+    },
+    {
+      "source_path": "tools/physical/extended_qualification.py",
+      "destination_path": "tools/physical/extended_qualification.py",
+      "blob_sha": "e4c184e2a1d67d4e85262563f6eb7a7651087a61",
+      "mode": "100644",
+      "bytes": 3183
+    },
+    {
+      "source_path": "tools/physical/install_dependencies.py",
+      "destination_path": "tools/physical/install_dependencies.py",
+      "blob_sha": "b44fc78f3c1463d774b2799a052017d8a7258904",
+      "mode": "100644",
+      "bytes": 13717
+    },
+    {
+      "source_path": "tools/physical/package_evaluator.py",
+      "destination_path": "tools/physical/package_evaluator.py",
+      "blob_sha": "4c4b705269125b8226bfb090e2f065dcf309ce31",
+      "mode": "100644",
+      "bytes": 20086
+    },
+    {
+      "source_path": "tools/physical/prepare_export.gd",
+      "destination_path": "tools/physical/prepare_export.gd",
+      "blob_sha": "d5c36dfe9a7b51b5e211de1bd8c962dfc244cdc7",
+      "mode": "100644",
+      "bytes": 1682
+    },
+    {
+      "source_path": "tools/physical/qualify.py",
+      "destination_path": "tools/physical/qualify.py",
+      "blob_sha": "40dca4037c33eb2d574712ad995f0b3cb5ceb89c",
+      "mode": "100644",
+      "bytes": 7904
+    },
+    {
+      "source_path": "tools/physical/render_evidence.py",
+      "destination_path": "tools/physical/render_evidence.py",
+      "blob_sha": "5a4c2b536cd44c1b28937a992c5bf96d79d4e676",
+      "mode": "100644",
+      "bytes": 2884
+    },
+    {
+      "source_path": "tools/physical/run_lab.py",
+      "destination_path": "tools/physical/run_lab.py",
+      "blob_sha": "49ea2e23ab47efe5a2b513773ed9aa90fb021abf",
+      "mode": "100644",
+      "bytes": 9443
+    },
+    {
+      "source_path": "tools/physical/stage_integrity.py",
+      "destination_path": "tools/physical/stage_integrity.py",
+      "blob_sha": "502fe4bd4cfec35b96074754ecd71e78fcb9e06c",
+      "mode": "100644",
+      "bytes": 21251
+    },
+    {
+      "source_path": "tools/physical/write_engine_notices.gd",
+      "destination_path": "tools/physical/write_engine_notices.gd",
+      "blob_sha": "8177193823c60212139bb032604ccce4955453bc",
+      "mode": "100644",
+      "bytes": 1112
+    },
+    {
+      "source_path": "tools/run_foundation_smoke.py",
+      "destination_path": "tools/run_foundation_smoke.py",
+      "blob_sha": "f2183ed264d78c9fa7121677348d3d35df08c5bd",
+      "mode": "100644",
+      "bytes": 3119
+    },
+    {
+      "source_path": "tools/validate_foundation.py",
+      "destination_path": "tools/validate_foundation.py",
+      "blob_sha": "f9559fac37738014aed704f514422a9fcef4b889",
+      "mode": "100644",
+      "bytes": 5646
+    }
+  ],
+  "qualification": "Historical donor evidence only; new project runtime not yet qualified."
+}
