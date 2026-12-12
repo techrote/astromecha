@@ -1,68 +1,121 @@
 {
-  "schema": "astromecha.camera-characterisation.continuation.v1",
+  "schema": "astromecha.camera-characterisation.continuation.v2",
   "mission": "AIMING-AND-CAMERA-CHARACTERISATION-002",
-  "status": "ACTIVE_RESEARCH_DRAFT_HOLD",
-  "updated_utc": "2026-12-12T22:15:00Z",
+  "research_execution_state": "COMPLETED_WITH_DOCUMENTED_LIMITATIONS",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD_OWNER_EVALUATION_PENDING",
+  "updated_utc": "2026-12-12T22:49:29.087119+00:00",
   "repository": "https://github.com/techrote/astromecha",
   "research_branch": "research/aiming-and-camera-characterisation-002",
   "draft_pr": "https://github.com/techrote/astromecha/pull/6",
   "owner_authority": "https://github.com/techrote/astromecha/issues/4",
   "selection": {
-    "public_unchanged": true,
+    "experimental_application_commit": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+    "experimental_application_tree": "28621f3150e9044d3559a5d19d42cdc5f2b5df98",
+    "public_selection_changed_by_this_mission": false,
     "public_url": "https://techrote.github.io/astromecha/evaluation/",
     "owner_reference_commit": "a00f12ead806594a924a041309519d0175f00865",
     "owner_reference_tree": "daf1df79c5fc4e35c578b319a3876f22b6d2a4e4",
-    "intake_live_selection_verified_date": "2026-12-12",
-    "experimental_application_commit": "7d584370ed3580b4ab5fafafabbdf17489a0415f",
-    "experimental_application_tree": "5131dea95edaeafd57ac40496ba142be31095730",
+    "live_selection_checked_at_intake_utc_date": "2026-12-12",
+    "mainline_merged": false,
     "owner_acceptance": "NOT_RUN",
-    "mainline_merge_authorized": false
+    "separate_hosted_C_preview": "NOT_DEPLOYED",
+    "documentation_head_is_not_a_new_application_candidate": true
   },
-  "provenance": {
-    "laboratory_donor_commit": "6411963e37bcfe6dccbb51a844449921f3b35374",
-    "laboratory_pr3_results_commit": "98ac0a6a44d94f0c19807efd6e9c4bb1b527d1b8",
-    "instrumented_original_commit": "816b75099bdc54089ccfd51d8979886b6f2e4904",
-    "instrumented_original_tree": "b4893e9d97b3b00ff20a025410eca66ce4537268",
-    "instrumented_local_equivalent": "9cd58a7bfb706960d410485189433a2469cb92cc",
-    "first_experimental_commit": "0d7805f0cce7bf6e66636f949ca3e6e4ccf55f26",
-    "first_experimental_tree": "53775c41896ae1145ae8a2c498c5d997566f4817",
-    "second_local_equivalent": "2a2fcff90093caa0e4a9ce582daa8611a09cb77a",
-    "historical_adverse_commit": "7113d0ad4093291851ba0555b0d46bc0d70c9896",
-    "historical_adverse_tree": "4e3abb250ad362e5bcf3747389ebeb09d7622503"
+  "source_identities": {
+    "owner_reference": {
+      "commit": "a00f12ead806594a924a041309519d0175f00865",
+      "tree": "daf1df79c5fc4e35c578b319a3876f22b6d2a4e4",
+      "url": "https://github.com/techrote/astromecha/commit/a00f12ead806594a924a041309519d0175f00865"
+    },
+    "instrumented_reference": {
+      "commit": "816b75099bdc54089ccfd51d8979886b6f2e4904",
+      "tree": "b4893e9d97b3b00ff20a025410eca66ce4537268",
+      "url": "https://github.com/techrote/astromecha/commit/816b75099bdc54089ccfd51d8979886b6f2e4904"
+    },
+    "first_candidate": {
+      "commit": "0d7805f0cce7bf6e66636f949ca3e6e4ccf55f26",
+      "tree": "53775c41896ae1145ae8a2c498c5d997566f4817",
+      "url": "https://github.com/techrote/astromecha/commit/0d7805f0cce7bf6e66636f949ca3e6e4ccf55f26"
+    },
+    "corrected_application": {
+      "commit": "7d584370ed3580b4ab5fafafabbdf17489a0415f",
+      "tree": "5131dea95edaeafd57ac40496ba142be31095730",
+      "url": "https://github.com/techrote/astromecha/commit/7d584370ed3580b4ab5fafafabbdf17489a0415f"
+    },
+    "setup_guard_rejected_runner": {
+      "commit": "9ead6b500ff9e907ee6b16102d01328ddf5703f7",
+      "tree": "01dc28fff32dc9ca1185f42ec466b18e22a979d3",
+      "url": "https://github.com/techrote/astromecha/commit/9ead6b500ff9e907ee6b16102d01328ddf5703f7"
+    },
+    "bounded_capture_runner": {
+      "commit": "d22c17a7ddaa6906682fcc24e346230328250c49",
+      "tree": "0204fc800b66c5eae37dc470df26f5f16d0eeff9",
+      "url": "https://github.com/techrote/astromecha/commit/d22c17a7ddaa6906682fcc24e346230328250c49"
+    },
+    "final_application_and_runner": {
+      "commit": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+      "tree": "28621f3150e9044d3559a5d19d42cdc5f2b5df98",
+      "url": "https://github.com/techrote/astromecha/commit/1fcaeac3b59176b02feb6256f53124c91bdf7beb"
+    },
+    "application_laboratory_donor": {
+      "commit": "6411963e37bcfe6dccbb51a844449921f3b35374",
+      "tree": "8b260d8ee3ff92d9039c06cd511304e2c122327b",
+      "url": "https://github.com/techrote/astromecha/commit/6411963e37bcfe6dccbb51a844449921f3b35374"
+    },
+    "laboratory_pr3_results": {
+      "commit": "98ac0a6a44d94f0c19807efd6e9c4bb1b527d1b8",
+      "tree": "6dfd97ed7e862c812aedb59d79919873dc94251a",
+      "url": "https://github.com/techrote/astromecha/commit/98ac0a6a44d94f0c19807efd6e9c4bb1b527d1b8"
+    },
+    "historical_adverse_coupled": {
+      "commit": "7113d0ad4093291851ba0555b0d46bc0d70c9896",
+      "tree": "4e3abb250ad362e5bcf3747389ebeb09d7622503",
+      "url": "https://github.com/techrote/astromecha/commit/7113d0ad4093291851ba0555b0d46bc0d70c9896"
+    }
   },
   "native": {
-    "run": 49027071981,
+    "run": 49033592495,
+    "source_commit": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+    "source_tree": "28621f3150e9044d3559a5d19d42cdc5f2b5df98",
     "windows_status": "PASS",
     "linux_status": "PASS",
-    "source_checks_per_platform": 579,
-    "extracted_product_checks": 26,
-    "extracted_debris_stress_checks": 9,
-    "scope": "actual Rapier, native source and extracted release products; headless, not owner rendering acceptance"
+    "source_checks_per_platform": 644,
+    "extracted_ordinary_application_checks_per_platform": 26,
+    "extracted_debris_stress_checks_per_platform": 9,
+    "path_with_spaces_tested": true,
+    "actual_rapier": true,
+    "scope": "Headless source and extracted native product execution; not owner GPU rendering/comfort acceptance."
   },
   "evaluator_artifacts": [
     {
-      "kind": "web",
-      "run": 49027072256,
-      "id": 16639098219,
-      "sha256": "20cb1cb9c59fde7116416c3ca8cc0010d3ac0d13d1877bb391363dead55274f2",
-      "retrieved_and_hash_verified": true,
-      "url": "https://github.com/techrote/astromecha/actions/runs/49027072256/artifacts/16639098219"
-    },
-    {
       "kind": "windows",
-      "run": 49027071981,
-      "id": 16638539531,
-      "sha256": "ce0befd55a3622592ba4f539652411a4d1950d490ce208bb802a6f91d5536ca6",
+      "source_commit": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+      "source_tree": "28621f3150e9044d3559a5d19d42cdc5f2b5df98",
+      "run": 49033592495,
+      "artifact_id": 16641777085,
+      "github_archive_sha256": "c7bf0ee4bfbeb70c11b7d1d7e3eb88ab3f93b210b77f176dfdc19fac52f01b3f",
       "retrieved_and_hash_verified": true,
-      "url": "https://github.com/techrote/astromecha/actions/runs/49027071981/artifacts/16638539531"
+      "url": "https://github.com/techrote/astromecha/actions/runs/49033592495/artifacts/16641777085"
     },
     {
       "kind": "linux",
-      "run": 49027071981,
-      "id": 16639122202,
-      "sha256": "c543c9e76d8a14cc03a4cfaf2bc85a7ca96984f470fa7531230610998afb7ed5",
+      "source_commit": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+      "source_tree": "28621f3150e9044d3559a5d19d42cdc5f2b5df98",
+      "run": 49033592495,
+      "artifact_id": 16641413497,
+      "github_archive_sha256": "e6339b9b0256731c17e231a9404a6c6f6306e6be71c64176891957d1c96e903b",
       "retrieved_and_hash_verified": true,
-      "url": "https://github.com/techrote/astromecha/actions/runs/49027071981/artifacts/16639122202"
+      "url": "https://github.com/techrote/astromecha/actions/runs/49033592495/artifacts/16641413497"
+    },
+    {
+      "kind": "web",
+      "source_commit": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+      "source_tree": "28621f3150e9044d3559a5d19d42cdc5f2b5df98",
+      "run": 49033592524,
+      "artifact_id": 16641568509,
+      "github_archive_sha256": "775f11a722819650c62456be30cff96e8f31363cd0f5f35c7705641f8b774c84",
+      "retrieved_and_hash_verified": true,
+      "url": "https://github.com/techrote/astromecha/actions/runs/49033592524/artifacts/16641568509"
     }
   ],
   "campaigns": [
@@ -134,56 +187,563 @@
       ],
       "comparison_artifact": 16641453166,
       "url": "https://github.com/techrote/astromecha/actions/runs/49029761842"
+    },
+    {
+      "run": 49033592524,
+      "runner_commit": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+      "application_commit": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+      "application_tree": "28621f3150e9044d3559a5d19d42cdc5f2b5df98",
+      "status": "COMPLETED_SUCCESS_WITH_RETAINED_ADVERSE_PAIRED_B_CONTROL",
+      "gameplay_jobs_completed": 5,
+      "settings_canary_completed": true,
+      "comparison_completed": true,
+      "overhead": "intentionally skipped; eight balanced stationary B controls retained",
+      "retrieved_lab_archives": 13,
+      "browser": "firefox",
+      "physical_seconds_including_canary_and_old_control": 902.5500000001923,
+      "comparison_artifact": 16643330325,
+      "url": "https://github.com/techrote/astromecha/actions/runs/49033592524"
     }
   ],
+  "final_campaign_scenarios": [
+    {
+      "scenario": "camera_recovery_regressions",
+      "browser": "firefox",
+      "browser_version": "162.0",
+      "script_status_raw": "SCRIPT_COMPLETE",
+      "evidence_classification": "SCRIPT_COMPLETE",
+      "scientific_adverse_flags": [
+        "CRAFT_NOT_PROJECTABLE",
+        "CONSERVATIVE_ENVELOPE_CROP"
+      ],
+      "application_source": "7d584370ed3580b4ab5fafafabbdf17489a0415f",
+      "application_tree": "5131dea95edaeafd57ac40496ba142be31095730",
+      "laboratory_source": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+      "run_id": 49033592524,
+      "artifact_id": 16642278865,
+      "reports_url": "https://github.com/techrote/astromecha/actions/runs/49033592524/artifacts/16642278865",
+      "actual_physical_simulation_s": 185.18333333337435,
+      "counts": {
+        "samples": 11270,
+        "renders": 8304,
+        "shots": 0,
+        "collisions": 0,
+        "inputs": 994,
+        "clock_pairs": 978
+      },
+      "physical_shot_receipts": 0,
+      "physical_hit_receipts": 0,
+      "observer_drops": {
+        "collision": 0,
+        "input": 0,
+        "physics": 0,
+        "render": 0,
+        "shot": 0
+      },
+      "browser_drops": {
+        "batches": 0,
+        "events": 0,
+        "frames": 0,
+        "sync": 0
+      },
+      "observation_archive_coverage": {
+        "basis": "Bounds of already-exported immutable browser archive. Protocol chunk completeness does not prove engine-buffer completeness; unflushed rows are not directly observable. Clock/gap/drop analysis remains separate.",
+        "end_bound_covered": true,
+        "end_ticks_not_covered": 0,
+        "engine_pending_buffer_count": null,
+        "exported_physics_samples": 11270,
+        "first_exported_physics_tick": 1,
+        "last_exported_physics_tick": 12438,
+        "start_bound_covered": true,
+        "workload_end_tick": 12424,
+        "workload_start_tick": 145
+      },
+      "evidence_relative_path": "49033592524/ASTROMECHA-camera002-before-recovery-firefox-reports"
+    },
+    {
+      "scenario": "combined",
+      "browser": "firefox",
+      "browser_version": "162.0",
+      "script_status_raw": "SCRIPT_COMPLETE",
+      "evidence_classification": "SCRIPT_COMPLETE",
+      "scientific_adverse_flags": [],
+      "application_source": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+      "application_tree": "28621f3150e9044d3559a5d19d42cdc5f2b5df98",
+      "laboratory_source": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+      "run_id": 49033592524,
+      "artifact_id": 16642487673,
+      "reports_url": "https://github.com/techrote/astromecha/actions/runs/49033592524/artifacts/16642487673",
+      "actual_physical_simulation_s": 269.11666666674734,
+      "counts": {
+        "samples": 16355,
+        "renders": 7060,
+        "shots": 41,
+        "collisions": 0,
+        "inputs": 485,
+        "clock_pairs": 1255
+      },
+      "physical_shot_receipts": 41,
+      "physical_hit_receipts": 25,
+      "observer_drops": {
+        "collision": 0,
+        "input": 0,
+        "physics": 0,
+        "render": 0,
+        "shot": 0
+      },
+      "browser_drops": {
+        "batches": 0,
+        "events": 0,
+        "frames": 0,
+        "sync": 0
+      },
+      "observation_archive_coverage": {
+        "basis": "Bounds of already-exported immutable browser archive. Protocol chunk completeness does not prove engine-buffer completeness; unflushed rows are not directly observable. Clock/gap/drop analysis remains separate.",
+        "end_bound_covered": true,
+        "end_ticks_not_covered": 0,
+        "engine_pending_buffer_count": null,
+        "exported_physics_samples": 16355,
+        "first_exported_physics_tick": 1,
+        "last_exported_physics_tick": 16517,
+        "start_bound_covered": true,
+        "workload_end_tick": 16508,
+        "workload_start_tick": 199
+      },
+      "evidence_relative_path": "49033592524/ASTROMECHA-camera002-combined-186s-c-firefox-reports"
+    },
+    {
+      "scenario": "camera_recovery_regressions",
+      "browser": "firefox",
+      "browser_version": "162.0",
+      "script_status_raw": "SCRIPT_COMPLETE",
+      "evidence_classification": "SCRIPT_COMPLETE",
+      "scientific_adverse_flags": [],
+      "application_source": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+      "application_tree": "28621f3150e9044d3559a5d19d42cdc5f2b5df98",
+      "laboratory_source": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+      "run_id": 49033592524,
+      "artifact_id": 16642209674,
+      "reports_url": "https://github.com/techrote/astromecha/actions/runs/49033592524/artifacts/16642209674",
+      "actual_physical_simulation_s": 232.45000000008002,
+      "counts": {
+        "samples": 14169,
+        "renders": 6766,
+        "shots": 0,
+        "collisions": 0,
+        "inputs": 994,
+        "clock_pairs": 1215
+      },
+      "physical_shot_receipts": 0,
+      "physical_hit_receipts": 0,
+      "observer_drops": {
+        "collision": 0,
+        "input": 0,
+        "physics": 0,
+        "render": 0,
+        "shot": 0
+      },
+      "browser_drops": {
+        "batches": 0,
+        "events": 0,
+        "frames": 0,
+        "sync": 0
+      },
+      "observation_archive_coverage": {
+        "basis": "Bounds of already-exported immutable browser archive. Protocol chunk completeness does not prove engine-buffer completeness; unflushed rows are not directly observable. Clock/gap/drop analysis remains separate.",
+        "end_bound_covered": true,
+        "end_ticks_not_covered": 0,
+        "engine_pending_buffer_count": null,
+        "exported_physics_samples": 14169,
+        "first_exported_physics_tick": 1,
+        "last_exported_physics_tick": 15831,
+        "start_bound_covered": true,
+        "workload_end_tick": 15807,
+        "workload_start_tick": 198
+      },
+      "evidence_relative_path": "49033592524/ASTROMECHA-camera002-corrected-recovery-firefox-reports"
+    },
+    {
+      "scenario": "precision_candidate_c",
+      "browser": "firefox",
+      "browser_version": "162.0",
+      "script_status_raw": "SCRIPT_COMPLETE",
+      "evidence_classification": "SCRIPT_COMPLETE",
+      "scientific_adverse_flags": [],
+      "application_source": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+      "application_tree": "28621f3150e9044d3559a5d19d42cdc5f2b5df98",
+      "laboratory_source": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+      "run_id": 49033592524,
+      "artifact_id": 16642304949,
+      "reports_url": "https://github.com/techrote/astromecha/actions/runs/49033592524/artifacts/16642304949",
+      "actual_physical_simulation_s": 122.96666666666034,
+      "counts": {
+        "samples": 7617,
+        "renders": 2548,
+        "shots": 24,
+        "collisions": 0,
+        "inputs": 134,
+        "clock_pairs": 604
+      },
+      "physical_shot_receipts": 24,
+      "physical_hit_receipts": 23,
+      "observer_drops": {
+        "collision": 0,
+        "input": 0,
+        "physics": 0,
+        "render": 0,
+        "shot": 0
+      },
+      "browser_drops": {
+        "batches": 0,
+        "events": 0,
+        "frames": 0,
+        "sync": 0
+      },
+      "observation_archive_coverage": {
+        "basis": "Bounds of already-exported immutable browser archive. Protocol chunk completeness does not prove engine-buffer completeness; unflushed rows are not directly observable. Clock/gap/drop analysis remains separate.",
+        "end_bound_covered": true,
+        "end_ticks_not_covered": 0,
+        "engine_pending_buffer_count": null,
+        "exported_physics_samples": 7617,
+        "first_exported_physics_tick": 1,
+        "last_exported_physics_tick": 8017,
+        "start_bound_covered": true,
+        "workload_end_tick": 8001,
+        "workload_start_tick": 223
+      },
+      "evidence_relative_path": "49033592524/ASTROMECHA-camera002-precision-1080-c-firefox-reports"
+    },
+    {
+      "scenario": "settings_canary",
+      "browser": "firefox",
+      "browser_version": "162.0",
+      "script_status_raw": "SCRIPT_COMPLETE",
+      "evidence_classification": "SCRIPT_COMPLETE",
+      "scientific_adverse_flags": [],
+      "application_source": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+      "application_tree": "28621f3150e9044d3559a5d19d42cdc5f2b5df98",
+      "laboratory_source": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+      "run_id": 49033592524,
+      "artifact_id": 16641828662,
+      "reports_url": "https://github.com/techrote/astromecha/actions/runs/49033592524/artifacts/16641828662",
+      "actual_physical_simulation_s": 22.81666666666647,
+      "counts": {
+        "samples": 1543,
+        "renders": 1337,
+        "shots": 0,
+        "collisions": 0,
+        "inputs": 208,
+        "clock_pairs": 189
+      },
+      "physical_shot_receipts": 0,
+      "physical_hit_receipts": 0,
+      "observer_drops": null,
+      "browser_drops": null,
+      "observation_archive_coverage": {
+        "basis": "Bounds of already-exported immutable browser archive. Protocol chunk completeness does not prove engine-buffer completeness; unflushed rows are not directly observable. Clock/gap/drop analysis remains separate.",
+        "end_bound_covered": true,
+        "end_ticks_not_covered": 0,
+        "engine_pending_buffer_count": null,
+        "exported_physics_samples": 1543,
+        "first_exported_physics_tick": 1,
+        "last_exported_physics_tick": 2445,
+        "start_bound_covered": true,
+        "workload_end_tick": 2429,
+        "workload_start_tick": 158
+      },
+      "evidence_relative_path": "49033592524/ASTROMECHA-camera002-settings-canary-firefox-reports"
+    },
+    {
+      "scenario": "manual_roll_tumble_acquisition",
+      "browser": "firefox",
+      "browser_version": "162.0",
+      "script_status_raw": "SCRIPT_COMPLETE",
+      "evidence_classification": "SCRIPT_COMPLETE",
+      "scientific_adverse_flags": [],
+      "application_source": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+      "application_tree": "28621f3150e9044d3559a5d19d42cdc5f2b5df98",
+      "laboratory_source": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+      "run_id": 49033592524,
+      "artifact_id": 16641559620,
+      "reports_url": "https://github.com/techrote/astromecha/actions/runs/49033592524/artifacts/16641559620",
+      "actual_physical_simulation_s": 70.0166666666638,
+      "counts": {
+        "samples": 4370,
+        "renders": 2769,
+        "shots": 0,
+        "collisions": 0,
+        "inputs": 68,
+        "clock_pairs": 344
+      },
+      "physical_shot_receipts": 0,
+      "physical_hit_receipts": 0,
+      "observer_drops": {
+        "collision": 0,
+        "input": 0,
+        "physics": 0,
+        "render": 0,
+        "shot": 0
+      },
+      "browser_drops": {
+        "batches": 0,
+        "events": 0,
+        "frames": 0,
+        "sync": 0
+      },
+      "observation_archive_coverage": {
+        "basis": "Bounds of already-exported immutable browser archive. Protocol chunk completeness does not prove engine-buffer completeness; unflushed rows are not directly observable. Clock/gap/drop analysis remains separate.",
+        "end_bound_covered": true,
+        "end_ticks_not_covered": 0,
+        "engine_pending_buffer_count": null,
+        "exported_physics_samples": 4370,
+        "first_exported_physics_tick": 1,
+        "last_exported_physics_tick": 4370,
+        "start_bound_covered": true,
+        "workload_end_tick": 4360,
+        "workload_start_tick": 159
+      },
+      "evidence_relative_path": "49033592524/ASTROMECHA-camera002-tumble-acquisition-c-firefox-reports"
+    }
+  ],
+  "experimental_configuration": {
+    "field_seed": 1701,
+    "owner_reference_binding_profile": "reference (G alignment; historical clamped orbit)",
+    "candidate_binding_profile": "candidate (F alignment; G tool)",
+    "flight_modes": [
+      "manual",
+      "assisted",
+      "precision"
+    ],
+    "alignment_preferences": [
+      "hold",
+      "toggle"
+    ],
+    "follow_models": [
+      "rigid",
+      "radial",
+      "elastic_3d"
+    ],
+    "tested_clean_tether": {
+      "omega_rad_s": 2.0,
+      "damping_ratio": 1.0,
+      "max_displacement_m": 3.0,
+      "rest_distance_m": 24.0
+    },
+    "analytical_sweep": {
+      "omega_rad_s": [
+        2.0,
+        3.5,
+        6.0
+      ],
+      "damping_ratio": [
+        0.7,
+        1.0,
+        1.3
+      ],
+      "integration_rates_hz": [
+        30,
+        60,
+        120
+      ],
+      "irregular_timestep_checked": true,
+      "cases": 81
+    },
+    "acquisition": {
+      "omega_rad_s": 3.5,
+      "max_speed_rad_s": 2.5,
+      "max_acceleration_rad_s2": 3.0,
+      "max_substep_s": 0.008333333333333333,
+      "caps_apply_only_during_acquisition": true
+    },
+    "obstruction": {
+      "camera_clearance_radius_m": 0.55,
+      "max_contact_slides": 3,
+      "recovery_relative_to_nominal_m_s": 6.0
+    }
+  },
   "recommended_initial_controls": {
     "alignment": "hold",
-    "camera": "free independent attitude",
-    "translation_reference": "hull",
+    "camera": "independent free view",
     "attitude_reference": "hull",
-    "follow_default": "rigid",
-    "tether_comparison": {
+    "trim_reference": "explicit selectable; inherited startup is camera axes",
+    "follow_startup": "rigid",
+    "startup_spring_omega_rad_s": 3.5,
+    "owner_comparison": {
       "model": "radial",
       "omega_rad_s": 2.0,
       "damping_ratio": 1.0,
       "max_displacement_m": 3.0,
-      "rest_distance_m": 24.0,
-      "owner_selection": "MEASURED_INITIAL_COMPARISON_PROPOSAL_OWNER_ACCEPTANCE_PENDING"
-    }
+      "rest_distance_m": 24.0
+    },
+    "owner_selection": "PENDING"
   },
+  "completed_corrections": [
+    "finite-actuator Manual alignment damping at B",
+    "continuous lateral 3D-to-lock acquisition at B",
+    "retained world target for deliberate F+R with actual muzzle consistency",
+    "C pause state preservation and ordinary-reset actual-path sweeps",
+    "C measured-contact sliding and bounded obstruction restoration",
+    "C bounded angular acquisition with exact pose/rate handoff",
+    "C HUD heading separation and actual articulation/off-view inhibition reason",
+    "bounded read-only archive collection and corrected analysis clocks"
+  ],
   "measurement_boundaries": [
-    "physics time, actual postdraw, input arrival, browser event creation and video PTS are distinct",
-    "Firefox timestamps quantized at observed1ms; zero measured cost means below resolution",
-    "video synchronization is bounded by visible marker observations, not frame accurate",
-    "high-frequency observer off leaves low-frequency pilot observer enabled",
-    "short two-repeat matched overhead controls are descriptive",
-    "physical hit and intended camera-selected collider correspondence are distinct"
+    "Owner comfort, camera preference and TITAN RTX rendering/playability acceptance are not run.",
+    "Final C targeted gameplay is Firefox-only; repeated Chromium/Firefox independence and alignment-state evidence is explicitly application B.",
+    "Video is 25 fps with per-run measured synchronization uncertainty; final C bounds range +/-0.242 to +/-0.442 seconds. No frame-accurate or hardware-to-photon timing claim.",
+    "Requested pilot durations do not ensure equal delivered actuator exposure. Actual histories, hosts and trajectories differ; use recorded inputs and the separately labelled causal native fixtures.",
+    "Strict settling time in clean browser coast windows is censored. Analytical spring settling is not browser settling qualification.",
+    "Full 3D elastic moving-fire equivalence and moving-fragment pursuit remain unqualified.",
+    "Locked-camera behavior during an actual craft collision needs a dedicated browser trial; final reviewed gameplay/precision/tumble have no craft-collision signal.",
+    "Exact astern view can occlude a central world target with the hull; dense landmark/reticle labels and top-edge reticle overlap remain visible.",
+    "F+R long isolated stability and combined cases use bounded empty-space anchors; precision provides the three retained physical-material hits. Do not conflate stability and target success.",
+    "Conservative projected model envelopes and clearance spheres are not full silhouette visibility proofs. The repaired obstruction route is not universal geometry qualification.",
+    "Wall-clock presentation-rate derivatives can spike despite bounded integrator-time angular acquisition; no comfort certification follows.",
+    "High-frequency-disabled controls retain the low-frequency pilot observer. Marker cost was not isolated; two stationary repeats per condition provide descriptive overhead only.",
+    "Historical rejected coupling was tested through its actual source controller, not a newly exported historical Web application.",
+    "Setup/UI/serialization failures and partial archives remain adverse evidence. Continuous video alone cannot reconstruct lost high-rate streams.",
+    "The archive declares no drops and covers observed workload endpoints; unobservable pending engine buffer rows are not inferred absent outside those bounds."
   ],
-  "pending": [
-    "source-matched candidateC browser and Windows/Linux qualification",
-    "paired ordinary obstruction/pause recovery replay",
-    "bounded angularacquisition actualbrowser comparison",
-    "final evidence pack, source identities and Mission003 report"
+  "unresolved_problems": [
+    "Owner comfort, camera preference and TITAN RTX rendering/playability acceptance are not run.",
+    "Final C targeted gameplay is Firefox-only; repeated Chromium/Firefox independence and alignment-state evidence is explicitly application B.",
+    "Video is 25 fps with per-run measured synchronization uncertainty; final C bounds range +/-0.242 to +/-0.442 seconds. No frame-accurate or hardware-to-photon timing claim.",
+    "Requested pilot durations do not ensure equal delivered actuator exposure. Actual histories, hosts and trajectories differ; use recorded inputs and the separately labelled causal native fixtures.",
+    "Strict settling time in clean browser coast windows is censored. Analytical spring settling is not browser settling qualification.",
+    "Full 3D elastic moving-fire equivalence and moving-fragment pursuit remain unqualified.",
+    "Locked-camera behavior during an actual craft collision needs a dedicated browser trial; final reviewed gameplay/precision/tumble have no craft-collision signal.",
+    "Exact astern view can occlude a central world target with the hull; dense landmark/reticle labels and top-edge reticle overlap remain visible.",
+    "F+R long isolated stability and combined cases use bounded empty-space anchors; precision provides the three retained physical-material hits. Do not conflate stability and target success.",
+    "Conservative projected model envelopes and clearance spheres are not full silhouette visibility proofs. The repaired obstruction route is not universal geometry qualification.",
+    "Wall-clock presentation-rate derivatives can spike despite bounded integrator-time angular acquisition; no comfort certification follows.",
+    "High-frequency-disabled controls retain the low-frequency pilot observer. Marker cost was not isolated; two stationary repeats per condition provide descriptive overhead only.",
+    "Historical rejected coupling was tested through its actual source controller, not a newly exported historical Web application.",
+    "Setup/UI/serialization failures and partial archives remain adverse evidence. Continuous video alone cannot reconstruct lost high-rate streams.",
+    "The archive declares no drops and covers observed workload endpoints; unobservable pending engine buffer rows are not inferred absent outside those bounds."
   ],
-  "known_product_followups": [
-    "candidateC corrects recorded pause, path trapping, abruptobstruction return, acquisitionangularacceleration andHUDmessaging; qualificationpending",
-    "exactastern hull/reticleocclusion remainsownerdecision",
-    "darkfreevieworientationcues andclosed-loop retargeting remainMission003 work",
-    "optional camera-relative attitude controls notimplemented"
+  "pending_qualification_jobs": [],
+  "next_mission": {
+    "name": "ASTROMECHA \u2014 AUTONOMOUS-GAMEPLAY-EXPLORATION-003",
+    "started": false,
+    "priorities": [
+      "Use owner feedback to select free/locked framing, acquisition response and radial weight; keep the original selected evaluator separately identifiable.",
+      "Make the ASTROMECHA ordinary-input pilot act on current physical target visibility, range, articulation, obstacle custody and real shot receipts instead of firing into empty space.",
+      "Close delivered-input exposure matching and rearming/focus recovery; match initial state and actual admitted events before causal browser comparisons.",
+      "Add actual collision-induced locked-view recovery and more obstructed geometries, preserving both actual path and silhouette/near-plane evidence.",
+      "Run final C changed camera paths on Chromium and owner Firefox/Windows; separate host/render performance from controller integration.",
+      "Extend coast durations for measurable settling and exercise 3D tether with moving firing/fragment targets.",
+      "Keep the laboratory ASTROMECHA-specific; do not start unrelated-game generalization or a comprehensive autonomous AI pilot."
+    ]
+  },
+  "reproduction": {
+    "authoritative_workflow": ".github/workflows/astromecha-camera-002.yml",
+    "scenario_definitions": "tests/astromecha/gameplay_scenarios/characterisation-002.json",
+    "final_campaign": "tests/astromecha/gameplay_scenarios/campaign-002.json",
+    "local_replay": "Check out exact C, extract exact Web artifact to SITE and invoke tools/astromecha/gameplay_lab/pilot.py with ordinary scenario arguments. Preserve --source exact commit and --expected-seed 1701. The workflow contains complete pinned dependencies and command line.",
+    "replay_caution": "The campaign default candidate resolves GITHUB_SHA. A dispatch on a later documentation head exports that new source identity unless an exact C ref or explicitly pinned specimen is used. Do not silently label that export C. Historical paired B artifact reuse must remain retrievable or be re-exported and verified separately.",
+    "web_local_serve": "python -m http.server 8000 --bind 127.0.0.1 --directory site",
+    "preview_continuation": "Stage exact site contents at a separate source-specific experiment path; do not use the existing selection option or overwrite the selected evaluator pointer. Verify actual live source and ordinary controls before announcing a preview.",
+    "independent_analysis_source": "docs/astromecha/aiming-camera-002/analysis/"
+  },
+  "evidence_index": {
+    "file_name": "laboratory-evidence-index.json",
+    "sha256": "f664de1b188cf12d08f72e0151a11e104f22d565029fb46f678c65fcd5bfdd9c",
+    "verified_archives": 89,
+    "executed_run_records": 57,
+    "complete_script_highrate_simulation_s": 2927.4000000003716,
+    "partial_script_highrate_simulation_s": 137.61666666666213,
+    "interpretation": "Descriptive execution volume, not independent replicates or a performance score. Exact physical totals include only retained delta-integrated simulation clocks. Script success can contain scientific adverse results. Low-frequency-only and lost-archive runs remain present but do not inflate the exact high-rate duration sum."
+  },
+  "durable_deliverables": [
+    {
+      "file_name": "ASTROMECHA-002-1fcaeac3-Windows-HOLD.zip",
+      "bytes": 71379230,
+      "sha256": "2ecb7feb109c99c4e7b45144e05e4aca9df45042067ccba206fd1a494ab2a58a",
+      "library_file_id": "libfile_e48b1edc4b3481918592ac4c9ad626f5",
+      "library_url": "https://chatgpt.com/library?file_id=libfile_e48b1edc4b3481918592ac4c9ad626f5&account_id=personal",
+      "kind": "source_matched_evaluator",
+      "original_files": null
+    },
+    {
+      "file_name": "ASTROMECHA-002-1fcaeac3-Web-HOLD.zip",
+      "bytes": 41815317,
+      "sha256": "775f11a722819650c62456be30cff96e8f31363cd0f5f35c7705641f8b774c84",
+      "library_file_id": "libfile_00a62e2bc640819187f7072ab735affc",
+      "library_url": "https://chatgpt.com/library?file_id=libfile_00a62e2bc640819187f7072ab735affc&account_id=personal",
+      "kind": "source_matched_evaluator",
+      "original_files": null
+    },
+    {
+      "file_name": "ASTROMECHA-002-Baseline-B-Raw-Reports.zip",
+      "bytes": 237308267,
+      "sha256": "440ae9477d24bef3d8f410a9df6ee1550adc5e4d533d21fa41aa65b57bac9645",
+      "library_file_id": "libfile_9c87fc41786c81919464da886e32ae19",
+      "library_url": "https://chatgpt.com/library?file_id=libfile_9c87fc41786c81919464da886e32ae19&account_id=personal",
+      "kind": "raw_observation_archive",
+      "original_files": 1116
+    },
+    {
+      "file_name": "ASTROMECHA-002-Baseline-B-Original-Footage-01.zip",
+      "bytes": 226435335,
+      "sha256": "4612f4f8723e53fbec733a363a310639fd6917c3b4e5d14783fbbca73f6cb3da",
+      "library_file_id": "libfile_46b537562a2881918abf6a0a0b16a5f6",
+      "library_url": "https://chatgpt.com/library?file_id=libfile_46b537562a2881918abf6a0a0b16a5f6&account_id=personal",
+      "kind": "original_continuous_video_archive",
+      "original_files": 20
+    },
+    {
+      "file_name": "ASTROMECHA-002-Baseline-B-Original-Footage-02.zip",
+      "bytes": 230431921,
+      "sha256": "9aa919ccfc5436da589a327109dd2ebe0dd7523013d5e477af1fa6439ee2e180",
+      "library_file_id": "libfile_2d2834f3194081918db11c994220a999",
+      "library_url": "https://chatgpt.com/library?file_id=libfile_2d2834f3194081918db11c994220a999&account_id=personal",
+      "kind": "original_continuous_video_archive",
+      "original_files": 12
+    },
+    {
+      "file_name": "ASTROMECHA-002-Baseline-B-Original-Footage-03.zip",
+      "bytes": 213518386,
+      "sha256": "29213c1872864d228ff5750e73876bc04cde09aa2a6889b2420ba2b4dd4418a0",
+      "library_file_id": "libfile_5fc45aa2682c8191b7a9559f489367dd",
+      "library_url": "https://chatgpt.com/library?file_id=libfile_5fc45aa2682c8191b7a9559f489367dd&account_id=personal",
+      "kind": "original_continuous_video_archive",
+      "original_files": 12
+    },
+    {
+      "file_name": "ASTROMECHA-002-Candidate-C-Raw-Reports.zip",
+      "bytes": 88776940,
+      "sha256": "ba96ae0939ce91d48cc850a0e7902a85939c8e3499d1a9b1b2cb08c2f9d410e0",
+      "library_file_id": "libfile_bb2d7db0ac3881918dd63981868f35d8",
+      "library_url": "https://chatgpt.com/library?file_id=libfile_bb2d7db0ac3881918dd63981868f35d8&account_id=personal",
+      "kind": "raw_observation_archive",
+      "original_files": 244
+    },
+    {
+      "file_name": "ASTROMECHA-002-Candidate-C-Original-Footage-01.zip",
+      "bytes": 168449898,
+      "sha256": "d8d772f99767724accdd9515833f809719117335a72fddb55b26bdea54a9a4f5",
+      "library_file_id": "libfile_5720c31a5c8c8191a80e88211e13393a",
+      "library_url": "https://chatgpt.com/library?file_id=libfile_5720c31a5c8c8191a80e88211e13393a&account_id=personal",
+      "kind": "original_continuous_video_archive",
+      "original_files": 3
+    },
+    {
+      "file_name": "ASTROMECHA-002-Candidate-C-Original-Footage-02.zip",
+      "bytes": 93784199,
+      "sha256": "22c136cc780fdc26c01567295391577f4d94cccd7b174d5f3c425b74412f0668",
+      "library_file_id": "libfile_a09f43b5c0208191abc04278ee1c6f59",
+      "library_url": "https://chatgpt.com/library?file_id=libfile_a09f43b5c0208191abc04278ee1c6f59&account_id=personal",
+      "kind": "original_continuous_video_archive",
+      "original_files": 3
+    }
   ],
-  "next_mission": "ASTROMECHA \u2014 AUTONOMOUS-GAMEPLAY-EXPLORATION-003",
-  "candidate_c_build_checkpoint": {
-    "status": "IMPLEMENTED_AWAITING_SOURCE_MATCHED_BROWSER_QUALIFICATION",
-    "exact_source_authority": "The export source manifest and current PR6; a final tested identity is entered after CI completion.",
-    "qualified_comparison_application": "7d584370ed3580b4ab5fafafabbdf17489a0415f",
-    "changes": [
-      "preserve camera elastic state across pause",
-      "sweep ordinary reset paths",
-      "bounded contact-tangent sliding and obstruction return",
-      "separate inhibited tool states and readable camera/heading HUD",
-      "bounded angular acceleration during R acquisition with pose/rate-compatible exacthandoff",
-      "read-only actual camera integration delta for acquisition measurement"
-    ],
-    "public_selection_changed": false
-  }
+  "raw_evidence_preservation": {
+    "original_continuous_webm_count": 50,
+    "raw_report_file_count": 1360,
+    "compression_preserves_original_video_bytes": true,
+    "baseline_B_archive_parts": 4,
+    "final_C_archive_parts": 3,
+    "archive_manifest_per_file_hashes": true
+  },
+  "build_time_checkpoint_note": "Compiled evaluators contain build-time docs. This final handoff documents subsequent completed qualification without rewriting the tested binaries."
 }

@@ -62,3 +62,37 @@ and after correction, observes pause continuity, replays severe-tumble R and
 F+R, repeats combined gameplay and records 1080p precision/HUD evidence.
 The exact source, results and residual limitations belong in the final continuation
 manifest. No public selection or mainline merge is authorized by this candidate.
+
+
+## Completed source-matched replay
+
+Selected application `1fcaeac3b59176b02feb6256f53124c91bdf7beb`, tree
+`28621f3150e9044d3559a5d19d42cdc5f2b5df98`, completed the final five-job Firefox
+campaign [49033592524](https://github.com/techrote/astromecha/actions/runs/49033592524).
+Every final report/footage pair and comparison artifact was retrieved and hash-verified.
+The raw archives reconcile all arrays, stream totals and terminal workload coverage,
+with zero dropped samples or unexplained gaps. All observed physical rows retain
+ordinary-input pilot authority with automation/aim overrides disabled.
+
+- Paired obstruction/pause: C has zero unprojectable centres/cropped model envelopes,
+  compared with 835/1,590 in the old application. Collision-safe shortening remains.
+  Actual paths/hosts differ; the separately retained 5,643-pose native replay is the
+  controlled causal fixture.
+- Pause: old spring displacement disappears with reset counter 6→7; C retains 4→4,
+  and its 9.231 mm resumed step agrees with an independent spring calculation to 6.87e-9 m.
+- Severe-tumble R: exact acquisition 7.002 s; recorded integrator-time camera rates
+  respect the 2.5 rad/s and 3 rad/s² acquisition limits within numerical tolerance.
+  Original elapsed-pacing footage retains remaining presentation frame variation.
+- Combined gameplay: 269.1167 s actual simulation, 41 shots / 25 physical hits;
+  every hit collider corresponds and every miss has empty camera/muzzle rays.
+  There are no framing/clearance failures in this session.
+- 1080p precision: 122.9667 s, 24 shots / 23 physical hits, all hit correspondences
+  match; max projected impact-to-request error 0.0000863 logical px. Three retained
+  material-anchor hits succeed. The actual final HUD verifies corrected reasons.
+
+[Exact C native qualification](https://github.com/techrote/astromecha/actions/runs/49033592495)
+passes 644 source checks on Windows and Linux, 26 extracted ordinary-product checks
+and 9 extracted debris-stress checks per platform. Headless/native and hosted
+browser evidence do not establish subjective owner comfort or TITAN RTX rendering
+acceptance. The final C targeted replay is Firefox-only; cross-browser alignment
+and independence evidence remains explicitly attributed to application B.
