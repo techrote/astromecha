@@ -17,6 +17,7 @@ SUITES = [
     ("presentation", "res://tests/astromecha/presentation_test.gd", "ASTROMECHA_PRESENTATION_RESULT "),
     ("recoil-comparison", "res://tests/astromecha/presentation_recoil_comparison.gd", "ASTROMECHA_RECOIL_RESULT "),
     ("application", "res://tests/astromecha/application_route.gd", "ASTROMECHA_APPLICATION_RESULT "),
+    ("render-profile", "res://tests/astromecha/render_profile_test.gd", "ASTROMECHA_RENDER_PROFILE_RESULT "),
 ]
 
 

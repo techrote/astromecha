@@ -2,7 +2,13 @@ name: ASTROMECHA software rendering acceleration research
 on:
   push:
     branches: [research/software-rendering-acceleration-lab-001]
-    paths-ignore: ['docs/**']
+    paths:
+      - 'presentation/astromecha/**'
+      - 'gameplay/astromecha/**'
+      - 'scenes/astromecha/**'
+      - 'tools/astromecha/gameplay_lab/**'
+      - 'tools/astromecha/web/**'
+      - 'project.godot'
 permissions:
   contents: read
 concurrency:

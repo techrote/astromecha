@@ -680,5 +680,106 @@
         1200
       ]
     ]
+  },
+  "render-switch": {
+    "target_s": 5,
+    "actions": [
+      [
+        "press",
+        "KeyK"
+      ],
+      [
+        "wait",
+        "astromechaState.render_lab.profile === 'fast' && Math.abs(astromechaState.render_lab.scale_readback - 0.75) < 0.000001"
+      ],
+      [
+        "checkpoint",
+        "01-fast"
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "press",
+        "KeyK"
+      ],
+      [
+        "wait",
+        "astromechaState.render_lab.profile === 'laboratory' && Math.abs(astromechaState.render_lab.scale_readback - 0.5) < 0.000001"
+      ],
+      [
+        "checkpoint",
+        "02-lab"
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "press",
+        "KeyL"
+      ],
+      [
+        "wait",
+        "astromechaState.render_lab.profile === 'laboratory' && Math.abs(astromechaState.render_lab.scale_readback - 0.375) < 0.000001"
+      ],
+      [
+        "checkpoint",
+        "03-375"
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "press",
+        "KeyL"
+      ],
+      [
+        "wait",
+        "astromechaState.render_lab.profile === 'laboratory' && Math.abs(astromechaState.render_lab.scale_readback - 0.25) < 0.000001"
+      ],
+      [
+        "checkpoint",
+        "04-quarter"
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "press",
+        "KeyL"
+      ],
+      [
+        "wait",
+        "astromechaState.render_lab.profile === 'laboratory' && Math.abs(astromechaState.render_lab.scale_readback - 1) < 0.000001"
+      ],
+      [
+        "checkpoint",
+        "05-full"
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "press",
+        "KeyK"
+      ],
+      [
+        "wait",
+        "astromechaState.render_lab.profile === 'standard' && Math.abs(astromechaState.render_lab.scale_readback - 1) < 0.000001"
+      ],
+      [
+        "checkpoint",
+        "06-standard"
+      ],
+      [
+        "ticks",
+        30
+      ]
+    ]
   }
 }
