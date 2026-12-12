@@ -1,0 +1,5 @@
+PASS no duplicate stock cassette in viewport or render, separate parked flower, sole service action
+Blender 4.3.2
+Read blend: "hiveframe-service-fixture.blend"
+
+Blender quit
