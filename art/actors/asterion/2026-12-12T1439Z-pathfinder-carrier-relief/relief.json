@@ -1,0 +1,114 @@
+{
+  "direction": [
+    0.7071067690849304,
+    0.0,
+    0.7071067690849304
+  ],
+  "results": [
+    {
+      "depth_mm": 0,
+      "closed": true,
+      "volume_fraction_removed": 0.0,
+      "last_overlap_mm": {
+        "Cap of separable ring root.007": 17,
+        "Cap of separable ring root.002": 16,
+        "Independent carrier strut": 88
+      },
+      "blocked_samples": {
+        "Cap of separable ring root.007": 18,
+        "Cap of separable ring root.002": 17,
+        "Independent carrier strut": 89
+      }
+    },
+    {
+      "depth_mm": 12,
+      "closed": true,
+      "volume_fraction_removed": 0.0006216559199787586,
+      "last_overlap_mm": {
+        "Cap of separable ring root.007": 17,
+        "Cap of separable ring root.002": 16,
+        "Independent carrier strut": 89
+      },
+      "blocked_samples": {
+        "Cap of separable ring root.007": 18,
+        "Cap of separable ring root.002": 17,
+        "Independent carrier strut": 90
+      }
+    },
+    {
+      "depth_mm": 24,
+      "closed": true,
+      "volume_fraction_removed": 0.0033957439589774596,
+      "last_overlap_mm": {
+        "Cap of separable ring root.007": 17,
+        "Cap of separable ring root.002": 16,
+        "Independent carrier strut": 77
+      },
+      "blocked_samples": {
+        "Cap of separable ring root.007": 18,
+        "Cap of separable ring root.002": 17,
+        "Independent carrier strut": 78
+      }
+    },
+    {
+      "depth_mm": 36,
+      "closed": true,
+      "volume_fraction_removed": 0.009020957817455488,
+      "last_overlap_mm": {
+        "Cap of separable ring root.007": 17,
+        "Cap of separable ring root.002": 16,
+        "Independent carrier strut": 65
+      },
+      "blocked_samples": {
+        "Cap of separable ring root.007": 18,
+        "Cap of separable ring root.002": 17,
+        "Independent carrier strut": 66
+      }
+    },
+    {
+      "depth_mm": 48,
+      "closed": true,
+      "volume_fraction_removed": 0.017775176564536754,
+      "last_overlap_mm": {
+        "Cap of separable ring root.007": 17,
+        "Cap of separable ring root.002": 16,
+        "Independent carrier strut": 53
+      },
+      "blocked_samples": {
+        "Cap of separable ring root.007": 18,
+        "Cap of separable ring root.002": 17,
+        "Independent carrier strut": 54
+      }
+    },
+    {
+      "depth_mm": 60,
+      "closed": true,
+      "volume_fraction_removed": 0.029661900436594224,
+      "last_overlap_mm": {
+        "Cap of separable ring root.007": 17,
+        "Cap of separable ring root.002": 16,
+        "Independent carrier strut": 42
+      },
+      "blocked_samples": {
+        "Cap of separable ring root.007": 18,
+        "Cap of separable ring root.002": 17,
+        "Independent carrier strut": 43
+      }
+    }
+  ],
+  "selected": {
+    "depth_mm": 60,
+    "closed": true,
+    "volume_fraction_removed": 0.029661900436594224,
+    "last_overlap_mm": {
+      "Cap of separable ring root.007": 17,
+      "Cap of separable ring root.002": 16,
+      "Independent carrier strut": 42
+    },
+    "blocked_samples": {
+      "Cap of separable ring root.007": 18,
+      "Cap of separable ring root.002": 17,
+      "Independent carrier strut": 43
+    }
+  }
+}
