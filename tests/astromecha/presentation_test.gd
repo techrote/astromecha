@@ -78,7 +78,7 @@ func _run() -> void:
 	_check("physical muzzle defines firing origin", (rig.tool.last_receipt.get("firing_origin", Vector3.ZERO) as Vector3).distance_to(ship.global_position) > 3.0, rig.tool.last_receipt.get("firing_origin"))
 	_check("shot receipt records exact configured recoil", absf((rig.tool.last_receipt.get("shooter_recoil_ns", Vector3.ZERO) as Vector3).length() - float(rig.tool.MODES.impact.impulse_ns)) < 0.01, rig.tool.last_receipt.get("shooter_recoil_ns"))
 	_check("tool ray hits curated work asteroid", bool(rig.tool.last_receipt.get("ray_hit", false)), rig.tool.last_receipt.get("reason"))
-	_check("mount-limited aiming retains hull importance", rig.tool.max_gimbal_degrees <= 15.0)
+	_check("widened but bounded physical tool gimbal", rig.tool.max_gimbal_degrees == 35.0)
 	var position_before_pause: Vector3 = ship.global_position
 	rig._set_menu(true)
 	for frame in range(5):
@@ -103,7 +103,7 @@ func _run() -> void:
 	_send_key(KEY_C, true)
 	await physics_frame
 	_send_key(KEY_C, false)
-	_check("C centres persistent mouse steering without physical reset", rig.aim_stick == Vector2.ZERO)
+	_check("C centres independent cursor without physical reset", rig.aim_stick == Vector2.ZERO)
 	var old_translation_assist: bool = bool(rig.settings.translation_assist)
 	_send_key(KEY_F4, true)
 	await physics_frame
@@ -152,13 +152,13 @@ func _run() -> void:
 		await physics_frame
 	_check("finite B recovery restores controllable angular speed", ship.angular_velocity.length() < 0.3, ship.angular_velocity)
 	_check("camera leaves recovery mode after finite braking", not bool(rig.get_status().recovery_camera))
-	# Owner-feedback regressions: actual W main and Z trim, finite heading intent
-	# and no residual mouse-turn request after cancelling.
+	# Owner-feedback regressions: actual W main and Z trim, independent aim
+	# and an explicitly held alignment action.
 	rig.set_automation_enabled(false)
 	rig._set_mode("assisted")
 	rig.settings.responsive_rotation = true
 	rig.settings.rotation_assist = true
-	rig.settings.mouse_steering = true
+	rig.settings.follow_hull = false
 	_send_key(KEY_W, true)
 	await physics_frame
 	await physics_frame
@@ -170,17 +170,39 @@ func _run() -> void:
 	_check("Z requests forward trim without main engines", float(rig.last_command.main_throttle) == 0.0 and (rig.last_command.translation as Vector3).z < -0.8)
 	_send_key(KEY_Z, false)
 	await physics_frame
+	# The old retained heading-control predicates are superseded deliberately:
+	# no movement of the aiming mouse is ever admitted as hull rotation.
+	rig.settings.mouse_sensitivity = 1.0
+	rig.settings.invert_y = false
+	for flight_mode in ["manual", "assisted", "precision"]:
+		rig._set_mode(flight_mode)
+		rig._reset_steering()
+		var cursor_before: Vector2 = rig._aim_screen()
+		var basis_before: Basis = rig.camera.global_basis
+		rig._accumulate_mouse_motion(Vector2(100, 45))
+		var cursor_after: Vector2 = rig._aim_screen()
+		var command: Dictionary = rig._read_command()
+		_check("free mouse moves cursor immediately in " + flight_mode, cursor_after.distance_to(cursor_before + Vector2(100, 45)) < 1.0)
+		_check("free mouse supplies zero hull turn in " + flight_mode, (command.rotation as Vector3).length() < 0.000001)
+		await physics_frame
+		_check("mouse release preserves aim without steering in " + flight_mode, rig._aim_screen().distance_to(cursor_after) < 0.01 and (rig.last_command.rotation as Vector3).length() < 0.000001)
+		_check("free aim does not change camera orientation in " + flight_mode, basis_before.get_rotation_quaternion().angle_to(rig.camera.global_basis.get_rotation_quaternion()) < 0.01)
+	rig._set_mode("assisted")
 	rig._reset_steering()
-	rig._accumulate_mouse_motion(Vector2(100, 0))
-	var mouse_turn: Vector3 = rig._mouse_rotation()
-	_check("mouse motion requests right turn toward a finite heading", mouse_turn.y < -0.1 and (-ship.global_basis.z).angle_to(rig._heading_goal) <= deg_to_rad(25.0) + 0.001)
-	_check("mouse displacement is consumed, not a retained stick", rig._mouse_motion == Vector2.ZERO and rig.aim_stick == Vector2.ZERO)
+	rig._accumulate_mouse_motion(Vector2(140, 60))
+	_send_key(KEY_G, true)
+	var align: Dictionary = rig._read_command()
+	_check("explicit G requests finite hull alignment", (align.rotation as Vector3).length() > 0.05 and (align.rotation as Vector3).length() <= 1.001)
+	_send_key(KEY_G, false)
+	_check("releasing alignment cancels its turn request", (rig._read_command().rotation as Vector3).length() < 0.000001)
+	var orbit_before: float = 0.42
+	rig._orbit_yaw = orbit_before
+	rig._freelook = false
+	rig._update_camera(0.016)
+	_check("releasing orbit does not spring back", absf(rig._orbit_yaw - orbit_before) < 0.000001)
+	rig._orbit_yaw = 0.0
+	rig._update_camera(0.016)
 	rig._reset_steering()
-	_check("cancel heading removes turn intent", rig._mouse_rotation().length() < 0.01)
-	rig._set_mode("manual")
-	rig._accumulate_mouse_motion(Vector2(80, 0))
-	_check("manual mouse motion requests a momentary finite torque", rig._mouse_rotation().y < -0.1)
-	_check("manual mouse release does not keep requesting torque", rig._mouse_rotation() == Vector3.ZERO)
 	rig.set_automation_enabled(true)
 	# Compare the physical wrench contract, not just presentation sensitivity.
 	ship.propulsion.command.rotation = Vector3.UP
@@ -197,7 +219,21 @@ func _run() -> void:
 	ship.apply_torque_impulse(old_hull.z * 26000.0)
 	for tick in range(30):
 		await physics_frame
-	_check("physical roll changes hull but not chase roll", old_hull.get_rotation_quaternion().angle_to(ship.global_basis.get_rotation_quaternion()) > 0.05 and initial_frame.get_rotation_quaternion().angle_to(rig._camera_reference_basis.get_rotation_quaternion()) < 0.12)
+	_check("physical roll changes hull but not chase roll", old_hull.get_rotation_quaternion().angle_to(ship.global_basis.get_rotation_quaternion()) > 0.05 and initial_frame.get_rotation_quaternion().angle_to(rig._camera_reference_basis.get_rotation_quaternion()) < 0.01)
+	var prior_hull: Basis = ship.global_basis
+	var prior_view: Basis = rig.camera.global_basis
+	ship.apply_torque_impulse(prior_hull.y * 16000.0)
+	for tick in range(30):
+		await physics_frame
+	_check("physical yaw and recoil cannot drag the independent camera", prior_hull.get_rotation_quaternion().angle_to(ship.global_basis.get_rotation_quaternion()) > 0.03 and prior_view.get_rotation_quaternion().angle_to(rig.camera.global_basis.get_rotation_quaternion()) < 0.01)
+	# Out-of-arc input cannot fire a misleading off-cursor shot or produce recoil.
+	rig.tool.cooldown_s = 0.0
+	var shots_before_limit: int = rig.tool.shots_fired
+	rig.tool.aim_override_enabled = true
+	rig.tool.aim_override_world = ship.global_position + ship.global_basis.x * 100.0
+	rig.tool.tick(1.0 / 60.0, true, rig.camera, rig._aim_screen())
+	_check("out-of-arc fire is refused", rig.tool.aim_limited and rig.tool.shots_fired == shots_before_limit)
+	rig.tool.aim_override_enabled = false
 	var camera_local: Vector3 = rig._camera_reference_basis.transposed() * (rig.camera.global_position - ship.get_global_transform_interpolated().origin)
 	_check("chase is centered horizontally in its reference frame", absf(camera_local.x) < 0.1, camera_local)
 	var report: Dictionary = {"suite": "ASTROMECHA presentation and actual input smoke", "engine": Engine.get_version_info(),

@@ -82,7 +82,7 @@ func _draw() -> void:
 	if help_visible:
 		_draw_help(pad, s)
 	else:
-		_text_center(Vector2(size.x * 0.5, size.y - 35.0 * s), "W / SHIFT MAIN   ·   B BRAKE   ·   C CENTRE AIM   ·   LMB FIRE   ·   F TOOL   ·   T TARGET   ·   F1 CONTROLS", 13, MUTED)
+		_text_center(Vector2(size.x * 0.5, size.y - 35.0 * s), "W / SHIFT MAIN   ·   B BRAKE   ·   G ALIGN HULL   ·   LMB FIRE   ·   F TOOL   ·   T TARGET   ·   F1 CONTROLS", 13, MUTED)
 	if bool(state.get("capturing", false)):
 		_text(Vector2(pad + 4.0 * s, pad + 100.0 * s), "● PERFORMANCE CAPTURE  /  F9 STOP", 13, AMBER)
 	if _notice_time > 0.0:
@@ -143,32 +143,33 @@ func _draw_target(pad: float, s: float) -> void:
 
 func _draw_reticles(s: float, tool: Dictionary) -> void:
 	var aim: Vector2 = state.get("aim_screen", size * 0.5)
-	var color: Color = AMBER if bool(tool.get("ready", true)) else MUTED
+	var color: Color = AMBER if bool(tool.get("aim_limited", false)) else (CYAN if bool(tool.get("ready", true)) else MUTED)
 	var radius: float = 21.0 * s
 	draw_arc(aim, radius, 0, TAU, 48, Color(color, 0.5), 1.0, true)
 	for direction in [Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN]:
 		draw_line(aim + direction * (radius - 5.0 * s), aim + direction * (radius + 7.0 * s), color, 1.0, true)
 	draw_circle(aim, 1.5 * s, color)
 	var center: Vector2 = size * 0.5
-	if aim.distance_to(center) > 7.0 * s:
-		draw_circle(center, 2.0 * s, Color(MUTED, 0.7))
-		draw_line(center, aim, Color(MUTED, 0.15), 1.0, true)
 	if state.has("heading_screen"):
 		var heading: Vector2 = state.heading_screen
-		if heading.distance_to(center) > 9.0 * s:
-			draw_circle(heading, 4.0 * s, CYAN, false, 1.0, true)
-			_text(heading + Vector2(10.0, -8.0) * s, "HEADING", 9, CYAN)
+		if Rect2(Vector2(20, 145), size - Vector2(40, 295)).has_point(heading):
+			draw_circle(heading, 4.0 * s, MUTED, false, 1.0, true)
+			_text(heading + Vector2(10.0, -8.0) * s, "HULL", 10, MUTED)
+		else:
+			_text_center(Vector2(center.x, 135.0 * s), "HULL OFF VIEW  /  R RECENTER  /  G ALIGN", 11, MUTED)
+	elif bool(state.get("hull_off_view", false)):
+		_text_center(Vector2(center.x, 135.0 * s), "HULL OFF VIEW  /  R RECENTER  /  G ALIGN", 11, MUTED)
+	if bool(tool.get("aim_limited", false)):
+		_text_center(aim + Vector2(0, 38.0 * s), "OUT OF ARC  /  HOLD G TO ALIGN HULL", 11, AMBER)
 	if bool(state.get("tool_point_visible", false)):
 		var actual: Vector2 = state.get("tool_screen", aim)
 		var d: float = 7.0 * s
 		var points := PackedVector2Array([actual + Vector2(0, -d), actual + Vector2(d, 0), actual + Vector2(0, d), actual + Vector2(-d, 0), actual + Vector2(0, -d)])
 		draw_polyline(points, CYAN if not bool(tool.get("aim_limited", false)) else AMBER, 1.0, true)
-		if bool(tool.get("aim_limited", false)):
-			_text(actual + Vector2(13.0 * s, -12.0 * s), "MOUNT LIMIT", 10, AMBER)
 	if bool(state.get("freelook", false)):
-		_text_center(Vector2(center.x, center.y + 70.0 * s), "FREELOOK  /  RELEASE RMB TO RETURN", 11, MUTED)
+		_text_center(Vector2(center.x, center.y + 70.0 * s), "CAMERA ORBIT  /  RELEASE TO KEEP VIEW", 11, MUTED)
 	elif bool(state.get("recovery_camera", false)):
-		_text_center(Vector2(center.x, center.y + 70.0 * s), "ATTITUDE RECOVERY  /  HOLD B  /  RMB LOOK", 12, AMBER)
+		_text_center(Vector2(center.x, center.y + 70.0 * s), "HULL TUMBLE  /  HOLD B TO RECOVER", 12, AMBER)
 
 func _draw_velocity(s: float, speed: float) -> void:
 	if speed < 0.15:
@@ -245,7 +246,7 @@ func _draw_help(pad: float, s: float) -> void:
 	var rect := Rect2(size.x - pad - width, pad + 150.0 * s, width, 562.0 * s)
 	_panel(rect)
 	var rows: Array[String] = [
-		"FLIGHT REFERENCE / F1", "W / Shift  —  hold main engines", "Mouse wheel  —  zoom (optional throttle)", "X  —  cut main throttle immediately", "Z / S  —  fine forward / reverse", "A / D  —  lateral translation", "Space / Ctrl  —  vertical translation", "Mouse  —  aim heading; C cancels turn", "Arrows  —  pitch / yaw; Q / E roll", "B  —  finite braking; turn early", "Tab or 1 / 2 / 3  —  flight mode", "RMB  —  independent camera orbit", "R  —  reset camera; +/- distance", "LMB  —  fire; F switches tool", "T  —  select reference; Y relative assist", "F4 / F5  —  translation / rotation damping", "Esc  —  pause and tune / restart", "F3  —  diagnostics; F9 capture", "", "CONTROLLER", "Left stick translate; right stick rotate", "RT main / LT brake; bumpers up / down", "A fire; B tool; X target; Y flight mode", "D-pad left / right roll; Start console"
+		"FLIGHT REFERENCE / F1", "W / Shift  —  hold main engines", "Mouse wheel  —  zoom (optional throttle)", "X  —  cut main throttle immediately", "Z / S  —  fine forward / reverse", "A / D  —  lateral translation", "Space / Ctrl  —  vertical translation", "Mouse  —  aim only; C centres reticle", "Arrows  —  pitch / yaw; Q / E roll", "B  —  finite braking; turn early", "Tab or 1 / 2 / 3  —  flight mode", "RMB  —  orbit camera; view stays", "G  —  hold to align hull; R recenter view", "LMB  —  fire; F switches tool", "T  —  select reference; Y relative assist", "F4 / F5  —  translation / rotation damping", "Esc  —  pause and tune / restart", "F3  —  diagnostics; F9 capture", "", "CONTROLLER", "Left stick translate; right stick rotate", "RT main / LT brake; bumpers up / down", "A fire; B tool; X target; Y flight mode", "D-pad left / right roll; Start console"
 	]
 	for index in range(rows.size()):
 		_text(rect.position + Vector2(18.0 * s, (28.0 + index * 22.0) * s), rows[index], 12 if index > 0 else 16, CYAN if index == 0 or index == 19 else INK)
@@ -270,11 +271,11 @@ func _build_menu() -> void:
 	_button(column, "RESUME FLIGHT  ·  ESC", "resume", true)
 	_heading(column, "CONTROL AND ASSISTANCE")
 	_option(column, "Flight mode", "mode", ["Manual inertial", "Assisted manoeuvring", "Precision operation"], ["manual", "assisted", "precision"])
-	_option(column, "Trim reference", "translation_frame", ["Spacecraft axes", "Stable chase axes"], ["hull", "camera"])
-	_toggle(column, "Mouse heading steering (off: tool aim + arrows)", "mouse_steering")
+	_option(column, "Trim reference", "translation_frame", ["Spacecraft axes", "Camera axes"], ["hull", "camera"])
+	_label(column, "Mouse moves only the aim cursor. Arrows turn the hull; hold G to align it.", 13, MUTED)
 	_toggle(column, "Responsive finite turning authority", "responsive_rotation")
 	_toggle(column, "Wheel latches main throttle (off: camera zoom)", "wheel_throttle")
-	_toggle(column, "Invert mouse pitch", "invert_y")
+	_toggle(column, "Invert aim cursor Y", "invert_y")
 	_toggle(column, "Invert controller pitch", "controller_invert_y")
 	_toggle(column, "Translation damping in assisted modes", "translation_assist")
 	_toggle(column, "Rotation damping in assisted modes", "rotation_assist")
@@ -284,6 +285,7 @@ func _build_menu() -> void:
 	_slider(column, "Assistance strength", "assist_strength", 0.15, 1.5, 0.05)
 	_slider(column, "Precision authority", "precision_scale", 0.05, 0.5, 0.01)
 	_heading(column, "VIEW AND SOUND")
+	_toggle(column, "Follow hull heading (off: independent view)", "follow_hull")
 	_toggle(column, "Moving world starfield (off: stable dark background)", "starfield")
 	_slider(column, "Camera distance (m)", "camera_distance", 13.0, 45.0, 1.0)
 	_slider(column, "Camera orbit sensitivity", "orbit_sensitivity", 0.3, 2.5, 0.05)

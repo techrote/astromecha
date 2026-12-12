@@ -6,7 +6,7 @@ Draft / HOLD. The purpose of this candidate is to evaluate operating the machine
 
 Extract the whole portable archive into a normal writable directory. Run `000PLAY.bat` on Windows or `000PLAY.sh` on Linux. Keep the executable, PCK, native Rapier library and notices together. The portable package does not require Godot, Python or any development tools. If Linux extraction loses executable permissions, run `chmod +x 000PLAY.sh ASTROMECHA.x86_64` once.
 
-Recommended first configuration: **Heavy industrial / Assisted**, stable chase-relative trim, mouse steering, camera distance 24 m, standard field density. The curated initial field uses seed 1701.
+Recommended first configuration: **Heavy industrial / Assisted**, camera-relative trim, independent mouse aim, camera distance 24 m, standard field density. The curated initial field uses seed 1701.
 
 ## First five minutes
 
@@ -14,7 +14,7 @@ Recommended first configuration: **Heavy industrial / Assisted**, stable chase-r
 2. Hold **W** or **Shift** for about two seconds, then release. Watch actual main output, velocity and the travel-direction marker. Releasing thrust does not instantly stop the craft; assisted counterthrust is finite.
 3. Hold **B** well before reaching the rock. At 10 m/s, ideal forward braking is already about 50 m before spool, rotation and control competition. A long burn in this short approach lane will carry you into the asteroid.
 4. Use **Z/S**, **A/D** and **Space/Ctrl** for the slower adjustment thrusters. **Tab** cycles Manual, Assisted and Precision; **1/2/3** select them directly. Use Precision when close to a surface, and B when you need firm braking.
-5. Aim the mounted tool with the mouse and align the whole vehicle. The tool has a limited gimbal. **LMB** fires the heavy impact driver; **F** selects the lower-energy excavation pulse. Work different exposed regions, watch the removed surface and give physical fragments room to move.
+5. Aim freely with the mouse. Hold G or use the arrow keys only when the tool is outside its wider physical arc. **LMB** fires the heavy impact driver; **F** selects the lower-energy excavation pulse. Work different exposed regions, watch the removed surface and give physical fragments room to move.
 6. Reposition around your debris and approach Needle Gate to the right. Pass between its pillars, or head towards the Cathedral and Iron Crown landmarks.
 
 ## Controls
@@ -26,13 +26,14 @@ Recommended first configuration: **Heavy industrial / Assisted**, stable chase-r
 | Z / S | Fine forward / reverse RCS |
 | A / D | Port / starboard RCS |
 | Space / Ctrl | Dorsal / ventral RCS |
-| Mouse | Bounded heading steering in assisted mode, momentary torque in manual |
-| Arrow keys | Direct pitch / yaw commands |
+| Mouse | Independent free tool aim; no hull or camera rotation |
+| Arrow keys | Direct hull pitch / yaw commands |
+| Hold G | Explicit finite alignment toward the aimed point |
 | Q / E | Roll |
 | B | Finite braking and stronger attitude recovery using the same RCS |
-| RMB | Independent camera orbit; release to return |
-| R | Recenter view and aim; does not reset the body |
-| C | Cancel pending heading / recenter aim |
+| RMB | Independent camera orbit; release to keep view |
+| R | Recenter camera behind hull; does not reset the body |
+| C | Centre aim cursor only |
 | LMB | Fire arm-mounted tool |
 | F | Switch impact driver / excavation pulse |
 | T | Select the aimed or nearby reference object |
@@ -49,7 +50,7 @@ Controller mappings and sensitivity options are in the in-game control reference
 
 Manual preserves drift when inputs are released. Assisted suppresses unwanted translation and rotation using available RCS, while letting a main burn build velocity. Precision reduces adjustment authority and command rate without a physical speed clamp. Translation and rotation assistance can be toggled independently. Target-relative damping uses the selected body's translational velocity; it is not an automatic docking or surface-positioning system.
 
-The three physical loadouts differ in mass, inertia, propulsion and spool. Ordinary controls now request more responsive finite turning torque, selectable in the console; the roll-stabilized centered chase view and quiet dark background are the defaults. Changing one explicitly respawns the mecha at the safe initial point. Existing asteroids and fragments remain unless you also request a field-density reset.
+The three physical loadouts differ in mass, inertia, propulsion and spool. Ordinary controls now request more responsive finite turning torque, selectable in the console; the orientation-independent centred view and quiet dark background are the defaults. Changing one explicitly respawns the mecha at the safe initial point. Existing asteroids and fragments remain unless you also request a field-density reset.
 
 | Loadout | Mass | Main acceleration | Lateral acceleration | Reverse braking |
 |---|---:|---:|---:|---:|

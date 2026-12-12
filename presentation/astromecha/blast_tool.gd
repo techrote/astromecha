@@ -24,7 +24,7 @@ var current_hit: Dictionary = {}
 var ship: RigidBody3D
 var field: Node3D
 var artwork: Node3D
-var max_gimbal_degrees: float = 14.0
+var max_gimbal_degrees: float = 35.0
 var aim_override_enabled: bool = false
 var aim_override_world: Vector3 = Vector3.ZERO
 var _effects: Array[Dictionary] = []
@@ -64,7 +64,7 @@ func tick(delta: float, requested_fire: bool, camera: Camera3D, aim_screen: Vect
 	if not is_instance_valid(ship) or not is_instance_valid(field) or not is_instance_valid(camera):
 		return
 	_update_aim(camera, aim_screen)
-	if requested_fire and not suppressed and cooldown_s <= 0.0:
+	if requested_fire and not suppressed and not aim_limited and cooldown_s <= 0.0:
 		_fire()
 
 func _update_aim(camera: Camera3D, aim_screen: Vector2) -> void:
@@ -83,10 +83,18 @@ func _update_aim(camera: Camera3D, aim_screen: Vector2) -> void:
 	var mount_origin: Vector3 = mount.global_position if is_instance_valid(mount) else ship.global_position
 	var desired: Vector3 = (view_target - mount_origin).normalized()
 	var forward: Vector3 = -ship.global_basis.z.normalized()
+	if desired.length_squared() < 0.5:
+		desired = forward
 	var angle: float = forward.angle_to(desired)
 	var limit: float = deg_to_rad(max_gimbal_degrees)
 	aim_limited = angle > limit
-	aim_direction_world = forward.slerp(desired, minf(1.0, limit / maxf(angle, 0.0001))).normalized()
+	if aim_limited:
+		var axis: Vector3 = forward.cross(desired)
+		if axis.length_squared() < 0.00000001:
+			axis = ship.global_basis.y
+		aim_direction_world = (Basis(axis.normalized(), limit) * forward).normalized()
+	else:
+		aim_direction_world = desired
 	artwork.set_tool_direction(ship.global_basis.inverse() * aim_direction_world)
 	var muzzle: Node3D = artwork.get_hardpoint("tool_muzzle")
 	var origin: Vector3 = muzzle.global_position if is_instance_valid(muzzle) else mount_origin
@@ -152,7 +160,7 @@ func _process(delta: float) -> void:
 		_effects[index] = effect
 
 func get_status() -> Dictionary:
-	return {"mode": mode, "label": MODES[mode].label, "ready": cooldown_s <= 0.0,
+	return {"mode": mode, "label": MODES[mode].label, "ready": cooldown_s <= 0.0 and not aim_limited,
 		"ready_fraction": 1.0 - cooldown_s / float(MODES[mode].cadence_s),
 		"cooldown_s": cooldown_s, "shots_fired": shots_fired, "aim_limited": aim_limited,
 		"aim_point_world": aim_point_world, "aim_direction_world": aim_direction_world,

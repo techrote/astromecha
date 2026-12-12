@@ -39,3 +39,15 @@ Initial geometry generation is synchronous. A density reset can therefore stall 
 The intended owner target is smooth 60 FPS at 1920×1080 on Windows 11 / TITAN RTX. This mission provides a sustained F9 capture facility and source-matched portable product for that evaluation. Godot's physics monitor measures engine physics processing time, not isolated GPU cost; draw calls and primitives are workload observations. Its monitor values are latched; repeated polling samples are not independent per-step timing measurements. Headless fixed-fps runs deliberately accelerate simulated time and cannot be interpreted as a 60-FPS hardware benchmark. The capture summary excludes paused time and the first active second while retaining the samples in CSV.
 
 Human control feel, audio comfort, physical controller ergonomics and owner GPU frame pacing remain unaccepted until the owner plays the exact candidate.
+
+## Independent aim correction (owner feedback)
+
+The previous mouse-heading default was rejected for nausea and poor aiming. The
+old steering assertions remain in the immutable 7113d0ad candidate and are no
+longer the intended input contract. The current presentation suite replaces
+those predicates with independent cursor/zero rotation checks in all three
+modes, explicit hold/release alignment, persistent orbit, physical yaw/roll
+camera isolation, and out-of-arc refusal. The tool arc is widened from 14 to 35
+degrees, with real muzzle origin, impulse and recoil retained. All material,
+flight, collision and native packaging predicates remain applicable. Human
+comfort must be evaluated separately; no subjective acceptance is inferred.

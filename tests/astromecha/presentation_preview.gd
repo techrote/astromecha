@@ -29,8 +29,9 @@ func _run() -> void:
 		await physics_frame
 	await _photograph("02-mecha-three-quarter.png")
 	app.rig._freelook = false
+	app.rig._request_camera_recenter()
 	app.rig.settings.camera_distance = 24.0
-	for tick in range(70):
+	for tick in range(180):
 		await physics_frame
 	app.rig.hud.help_visible = true
 	await _photograph("03-controls-reference.png")

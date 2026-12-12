@@ -81,7 +81,7 @@ The adapter also creates stable `HP_thruster_main_port`,
 physical engine locations; they are separate from artist-authored optional nodes.
 
 The default tool pivot is `(3.15, −1.35, −0.65)` and its neutral muzzle is 3.1 metres
-farther along local −Z. The gimbal has a 14-degree cone. Changing the authored
+farther along local −Z. The default gimbal has a bounded 35-degree cone. Out-of-arc shots are inhibited; verify barrel clearance across that forward cone. Changing the authored
 muzzle location changes recoil leverage because the ordinary shot uses that
 point; qualify the resulting handling when changing it.
 
