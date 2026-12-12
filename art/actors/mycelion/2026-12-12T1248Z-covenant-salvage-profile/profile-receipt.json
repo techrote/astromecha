@@ -1,0 +1,50 @@
+{
+  "pauldrons": {
+    "Broad fractured teal pauldron.001": {
+      "span_before": [
+        1.6616262197494507,
+        1.300000011920929,
+        0.7937416434288025
+      ],
+      "span_after": [
+        1.4289984703063965,
+        1.18299999833107,
+        0.6191184520721436
+      ],
+      "parent": "ClusterTrim_02"
+    },
+    "Broad fractured teal pauldron": {
+      "span_before": [
+        1.6616262197494507,
+        1.300000011920929,
+        0.7937416434288025
+      ],
+      "span_after": [
+        1.3459173440933228,
+        1.18299999833107,
+        0.6191184520721436
+      ],
+      "parent": "ClusterTrim_03"
+    }
+  },
+  "same_matrices_across_five_frames": 336,
+  "original_actions": 18,
+  "original_rail_parts": 12,
+  "new_pod_children": 14,
+  "new_pod_names": [
+    "Asymmetric closed salvage rail jacket",
+    "Offset service-cell recess",
+    "Recessed rail pin light",
+    "Asymmetric closed salvage rail jacket.001",
+    "Asymmetric closed salvage rail jacket.002",
+    "Offset service-cell recess.001",
+    "Recessed rail pin light.001",
+    "Asymmetric closed salvage rail jacket.003",
+    "Asymmetric closed salvage rail jacket.004",
+    "Offset service-cell recess.002",
+    "Recessed rail pin light.002",
+    "Outer load spine ferrule",
+    "Outer load spine ferrule.001",
+    "Outer load spine ferrule.002"
+  ]
+}
