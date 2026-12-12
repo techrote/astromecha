@@ -1,0 +1,741 @@
+{
+  "pose_error": 0.0,
+  "interval_m": 0.005,
+  "samples": 251,
+  "moving_meshes": 18,
+  "whole_actor_obstacle_meshes": 149,
+  "initial_contact": [
+    [
+      "Cap of separable ring root",
+      "Cap of separable ring root.007"
+    ],
+    [
+      "Cap of separable ring root.001",
+      "Cap of separable ring root.002"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Independent carrier strut"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Carrier machined stop"
+    ],
+    [
+      "Front pale marbled rim rail",
+      "Independent carrier strut"
+    ],
+    [
+      "Front pale marbled rim rail",
+      "Carrier machined stop"
+    ]
+  ],
+  "nonempty_samples": {
+    "0": [
+      [
+        "Cap of separable ring root",
+        "Cap of separable ring root.007"
+      ],
+      [
+        "Cap of separable ring root.001",
+        "Cap of separable ring root.002"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "1": [
+      [
+        "Cap of separable ring root",
+        "Cap of separable ring root.007"
+      ],
+      [
+        "Cap of separable ring root.001",
+        "Cap of separable ring root.002"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "2": [
+      [
+        "Cap of separable ring root",
+        "Cap of separable ring root.007"
+      ],
+      [
+        "Cap of separable ring root.001",
+        "Cap of separable ring root.002"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "3": [
+      [
+        "Cap of separable ring root",
+        "Cap of separable ring root.007"
+      ],
+      [
+        "Cap of separable ring root.001",
+        "Cap of separable ring root.002"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "4": [
+      [
+        "Cap of separable ring root",
+        "Cap of separable ring root.007"
+      ],
+      [
+        "Cap of separable ring root.001",
+        "Cap of separable ring root.002"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "5": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "6": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "7": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "8": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "9": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "10": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "11": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "12": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "13": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "14": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "15": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "16": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "17": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "18": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "19": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "20": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "21": [
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "22": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "23": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "24": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "25": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "26": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "27": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "28": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "29": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "30": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "31": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "32": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "33": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "34": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "35": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "36": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ]
+    ],
+    "37": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ]
+    ],
+    "38": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ]
+    ],
+    "39": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ]
+    ],
+    "40": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ]
+    ],
+    "41": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ]
+    ],
+    "42": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ]
+    ]
+  },
+  "parked_pitch_contacts": {},
+  "parked_pitch_sample_count": 19,
+  "negative_control_inward_0p2m": [
+    [
+      "Cap of separable ring root",
+      "Closed ivory ring segment.003"
+    ],
+    [
+      "Cap of separable ring root",
+      "Front pale marbled rim rail.003"
+    ],
+    [
+      "Cap of separable ring root",
+      "Inset graphite conduit.003"
+    ],
+    [
+      "Cap of separable ring root",
+      "Cap of separable ring root.007"
+    ],
+    [
+      "Cap of separable ring root.001",
+      "Closed ivory ring segment.001"
+    ],
+    [
+      "Cap of separable ring root.001",
+      "Front pale marbled rim rail.001"
+    ],
+    [
+      "Cap of separable ring root.001",
+      "Inset graphite conduit.001"
+    ],
+    [
+      "Cap of separable ring root.001",
+      "Cap of separable ring root.002"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Independent carrier strut"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Carrier machined stop"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Closed ivory ring segment.001"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Front pale marbled rim rail.001"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Inset graphite conduit.001"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Cap of separable ring root.002"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Closed ivory ring segment.003"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Front pale marbled rim rail.003"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Inset graphite conduit.003"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Cap of separable ring root.007"
+    ],
+    [
+      "Exterior ochre ring abrasion rail",
+      "Carrier machined stop"
+    ],
+    [
+      "Exterior ochre ring abrasion rail",
+      "Cap of separable ring root.002"
+    ],
+    [
+      "Exterior ochre ring abrasion rail",
+      "Cap of separable ring root.007"
+    ],
+    [
+      "Front pale marbled rim rail",
+      "Independent carrier strut"
+    ],
+    [
+      "Front pale marbled rim rail",
+      "Carrier machined stop"
+    ],
+    [
+      "Safety shear plug.003",
+      "Carrier machined stop"
+    ]
+  ]
+}
