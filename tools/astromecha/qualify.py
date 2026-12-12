@@ -1,0 +1,67 @@
+"""Execute source-matched native flight, fracture, presentation and application tests."""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+
+from runtime import run_logged, write_json
+
+SUITES = [
+    ("flight", "res://tests/astromecha/flight_test.gd", "ASTROMECHA_FLIGHT_RESULT "),
+    ("flight-collision", "res://tests/astromecha/flight_collision_test.gd", "ASTROMECHA_FLIGHT_COLLISION_RESULT "),
+    ("asteroid", "res://tests/astromecha/asteroid_test.gd", "ASTROMECHA_ASTEROID_RESULT "),
+    ("asteroid-mounted", "res://tests/astromecha/asteroid_mounted_test.gd", "ASTROMECHA_ASTEROID_MOUNTED_RESULT "),
+    ("asteroid-stress", "res://tests/astromecha/asteroid_stress_test.gd", "ASTROMECHA_ASTEROID_STRESS_RESULT "),
+    ("presentation", "res://tests/astromecha/presentation_test.gd", "ASTROMECHA_PRESENTATION_RESULT "),
+    ("recoil-comparison", "res://tests/astromecha/presentation_recoil_comparison.gd", "ASTROMECHA_RECOIL_RESULT "),
+    ("application", "res://tests/astromecha/application_route.gd", "ASTROMECHA_APPLICATION_RESULT "),
+]
+
+
+def run(stage: Path, output: Path) -> dict:
+    staged = json.loads((stage / "astromecha-stage.json").read_text(encoding="utf-8"))
+    output.mkdir(parents=True, exist_ok=True)
+    report = {"source": staged["source"], "status": "PASS", "suites": [],
+              "evidence": "headless_scripted_functional", "owner_control_feel": "NOT_RUN",
+              "owner_hardware_performance": "NOT_RUN"}
+    for name, script, marker in SUITES:
+        log = output / (name + ".log")
+        row = run_logged([staged["engine"], "--headless", "--path", str(stage),
+                          "--fixed-fps", "60", "--script", script], log,
+                         timeout=900 if name == "application" else 300, abort_on_script_error=True)
+        text = log.read_text(encoding="utf-8", errors="replace")
+        found = [line.split(marker, 1)[1] for line in text.splitlines() if marker in line]
+        result = json.loads(found[0]) if len(found) == 1 else None
+        row.update(suite=name, result=result)
+        assertions = result.get("checks", 0) if result else 0
+        check_count = len(assertions) if isinstance(assertions, list) else int(assertions)
+        failed_assertions = result.get("failures", -1) if result else -1
+        failure_count = len(failed_assertions) if isinstance(failed_assertions, list) else int(failed_assertions)
+        backend = result.get("backend_3d", result.get("backend")) if result else None
+        row["check_count"] = check_count
+        row["failure_count"] = failure_count
+        row["pass"] = bool(row["returncode"] == 0 and not row["script_errors"] and result
+                           and failure_count == 0 and check_count > 0
+                           and backend == "RapierPhysicsServer3D")
+        if not row["pass"]:
+            report["status"] = "FAIL"
+        report["suites"].append(row)
+        write_json(output / "qualification.json", report)
+        print(json.dumps({"suite": name, "pass": row["pass"], "elapsed_s": row["elapsed_s"],
+                          "checks": check_count,
+                          "failures": failure_count}), flush=True)
+    return report
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stage", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    return 0 if run(args.stage, args.output)["status"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

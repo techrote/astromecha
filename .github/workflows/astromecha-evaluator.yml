@@ -1,0 +1,52 @@
+name: ASTROMECHA native qualification and portable evaluators
+
+on:
+  push:
+    branches: ["renaissance/inertial-mecha-flight-001"]
+    paths-ignore: ["docs/**", "README.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: astromecha-001-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native-product:
+    name: ${{ matrix.label }} native product
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            label: Linux
+          - os: windows-2025
+            label: Windows
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache authenticated archives and notices
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/astromecha-toolchain
+          key: astromecha-${{ runner.os }}-472-0361-${{ hashFiles('addons/rapier/*.lock.json') }}
+      - name: Preserve donor tooling regression checks
+        run: python -m unittest discover -s tests/physical -p "test_*.py"
+      - name: Qualify and export actual application
+        run: python tools/astromecha/package_evaluator.py --output "${{ runner.temp }}/astromecha-delivery" --cache "${{ runner.temp }}/astromecha-toolchain"
+      - name: Publish source-matched evaluator and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ASTROMECHA-001-${{ matrix.label }}-${{ github.sha }}
+          path: ${{ runner.temp }}/astromecha-delivery/
+          if-no-files-found: error
+          retention-days: 30
