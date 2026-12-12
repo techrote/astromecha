@@ -69,8 +69,13 @@ jobs:
         run: |
           python -m pip install playwright==1.66.0 matplotlib==3.10.8
           python -m playwright install --with-deps "$BROWSER"
+          # The base runner has Playwright's private encoder but no system CLI.
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
           command -v ffmpeg
           command -v ffprobe
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
       - name: Run ordinary browser gameplay and retain partial failures
         run: |
           git log -1 --format='%H %T %s'
