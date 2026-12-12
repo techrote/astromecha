@@ -1,0 +1,39 @@
+{
+  "source_frame": 1,
+  "matrix_frames": [
+    1,
+    24,
+    48,
+    72,
+    96
+  ],
+  "original_nodes_preserved": 183,
+  "ring_meshes_rescaled": 72,
+  "carrier_strut_meshes_rescaled": 8,
+  "ring_bounds_before": [
+    [
+      -1.9472,
+      -2.2,
+      -1.8172
+    ],
+    [
+      1.9472,
+      -1.732,
+      2.0772
+    ]
+  ],
+  "ring_bounds_after": [
+    [
+      -1.5966,
+      -2.2,
+      -1.4666
+    ],
+    [
+      1.5966,
+      -1.732,
+      1.7266
+    ]
+  ],
+  "new_parts": 26,
+  "ops": "X/Z radial mesh-only scale 0.82 about z=0.13, Y fixed; decorative yokes centered 0.13 m inward"
+}

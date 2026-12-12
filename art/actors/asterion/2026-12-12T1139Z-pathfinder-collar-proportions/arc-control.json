@@ -1,0 +1,395 @@
+{
+  "pose_error": 0.0,
+  "interval_m": 0.025,
+  "samples": 51,
+  "moving_meshes": 24,
+  "whole_actor_obstacle_meshes": 275,
+  "initial_contact": [
+    [
+      "Cap of separable ring root",
+      "Cap of separable ring root.007"
+    ],
+    [
+      "Cap of separable ring root.001",
+      "Cap of separable ring root.002"
+    ],
+    [
+      "Cast ochre ring yoke.001",
+      "Independent carrier strut"
+    ],
+    [
+      "Cast ochre ring yoke.001",
+      "Carrier machined stop"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Independent carrier strut"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Carrier machined stop"
+    ],
+    [
+      "Front pale marbled rim rail",
+      "Independent carrier strut"
+    ],
+    [
+      "Front pale marbled rim rail",
+      "Carrier machined stop"
+    ],
+    [
+      "Inboard teal band detail.001",
+      "Independent carrier strut"
+    ],
+    [
+      "Inboard teal band detail.001",
+      "Carrier machined stop"
+    ]
+  ],
+  "nonempty_samples": {
+    "0": [
+      [
+        "Cap of separable ring root",
+        "Cap of separable ring root.007"
+      ],
+      [
+        "Cap of separable ring root.001",
+        "Cap of separable ring root.002"
+      ],
+      [
+        "Cast ochre ring yoke.001",
+        "Independent carrier strut"
+      ],
+      [
+        "Cast ochre ring yoke.001",
+        "Carrier machined stop"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ],
+      [
+        "Inboard teal band detail.001",
+        "Independent carrier strut"
+      ],
+      [
+        "Inboard teal band detail.001",
+        "Carrier machined stop"
+      ]
+    ],
+    "1": [
+      [
+        "Cast ochre ring yoke.001",
+        "Independent carrier strut"
+      ],
+      [
+        "Cast ochre ring yoke.001",
+        "Carrier machined stop"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ],
+      [
+        "Inboard teal band detail.001",
+        "Independent carrier strut"
+      ],
+      [
+        "Inboard teal band detail.001",
+        "Carrier machined stop"
+      ]
+    ],
+    "2": [
+      [
+        "Cast ochre ring yoke.001",
+        "Independent carrier strut"
+      ],
+      [
+        "Cast ochre ring yoke.001",
+        "Carrier machined stop"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ],
+      [
+        "Inboard teal band detail.001",
+        "Independent carrier strut"
+      ],
+      [
+        "Inboard teal band detail.001",
+        "Carrier machined stop"
+      ]
+    ],
+    "3": [
+      [
+        "Cast ochre ring yoke.001",
+        "Independent carrier strut"
+      ],
+      [
+        "Cast ochre ring yoke.001",
+        "Carrier machined stop"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Independent carrier strut"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ],
+      [
+        "Inboard teal band detail.001",
+        "Carrier machined stop"
+      ]
+    ],
+    "4": [
+      [
+        "Cast ochre ring yoke.001",
+        "Carrier machined stop"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Independent carrier strut"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ],
+      [
+        "Inboard teal band detail.001",
+        "Carrier machined stop"
+      ]
+    ],
+    "5": [
+      [
+        "Cast ochre ring yoke.001",
+        "Carrier machined stop"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ],
+      [
+        "Inboard teal band detail.001",
+        "Carrier machined stop"
+      ]
+    ],
+    "6": [
+      [
+        "Cast ochre ring yoke.001",
+        "Carrier machined stop"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ],
+      [
+        "Inboard teal band detail.001",
+        "Carrier machined stop"
+      ]
+    ],
+    "7": [
+      [
+        "Cast ochre ring yoke.001",
+        "Carrier machined stop"
+      ],
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Front pale marbled rim rail",
+        "Carrier machined stop"
+      ],
+      [
+        "Inboard teal band detail.001",
+        "Carrier machined stop"
+      ]
+    ],
+    "8": [
+      [
+        "Closed ivory ring segment",
+        "Carrier machined stop"
+      ],
+      [
+        "Inboard teal band detail.001",
+        "Carrier machined stop"
+      ]
+    ],
+    "9": [
+      [
+        "Inboard teal band detail.001",
+        "Carrier machined stop"
+      ]
+    ]
+  },
+  "parked_pitch_contacts": {},
+  "parked_pitch_sample_count": 19,
+  "negative_control_inward_0p2m": [
+    [
+      "Cap of separable ring root",
+      "Closed ivory ring segment.003"
+    ],
+    [
+      "Cap of separable ring root",
+      "Front pale marbled rim rail.003"
+    ],
+    [
+      "Cap of separable ring root",
+      "Inset graphite conduit.003"
+    ],
+    [
+      "Cap of separable ring root",
+      "Cap of separable ring root.007"
+    ],
+    [
+      "Cap of separable ring root.001",
+      "Closed ivory ring segment.001"
+    ],
+    [
+      "Cap of separable ring root.001",
+      "Front pale marbled rim rail.001"
+    ],
+    [
+      "Cap of separable ring root.001",
+      "Inset graphite conduit.001"
+    ],
+    [
+      "Cap of separable ring root.001",
+      "Cap of separable ring root.002"
+    ],
+    [
+      "Cast ochre ring yoke.001",
+      "Independent carrier strut"
+    ],
+    [
+      "Cast ochre ring yoke.001",
+      "Carrier machined stop"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Independent carrier strut"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Carrier machined stop"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Closed ivory ring segment.001"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Front pale marbled rim rail.001"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Inset graphite conduit.001"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Cap of separable ring root.002"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Closed ivory ring segment.003"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Front pale marbled rim rail.003"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Inset graphite conduit.003"
+    ],
+    [
+      "Closed ivory ring segment",
+      "Cap of separable ring root.007"
+    ],
+    [
+      "Exterior ochre ring abrasion rail",
+      "Carrier machined stop"
+    ],
+    [
+      "Exterior ochre ring abrasion rail",
+      "Cap of separable ring root.002"
+    ],
+    [
+      "Exterior ochre ring abrasion rail",
+      "Cap of separable ring root.007"
+    ],
+    [
+      "Front pale marbled rim rail",
+      "Independent carrier strut"
+    ],
+    [
+      "Front pale marbled rim rail",
+      "Carrier machined stop"
+    ],
+    [
+      "Inboard teal band detail.001",
+      "Carrier machined stop"
+    ],
+    [
+      "Safety shear plug.003",
+      "Carrier machined stop"
+    ]
+  ]
+}
