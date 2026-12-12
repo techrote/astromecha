@@ -1,0 +1,5 @@
+# Covenant: exported animation and detachment parity
+
+Compared the two immutable shipped GLBs: [original Covenant](https://github.com/techrote/astromecha/commit/80499525e270b1ddb71aafceace890091364a014) and [batched first cluster](https://github.com/techrote/astromecha/commit/b8dc6e817e886eb9d28e9a71d36a624db882b420). [Binary audit](audit.py) checks animation names, targets, interpolation, byte-exact keyframe values and times, and active detachable ancestry without relying on node-index stability. All 18 exported channels in 18 clips matched. Only `Detach_Cluster_01` changed its primitive count (23→15). Hull visuals and the other eight detachable groups kept their primitive counts. Moving the trim rotation channel into retained-hull custody in an in-memory negative control was rejected.
+
+[Output and file hashes](compare.txt). Reproduce with `python3 audit.py covenant.glb covenant-batched.glb`. This is GLB data verification, not a new playthrough, gameplay body test, frame-time win or proof that other batches preserve these properties. Keep this pair as a baseline for the next cluster before attempting cross-part batching.
