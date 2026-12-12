@@ -105,7 +105,7 @@ def ordinary(browser, url, output, commit):
         check(result, "non-isolated ordinary static hosting", page.evaluate("!crossOriginIsolated"))
         check(result, "displayed immutable identity", page.evaluate("astromechaBuild.commit") == commit)
         check(result, "curated field and centered comfort defaults",
-              s["field"]["asteroids"] >= 14 and s["starfield"] is False and s["centered"] > .98, s)
+              s["field"]["asteroids"] >= 14 and s["starfield"] is False and s["follow_hull"] is False and s["centered"] > .98, s)
         canvas = page.locator("#canvas")
         canvas.click()
         page.wait_for_function("document.pointerLockElement === document.getElementById('canvas')", timeout=20000)
@@ -140,13 +140,27 @@ def ordinary(browser, url, output, commit):
         page.mouse.wheel(0, -120)
         expect_state(page, "window.astromechaState.camera_distance < 24")
         check(result, "mouse wheel changes camera zoom", True, state(page)["camera_distance"])
-        # Actual browser relative pointer event; retain measured steering response.
-        before_heading = state(page)["heading_vector"]
+        # The concurrent development revision deliberately decouples mouse aim
+        # from the hull and camera; test actual pointer motion and its isolation.
+        page.keyboard.press("KeyC")
+        ticks(page, 30)
+        before = state(page)
         page.mouse.move(650, 355)
         page.mouse.move(670, 350, steps=3)
-        heading_changed = "window.astromechaState.heading_vector.some((v,i)=>Math.abs(v-" + str(before_heading) + "[i])>0.001)"
-        s = expect_state(page, heading_changed, 20000)
-        check(result, "relative mouse heading response", True, {"before": before_heading, "after": s["heading_vector"]})
+        cursor_changed = "window.astromechaState.aim_cursor.some((v,i)=>Math.abs(v-" + str(before["aim_cursor"]) + "[i])>0.001)"
+        s = expect_state(page, cursor_changed, 20000)
+        check(result, "relative mouse moves independent aim cursor", True, {"before": before["aim_cursor"], "after": s["aim_cursor"]})
+        check(result, "mouse aim preserves independent camera orientation",
+              max(abs(a-b) for a,b in zip(before["camera_forward"], s["camera_forward"])) < .015,
+              {"before": before["camera_forward"], "after": s["camera_forward"]})
+        # Deliberate arrow input must physically rotate the hull.
+        before = state(page)
+        page.keyboard.down("ArrowLeft")
+        try:
+            s = expect_state(page, "window.astromechaState.angular_speed > 0.015", 30000)
+        finally:
+            page.keyboard.up("ArrowLeft")
+        check(result, "explicit hull rotation uses physical actuators", s["angular_speed"] > .015, s["angular_speed"])
         page.keyboard.press("KeyC")
         # Exercise settings and capture through unreserved browser-safe keys.
         page.keyboard.press("KeyM")

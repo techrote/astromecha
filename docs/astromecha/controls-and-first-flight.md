@@ -16,15 +16,16 @@ while the actual engines have finite force and spool.
 | **Z / S** | Fine forward/reverse manoeuvring thrust |
 | **A / D** | Lateral translation |
 | **Space / Ctrl** | Vertical translation |
-| **Mouse** | Assisted heading adjustment, with finite actuator response; manual mode uses momentary torque |
-| **C** | Centre the aim/steering request without resetting physical motion |
-| **Arrow keys** | Direct pitch/yaw commands |
+| **Mouse** | Independent, immediate screen-space aim in every flight mode |
+| **C** | Centre the aim cursor without rotating the hull or camera |
+| **Arrow keys** | Direct hull pitch/yaw commands |
+| Hold **G** | Explicit finite hull alignment toward the aimed point; release to cancel |
 | **Q / E** | Roll left/right |
 | Hold **B** | Cut latched main throttle and request strong finite braking/recovery; deliberate rotation remains available |
 | **Tab** | Cycle manual, assisted and precision modes |
 | **1 / 2 / 3** | Select manual, assisted or precision directly |
-| Hold **right mouse** | Independent camera orbit; release to return smoothly to chase view |
-| **R** | Reset only camera orbit and aim offset |
+| Hold **right mouse** | Independent camera orbit; release to keep the new view |
+| **R** | Explicitly recenter the view behind the hull; no physical pose reset |
 | **+ / −** | Move the chase camera closer/farther |
 | **Left mouse** | Fire the mounted tool at its actual cadence |
 | **F** | Switch impact driver / excavation pulse |
@@ -36,15 +37,15 @@ while the actual engines have finite force and spool.
 | **F9** | Start/stop sustained performance capture |
 | **Esc** | Pause and open the complete flight console |
 
-The default mouse adjusts a bounded heading target (up to 25 degrees ahead of
-the hull). The craft turns toward that target and stops requesting rotation once
-aligned. C cancels the target. Manual mode uses momentary mouse torque and
-retains physical angular momentum on release. The console can disable mouse
-steering for independent tool aim. The centered chase follows heading without
-following hull roll; stable chase axes are the default trim reference. RMB
-freelook does not change those axes. The moving starfield is off by default.
-Responsive steering uses existing finite RCS torque below emergency bracing
-limits; the console offers the original slow turning authority as a comparison.
+Mouse movement controls only the free aiming cursor, regardless of flight mode.
+It never requests hull rotation or camera motion. The default view follows craft
+translation but not hull pitch, yaw, roll or recoil. Hold RMB to orbit the camera,
+then release to retain the view. R explicitly recenters it behind the hull.
+Arrow keys and Q/E control the physical attitude; holding G deliberately aligns
+the craft toward the current aimed point using finite actuators. Release G to
+cancel alignment. The optional follow-hull camera setting defaults off.
+Camera-relative trim is the default; main thrust is always hull-forward.
+The moving starfield remains off by default.
 
 When the application loses focus, it cuts latched main thrust and opens the paused
 console. Held flight controls must be released before input rearms. Releasing a
@@ -73,9 +74,10 @@ covered by executable input tests.
 
 ## Reading the machine
 
-The amber circular reticle is the requested aim. The small diamond shows the
-actual mounted tool direction after its 14-degree gimbal limit. **MOUNT LIMIT**
-means the hull must be reoriented. The cyan **TRAVEL** marker shows velocity,
+The circular reticle is the requested aim (cyan when ready, amber outside the arc). The small diamond shows the
+actual mounted tool direction within its widened 35-degree cone. **OUT OF ARC**
+means the shot is inhibited; hold G or turn the hull with the arrows. The aim
+cursor is independent from the hull and the physical tool ray. The cyan **TRAVEL** marker shows velocity,
 which can differ substantially from where the craft points. If it is outside
 the view, an edge indicator shows the direction.
 
@@ -106,7 +108,7 @@ until the rock fills the screen. Z/S and lateral/vertical jets are for final
 adjustments. Reorienting the craft takes time, especially in the industrial loadout.
 
 Select the asteroid with T, optionally enable target-relative damping with Y, and
-try precision mode for the final approach. Use C to cancel the heading request when
+try precision mode for the final approach. Use C to centre the cursor when
 you want rotational damping to settle the machine. Put the small tool diamond on
 the surface. The impact driver supplies a discrete 4 MJ pulse and a physical
 1,200 N s reaction at the arm-mounted muzzle. The excavation pulse supplies
@@ -127,9 +129,9 @@ striking one region repeatedly with working different areas of the surface.
 After working the Anvil, use the **Needle Gate** to the right for a gap traversal,
 the **Underway** shelf below-left for vertical manoeuvring, and the **Cathedral**
 or **Iron Crown** for a longer committed burn. A bad collision can tumble the
-craft. Above the high-spin threshold the recovery camera stops chasing the body's
-spin, while B recovers through real thrusters; the camera returns smoothly after
-the angular speed falls. R resets view/aim without teleporting the machine.
+craft. The default camera remains independent even at low angular speeds, so
+recoil and tumbles do not drag the view. B recovers the physical machine through
+real thrusters. R explicitly recenters the view without teleporting the machine.
 
 ## Tuning, reset and evidence
 
