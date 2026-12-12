@@ -1,0 +1,82 @@
+{
+  "dorsal_meshes": 17,
+  "root_bound_actor_meshes": 250,
+  "bad_meshes": {},
+  "world_detach_matrix_delta": {
+    "1": 0.0,
+    "28": 0.0,
+    "54": 0.0,
+    "76": 0.0,
+    "112": 0.0
+  },
+  "mesh_checks": {
+    "Dorsal flower base": {
+      "vertices": 32,
+      "bad_edges": 0
+    },
+    "Membrane conductor": {
+      "vertices": 16,
+      "bad_edges": 0
+    },
+    "Shaped ceramic flower diaphragm": {
+      "vertices": 12,
+      "bad_edges": 0
+    },
+    "Membrane conductor.001": {
+      "vertices": 16,
+      "bad_edges": 0
+    },
+    "Shaped ceramic flower diaphragm.001": {
+      "vertices": 12,
+      "bad_edges": 0
+    },
+    "Membrane conductor.002": {
+      "vertices": 16,
+      "bad_edges": 0
+    },
+    "Shaped ceramic flower diaphragm.002": {
+      "vertices": 12,
+      "bad_edges": 0
+    },
+    "Membrane conductor.003": {
+      "vertices": 16,
+      "bad_edges": 0
+    },
+    "Shaped ceramic flower diaphragm.003": {
+      "vertices": 12,
+      "bad_edges": 0
+    },
+    "Membrane conductor.004": {
+      "vertices": 16,
+      "bad_edges": 0
+    },
+    "Shaped ceramic flower diaphragm.004": {
+      "vertices": 12,
+      "bad_edges": 0
+    },
+    "Membrane conductor.005": {
+      "vertices": 16,
+      "bad_edges": 0
+    },
+    "Shaped ceramic flower diaphragm.005": {
+      "vertices": 12,
+      "bad_edges": 0
+    },
+    "Membrane conductor.006": {
+      "vertices": 16,
+      "bad_edges": 0
+    },
+    "Shaped ceramic flower diaphragm.006": {
+      "vertices": 12,
+      "bad_edges": 0
+    },
+    "Flower mechanical hub": {
+      "vertices": 266,
+      "bad_edges": 0
+    },
+    "Raised articulating dish mast": {
+      "vertices": 32,
+      "bad_edges": 0
+    }
+  }
+}
