@@ -1,0 +1,7 @@
+# Hiveframe compact blossom · adjacent surface checks
+
+Pinned [editable actor](https://github.com/techrote/astromecha/commit/71e36a4e5e72ef36a46bd7cf55c9a5f766563d15), Blender blob `52e699e73c6b914237a1579a9aeaa673766b60aa`. Extends the [integer-frame petal deployment](https://github.com/techrote/astromecha/commit/269db3f4d11e955b3dad178b49f2e9e126ff01c3) to 90 integer and 89 half-frame poses, against every visible nonpetal mesh evaluated at each pose. A conservative world AABB cull left nine observed candidates of 202 nonpetal meshes and 3,670 actual triangle BVH comparisons. Shell, boss, growth and mast do not add named intersections in these samples.
+
+Two intentional-looking overlaps remain recorded, not ignored: each ceramic petal intersects the central hub throughout (1,253 / 1,253), and every petal intersects its own membrane conductor (179 / 179 each). No conductor intersects another petal; both elements of each pair share their corresponding `Diaphragm_fold_NN` parent. This supports keeping each moving ceramic/conductor pair together if rehearsing detachment; it does not prove release from the hub, full solid separation, other animation combinations or continuous swept collision. No actor or game files changed. Next screen a rigid release of the complete pair around its actual root engagement before modifying the mounting geometry.
+
+[Reproduction](sweep.py) · [All contact samples and ownership](results.json). Renderer and earlier view witnesses remain pinned to the source rather than copied.
