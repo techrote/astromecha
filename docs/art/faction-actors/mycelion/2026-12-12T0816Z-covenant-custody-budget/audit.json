@@ -1,0 +1,82 @@
+{
+  "intact": {
+    "meshes": 153,
+    "surfaces": 153,
+    "triangles": 4584
+  },
+  "stripped": {
+    "meshes": 44,
+    "surfaces": 44,
+    "triangles": 1296
+  },
+  "detached": {
+    "Detach_Cluster_01": {
+      "meshes": 23,
+      "surfaces": 23,
+      "triangles": 552
+    },
+    "Detach_Cluster_02": {
+      "meshes": 23,
+      "surfaces": 23,
+      "triangles": 552
+    },
+    "Detach_Cluster_03": {
+      "meshes": 23,
+      "surfaces": 23,
+      "triangles": 552
+    },
+    "Detach_Cluster_04": {
+      "meshes": 23,
+      "surfaces": 23,
+      "triangles": 552
+    },
+    "Detach_Petal_L": {
+      "meshes": 3,
+      "surfaces": 3,
+      "triangles": 60
+    },
+    "Detach_Petal_R": {
+      "meshes": 3,
+      "surfaces": 3,
+      "triangles": 60
+    },
+    "Detach_Propulsion_L": {
+      "meshes": 2,
+      "surfaces": 2,
+      "triangles": 380
+    },
+    "Detach_Propulsion_R": {
+      "meshes": 2,
+      "surfaces": 2,
+      "triangles": 380
+    },
+    "Detach_ExchangePod": {
+      "meshes": 7,
+      "surfaces": 7,
+      "triangles": 200
+    }
+  },
+  "material_names": [
+    "Old copper",
+    "Carbon lattice",
+    "Oxidized teal nodules",
+    "Mineral plate 1",
+    "Mineral plate 2",
+    "Mineral plate 0",
+    "Warm sensor gap",
+    "Mineral plate 3",
+    "Machined grey"
+  ],
+  "embedded_buffer": 1,
+  "extensions": [
+    "KHR_materials_emissive_strength"
+  ],
+  "candidate_surface_floor_rigid_exact_by_key": 57,
+  "candidate_core_floor_rigid_exact_by_key": 14,
+  "cluster_detail_floor": {
+    "Detach_Cluster_01": 7,
+    "Detach_Cluster_02": 7,
+    "Detach_Cluster_03": 7,
+    "Detach_Cluster_04": 7
+  }
+}
