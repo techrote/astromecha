@@ -1,0 +1,206 @@
+{
+  "total_meshes": 205,
+  "bell_meshes": 20,
+  "flower_fold_moving_meshes": 16,
+  "fixed": 169,
+  "poses": 225,
+  "nominal_contacts": [
+    [
+      "Broad central exposed belly bell brace.002",
+      "Ribbed diaphragm segment.006"
+    ],
+    [
+      "Broad central exposed belly bell brace.003",
+      "Ribbed diaphragm segment.006"
+    ],
+    [
+      "Broad central exposed belly bell brace.004",
+      "Ribbed diaphragm segment.006"
+    ],
+    [
+      "Broad central exposed belly bell brace.008",
+      "Ribbed diaphragm segment.002"
+    ],
+    [
+      "Broad central exposed belly bell brace.009",
+      "Capped axial hull"
+    ],
+    [
+      "Broad central exposed belly bell brace.009",
+      "Ribbed diaphragm segment.002"
+    ],
+    [
+      "Broad central exposed belly bell brace.010",
+      "Ribbed diaphragm segment.002"
+    ],
+    [
+      "Broad central exposed belly bell collar 0",
+      "Capped axial hull"
+    ],
+    [
+      "Broad central exposed belly bell collar 0",
+      "Ribbed diaphragm segment.002"
+    ],
+    [
+      "Broad central exposed belly bell collar 0",
+      "Ribbed diaphragm segment.003"
+    ],
+    [
+      "Broad central exposed belly bell collar 0",
+      "Ribbed diaphragm segment.004"
+    ],
+    [
+      "Broad central exposed belly bell collar 0",
+      "Ribbed diaphragm segment.005"
+    ],
+    [
+      "Broad central exposed belly bell collar 0",
+      "Ribbed diaphragm segment.006"
+    ],
+    [
+      "Lower-profile rear coupling pack 0",
+      "Capped axial hull"
+    ]
+  ],
+  "coincident_surface_negative_control": 10,
+  "poses_with_any_contact": 225,
+  "new_pairs_pose_count": 54,
+  "distinct_new_pairs": 6,
+  "new_in_neutral_flower_and_fold": 6,
+  "new_yaw_only_at_neutral": 3,
+  "new_pitch_only_at_neutral": 0,
+  "frequent_new_pairs": [
+    [
+      [
+        "Broad central exposed belly bell brace.010",
+        "Capped axial hull"
+      ],
+      54
+    ],
+    [
+      [
+        "Broad central exposed belly bell brace.011",
+        "Ribbed diaphragm segment.003"
+      ],
+      54
+    ],
+    [
+      [
+        "Broad central exposed belly bell brace",
+        "Capped axial hull"
+      ],
+      18
+    ],
+    [
+      [
+        "Broad central exposed belly bell brace",
+        "Ribbed diaphragm segment.004"
+      ],
+      18
+    ],
+    [
+      [
+        "Broad central exposed belly bell brace.001",
+        "Ribbed diaphragm segment.005"
+      ],
+      18
+    ],
+    [
+      [
+        "Broad central exposed belly bell brace.011",
+        "Capped axial hull"
+      ],
+      18
+    ]
+  ],
+  "earliest_novel": {
+    "flower": 0,
+    "fold": 0,
+    "yaw": 0.25,
+    "pitch": 0,
+    "pairs": [
+      [
+        "Broad central exposed belly bell brace.002",
+        "Ribbed diaphragm segment.006",
+        19
+      ],
+      [
+        "Broad central exposed belly bell brace.003",
+        "Ribbed diaphragm segment.006",
+        15
+      ],
+      [
+        "Broad central exposed belly bell brace.009",
+        "Capped axial hull",
+        10
+      ],
+      [
+        "Broad central exposed belly bell brace.009",
+        "Ribbed diaphragm segment.002",
+        17
+      ],
+      [
+        "Broad central exposed belly bell brace.010",
+        "Capped axial hull",
+        13
+      ],
+      [
+        "Broad central exposed belly bell brace.010",
+        "Ribbed diaphragm segment.002",
+        15
+      ],
+      [
+        "Broad central exposed belly bell brace.011",
+        "Ribbed diaphragm segment.003",
+        11
+      ],
+      [
+        "Broad central exposed belly bell collar 0",
+        "Capped axial hull",
+        83
+      ],
+      [
+        "Broad central exposed belly bell collar 0",
+        "Ribbed diaphragm segment.002",
+        44
+      ],
+      [
+        "Broad central exposed belly bell collar 0",
+        "Ribbed diaphragm segment.003",
+        24
+      ],
+      [
+        "Broad central exposed belly bell collar 0",
+        "Ribbed diaphragm segment.004",
+        26
+      ],
+      [
+        "Broad central exposed belly bell collar 0",
+        "Ribbed diaphragm segment.005",
+        24
+      ],
+      [
+        "Broad central exposed belly bell collar 0",
+        "Ribbed diaphragm segment.006",
+        34
+      ],
+      [
+        "Lower-profile rear coupling pack 0",
+        "Capped axial hull",
+        24
+      ]
+    ],
+    "new": [
+      [
+        "Broad central exposed belly bell brace.010",
+        "Capped axial hull",
+        13
+      ],
+      [
+        "Broad central exposed belly bell brace.011",
+        "Ribbed diaphragm segment.003",
+        11
+      ]
+    ]
+  }
+}

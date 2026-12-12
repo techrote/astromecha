@@ -1,0 +1,9 @@
+# Hiveframe · the bell gimbal poses correctly but crosses the visual hull
+
+Exact [published fallback](https://github.com/techrote/astromecha/commit/8766fb9a569a83b080efbf8aeb25e8c0c13c2819), GLB blob `a018aba79fde1447a3b0835f5ffe843d04e0b059`, unchanged. [Earlier artist results](https://github.com/techrote/astromecha/commit/ec312999d2f782ef85be7885a8719fb1d1de3d89) show that the two imported rotations compose correctly. This audit tests whether the **geometry** is clear in those poses rather than rechecking animation ownership.
+
+Blender 4.3.2, scratch import, actual quaternion curves. Five yaw × five pitch phases crossed with three Flower lifts and three same-phase seven-petal fold settings (225 poses). Checked 20 moving bell meshes against 169 fixed and 16 articulated flower/diaphragm meshes. Keep the 14 initial surface intersections as a nominal control (many at joins), and test for new named surface pairs. A deliberately coincident surface produces ten BVH triangle pairs, so detection is live.
+
+**Hold full coupled motion:** 54/225 poses introduce at least one of six new collision-pair witnesses. The two most frequent are bell brace .010 versus capped axial hull and brace .011 versus ribbed diaphragm segment .003. Six of 25 bell poses add contacts even with flower and fold neutral. The earliest onset at the sampled neutral petals is yaw fraction .25, pitch zero; pitch alone adds no new pairs in that narrow neutral-petal control. Existing neutral overlap is not treated as clear, and the sweep is discrete, not runtime CCD or collision proxy evidence.
+
+[Summary](summary.json), [all sampled contacts](result.json), [fixture](gimbal.py) and [reducer](reduce.py). Next try a tiny extra spacing at those recurring contacts, or temporarily restrict yaw in a separate animation test; keep pitch-only as a distinct measured visual control. No game or donor edit.
