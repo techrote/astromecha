@@ -671,5 +671,14 @@
         900
       ]
     ]
+  },
+  "render-idle": {
+    "target_s": 20,
+    "actions": [
+      [
+        "ticks",
+        1200
+      ]
+    ]
   }
 }

@@ -46,8 +46,11 @@ func _process(delta: float) -> void:
         "armed": rig._input_armed, "shots": rig.tool.shots_fired, "field": app.field.get_stats(),
         "capturing": app.capture.active, "capture_status": app.capture.last_summary.get("save_status", ""),
         "fps": Engine.get_frames_per_second(), "profile": app.selected_profile, "density": app.selected_density,
+        "render_lab": app.render_lab.snapshot(),
         "mouse_captured": Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
     }))
+    if app.render_lab.measuring:
+        window.astromechaRenderBatch(JSON.stringify(app.render_lab.take_batch()))
     # Preserve the original focus handling and 5 Hz observer unchanged.
     # Transfer bounded groups instead of full dictionaries on every physics step.
     if not lab_samples.is_empty() or not lab_shots.is_empty():
@@ -68,7 +71,10 @@ func _physics_process(_delta: float) -> void:
     # Nominal 20 Hz on the 60 Hz physics clock; camera and aim are the most
     # recently produced presentation/tool values, not a simultaneous render.
     var tick: int = Engine.get_physics_frames()
-    if tick % 3 != 0 or get_tree().paused or not is_instance_valid(app):
+    if get_tree().paused or not is_instance_valid(app):
+        return
+    var stride: int = app.render_lab.telemetry_stride
+    if stride == 0 or tick % stride != 0:
         return
     if not is_instance_valid(app.rig) or not is_instance_valid(app.ship):
         return
