@@ -1,0 +1,12 @@
+{
+  "target": "Drill_spin",
+  "interpolation": "LINEAR",
+  "length_s": 2.95833333209157,
+  "keys": 72,
+  "endpoint_angle_jump_deg": 0.0,
+  "first_step_deg_s": 246.85708487327642,
+  "last_step_deg_s": 239.99948642803636,
+  "steps_deg_s_min": 239.99893350883647,
+  "steps_deg_s_max": 246.85764890133223,
+  "same_pose_including_sign": true
+}
