@@ -1,0 +1,176 @@
+{
+  "pose": 29,
+  "mesh_detached": 33,
+  "remaining_meshes": 217,
+  "maximum_matrix_error": 0.0,
+  "new_mesh_count": 14,
+  "bad_new_meshes": [],
+  "all_nonmanifold": [],
+  "records": {
+    "Asymmetric closed salvage rail jacket": {
+      "nonmanifold_edges": 0,
+      "faces": 7,
+      "parent": "Detach_ExchangePod"
+    },
+    "Asymmetric closed salvage rail jacket.001": {
+      "nonmanifold_edges": 0,
+      "faces": 7,
+      "parent": "Detach_ExchangePod"
+    },
+    "Asymmetric closed salvage rail jacket.002": {
+      "nonmanifold_edges": 0,
+      "faces": 7,
+      "parent": "Detach_ExchangePod"
+    },
+    "Asymmetric closed salvage rail jacket.003": {
+      "nonmanifold_edges": 0,
+      "faces": 7,
+      "parent": "Detach_ExchangePod"
+    },
+    "Asymmetric closed salvage rail jacket.004": {
+      "nonmanifold_edges": 0,
+      "faces": 7,
+      "parent": "Detach_ExchangePod"
+    },
+    "Closed node with amber locator": {
+      "nonmanifold_edges": 0,
+      "faces": 80,
+      "parent": "Exchange_slide"
+    },
+    "Node locator": {
+      "nonmanifold_edges": 0,
+      "faces": 20,
+      "parent": "Exchange_slide"
+    },
+    "Node locator.001": {
+      "nonmanifold_edges": 0,
+      "faces": 20,
+      "parent": "Exchange_slide"
+    },
+    "Node locator.002": {
+      "nonmanifold_edges": 0,
+      "faces": 20,
+      "parent": "Exchange_slide"
+    },
+    "Shell of attached exchange node": {
+      "nonmanifold_edges": 0,
+      "faces": 8,
+      "parent": "Exchange_slide"
+    },
+    "Shell of attached exchange node.001": {
+      "nonmanifold_edges": 0,
+      "faces": 8,
+      "parent": "Exchange_slide"
+    },
+    "Shell of attached exchange node.002": {
+      "nonmanifold_edges": 0,
+      "faces": 8,
+      "parent": "Exchange_slide"
+    },
+    "Hardened tool panel": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Hardened tool panel.001": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Hardened tool panel.002": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Hardened tool panel.003": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Hardened tool panel.004": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Hardened tool panel.005": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Hardened tool panel.006": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Hardened tool panel.007": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Internal work tip": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Internal work tip.001": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Offset service-cell recess": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Offset service-cell recess.001": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Offset service-cell recess.002": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Outer load spine ferrule": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Outer load spine ferrule.001": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Outer load spine ferrule.002": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Recessed rail pin light": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Recessed rail pin light.001": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Recessed rail pin light.002": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Wide asymmetric salvage bow rail": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    },
+    "Wide asymmetric salvage bow rail.001": {
+      "nonmanifold_edges": 0,
+      "faces": 6,
+      "parent": "Detach_ExchangePod"
+    }
+  }
+}
