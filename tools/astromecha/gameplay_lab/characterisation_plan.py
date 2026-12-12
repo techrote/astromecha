@@ -49,8 +49,8 @@ def resolve(config, current_sha):
                          if j.get("export") else j["artifact"])
         j["export_run"] = str(os.environ.get("GITHUB_RUN_ID", "0") if j.get("export") else j["export_run"])
         jobs.append(j)
-    if not 1 <= len(jobs) <= 12:
-        raise ValueError("explicit campaign must have 1..12 jobs (bounded UI repair replays, three tether variants, and repeat)")
+    if not 1 <= len(jobs) <= 13:
+        raise ValueError("explicit campaign must have 1..13 jobs (bounded UI repair replays, three tether variants, repeat, and observed archive-crash closure)")
     used = {j["specimen"] for j in jobs}
     if config.get("overhead"):
         used.add("candidate")
@@ -73,4 +73,7 @@ if __name__ == "__main__":
     print(json.dumps(result, indent=2))
     with open(os.environ["GITHUB_OUTPUT"], "a") as target:
         for key, value in result.items():
-            target.write(key + "=" + json.dumps(value, separators=(",", ":")) + "\n")
+            # GITHUB_OUTPUT scalar strings are already strings. JSON quoting
+            # them passes literal quotes into APP_SHA and CLI argument values.
+            rendered=value if isinstance(value,str) else json.dumps(value,separators=(",",":"))
+            target.write(key+"="+rendered+"\n")

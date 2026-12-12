@@ -40,6 +40,88 @@ OBSERVE = """() => {
   }
 }"""
 
+def observation_archive_coverage(result):
+    samples=[s for b in result.get("instrumented_batches") or [] for s in b.get("payload",{}).get("samples",[])]
+    start=(result.get("initial_state") or {}).get("physics_tick")
+    end=(result.get("final_workload_state") or {}).get("physics_tick")
+    first=min((s["tick"] for s in samples),default=None)
+    last=max((s["tick"] for s in samples),default=None)
+    result["observation_archive_coverage"]={"workload_start_tick":start,"workload_end_tick":end,
+        "first_exported_physics_tick":first,"last_exported_physics_tick":last,"exported_physics_samples":len(samples),
+        "start_bound_covered":None if start is None or first is None else first<=start,
+        "end_bound_covered":None if end is None or last is None else last>=end,
+        "end_ticks_not_covered":None if end is None or last is None else max(0,end-last),
+        "engine_pending_buffer_count":None,
+        "basis":"Bounds of already-exported immutable browser archive. Protocol chunk completeness does not prove engine-buffer completeness; unflushed rows are not directly observable. Clock/gap/drop analysis remains separate."}
+
+
+def capture_observation(page, result, output):
+    """Freeze read-only array references, then bound every protocol transfer.
+
+    The game has already been paused by ordinary M input. A large one-shot
+    serialization crashed Firefox after the completed spherical workload.
+    Array entries are immutable observations; shallow copies retain a stable
+    selection even while the bounded live archives append additional rows.
+    """
+    snapshot=page.evaluate_handle("""() => {
+      const lab=window.gameplayLab || {};
+      const small=v => v == null ? null : JSON.parse(JSON.stringify(v));
+      const copy=v => Array.isArray(v) ? v.slice() : null;
+      return {
+        metadata:{capture_snapshot_browser_ms:performance.now(),
+          capture_state:small(window.astromechaState),observation_clock:lab.clock || null,
+          instrumented_browser_drops:window.astromechaLabBrowserDrops || 0,
+          highrate_browser_metadata:small(window.astromechaLabMetadata),
+          highrate_browser_drops:small(window.astromechaLabDrops)},
+        arrays:{observation_samples:copy(lab.samples) || [],observation_events:copy(lab.events) || [],
+          observation_frames:copy(lab.frames) || [],
+          highrate_browser_events:copy(window.astromechaLabBrowserEvents),
+          highrate_browser_frames:copy(window.astromechaLabFrames),
+          highrate_browser_sync:copy(window.astromechaLabSync),
+          instrumented_batches:copy(window.astromechaLabBatches)}
+      };
+    }""")
+    try:
+        header=snapshot.evaluate("s => ({metadata:s.metadata,counts:Object.fromEntries(Object.entries(s.arrays).map(([k,v])=>[k,v===null?null:v.length]))})")
+        metadata=header["metadata"]
+        result["observation"]={"clock":metadata.pop("observation_clock"),"samples":[],"events":[],"frames":[]}
+        result.update(metadata)
+        receipt={"status":"IN_PROGRESS","method":"Atomic shallow read-only reference snapshot, bounded protocol slices while ordinary console pause is active",
+                 "counts_expected":header["counts"],"counts_received":{},"chunk_limits":{"instrumented_batches":4,"other_streams":256}}
+        result["observation_capture"]=receipt
+        for key,total in header["counts"].items():
+            target=[] if total is not None else None
+            if key.startswith("observation_"):
+                result["observation"][key.removeprefix("observation_")]=target
+            else:
+                result[key]=target
+            receipt["counts_received"][key]=0 if total is not None else None
+            if total is None:
+                continue
+            limit=4 if key=="instrumented_batches" else 256
+            for start in range(0,total,limit):
+                end=min(start+limit,total)
+                chunk=snapshot.evaluate("(s,p) => s.arrays[p.key].slice(p.start,p.end)",{"key":key,"start":start,"end":end})
+                if len(chunk)!=end-start:
+                    raise RuntimeError("snapshot chunk length mismatch for "+key)
+                target.extend(chunk)
+                receipt["counts_received"][key]=len(target)
+            print("captured",key,total,"rows in bounded slices",flush=True)
+            # Retain already recovered streams if a later transfer fails.
+            write_json(output/"run.json",result)
+        if receipt["counts_expected"]!=receipt["counts_received"]:
+            raise RuntimeError("read-only snapshot completeness check failed")
+        receipt["status"]="COMPLETE"
+        receipt["completed_browser_ms"]=page.evaluate("performance.now()")
+        observation_archive_coverage(result)
+    except Exception:
+        result.setdefault("observation_capture",{})["status"]="FAILED_OR_PARTIAL"
+        observation_archive_coverage(result)
+        raise
+    finally:
+        try:snapshot.dispose()
+        except Exception:pass
+
 class Pilot:
     def __init__(self, page, result, output, deadline):
         self.page, self.result, self.output = page, result, output
@@ -481,7 +563,8 @@ def main():
                     r["clock_end"]=p.clock()
                     # The first campaign exposed a 20s+ unmeasured gameplay
                     # tail while separate large arrays crossed the protocol.
-                    # Use the real console pause before one atomic read snapshot.
+                    # Pause before one atomic shallow snapshot, then transfer
+                    # bounded slices. Never serialize all high-rate rows at once.
                     try:
                         if not r["last_state"].get("menu"):
                             p.action("press","KeyM")
@@ -489,21 +572,12 @@ def main():
                         r["capture_pause_clock"]=p.clock()
                     except Exception as pause_error:
                         r["capture_pause_error"]=repr(pause_error)
-                    snapshot=page.evaluate("""() => ({
-                        capture_snapshot_browser_ms:performance.now(),
-                        capture_state:window.astromechaState,
-                        observation:window.gameplayLab,
-                        instrumented_batches:window.astromechaLabBatches || null,
-                        instrumented_browser_drops:window.astromechaLabBrowserDrops || 0,
-                        highrate_browser_events:window.astromechaLabBrowserEvents || null,
-                        highrate_browser_frames:window.astromechaLabFrames || null,
-                        highrate_browser_sync:window.astromechaLabSync || null,
-                        highrate_browser_metadata:window.astromechaLabMetadata || null,
-                        highrate_browser_drops:window.astromechaLabDrops || null
-                    })""")
-                    r.update(snapshot)
+                    r["gameplay_status_before_capture"]=r["status"]
+                    capture_observation(page,r,args.output)
                 except Exception as e:
                     r["observation_error"]=repr(e)
+                    if r["status"].startswith("SCRIPT_COMPLETE"):
+                        r["status"]="SCRIPT_COMPLETE_WITH_OBSERVATION_ERROR"
                 # Always write evidence before closing the recorder.
                 write_json(args.output/"run.json",r)
                 try:

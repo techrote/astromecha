@@ -275,9 +275,99 @@
     ]
   },
   "alignment": {
-    "target_s": 48,
-    "description": "Hold/release, physical manual intervention, real console toggle, key auto-repeat, pause and focus safety.",
+    "target_s": 54,
+    "description": "Current-source manual/assisted/precision independent mouse windows with actual mode checks; Hold/release, physical manual intervention, real console toggle, key auto-repeat, pause and focus safety.",
     "actions": [
+      [
+        "press",
+        "Digit1"
+      ],
+      [
+        "wait",
+        "astromechaState.mode === 'manual' && !astromechaState.alignment.active && !astromechaState.camera.orbit_input_active",
+        10
+      ],
+      [
+        "press",
+        "KeyC"
+      ],
+      [
+        "checkpoint",
+        "manual-before"
+      ],
+      [
+        "move",
+        80,
+        -30
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "checkpoint",
+        "manual-after"
+      ],
+      [
+        "press",
+        "Digit2"
+      ],
+      [
+        "wait",
+        "astromechaState.mode === 'assisted' && !astromechaState.alignment.active && !astromechaState.camera.orbit_input_active",
+        10
+      ],
+      [
+        "press",
+        "KeyC"
+      ],
+      [
+        "checkpoint",
+        "assisted-before"
+      ],
+      [
+        "move",
+        -80,
+        30
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "checkpoint",
+        "assisted-after"
+      ],
+      [
+        "press",
+        "Digit3"
+      ],
+      [
+        "wait",
+        "astromechaState.mode === 'precision' && !astromechaState.alignment.active && !astromechaState.camera.orbit_input_active",
+        10
+      ],
+      [
+        "press",
+        "KeyC"
+      ],
+      [
+        "checkpoint",
+        "precision-before"
+      ],
+      [
+        "move",
+        60,
+        -20
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "checkpoint",
+        "precision-after"
+      ],
       [
         "press",
         "Digit2"

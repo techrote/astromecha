@@ -1,5 +1,5 @@
 {
-  "campaign": "002-third-verified-popup-replays-and-comparative-qualification",
+  "campaign": "002-fourth-bounded-readback-and-console-qualification",
   "overhead": true,
   "overhead_scenario": "overhead_idle",
   "specimens": {
@@ -72,6 +72,11 @@
       "id": "tumble-acquisition",
       "scenario": "manual_roll_tumble_acquisition",
       "max_wall": 1000
+    },
+    {
+      "id": "sphere-archive-replay",
+      "scenario": "sphere",
+      "max_wall": 1500
     }
   ]
 }
