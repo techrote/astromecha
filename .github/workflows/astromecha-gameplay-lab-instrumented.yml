@@ -1,0 +1,83 @@
+name: ASTROMECHA instrumented read-only gameplay specimen
+on:
+  push:
+    branches: [research/playwright-gameplay-laboratory-001-instrumented]
+    paths-ignore: ['docs/**']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/astromecha-toolchain
+          key: astromecha-${{ runner.os }}-472-0361-${{ hashFiles('addons/rapier/*.lock.json') }}
+      - name: Verify preserved tooling
+        run: python -m unittest discover -s tests/physical -p 'test_*.py'
+      - name: Authenticate and export exact instrumented specimen
+        run: python tools/astromecha/package_web.py --output "$RUNNER_TEMP/instrumented" --cache "$RUNNER_TEMP/astromecha-toolchain"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-lab-instrumented-export-${{ github.sha }}
+          path: ${{ runner.temp }}/instrumented/
+          retention-days: 14
+          include-hidden-files: true
+          if-no-files-found: error
+  gameplay:
+    needs: export
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [aim, camera]
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      SCENARIO: ${{ matrix.scenario }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ASTROMECHA-lab-instrumented-export-${{ github.sha }}
+          path: ${{ runner.temp }}/lab/export
+      - name: Prepare and provision
+        run: |
+          mkdir -p "$RUNNER_TEMP/lab/evidence" "$RUNNER_TEMP/lab/video"
+          python -m pip install playwright==1.66.0 matplotlib==3.10.8
+          python -m playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
+      - name: Ordinary input only on instrumented application
+        run: xvfb-run -a -s '-screen 0 1440x900x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/lab/export/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser chromium --scenario "$SCENARIO" --record true --max-wall 900 --output "$RUNNER_TEMP/lab/evidence" --video "$RUNNER_TEMP/lab/video"
+      - name: Analyse baseline and instrumented observation
+        if: always()
+        run: |
+          python tools/astromecha/gameplay_lab/analyse.py "$RUNNER_TEMP/lab/evidence" "$RUNNER_TEMP/lab/video"
+          python tools/astromecha/gameplay_lab/instrumented_analysis.py "$RUNNER_TEMP/lab/evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-lab-instrumented-${{ matrix.scenario }}-reports
+          path: ${{ runner.temp }}/lab/evidence/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-lab-instrumented-${{ matrix.scenario }}-footage
+          path: ${{ runner.temp }}/lab/video/
+          if-no-files-found: warn
+          retention-days: 7
