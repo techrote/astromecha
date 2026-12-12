@@ -1,0 +1,11 @@
+{
+  "local_position_m": [
+    0.0,
+    0.0,
+    -0.189999997615814
+  ],
+  "max_anchor_displacement_m": 0.330287337303162,
+  "mesh_transform_comparisons": 22680,
+  "samples": 90,
+  "version": "4.7.2-stable (official)"
+}

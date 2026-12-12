@@ -1,0 +1,24 @@
+{
+  "baseline_glb_sha256": "91f350cb64ab8259e246a42e1f8ef2284872ccfcffa71d3626cc1da1bd282f75",
+  "output_glb_sha256": "2be4aa0c331a3a849bdd9a981adeb6df1b0225aa790d8de2daffb85c465cc7c3",
+  "output_blend_sha256": "9dc1fece4fad1bbcd85caa07f6728720b9a9a9ff1640cb48d719e82e7d3f58ef",
+  "unchanged_binary_chunk_sha256": "8608598972c2acd631ddd26994a1b38d01a544996f2c478d6a5eed25aab8f224",
+  "gltf_wrist_index": 218,
+  "gltf_anchor_index": 282,
+  "old_wrist_children": [
+    215,
+    217
+  ],
+  "blender_reimport_position_m": [
+    0.0,
+    0.1899999976158142,
+    0.0
+  ],
+  "gltf_translation_m": [
+    0,
+    0,
+    -0.19
+  ],
+  "geometry_meshes": 252,
+  "retained_clips": 18
+}

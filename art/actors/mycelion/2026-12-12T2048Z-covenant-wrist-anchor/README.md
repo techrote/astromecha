@@ -1,0 +1,9 @@
+# MC-9 Covenant: wrist-local grab anchor
+
+Added one non-rendering `Covenant_Grab_Anchor` empty directly under `Manipulator_wrist`, in both the [editable Blender source](covenant-socket.blend) and [review GLB](covenant-socket.glb). Blender local position is (0, +0.190, 0) m; Godot/glTF is (0, 0, −0.190) m. The 30 mm radius documents a provisional clearance proxy; no physics body, grab behavior, or gameplay integration is added.
+
+The [prior Blender clearance study](https://github.com/techrote/astromecha/commit/39342af2a016179e37b570a9ee87449e6e584c47) found 36.66 mm nearest clearance in 507 sampled poses at this center (placement rounded here by less than 0.001 mm). The [native source](https://github.com/techrote/astromecha/commit/f88ff5e9f90145e91a9f78ba78e50a533e894d93) and [color-corrected donor GLB](https://github.com/techrote/astromecha/commit/8990ca57b8ac2462687bb90898b1d6d426ebe5bb) are unchanged. The exported GLB changes only one child list and one appended empty; all existing transforms, materials, animations, buffers and binary chunks compare exactly once those additions are removed.
+
+- [Blender 4.3.2 reopen and GLB reimport](qc-blender.json): anchor parent and local position pass, 252 mesh objects and 18 clips retained.
+- [Godot 4.7.2 standalone import](qc-godot.json): all 18 clips at five times each, 22,680 mesh-transform comparisons against the exact donor, anchor stayed wrist-local while moving up to 0.3303 m in world space. This is not a grasp, swept volume, collision or game test.
+- Reproduce: save pinned native and fallback artifacts as `source.blend` and `covenant.glb`; run `blender -b source.blend --python-exit-code 1 -P socket.py`. For Godot copy both GLBs and [qc.gd](qc.gd) into a blank Godot project, run `godot --headless --editor --import`, then `godot --headless --script res://qc.gd`. See QC JSON for SHA-256. Next: test target insertion independently; don't infer a full grasp envelope from static-radius clearance.
