@@ -242,6 +242,7 @@ def ordinary(browser, url, output, commit):
             pass
     finally:
         write_json(output / "ordinary.json", result)
+        print("ORDINARY BROWSER", result["status"], len(result["checks"]), result.get("error", ""), flush=True)
         context.close()
     return result["status"] == "PASS"
 
@@ -276,6 +277,7 @@ def shared_probe(browser, url, output, kind):
             pass
     finally:
         write_json(output / (kind + ".json"), result)
+        print("SHARED PROBE", kind, result["status"], result.get("error", ""), flush=True)
         context.close()
     return result["status"] == "PASS"
 
