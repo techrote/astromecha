@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: 141 meshes, 22 actions, +0.28 m Godot Z and 0.68 m Y cassette mount, animated petal pose retained on detach, spare seated.

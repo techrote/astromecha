@@ -1,0 +1,30 @@
+{
+  "actor_objects": 179,
+  "mesh_count": 141,
+  "source_faces": 17422,
+  "actions": 22,
+  "detachment_parent": {
+    "Detach_L_ceramic_petals": "ActorRoot",
+    "Detach_L_undershell": "ActorRoot",
+    "Detach_L_tool_bow": "ActorRoot",
+    "Detach_L_terminal": "Mount_L_tool",
+    "Detach_R_ceramic_petals": "ActorRoot",
+    "Detach_R_undershell": "ActorRoot",
+    "Detach_R_tool_bow": "ActorRoot",
+    "Detach_R_terminal": "Mount_R_tool",
+    "Detach_broad_bell": "ActorRoot",
+    "Detach_growth_cassette": "Mount_bioreactor",
+    "Detach_dorsal_flower": "ActorRoot"
+  },
+  "units": "metres",
+  "blender_aim": "+Y",
+  "godot_aim": "-Z",
+  "mass_kg": null,
+  "com_hint": "pressure spine local origin; not measured",
+  "proxy_intentions": [
+    "Pressure spine + canopy: capsule and convex hull",
+    "Ceramic petals: thin shaped convex sets, keep hinge reveal clear",
+    "Bell: coarse shell with an honest open cavity",
+    "Tools/cassette: one simple proxy per rigid root; no proxy for fine veins"
+  ]
+}
