@@ -1,0 +1,126 @@
+name: ASTROMECHA render profile and retained native numerical qualification
+on:
+  push:
+    branches: [research/software-rendering-acceleration-lab-001]
+    paths-ignore: ['docs/**']
+permissions:
+  contents: read
+concurrency:
+  group: astromecha-render-native-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/astromecha-toolchain
+          key: astromecha-${{ runner.os }}-472-0361-${{ hashFiles('addons/rapier/*.lock.json') }}
+      - name: Stage authenticated native source
+        run: python tools/astromecha/runtime.py --prepare-only --stage "$RUNNER_TEMP/native-stage" --cache "$RUNNER_TEMP/astromecha-toolchain"
+      - name: Run retained numerical suites plus exact render-profile invariants
+        run: python tools/astromecha/qualify.py --stage "$RUNNER_TEMP/native-stage" --output "$RUNNER_TEMP/native-qualification"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-render-native-qualification-${{ github.sha }}
+          path: ${{ runner.temp }}/native-qualification
+          if-no-files-found: warn
+          retention-days: 30
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/astromecha-toolchain
+          key: astromecha-${{ runner.os }}-472-0361-${{ hashFiles('addons/rapier/*.lock.json') }}
+      - name: Build source-matched Web export
+        run: python tools/astromecha/package_web.py --output "$RUNNER_TEMP/render-export" --cache "$RUNNER_TEMP/astromecha-toolchain"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ASTROMECHA-render-switch-export-${{ github.sha }}
+          path: ${{ runner.temp }}/render-export/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+  browser-switch:
+    needs: export
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ASTROMECHA-render-switch-export-${{ github.sha }}
+          path: ${{ runner.temp }}/switch-export
+      - name: Install laboratory dependencies
+        run: |
+          python -m pip install playwright==1.66.0 matplotlib==3.10.8
+          python -m playwright install --with-deps "$BROWSER"
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Ordinary keyboard profile switching without a physical restart
+        run: |
+          xvfb-run -a -s '-screen 0 1440x900x24' python tools/astromecha/gameplay_lab/pilot.py \
+            --site "$RUNNER_TEMP/switch-export/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" \
+            --browser "$BROWSER" --scenario render-switch --record true --max-wall 180 \
+            --output "$RUNNER_TEMP/switch-report" --video "$RUNNER_TEMP/switch-video" --render-profile standard
+      - name: Validate exact profile sequence and unchanged physical identities
+        if: always()
+        run: |
+          python - "$RUNNER_TEMP/switch-report/run.json" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]); r=json.loads(p.read_text())
+          states={c["name"]:c["state"] for c in r["checkpoints"]}
+          expected=[("00-initial","standard",1),("01-fast","fast",.75),("02-lab","laboratory",.5),("03-375","laboratory",.375),("04-quarter","laboratory",.25),("05-full","laboratory",1),("06-standard","standard",1),("99-final","standard",1)]
+          fields=("seed","material_cells","collision_shapes","rigid_bodies","fragment_count","represented_mass_kg")
+          base=states.get("00-initial",{}); checks=[]
+          for name,profile,scale in expected:
+              s=states.get(name,{}); lab=s.get("render_lab",{}); proj=lab.get("projection_check") or {}
+              valid=bool(s and lab.get("profile")==profile and abs(lab.get("scale_readback",-1)-scale)<1e-6
+                  and lab.get("physics_hz")==60 and s.get("rapier")=="0.36.1" and s.get("shots")==base.get("shots")
+                  and all(s["field"][k]==base["field"][k] for k in fields)
+                  and s["position"]==base["position"] and (not proj or proj["same_viewport"] and proj["max_ray_direction_delta"]<=1e-6 and proj["max_ray_origin_error_m"]<=1e-6))
+              checks.append({"checkpoint":name,"pass":valid})
+          generations={f[4] for b in r.get("render_batches",[]) for f in b["payload"]["frames"]}
+          result={"source":r["source"],"status":r["status"],"checks":checks,"spawn_generations":sorted(generations),"purpose":"functional switching, not a performance comparison"}
+          result["pass"]=r["status"]=="SCRIPT_COMPLETE" and len(generations)==1 and all(c["pass"] for c in checks)
+          p.with_name("switch-qualification.json").write_text(json.dumps(result,indent=2))
+          print(json.dumps(result));sys.exit(0 if result["pass"] else 1)
+          PY
+      - name: Produce visual receipts
+        if: always()
+        run: python tools/astromecha/gameplay_lab/analyse.py "$RUNNER_TEMP/switch-report" "$RUNNER_TEMP/switch-video"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-render-switch-${{ matrix.browser }}
+          path: |
+            ${{ runner.temp }}/switch-report
+            ${{ runner.temp }}/switch-video
+          if-no-files-found: warn
+          retention-days: 14

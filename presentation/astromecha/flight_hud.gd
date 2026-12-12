@@ -285,6 +285,7 @@ func _build_menu() -> void:
 	_slider(column, "Assistance strength", "assist_strength", 0.15, 1.5, 0.05)
 	_slider(column, "Precision authority", "precision_scale", 0.05, 0.5, 0.01)
 	_heading(column, "VIEW AND SOUND")
+	_label(column, "K cycles Standard / Fast / Laboratory; L cycles world resolution. Resume to view changes.", 13, MUTED)
 	_toggle(column, "Follow hull heading (off: independent view)", "follow_hull")
 	_toggle(column, "Moving world starfield (off: stable dark background)", "starfield")
 	_slider(column, "Camera distance (m)", "camera_distance", 13.0, 45.0, 1.0)

@@ -5,12 +5,14 @@ const FLIGHT = preload("res://gameplay/astromecha/flight/mecha_body.gd")
 const FIELD = preload("res://gameplay/astromecha/world/asteroid_field.gd")
 const PLAYER_RIG = preload("res://presentation/astromecha/player_rig.gd")
 const CAPTURE = preload("res://scenes/astromecha/performance_capture.gd")
+const RENDER_LAB = preload("res://presentation/astromecha/render_lab.gd")
 
 signal application_ready
 var ship: RigidBody3D
 var field: Node3D
 var rig: Node3D
 var capture: Node
+var render_lab: Node
 var selected_profile: String = "industrial"
 var selected_density: String = "standard"
 var field_seed: int = 1701
@@ -30,6 +32,10 @@ func _ready() -> void:
     add_child(field)
     field.generate(field_seed, selected_density)
     _spawn_player(selected_profile)
+    render_lab = RENDER_LAB.new()
+    render_lab.name = "RenderLab"
+    render_lab.app = self
+    add_child(render_lab)
     capture = CAPTURE.new()
     capture.name = "PerformanceCapture"
     add_child(capture)
@@ -98,6 +104,8 @@ func _spawn_player(profile_id: String) -> void:
     rig.name = "PlayerExperience"
     add_child(rig)
     rig.setup(ship, field)
+    if is_instance_valid(render_lab):
+        render_lab.apply_scene_profile()
     if rig.has_signal("reset_requested"):
         rig.connect("reset_requested", _request_field_restart)
     if rig.has_signal("profile_requested"):

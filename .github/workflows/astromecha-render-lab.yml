@@ -1,0 +1,312 @@
+name: ASTROMECHA software rendering acceleration research
+on:
+  push:
+    branches: [research/software-rendering-acceleration-lab-001]
+    paths:
+      - 'presentation/astromecha/**'
+      - 'gameplay/astromecha/**'
+      - 'scenes/astromecha/**'
+      - 'tools/astromecha/gameplay_lab/**'
+      - 'tools/astromecha/web/**'
+      - 'project.godot'
+permissions:
+  contents: read
+concurrency:
+  group: astromecha-render-lab-stage3-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/astromecha-toolchain
+          key: astromecha-${{ runner.os }}-472-0361-${{ hashFiles('addons/rapier/*.lock.json') }}
+      - name: Verify preserved tooling and new metric controls
+        run: |
+          python -m unittest discover -s tests/physical -p 'test_*.py'
+          python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
+          python -m py_compile tools/astromecha/gameplay_lab/pilot.py
+      - name: Authenticate and export exact candidate
+        run: python tools/astromecha/package_web.py --output "$RUNNER_TEMP/render-export" --cache "$RUNNER_TEMP/astromecha-toolchain"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-render-export-${{ github.sha }}
+          path: ${{ runner.temp }}/render-export/
+          retention-days: 14
+          include-hidden-files: true
+          if-no-files-found: error
+  paired:
+    needs: export
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - id: ff-full-scale
+            scenario: "render-idle"
+            browser: "firefox"
+            candidate: "laboratory"
+            reference: "laboratory"
+            ref_record: "false"
+            record: "false"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: false
+            scale: "1"
+            ref_scale: "0.5"
+          - id: ff-threequarters
+            scenario: "render-idle"
+            browser: "firefox"
+            candidate: "laboratory"
+            reference: "laboratory"
+            ref_record: "false"
+            record: "false"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: true
+            scale: "0.75"
+            ref_scale: "0.5"
+          - id: ff-375
+            scenario: "render-idle"
+            browser: "firefox"
+            candidate: "laboratory"
+            reference: "laboratory"
+            ref_record: "false"
+            record: "false"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: false
+            scale: "0.375"
+            ref_scale: "0.5"
+          - id: ff-quarter
+            scenario: "render-idle"
+            browser: "firefox"
+            candidate: "laboratory"
+            reference: "laboratory"
+            ref_record: "false"
+            record: "false"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: true
+            scale: "0.25"
+            ref_scale: "0.5"
+          - id: ff-nearest
+            scenario: "render-idle"
+            browser: "firefox"
+            candidate: "laboratory-nearest"
+            reference: "laboratory"
+            ref_record: "false"
+            record: "false"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: false
+            scale: "0.5"
+            ref_scale: "0.5"
+          - id: ff-vertex
+            scenario: "smoke"
+            browser: "firefox"
+            candidate: "laboratory-vertex"
+            reference: "laboratory"
+            ref_record: "true"
+            record: "true"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: false
+            scale: "0.5"
+            ref_scale: "0.5"
+          - id: chromium-vertex
+            scenario: "smoke"
+            browser: "chromium"
+            candidate: "laboratory-vertex"
+            reference: "laboratory"
+            ref_record: "true"
+            record: "true"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: true
+            scale: "0.5"
+            ref_scale: "0.5"
+          - id: ff-audio
+            scenario: "smoke"
+            browser: "firefox"
+            candidate: "laboratory-audio-off"
+            reference: "laboratory"
+            ref_record: "false"
+            record: "false"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: false
+            scale: "0.5"
+            ref_scale: "0.5"
+          - id: chromium-hud
+            scenario: "render-idle"
+            browser: "chromium"
+            candidate: "diagnostic-hud-hidden"
+            reference: "laboratory"
+            ref_record: "false"
+            record: "false"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: false
+            scale: "0.5"
+            ref_scale: "0.5"
+          - id: chromium-minimal
+            scenario: "render-idle"
+            browser: "chromium"
+            candidate: "diagnostic-minimal"
+            reference: "laboratory"
+            ref_record: "false"
+            record: "false"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: true
+            scale: "0.5"
+            ref_scale: "0.5"
+          - id: ff-flight
+            scenario: "flight"
+            browser: "firefox"
+            candidate: "laboratory"
+            reference: "standard"
+            ref_record: "true"
+            record: "true"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: false
+            scale: "0.5"
+            ref_scale: "1"
+          - id: ff-combined
+            scenario: "combined"
+            browser: "firefox"
+            candidate: "laboratory"
+            reference: "standard"
+            ref_record: "true"
+            record: "true"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: true
+            scale: "0.5"
+            ref_scale: "1"
+          - id: ff-high-telemetry
+            scenario: "camera"
+            browser: "firefox"
+            candidate: "laboratory"
+            reference: "laboratory"
+            ref_record: "false"
+            record: "false"
+            ref_telemetry: "normal"
+            telemetry: "high"
+            reverse: false
+            scale: "0.5"
+            ref_scale: "0.5"
+          - id: ff-excavation
+            scenario: "excavation"
+            browser: "firefox"
+            candidate: "laboratory"
+            reference: "standard"
+            ref_record: "true"
+            record: "true"
+            ref_telemetry: "normal"
+            telemetry: "normal"
+            reverse: false
+            scale: "0.5"
+            ref_scale: "1"
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      SCENARIO: ${{ matrix.scenario }}
+      BROWSER: ${{ matrix.browser }}
+      REFERENCE: ${{ matrix.reference }}
+      CANDIDATE: ${{ matrix.candidate }}
+      REF_RECORD: ${{ matrix.ref_record }}
+      RECORD: ${{ matrix.record }}
+      REF_TELEMETRY: ${{ matrix.ref_telemetry }}
+      TELEMETRY: ${{ matrix.telemetry }}
+      REVERSE: ${{ matrix.reverse }}
+      SCALE: ${{ matrix.scale }}
+      REF_SCALE: ${{ matrix.ref_scale }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ASTROMECHA-render-export-${{ github.sha }}
+          path: ${{ runner.temp }}/render/export
+      - name: Provision same runner for both profiles
+        run: |
+          python -m pip install playwright==1.66.0 matplotlib==3.10.8
+          python -m playwright install --with-deps "$BROWSER"
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg time
+          mkdir -p "$RUNNER_TEMP/render/reports"/{reference,candidate} "$RUNNER_TEMP/render/video"/{reference,candidate}
+          lscpu > "$RUNNER_TEMP/render/reports/lscpu.txt"
+          free -b > "$RUNNER_TEMP/render/reports/memory.txt"
+      - name: Ordinary input — paired fresh browser runs
+        run: |
+          set +e
+          status=0
+          run_one() {
+            local role="$1" preset="$2" recording="$3" telemetry="$4" scale="$5"
+            local dest="$RUNNER_TEMP/render/reports/$role"
+            local video="$RUNNER_TEMP/render/video/$role"
+            xvfb-run -a -s '-screen 0 1440x900x24' /usr/bin/time -v -o "$dest/process-resource.txt" \
+              python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/render/export/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" \
+                --browser "$BROWSER" --scenario "$SCENARIO" --record "$recording" --max-wall 900 --output "$dest" --video "$video" \
+                --render-profile "$preset" --render-telemetry "$telemetry" --render-scale "$scale"
+            if [ $? -ne 0 ]; then status=1; fi
+          }
+          if [ "$REVERSE" = "true" ]; then
+            run_one candidate "$CANDIDATE" "$RECORD" "$TELEMETRY" "$SCALE"
+            run_one reference "$REFERENCE" "$REF_RECORD" "$REF_TELEMETRY" "$REF_SCALE"
+          else
+            run_one reference "$REFERENCE" "$REF_RECORD" "$REF_TELEMETRY" "$REF_SCALE"
+            run_one candidate "$CANDIDATE" "$RECORD" "$TELEMETRY" "$SCALE"
+          fi
+          exit "$status"
+      - name: Analyse separately from gameplay and preserve failures
+        if: always()
+        run: |
+          set +e
+          status=0
+          for role in reference candidate; do
+            dest="$RUNNER_TEMP/render/reports/$role"
+            video="$RUNNER_TEMP/render/video/$role"
+            python tools/astromecha/gameplay_lab/analyse.py "$dest" "$video"
+            if [ $? -ne 0 ]; then status=1; fi
+            python tools/astromecha/gameplay_lab/render_metrics.py "$dest"
+            if [ $? -ne 0 ]; then status=1; fi
+            stride="$REF_TELEMETRY"
+            if [ "$role" = candidate ]; then stride="$TELEMETRY"; fi
+            if [ "$stride" = normal ]; then
+              python tools/astromecha/gameplay_lab/instrumented_analysis.py "$dest"
+              if [ $? -ne 0 ]; then status=1; fi
+            fi
+          done
+          python tools/astromecha/gameplay_lab/render_metrics.py "$RUNNER_TEMP/render/reports/reference" "$RUNNER_TEMP/render/reports/candidate" "$RUNNER_TEMP/render/reports"
+          if [ $? -ne 0 ]; then status=1; fi
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-render-${{ matrix.id }}-reports
+          path: ${{ runner.temp }}/render/reports/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-render-${{ matrix.id }}-footage
+          path: ${{ runner.temp }}/render/video/
+          if-no-files-found: warn
+          retention-days: 7

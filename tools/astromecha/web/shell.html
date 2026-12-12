@@ -14,7 +14,7 @@ main{position:relative;flex:1;min-height:0}canvas{display:block;width:100%;heigh
 </head>
 <body>
 <header><strong>ASTROMECHA</strong><span>EXPERIMENTAL / HOLD</span><span id="identity">Reading build identity…</span><button id="fullscreen">Fullscreen</button><button id="focus" title="Return keyboard focus to the game canvas">Focus game</button><a href="https://techrote.github.io/">Project index</a><a id="json" hidden>Download JSON</a><a id="csv" hidden>Download CSV</a></header>
-<main><canvas id="canvas" tabindex="0">WebGL canvas required.</canvas><section id="launch"><h1>ASTROMECHA</h1><button id="play" disabled>Play</button><progress id="progress" hidden></progress><div id="message">Authenticating build identity…</div><small>Click the game canvas to capture the pointer. M: console · H: controls · J: diagnostics · P: capture.</small></section></main>
+<main><canvas id="canvas" tabindex="0">WebGL canvas required.</canvas><section id="launch"><h1>ASTROMECHA</h1><button id="play" disabled>Play</button><progress id="progress" hidden></progress><div id="message">Authenticating build identity…</div><small>Click the game canvas to capture the pointer. M: console · H: controls · J: diagnostics · P: capture · K: render profile · L: world resolution.</small></section></main>
 <script src="$GODOT_URL"></script>
 <script>
 "use strict";
@@ -33,6 +33,13 @@ window.astromechaLabBatch = raw => {
   if (window.astromechaLabBatches.length < 10000)
     window.astromechaLabBatches.push({browser_ms:performance.now(),payload:JSON.parse(raw)});
   else window.astromechaLabBrowserDrops++;
+};
+window.astromechaRenderBatches = [];
+window.astromechaRenderBrowserDrops = 0;
+window.astromechaRenderBatch = raw => {
+  if (window.astromechaRenderBatches.length < 10000)
+    window.astromechaRenderBatches.push({browser_ms:performance.now(),payload:JSON.parse(raw)});
+  else window.astromechaRenderBrowserDrops++;
 };
 window.astromechaFocusEpoch = 0;
 let wasLocked = false;
@@ -76,6 +83,21 @@ play.addEventListener("click", () => {
   message.textContent = "Loading engine and physical game…";
   canvas.focus();
   const args = probe === "smoke" ? ["--","--astromecha-smoke"] : probe === "stress" ? ["--","--astromecha-stress"] : [];
+  const query = new URLSearchParams(location.search);
+  const preset = query.get("render");
+  const scale = query.get("scale");
+  const telemetry = query.get("telemetry");
+  const renderArgs = [];
+  if (["standard","fast","laboratory","shadows-off","half-scale","single-light","laboratory-batched","laboratory-vertex","laboratory-audio-off","diagnostic-hud-hidden","diagnostic-minimal","laboratory-nearest"].includes(preset))
+    renderArgs.push("--render-profile=" + preset);
+  if (["1","0.75","0.5","0.375","0.25"].includes(scale))
+    renderArgs.push("--render-scale=" + scale);
+  if (["off","low","high"].includes(telemetry)) renderArgs.push("--render-telemetry=" + telemetry);
+  if (query.get("measure") === "1") renderArgs.push("--render-measure");
+  if (renderArgs.length) {
+    if (!args.length) args.push("--");
+    args.push(...renderArgs);
+  }
   engine.startGame({canvas, args, onProgress(current,total) {
     if (total > 0) { progress.max=total; progress.value=current; }
   }, onPrint(...values) {

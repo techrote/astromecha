@@ -70,3 +70,15 @@ func _process(_delta: float) -> void:
 		var sample: float = clampf((machinery + jets + pulse) * master_level, -0.85, 0.85)
 		samples[index] = Vector2(sample, sample)
 	_playback.push_buffer(samples)
+
+# Explicit research isolation: stop synthesis rather than merely muting its output.
+func set_lab_synthesis_enabled(enabled: bool) -> void:
+	if not enabled:
+		set_process(false)
+		stop()
+		_playback = null
+	elif DisplayServer.get_name() != "headless":
+		if not playing:
+			play()
+		_playback = get_stream_playback() as AudioStreamGeneratorPlayback
+		set_process(true)
