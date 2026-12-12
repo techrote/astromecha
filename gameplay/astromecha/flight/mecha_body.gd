@@ -167,7 +167,7 @@ func submit_command(input: Dictionary) -> Dictionary:
 	for field in ["translation", "rotation"]:
 		if not input.get(field, Vector3.ZERO) is Vector3 or not (input.get(field, Vector3.ZERO) as Vector3).is_finite():
 			return {"accepted": false, "reason": "invalid_or_nonfinite_vector", "field": field}
-	for field in ["brake", "translation_assist", "rotation_assist"]:
+	for field in ["brake", "translation_assist", "rotation_assist", "responsive_rotation"]:
 		if input.has(field) and not input[field] is bool:
 			return {"accepted": false, "reason": "invalid_boolean", "field": field}
 	var throttle: Variant = input.get("main_throttle", 0.0)
@@ -184,6 +184,7 @@ func submit_command(input: Dictionary) -> Dictionary:
 		"main_throttle": clampf(float(throttle), 0.0, 1.0), "brake": bool(input.get("brake", false)),
 		"translation_assist": bool(input.get("translation_assist", propulsion.command.translation_assist)),
 		"rotation_assist": bool(input.get("rotation_assist", propulsion.command.rotation_assist)),
+		"responsive_rotation": bool(input.get("responsive_rotation", false)),
 	}
 	if input.has("reference_velocity_world_m_s"):
 		_pending_command["reference_velocity_world_m_s"] = input.reference_velocity_world_m_s

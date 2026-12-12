@@ -10,13 +10,13 @@ while the actual engines have finite force and spool.
 
 | Input | Function |
 |---|---|
-| Hold **Shift** | Main engines; releasing Shift releases this momentary request |
-| **Mouse wheel** | Increase/decrease a persistent main-throttle request in 10% steps |
-| **X** | Cut main throttle; release Shift or the controller trigger before reapplying |
-| **W / S** | Weak forward/reverse manoeuvring thrust |
+| Hold **W / Shift** | Main engines; release both to stop requesting thrust |
+| **Mouse wheel** | Camera zoom by default; optional retained throttle in the console |
+| **X** | Cut main throttle; release W/Shift or the controller trigger before reapplying |
+| **Z / S** | Fine forward/reverse manoeuvring thrust |
 | **A / D** | Lateral translation |
 | **Space / Ctrl** | Vertical translation |
-| **Mouse** | Offset steering and limited tool aim; moving the reticle away from centre requests a sustained turn |
+| **Mouse** | Assisted heading adjustment, with finite actuator response; manual mode uses momentary torque |
 | **C** | Centre the aim/steering request without resetting physical motion |
 | **Arrow keys** | Direct pitch/yaw commands |
 | **Q / E** | Roll left/right |
@@ -36,12 +36,15 @@ while the actual engines have finite force and spool.
 | **F9** | Start/stop sustained performance capture |
 | **Esc** | Pause and open the complete flight console |
 
-The default mouse works as a virtual flight stick. Its offset requests a turn
-until you bring it back to centre or press C. This lets a heavy machine turn
-deliberately without repeatedly dragging the mouse across the desk. In the
-console, turning **Mouse steering** off leaves the mouse as a limited tool-aim
-control while arrows/Q/E rotate the hull. Translation can use spacecraft axes or
-camera axes; spacecraft axes are the default.
+The default mouse adjusts a bounded heading target (up to 25 degrees ahead of
+the hull). The craft turns toward that target and stops requesting rotation once
+aligned. C cancels the target. Manual mode uses momentary mouse torque and
+retains physical angular momentum on release. The console can disable mouse
+steering for independent tool aim. The centered chase follows heading without
+following hull roll; stable chase axes are the default trim reference. RMB
+freelook does not change those axes. The moving starfield is off by default.
+Responsive steering uses existing finite RCS torque below emergency bracing
+limits; the console offers the original slow turning authority as a comparison.
 
 When the application loses focus, it cuts latched main thrust and opens the paused
 console. Held flight controls must be released before input rearms. Releasing a
@@ -99,11 +102,11 @@ damping switches apply to assisted and precision operation.
 The initial work asteroid is **The Anvil** ahead of the craft. Begin with a short
 main burn and watch both speed and the travel marker. A three-second burn already
 creates a meaningful approach; hold B well before the surface rather than waiting
-until the rock fills the screen. W/S and lateral/vertical jets are for final
+until the rock fills the screen. Z/S and lateral/vertical jets are for final
 adjustments. Reorienting the craft takes time, especially in the industrial loadout.
 
 Select the asteroid with T, optionally enable target-relative damping with Y, and
-try precision mode for the final approach. Use C to centre the mouse request when
+try precision mode for the final approach. Use C to cancel the heading request when
 you want rotational damping to settle the machine. Put the small tool diamond on
 the surface. The impact driver supplies a discrete 4 MJ pulse and a physical
 1,200 N s reaction at the arm-mounted muzzle. The excavation pulse supplies

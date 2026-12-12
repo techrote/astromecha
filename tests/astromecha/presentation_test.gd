@@ -152,6 +152,54 @@ func _run() -> void:
 		await physics_frame
 	_check("finite B recovery restores controllable angular speed", ship.angular_velocity.length() < 0.3, ship.angular_velocity)
 	_check("camera leaves recovery mode after finite braking", not bool(rig.get_status().recovery_camera))
+	# Owner-feedback regressions: actual W main and Z trim, finite heading intent
+	# and no residual mouse-turn request after cancelling.
+	rig.set_automation_enabled(false)
+	rig._set_mode("assisted")
+	rig.settings.responsive_rotation = true
+	rig.settings.rotation_assist = true
+	rig.settings.mouse_steering = true
+	_send_key(KEY_W, true)
+	await physics_frame
+	await physics_frame
+	_check("W requests main thrust in ordinary controls", float(rig.last_command.main_throttle) == 1.0)
+	_send_key(KEY_W, false)
+	_send_key(KEY_Z, true)
+	await physics_frame
+	await physics_frame
+	_check("Z requests forward trim without main engines", float(rig.last_command.main_throttle) == 0.0 and (rig.last_command.translation as Vector3).z < -0.8)
+	_send_key(KEY_Z, false)
+	await physics_frame
+	rig._reset_steering()
+	rig._accumulate_mouse_motion(Vector2(100, 0))
+	var mouse_turn: Vector3 = rig._mouse_rotation()
+	_check("mouse motion requests right turn toward a finite heading", mouse_turn.y < -0.1 and (-ship.global_basis.z).angle_to(rig._heading_goal) <= deg_to_rad(25.0) + 0.001)
+	_check("mouse displacement is consumed, not a retained stick", rig._mouse_motion == Vector2.ZERO and rig.aim_stick == Vector2.ZERO)
+	rig._reset_steering()
+	_check("cancel heading removes turn intent", rig._mouse_rotation().length() < 0.01)
+	rig._set_mode("manual")
+	rig._accumulate_mouse_motion(Vector2(80, 0))
+	_check("manual mouse motion requests a momentary finite torque", rig._mouse_rotation().y < -0.1)
+	_check("manual mouse release does not keep requesting torque", rig._mouse_rotation() == Vector3.ZERO)
+	rig.set_automation_enabled(true)
+	# Compare the physical wrench contract, not just presentation sensitivity.
+	ship.propulsion.command.rotation = Vector3.UP
+	ship.propulsion.command.brake = false
+	ship.propulsion.command.responsive_rotation = false
+	var old_torque: float = ship.propulsion._rotation_request(Vector3.ZERO, 1.0).y
+	ship.propulsion.command.responsive_rotation = true
+	var new_torque: float = ship.propulsion._rotation_request(Vector3.ZERO, 1.0).y
+	_check("responsive turn requests more finite physical torque", new_torque > old_torque * 3.0 and new_torque < float(ship.inertia.y) * 0.50, [old_torque, new_torque])
+	ship.submit_command({"sequence": 1000000, "rotation": Vector3.ZERO, "main_throttle": 0.0, "brake": false})
+	# Pure roll should not roll the chase reference. A real impulse changes the hull.
+	var initial_frame: Basis = rig._camera_reference_basis
+	var old_hull: Basis = ship.global_basis
+	ship.apply_torque_impulse(old_hull.z * 26000.0)
+	for tick in range(30):
+		await physics_frame
+	_check("physical roll changes hull but not chase roll", old_hull.get_rotation_quaternion().angle_to(ship.global_basis.get_rotation_quaternion()) > 0.05 and initial_frame.get_rotation_quaternion().angle_to(rig._camera_reference_basis.get_rotation_quaternion()) < 0.12)
+	var camera_local: Vector3 = rig._camera_reference_basis.transposed() * (rig.camera.global_position - ship.get_global_transform_interpolated().origin)
+	_check("chase is centered horizontally in its reference frame", absf(camera_local.x) < 0.1, camera_local)
 	var report: Dictionary = {"suite": "ASTROMECHA presentation and actual input smoke", "engine": Engine.get_version_info(),
 		"backend": PhysicsServer3D.get_class(), "checks": checks.size(), "assertions": checks, "failures": failures,
 		"qualification_boundary": "Scripted input and integration; no human feel or physical owner GPU performance claim."}

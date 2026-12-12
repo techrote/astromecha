@@ -17,7 +17,8 @@ const DEFAULTS: Dictionary = {
 	"translation_assist": true, "rotation_assist": true,
 	"assist_strength": 1.0, "precision_scale": 0.24,
 	"camera_distance": 24.0, "orbit_sensitivity": 1.0,
-	"audio_level": 0.65, "landmark_markers": true, "translation_frame": "hull",
+	"audio_level": 0.65, "landmark_markers": true, "translation_frame": "camera",
+	"responsive_rotation": true, "starfield": false, "wheel_throttle": false,
 }
 
 var ship: RigidBody3D
@@ -55,6 +56,9 @@ var _last_notice_shot: int = -1
 var _last_status: Dictionary = {}
 var _input_armed: bool = true
 var _main_inhibited: bool = false
+var _mouse_motion: Vector2 = Vector2.ZERO
+var _heading_goal: Vector3 = Vector3.ZERO
+var _camera_arm_length: float = 0.0
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _initialized and not automation_enabled:
@@ -62,7 +66,7 @@ func _notification(what: int) -> void:
 
 func _handle_focus_loss() -> void:
 	main_throttle = 0.0
-	aim_stick = Vector2.ZERO
+	_reset_steering()
 	_pending_fire = false
 	_freelook = false
 	_input_armed = false
@@ -122,7 +126,7 @@ func _finish_setup() -> void:
 	_update_camera(0.0)
 	if DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	hud.show_notice("SHIFT main thrust  ·  B brake  ·  F1 controls  ·  ESC flight console", 8.0)
+	hud.show_notice("W / SHIFT main thrust  ·  B brake  ·  F1 controls  ·  ESC flight console", 8.0)
 
 func get_camera() -> Camera3D:
 	return camera
@@ -136,7 +140,7 @@ func get_status() -> Dictionary:
 func set_automation_enabled(enabled: bool) -> void:
 	automation_enabled = enabled
 	main_throttle = 0.0
-	aim_stick = Vector2.ZERO
+	_reset_steering()
 	if not enabled and is_instance_valid(tool):
 		tool.aim_override_enabled = false
 		_sequence = maxi(_sequence, int(ship.get_telemetry().get("last_command_sequence", _sequence)) + 1)
@@ -219,15 +223,15 @@ func _input(event: InputEvent) -> void:
 			KEY_X:
 				main_throttle = 0.0
 				_main_inhibited = true
-				notify("Main cut  ·  release Shift or trigger before reapplying", 2.5)
+				notify("Main cut  ·  release W / Shift or trigger before reapplying", 2.5)
 			KEY_B:
 				main_throttle = 0.0
 			KEY_C:
-				aim_stick = Vector2.ZERO
+				_reset_steering()
 			KEY_R:
 				_orbit_yaw = 0.0
 				_orbit_pitch = 0.0
-				aim_stick = Vector2.ZERO
+				_reset_steering()
 			KEY_F:
 				tool.cycle_mode()
 				notify(str(tool.get_status().label), 2.0)
@@ -258,12 +262,17 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and not menu_open:
 		if event.button_index == MOUSE_BUTTON_RIGHT:
 			_freelook = event.pressed
+			_reset_steering()
 		if event.pressed:
-			if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-				main_throttle = clampf(main_throttle + 0.1, 0.0, 1.0)
-				_main_inhibited = false
-			elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-				main_throttle = clampf(main_throttle - 0.1, 0.0, 1.0)
+			if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+				var step: float = 1.0 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -1.0
+				if bool(settings.wheel_throttle):
+					main_throttle = clampf(main_throttle + step * 0.1, 0.0, 1.0)
+					if step > 0.0:
+						_main_inhibited = false
+				else:
+					settings.camera_distance = clampf(float(settings.camera_distance) - step * 1.5, 13.0, 45.0)
+					_save_due = 0.5
 			elif event.button_index == MOUSE_BUTTON_LEFT and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseMotion and not menu_open and not automation_enabled and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -271,10 +280,7 @@ func _input(event: InputEvent) -> void:
 			_orbit_yaw = wrapf(_orbit_yaw - event.relative.x * 0.003 * float(settings.orbit_sensitivity), -PI, PI)
 			_orbit_pitch = clampf(_orbit_pitch + event.relative.y * 0.003 * float(settings.orbit_sensitivity), -1.22, 1.05)
 		else:
-			var invert: float = -1.0 if bool(settings.invert_y) else 1.0
-			var denominator: float = maxf(160.0, get_viewport().get_visible_rect().size.y * 0.18)
-			aim_stick += Vector2(event.relative.x, event.relative.y * invert) * float(settings.mouse_sensitivity) / denominator
-			aim_stick = aim_stick.limit_length(1.0)
+			_accumulate_mouse_motion(event.relative)
 	if event is InputEventJoypadButton and event.pressed:
 		if event.button_index == JOY_BUTTON_START:
 			_set_menu(not menu_open)
@@ -290,7 +296,7 @@ func _input(event: InputEvent) -> void:
 func _read_command() -> Dictionary:
 	if not _input_armed:
 		var held: bool = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
-		for key in [KEY_SHIFT, KEY_W, KEY_S, KEY_A, KEY_D, KEY_SPACE, KEY_CTRL, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_Q, KEY_E]:
+		for key in [KEY_SHIFT, KEY_W, KEY_Z, KEY_S, KEY_A, KEY_D, KEY_SPACE, KEY_CTRL, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_Q, KEY_E, KEY_B]:
 			held = held or Input.is_physical_key_pressed(key)
 		var held_pad: int = _controller()
 		if held_pad >= 0:
@@ -305,13 +311,12 @@ func _read_command() -> Dictionary:
 		_input_armed = true
 	var translation := Vector3(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
 		float(Input.is_physical_key_pressed(KEY_SPACE)) - float(Input.is_physical_key_pressed(KEY_CTRL)),
-		float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W)))
+		float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_Z)))
 	var rotation := Vector3(float(Input.is_physical_key_pressed(KEY_UP)) - float(Input.is_physical_key_pressed(KEY_DOWN)),
 		float(Input.is_physical_key_pressed(KEY_LEFT)) - float(Input.is_physical_key_pressed(KEY_RIGHT)),
 		float(Input.is_physical_key_pressed(KEY_Q)) - float(Input.is_physical_key_pressed(KEY_E)))
-	if bool(settings.mouse_steering) and not _freelook:
-		rotation += Vector3(-_mouse_axis(aim_stick.y), -_mouse_axis(aim_stick.x), 0.0)
-	var throttle: float = maxf(main_throttle, 1.0 if Input.is_physical_key_pressed(KEY_SHIFT) else 0.0)
+	var main_key: bool = Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_SHIFT)
+	var throttle: float = maxf(main_throttle, 1.0 if main_key else 0.0)
 	var brake: bool = Input.is_physical_key_pressed(KEY_B)
 	var pad: int = _controller()
 	var main_trigger: float = 0.0
@@ -325,22 +330,68 @@ func _read_command() -> Dictionary:
 		main_trigger = clampf(Input.get_joy_axis(pad, JOY_AXIS_TRIGGER_RIGHT), 0.0, 1.0)
 		throttle = maxf(throttle, main_trigger)
 		brake = brake or Input.get_joy_axis(pad, JOY_AXIS_TRIGGER_LEFT) > 0.12
+	# Direct keyboard/pad turns take precedence over the mouse heading target.
+	if bool(settings.mouse_steering) and not _freelook and Vector2(rotation.x, rotation.y).length() < 0.001:
+		rotation += _mouse_rotation()
+	else:
+		_heading_goal = Vector3.ZERO
+		_mouse_motion = Vector2.ZERO
 	if _main_inhibited:
 		throttle = 0.0
-		if not Input.is_physical_key_pressed(KEY_SHIFT) and main_trigger < 0.05:
+		if not main_key and main_trigger < 0.05:
 			_main_inhibited = false
 	if brake:
 		main_throttle = 0.0
 		throttle = 0.0
+		_main_inhibited = main_key or main_trigger >= 0.05
 	if str(settings.translation_frame) == "camera" and is_instance_valid(camera):
-		translation = ship.global_basis.inverse() * camera.global_basis * translation
+		# Screen-aligned trim does not change axes just because the player freelooks.
+		translation = ship.global_basis.inverse() * _camera_reference_basis * translation
 	return {"translation": translation.clamp(-Vector3.ONE, Vector3.ONE), "rotation": rotation.clamp(-Vector3.ONE, Vector3.ONE),
 		"main_throttle": throttle, "brake": brake, "translation_assist": bool(settings.translation_assist),
-		"rotation_assist": bool(settings.rotation_assist)}
+		"rotation_assist": bool(settings.rotation_assist), "responsive_rotation": bool(settings.responsive_rotation)}
 
-func _mouse_axis(value: float) -> float:
-	var deadzone: float = 0.035
-	return signf(value) * pow(maxf(0.0, (absf(value) - deadzone) / (1.0 - deadzone)), 1.35)
+func _reset_steering() -> void:
+	aim_stick = Vector2.ZERO
+	_mouse_motion = Vector2.ZERO
+	_heading_goal = Vector3.ZERO
+
+func _accumulate_mouse_motion(relative: Vector2) -> void:
+	var invert: float = -1.0 if bool(settings.invert_y) else 1.0
+	var motion := Vector2(relative.x, relative.y * invert)
+	if bool(settings.mouse_steering):
+		_mouse_motion = (_mouse_motion + motion).limit_length(600.0)
+		aim_stick = Vector2.ZERO
+	else:
+		var denominator: float = maxf(160.0, get_viewport().get_visible_rect().size.y * 0.18)
+		aim_stick = (aim_stick + motion * float(settings.mouse_sensitivity) / denominator).limit_length(1.0)
+
+func _mouse_rotation() -> Vector3:
+	var motion: Vector2 = _mouse_motion
+	_mouse_motion = Vector2.ZERO
+	var frame: Basis = ship.global_basis.orthonormalized()
+	var forward: Vector3 = -frame.z
+	if mode == "manual" or not bool(settings.rotation_assist):
+		# Manual is a momentary torque command, never a retained virtual stick.
+		_heading_goal = Vector3.ZERO
+		var direct: Vector2 = (motion * float(settings.mouse_sensitivity) * 0.12).limit_length(1.0)
+		return Vector3(-direct.y, -direct.x, 0.0)
+	if _heading_goal.length_squared() < 0.5:
+		_heading_goal = forward
+	var sensitivity: float = 0.004 * float(settings.mouse_sensitivity)
+	if motion.length_squared() > 0.0:
+		_heading_goal = (Basis(_camera_reference_basis.y, -motion.x * sensitivity) * Basis(_camera_reference_basis.x, -motion.y * sensitivity) * _heading_goal).normalized()
+	# Do not build an unlimited backlog of turns while physical actuators catch up.
+	var limit: float = deg_to_rad(25.0)
+	var angle: float = forward.angle_to(_heading_goal)
+	if angle > limit:
+		_heading_goal = forward.slerp(_heading_goal, limit / angle).normalized()
+		angle = limit
+	var axis: Vector3 = forward.cross(_heading_goal)
+	if angle < 0.003 or axis.length_squared() < 0.00000001:
+		return Vector3.ZERO
+	var local_axis: Vector3 = frame.transposed() * axis.normalized()
+	return Vector3(local_axis.x, local_axis.y, 0.0) * minf(1.0, angle * 4.0)
 
 func _pad_axis(value: float) -> float:
 	var deadzone: float = float(settings.controller_deadzone)
@@ -363,19 +414,27 @@ func _update_camera(delta: float) -> void:
 		_orbit_pitch = lerpf(_orbit_pitch, 0.0, return_weight)
 	var body_pose: Transform3D = ship.get_global_transform_interpolated()
 	var body_basis: Basis = body_pose.basis.orthonormalized()
+	var forward: Vector3 = -body_basis.z
 	var spin: float = ship.angular_velocity.length()
 	if spin > 1.1:
 		_recovery_camera = true
 	elif spin < 0.3:
 		_recovery_camera = false
 	if not _camera_initialized:
-		_camera_reference_basis = body_basis
+		var up: Vector3 = Vector3.UP if absf(forward.dot(Vector3.UP)) < 0.98 else body_basis.y
+		_camera_reference_basis = Basis.looking_at(forward, up)
 	elif not _recovery_camera:
-		# A collision can tumble the machine without forcing the viewer to spin.
-		# Returning to hull alignment is bounded independently of physical motion.
-		var angle: float = _camera_reference_basis.get_rotation_quaternion().angle_to(body_basis.get_rotation_quaternion())
-		var fraction: float = minf(1.0 - exp(-15.0 * minf(delta, 0.1)), 0.85 * delta / maxf(angle, 0.001))
-		_camera_reference_basis = _camera_reference_basis.slerp(body_basis, fraction).orthonormalized()
+		# Transport the camera frame by the shortest heading rotation. Hull roll
+		# never rolls the camera, even through a vertical heading. Normal turns
+		# track without deliberate orientation lag; collision recovery is bounded.
+		var old_forward: Vector3 = -_camera_reference_basis.z
+		var angle: float = old_forward.angle_to(forward)
+		if angle > 0.000001:
+			var axis: Vector3 = old_forward.cross(forward)
+			if axis.length_squared() < 0.00000001:
+				axis = _camera_reference_basis.y
+			var step: float = minf(angle, 1.2 * maxf(delta, 0.0))
+			_camera_reference_basis = (Basis(axis.normalized(), step) * _camera_reference_basis).orthonormalized()
 	var basis: Basis = _camera_reference_basis
 	var camera_anchor := Vector3(0.0, 1.5, 0.0)
 	var camera_marker: Node3D = artwork.get_hardpoint("camera_target")
@@ -383,26 +442,31 @@ func _update_camera(delta: float) -> void:
 		camera_anchor = ship.to_local(camera_marker.global_position)
 	var pivot: Vector3 = body_pose.origin + basis * camera_anchor
 	var orbit: Basis = Basis(Vector3.UP, _orbit_yaw) * Basis(Vector3.RIGHT, _orbit_pitch)
-	var offset: Vector3 = orbit * Vector3(3.4, 3.3, float(settings.camera_distance))
-	var desired_position: Vector3 = pivot + basis * offset
-	var look_ahead: Vector3 = (ship.linear_velocity * 0.22).limit_length(6.0)
-	var look_target: Vector3 = pivot + basis * Vector3(0.0, 0.25, -14.0) + look_ahead
-	if _freelook or absf(_orbit_yaw) + absf(_orbit_pitch) > 0.06:
-		look_target = pivot
-	# The avoidance ray constrains only camera presentation. It never moves a body.
+	var offset: Vector3 = basis * orbit * Vector3(0.0, 3.0, float(settings.camera_distance))
+	var desired_position: Vector3 = pivot + offset
+	# Center the model horizontally. No velocity look-ahead, shoulder offset or
+	# abrupt switch of look target on RMB release.
+	var orbit_blend: float = smoothstep(0.0, 0.65, absf(_orbit_yaw) + absf(_orbit_pitch))
+	var look_target: Vector3 = pivot + basis * Vector3(0.0, 0.0, -32.0) * (1.0 - orbit_blend)
 	var query := PhysicsRayQueryParameters3D.create(pivot, desired_position)
 	query.exclude = [ship.get_rid()]
 	query.hit_from_inside = false
 	var hit: Dictionary = ship.get_world_3d().direct_space_state.intersect_ray(query)
 	_camera_blocked = not hit.is_empty()
+	var safe_arm: float = offset.length()
 	if _camera_blocked:
-		desired_position = (hit.position as Vector3) + (hit.normal as Vector3) * 1.0
-	var weight: float = 1.0 if not _camera_initialized or _camera_blocked else 1.0 - exp(-15.0 * minf(delta, 0.1))
-	camera.global_position = desired_position if not _camera_initialized else camera.global_position.lerp(desired_position, weight)
+		safe_arm = clampf(pivot.distance_to(hit.position) - 0.7, 0.25, safe_arm)
+	if not _camera_initialized or safe_arm < _camera_arm_length:
+		_camera_arm_length = safe_arm
+	else:
+		_camera_arm_length = lerpf(_camera_arm_length, safe_arm, 1.0 - exp(-12.0 * minf(delta, 0.1)))
+	camera.global_position = pivot + offset.normalized() * _camera_arm_length
 	var direction: Vector3 = look_target - camera.global_position
 	if direction.length_squared() > 0.01:
-		var desired_basis: Basis = Basis.looking_at(direction.normalized(), basis.y)
-		camera.global_basis = desired_basis if not _camera_initialized else camera.global_basis.slerp(desired_basis, 1.0 - exp(-19.0 * maxf(delta, 0.001)))
+		var view_up: Vector3 = (basis * orbit).y
+		if absf(direction.normalized().dot(view_up)) > 0.995:
+			view_up = (basis * orbit).z
+		camera.global_basis = Basis.looking_at(direction.normalized(), view_up)
 	_camera_initialized = true
 
 func _make_status(telemetry: Dictionary) -> Dictionary:
@@ -418,6 +482,10 @@ func _make_status(telemetry: Dictionary) -> Dictionary:
 	result["tool_point_visible"] = not camera.is_position_behind(tool_point)
 	if result.tool_point_visible:
 		result["tool_screen"] = camera.unproject_position(tool_point)
+	if bool(settings.mouse_steering) and not _freelook and _heading_goal.length_squared() > 0.5:
+		var heading_point: Vector3 = camera.global_position + _heading_goal * 500.0
+		if not camera.is_position_behind(heading_point):
+			result["heading_screen"] = camera.unproject_position(heading_point)
 	var view: Vector2 = get_viewport().get_visible_rect().size
 	var local_velocity: Vector3 = camera.global_basis.inverse() * ship.linear_velocity
 	var speed: float = ship.linear_velocity.length()
@@ -521,6 +589,7 @@ func _set_mode(next_mode: String) -> void:
 	if not ["manual", "assisted", "precision"].has(next_mode):
 		return
 	mode = next_mode
+	_reset_steering()
 	ship.set_flight_mode(mode)
 	notify(mode.to_upper() + " FLIGHT", 2.5)
 
@@ -530,6 +599,7 @@ func _set_menu(open: bool) -> void:
 	hud.set_menu_open(open)
 	machinery_audio.stream_paused = open
 	_freelook = false
+	_reset_steering()
 	if open:
 		_input_armed = false
 		_pending_fire = false
@@ -586,6 +656,8 @@ func _on_console_action(action: String, value: Variant) -> void:
 		_:
 			if DEFAULTS.has(action):
 				settings[action] = value
+				if action in ["mouse_steering", "rotation_assist", "responsive_rotation"]:
+					_reset_steering()
 				_apply_tuning()
 				_save_due = 0.4
 
@@ -594,6 +666,9 @@ func _apply_tuning() -> void:
 		ship.set_tuning({"assist_strength": float(settings.assist_strength), "precision_scale": float(settings.precision_scale)})
 	if is_instance_valid(machinery_audio):
 		machinery_audio.master_level = float(settings.audio_level)
+	if is_instance_valid(ship) and ship.get_world_3d().environment != null:
+		var environment: Environment = ship.get_world_3d().environment
+		environment.background_mode = Environment.BG_SKY if bool(settings.starfield) else Environment.BG_COLOR
 
 func _on_tool_fired(receipt: Dictionary) -> void:
 	machinery_audio.trigger_shot(tool.mode == "impact")
@@ -613,6 +688,9 @@ func _load_settings() -> void:
 		var value: Variant = config.get_value("flight", key, DEFAULTS[key])
 		if typeof(value) == typeof(DEFAULTS[key]) or (DEFAULTS[key] is float and value is int):
 			settings[key] = value
+	if int(config.get_value("flight", "controls_revision", 1)) < 2:
+		# Existing installs must receive the new comfort defaults, not the old frame.
+		settings.translation_frame = "camera"
 	settings.camera_distance = clampf(float(settings.camera_distance), 13.0, 45.0)
 	settings.mouse_sensitivity = clampf(float(settings.mouse_sensitivity), 0.2, 2.5)
 	settings.controller_deadzone = clampf(float(settings.controller_deadzone), 0.05, 0.35)
@@ -624,6 +702,7 @@ func _save_settings() -> void:
 	var config := ConfigFile.new()
 	for key in settings:
 		config.set_value("flight", key, settings[key])
+	config.set_value("flight", "controls_revision", 2)
 	config.save("user://astromecha_controls.cfg")
 
 func _exit_tree() -> void:

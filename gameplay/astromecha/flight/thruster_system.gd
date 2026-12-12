@@ -113,12 +113,21 @@ func _translation_request(local_velocity: Vector3, authority: float, main_demand
 func _rotation_request(local_angular_velocity: Vector3, authority: float) -> Vector3:
 	var rotation: Vector3 = command.rotation
 	var torque_limit: Vector3 = profile.torque_limit_nm
+	var responsive: bool = bool(command.get("responsive_rotation", false))
+	var rotation_gain: float = float(profile.rotation_gain_s)
+	var rates: Vector3 = profile.assisted_rate_rad_s
+	if responsive:
+		# Use existing finite physical RCS authority, below the emergency
+		# bracing torque limit. The baseline scripted contract remains available.
+		torque_limit = (profile.inertia_kg_m2 as Vector3) * (profile.brake_angular_acceleration_rad_s2 as Vector3) * 0.55
+		rotation_gain = maxf(rotation_gain, 2.8)
+		rates = (rates * 2.5).clamp(Vector3.ZERO, Vector3.ONE * 0.65)
 	var assisted: bool = mode != "manual" and bool(command.rotation_assist)
 	var brake: bool = bool(command.brake)
 	if not assisted and not brake:
 		return rotation * torque_limit * authority
 	var rate_scale: float = float(profile.precision_rate_scale) if mode == "precision" else 1.0
-	var target_rate: Vector3 = rotation * (profile.assisted_rate_rad_s as Vector3) * rate_scale
+	var target_rate: Vector3 = rotation * rates * rate_scale
 	if brake:
 		# B holds relative translation while the pilot can still align the tool.
 		# A commanded rotational axis uses ordinary turning authority; an untouched
@@ -129,12 +138,12 @@ func _rotation_request(local_angular_velocity: Vector3, authority: float) -> Vec
 		for axis in range(3):
 			var pilot_active: bool = absf(rotation[axis]) > 0.00001
 			var limit_nm: float = torque_limit[axis] * pilot_authority if pilot_active else recovery_limit[axis]
-			var gain: float = float(profile.rotation_gain_s) * float(tuning.assist_strength) if pilot_active else float(profile.brake_rotation_gain_s)
+			var gain: float = rotation_gain * float(tuning.assist_strength) if pilot_active else float(profile.brake_rotation_gain_s)
 			var raw_torque: float = (target_rate[axis] - local_angular_velocity[axis]) * (profile.inertia_kg_m2 as Vector3)[axis] * gain
 			requested[axis] = clampf(raw_torque, -limit_nm, limit_nm)
 		return requested
 	var torque: Vector3 = (target_rate - local_angular_velocity) * (profile.inertia_kg_m2 as Vector3)
-	torque *= float(profile.rotation_gain_s) * float(tuning.assist_strength)
+	torque *= rotation_gain * float(tuning.assist_strength)
 	return Vector3(
 		clampf(torque.x, -torque_limit.x * authority, torque_limit.x * authority),
 		clampf(torque.y, -torque_limit.y * authority, torque_limit.y * authority),

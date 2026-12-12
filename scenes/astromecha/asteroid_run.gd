@@ -150,7 +150,8 @@ func _capture_failed(message: String) -> void:
 func _create_environment() -> void:
     var environment_node := WorldEnvironment.new()
     var environment := Environment.new()
-    environment.background_mode = Environment.BG_SKY
+    environment.background_mode = Environment.BG_COLOR
+    environment.background_color = Color(0.008, 0.012, 0.024)
     environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
     environment.ambient_light_color = Color(0.27, 0.34, 0.46)
     environment.ambient_light_energy = 0.62
@@ -172,16 +173,16 @@ void sky() {
     vec2 cell = floor(grid);
     vec2 local = fract(grid) - 0.5;
     float seed = hash21(cell + vec2(face * 113.0, face * 47.0));
-    float stars = step(0.9975, seed) * (1.0 - smoothstep(0.04, 0.36, length(local)));
+    float stars = step(0.9990, seed) * (1.0 - smoothstep(0.04, 0.36, length(local)));
     float band = pow(max(0.0, 1.0 - abs(dot(d, normalize(vec3(0.28, 0.92, -0.28))))), 13.0);
     float cloud = 0.55 + 0.2*sin(d.x*17.0+d.y*8.0) + 0.15*sin(d.z*29.0-d.x*13.0);
-    vec3 base = vec3(0.006, 0.010, 0.023) + band * cloud * vec3(0.016, 0.026, 0.044);
+    vec3 base = vec3(0.006, 0.010, 0.023) + band * cloud * vec3(0.004, 0.006, 0.010);
     vec3 star_color = mix(vec3(0.48,0.65,0.88),vec3(0.93,0.78,0.57),hash21(cell+7.0));
     COLOR = base + stars * star_color * (0.65 + seed * 0.35);
 }"""
     material.shader = shader
     sky.sky_material = material
-    sky.process_mode = Sky.PROCESS_MODE_REALTIME
+    sky.process_mode = Sky.PROCESS_MODE_QUALITY
     sky.radiance_size = Sky.RADIANCE_SIZE_64
     environment.sky = sky
     environment_node.environment = environment
