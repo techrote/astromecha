@@ -1,0 +1,3365 @@
+{
+  "baseline": {
+    "angle": 45,
+    "y_bias": 0,
+    "last": 85,
+    "blocked": 18,
+    "hits": [
+      [
+        0,
+        [
+          "Cap of separable ring root.002",
+          "Cap of separable ring root.007",
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        5,
+        [
+          "Cap of separable ring root.002",
+          "Cap of separable ring root.007",
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        10,
+        [
+          "Cap of separable ring root.002",
+          "Cap of separable ring root.007",
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        15,
+        [
+          "Cap of separable ring root.002",
+          "Cap of separable ring root.007",
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        20,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        25,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        30,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        35,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        40,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        45,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        50,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        55,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        60,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        65,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        70,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        75,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        80,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        85,
+        [
+          "Independent carrier strut"
+        ]
+      ]
+    ]
+  },
+  "best": {
+    "angle": 45,
+    "y_bias": -0.4,
+    "last": 80,
+    "blocked": 17,
+    "hits": [
+      [
+        0,
+        [
+          "Cap of separable ring root.002",
+          "Cap of separable ring root.007",
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        5,
+        [
+          "Cap of separable ring root.002",
+          "Cap of separable ring root.007",
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        10,
+        [
+          "Cap of separable ring root.002",
+          "Cap of separable ring root.007",
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        15,
+        [
+          "Cap of separable ring root.002",
+          "Cap of separable ring root.007",
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        20,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        25,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        30,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        35,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        40,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        45,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        50,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        55,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        60,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        65,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        70,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        75,
+        [
+          "Independent carrier strut"
+        ]
+      ],
+      [
+        80,
+        [
+          "Independent carrier strut"
+        ]
+      ]
+    ]
+  },
+  "all": [
+    {
+      "angle": 45,
+      "y_bias": 0,
+      "last": 85,
+      "blocked": 18,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 45,
+      "y_bias": 0.4,
+      "last": 110,
+      "blocked": 23,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          90,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          95,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          100,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          105,
+          [
+            "Carrier machined stop"
+          ]
+        ],
+        [
+          110,
+          [
+            "Carrier machined stop"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 45,
+      "y_bias": -0.4,
+      "last": 80,
+      "blocked": 17,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 0,
+      "y_bias": 0,
+      "last": 110,
+      "blocked": 23,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          90,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          95,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          100,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          105,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          110,
+          [
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 0,
+      "y_bias": 0.4,
+      "last": 110,
+      "blocked": 23,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Cap of separable ring root.007",
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Cap of separable ring root.007",
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Cap of separable ring root.007",
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Cap of separable ring root.007",
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          90,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          95,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          100,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          105,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          110,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 0,
+      "y_bias": -0.4,
+      "last": 100,
+      "blocked": 21,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          90,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          95,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          100,
+          [
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 15,
+      "y_bias": 0,
+      "last": 100,
+      "blocked": 21,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          90,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          95,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          100,
+          [
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 15,
+      "y_bias": 0.4,
+      "last": 110,
+      "blocked": 23,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          90,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          95,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          100,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          105,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          110,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 15,
+      "y_bias": -0.4,
+      "last": 85,
+      "blocked": 18,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 30,
+      "y_bias": 0,
+      "last": 90,
+      "blocked": 19,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          90,
+          [
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 30,
+      "y_bias": 0.4,
+      "last": 110,
+      "blocked": 23,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          90,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          95,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          100,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          105,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          110,
+          [
+            "Carrier machined stop"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 30,
+      "y_bias": -0.4,
+      "last": 80,
+      "blocked": 17,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 60,
+      "y_bias": 0,
+      "last": 90,
+      "blocked": 19,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          90,
+          [
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 60,
+      "y_bias": 0.4,
+      "last": 110,
+      "blocked": 23,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          90,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          95,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          100,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          105,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          110,
+          [
+            "Carrier machined stop"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 60,
+      "y_bias": -0.4,
+      "last": 80,
+      "blocked": 17,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 75,
+      "y_bias": 0,
+      "last": 100,
+      "blocked": 21,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          90,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          95,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          100,
+          [
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 75,
+      "y_bias": 0.4,
+      "last": 110,
+      "blocked": 23,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          90,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          95,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          100,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          105,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          110,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 75,
+      "y_bias": -0.4,
+      "last": 90,
+      "blocked": 19,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          90,
+          [
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 90,
+      "y_bias": 0,
+      "last": 110,
+      "blocked": 23,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          90,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          95,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          100,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          105,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          110,
+          [
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 90,
+      "y_bias": 0.4,
+      "last": 110,
+      "blocked": 23,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Cap of separable ring root.002",
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Cap of separable ring root.002",
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Cap of separable ring root.002",
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Cap of separable ring root.002",
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          90,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          95,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          100,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          105,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          110,
+          [
+            "Carrier machined stop",
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    },
+    {
+      "angle": 90,
+      "y_bias": -0.4,
+      "last": 110,
+      "blocked": 23,
+      "hits": [
+        [
+          0,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          5,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          10,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          15,
+          [
+            "Cap of separable ring root.002",
+            "Cap of separable ring root.007",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          20,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          25,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          30,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          35,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          40,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          45,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          50,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          55,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          60,
+          [
+            "Cap of separable ring root.002",
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          65,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          70,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          75,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          80,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          85,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          90,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          95,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          100,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          105,
+          [
+            "Independent carrier strut"
+          ]
+        ],
+        [
+          110,
+          [
+            "Independent carrier strut"
+          ]
+        ]
+      ]
+    }
+  ]
+}
