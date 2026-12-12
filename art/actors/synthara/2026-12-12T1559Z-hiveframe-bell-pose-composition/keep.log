@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+{"baseline_examples":[["Bell_pitch_travel","Bell_yaw_travel"],["Bell_pitch_travel","Clamp_inside_travel"],["Bell_pitch_travel","Clamp_outside_travel"]],"bell_parent_child_global":{"errors":0,"examples":[],"poses":50,"world_nodes":21},"clips":22,"emptied_clips":[],"explicit_idle_reset_exact":true,"filtered_error_count":0,"filtered_examples":[],"keep_on_switch":true,"ordered_combos":462,"removed_tracks":462,"solo_mismatch":[],"solo_pose_count":110,"transform_count":243,"unfiltered_reset_collisions":462}
