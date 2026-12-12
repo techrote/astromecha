@@ -1,0 +1,4 @@
+Mounted: muzzle belongs to the detachable tool; permanent mount marker belongs to hull mount.
+Detached: hull loses muzzle; retained detached muzzle must not authorize a shot.
+Negative detected: global lookup still finds the dropped muzzle.
+Re-seated same module: hierarchy proof passes again; substitute payload not certified.
