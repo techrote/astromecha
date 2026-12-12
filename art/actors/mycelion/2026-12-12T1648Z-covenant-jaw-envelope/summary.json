@@ -1,0 +1,38 @@
+{
+  "asset_meshes": 252,
+  "samples": 243,
+  "baseline_pairs": [],
+  "active_new_samples": 0,
+  "bilateral_intersecting_samples": 0,
+  "strongest_vertex_surface_witness": {
+    "phases": [
+      0.25,
+      0.25,
+      0.5
+    ],
+    "intersections": {},
+    "jaw_vertex_surface_witness_m": 0.07171674072742462,
+    "jaw_centers_spacing_m": 0.24302732787435308
+  },
+  "min_center_separation": {
+    "phases": [
+      0.5,
+      0.5,
+      0
+    ],
+    "intersections": {},
+    "jaw_vertex_surface_witness_m": 0.07314157485961914,
+    "jaw_centers_spacing_m": 0.20532774492693423
+  },
+  "max_center_separation": {
+    "phases": [
+      0.0,
+      0.0,
+      0
+    ],
+    "intersections": {},
+    "jaw_vertex_surface_witness_m": 0.07245683670043945,
+    "jaw_centers_spacing_m": 0.28000068019501356
+  },
+  "coincident_negative_control": 4
+}
