@@ -113,13 +113,15 @@ def ordinary(browser, url, output, commit):
         check(result, "browser pointer capture", True)
         page.keyboard.press("Digit1")
         expect_state(page, "window.astromechaState.mode === 'manual'")
+        audio_before = state(page)["audio_position"]
         page.keyboard.down("KeyW")
         s = expect_state(page, "window.astromechaState.speed > 1 && window.astromechaState.main_throttle > .99", 60000)
         page.keyboard.up("KeyW")
         check(result, "physical W propulsion", s["velocity"][2] < -1, s)
-        check(result, "procedural audio generator streams actual frames after Play",
-              s["audio_stream_active"] and s["audio_generated_frames"] > 0,
-              {"generated": s["audio_generated_frames"], "peak_db": s["audio_peak_db"]})
+        audio_state = expect_state(page, "window.astromechaState.audio_sample_active && Math.abs(window.astromechaState.audio_position-" + str(audio_before) + ") > 0.02", 20000)
+        check(result, "WebAudio machinery sample playback position actually advances after Play",
+              audio_state["audio_sample_active"] and abs(audio_state["audio_position"] - audio_before) > .02,
+              {"before": audio_before, "after": audio_state["audio_position"]})
         ticks(page, 90)
         coast = state(page)["speed"]
         s = ticks(page, 90)
@@ -141,6 +143,7 @@ def ordinary(browser, url, output, commit):
             page.mouse.up(button="left")
         check(result, "actual browser LMB fires mounted tool", s["shots"] > before_shots, s)
         check(result, "actual browser LMB detaches physical asteroid material", s["field"]["fragment_count"] > 0 and s["field"]["detached_mass_kg"] > 0, s["field"])
+        check(result, "mounted shot drives Web impact audio", s["audio_shot_count"] > 0, s["audio_shot_count"])
         page.mouse.wheel(0, -120)
         expect_state(page, "window.astromechaState.camera_distance < 24")
         check(result, "mouse wheel changes camera zoom", True, state(page)["camera_distance"])
