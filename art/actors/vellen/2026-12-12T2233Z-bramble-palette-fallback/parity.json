@@ -1,0 +1,36 @@
+{
+  "binary_chunk_byte_exact": true,
+  "json_except_pbr_factors_exact": true,
+  "views": {
+    "hero": {
+      "export": {
+        "silhouette_iou": 0.975323,
+        "overlap_rgb_mae_8bit": 63.555
+      },
+      "palette": {
+        "silhouette_iou": 0.975323,
+        "overlap_rgb_mae_8bit": 18.324
+      }
+    },
+    "front": {
+      "export": {
+        "silhouette_iou": 0.985234,
+        "overlap_rgb_mae_8bit": 64.629
+      },
+      "palette": {
+        "silhouette_iou": 0.985234,
+        "overlap_rgb_mae_8bit": 20.701
+      }
+    },
+    "side": {
+      "export": {
+        "silhouette_iou": 0.988241,
+        "overlap_rgb_mae_8bit": 50.444
+      },
+      "palette": {
+        "silhouette_iou": 0.988241,
+        "overlap_rgb_mae_8bit": 13.499
+      }
+    }
+  }
+}
