@@ -1,0 +1,900 @@
+{
+  "visible": 205,
+  "rows": [
+    {
+      "material": "Chipped fastener steel",
+      "slots": 33,
+      "source": {
+        "Base Color": {
+          "links": [
+            "ShaderNodeValToRGB"
+          ],
+          "default": [
+            0.46000000834465027,
+            0.47999998927116394,
+            0.5099999904632568,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "links": [],
+          "default": 0.3799999952316284
+        },
+        "Metallic": {
+          "links": [],
+          "default": 0.7799999713897705
+        },
+        "Normal": {
+          "links": [
+            "ShaderNodeBump"
+          ],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Emission Color": {
+          "links": [],
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "gltf": {
+        "doubleSided": true,
+        "name": "Chipped fastener steel",
+        "pbrMetallicRoughness": {
+          "metallicFactor": 0.7799999713897705,
+          "roughnessFactor": 0.3799999952316284
+        }
+      }
+    },
+    {
+      "material": "Oxidized safety metal",
+      "slots": 29,
+      "source": {
+        "Base Color": {
+          "links": [
+            "ShaderNodeValToRGB"
+          ],
+          "default": [
+            0.6600000262260437,
+            0.2800000011920929,
+            0.02500000037252903,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "links": [],
+          "default": 0.4300000071525574
+        },
+        "Metallic": {
+          "links": [],
+          "default": 0.5299999713897705
+        },
+        "Normal": {
+          "links": [
+            "ShaderNodeBump"
+          ],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Emission Color": {
+          "links": [],
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "gltf": {
+        "doubleSided": true,
+        "name": "Oxidized safety metal",
+        "pbrMetallicRoughness": {
+          "metallicFactor": 0.5299999713897705,
+          "roughnessFactor": 0.4300000071525574
+        }
+      }
+    },
+    {
+      "material": "Honey alloy",
+      "slots": 24,
+      "source": {
+        "Base Color": {
+          "links": [],
+          "default": [
+            0.5299999713897705,
+            0.27000001072883606,
+            0.07400000095367432,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "links": [],
+          "default": 0.28999999165534973
+        },
+        "Metallic": {
+          "links": [],
+          "default": 0.6800000071525574
+        },
+        "Normal": {
+          "links": [],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Emission Color": {
+          "links": [],
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "gltf": {
+        "doubleSided": true,
+        "name": "Honey alloy",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.5299999713897705,
+            0.27000001072883606,
+            0.07400000095367432,
+            1
+          ],
+          "metallicFactor": 0.6800000071525574,
+          "roughnessFactor": 0.28999999165534973
+        }
+      }
+    },
+    {
+      "material": "Oily gunmetal",
+      "slots": 20,
+      "source": {
+        "Base Color": {
+          "links": [
+            "ShaderNodeValToRGB"
+          ],
+          "default": [
+            0.06800000369548798,
+            0.09000000357627869,
+            0.10300000011920929,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "links": [],
+          "default": 0.4300000071525574
+        },
+        "Metallic": {
+          "links": [],
+          "default": 0.6800000071525574
+        },
+        "Normal": {
+          "links": [
+            "ShaderNodeBump"
+          ],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Emission Color": {
+          "links": [],
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "gltf": {
+        "doubleSided": true,
+        "name": "Oily gunmetal",
+        "pbrMetallicRoughness": {
+          "metallicFactor": 0.6800000071525574,
+          "roughnessFactor": 0.4300000071525574
+        }
+      }
+    },
+    {
+      "material": "Cool enamel ceramic",
+      "slots": 20,
+      "source": {
+        "Base Color": {
+          "links": [],
+          "default": [
+            0.5400000214576721,
+            0.6600000262260437,
+            0.5899999737739563,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "links": [],
+          "default": 0.2800000011920929
+        },
+        "Metallic": {
+          "links": [],
+          "default": 0.28999999165534973
+        },
+        "Normal": {
+          "links": [],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Emission Color": {
+          "links": [],
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "gltf": {
+        "doubleSided": true,
+        "name": "Cool enamel ceramic",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.5400000214576721,
+            0.6600000262260437,
+            0.5899999737739563,
+            1
+          ],
+          "metallicFactor": 0.28999999165534973,
+          "roughnessFactor": 0.2800000011920929
+        }
+      }
+    },
+    {
+      "material": "Cultivated violet membrane",
+      "slots": 18,
+      "source": {
+        "Base Color": {
+          "links": [],
+          "default": [
+            0.4300000071525574,
+            0.07000000029802322,
+            0.5099999904632568,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "links": [],
+          "default": 0.3100000023841858
+        },
+        "Metallic": {
+          "links": [],
+          "default": 0.30000001192092896
+        },
+        "Normal": {
+          "links": [],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Emission Color": {
+          "links": [],
+          "default": [
+            0.4300000071525574,
+            0.07000000029802322,
+            0.5099999904632568,
+            1.0
+          ]
+        }
+      },
+      "gltf": {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.12040000251531602,
+          0.019600000166893006,
+          0.14279999793767928
+        ],
+        "name": "Cultivated violet membrane",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.4300000071525574,
+            0.07000000029802322,
+            0.5099999904632568,
+            1
+          ],
+          "metallicFactor": 0.30000001192092896,
+          "roughnessFactor": 0.3100000023841858
+        }
+      }
+    },
+    {
+      "material": "Glowing amethyst tips",
+      "slots": 10,
+      "source": {
+        "Base Color": {
+          "links": [],
+          "default": [
+            0.6600000262260437,
+            0.11999999731779099,
+            0.7599999904632568,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "links": [],
+          "default": 0.28999999165534973
+        },
+        "Metallic": {
+          "links": [],
+          "default": 0.25
+        },
+        "Normal": {
+          "links": [],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Emission Color": {
+          "links": [],
+          "default": [
+            0.6600000262260437,
+            0.11999999731779099,
+            0.7599999904632568,
+            1.0
+          ]
+        }
+      },
+      "gltf": {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.4950000196695328,
+          0.08999999798834324,
+          0.5699999928474426
+        ],
+        "name": "Glowing amethyst tips",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6600000262260437,
+            0.11999999731779099,
+            0.7599999904632568,
+            1
+          ],
+          "metallicFactor": 0.25,
+          "roughnessFactor": 0.28999999165534973
+        }
+      }
+    },
+    {
+      "material": "Purple conductor",
+      "slots": 9,
+      "source": {
+        "Base Color": {
+          "links": [],
+          "default": [
+            0.15000000596046448,
+            0.04699999839067459,
+            0.3199999928474426,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "links": [],
+          "default": 0.30000001192092896
+        },
+        "Metallic": {
+          "links": [],
+          "default": 0.18000000715255737
+        },
+        "Normal": {
+          "links": [],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Emission Color": {
+          "links": [],
+          "default": [
+            0.49000000953674316,
+            0.08500000089406967,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "gltf": {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.49000000953674316,
+          0.08500000089406967,
+          1
+        ],
+        "extensions": {
+          "KHR_materials_emissive_strength": {
+            "emissiveStrength": 1.75
+          }
+        },
+        "name": "Purple conductor",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.15000000596046448,
+            0.04699999839067459,
+            0.3199999928474426,
+            1
+          ],
+          "metallicFactor": 0.18000000715255737,
+          "roughnessFactor": 0.30000001192092896
+        }
+      }
+    },
+    {
+      "material": "Nacre dark teal",
+      "slots": 8,
+      "source": {
+        "Base Color": {
+          "links": [],
+          "default": [
+            0.024000000208616257,
+            0.09099999815225601,
+            0.09200000017881393,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "links": [],
+          "default": 0.3400000035762787
+        },
+        "Metallic": {
+          "links": [],
+          "default": 0.6299999952316284
+        },
+        "Normal": {
+          "links": [],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Emission Color": {
+          "links": [],
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "gltf": {
+        "doubleSided": true,
+        "name": "Nacre dark teal",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.024000000208616257,
+            0.09099999815225601,
+            0.09200000017881393,
+            1
+          ],
+          "metallicFactor": 0.6299999952316284,
+          "roughnessFactor": 0.3400000035762787
+        }
+      }
+    },
+    {
+      "material": "Glazed oxidized teal",
+      "slots": 8,
+      "source": {
+        "Base Color": {
+          "links": [],
+          "default": [
+            0.03400000184774399,
+            0.33000001311302185,
+            0.28999999165534973,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "links": [],
+          "default": 0.2199999988079071
+        },
+        "Metallic": {
+          "links": [],
+          "default": 0.5600000023841858
+        },
+        "Normal": {
+          "links": [],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Emission Color": {
+          "links": [],
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "gltf": {
+        "doubleSided": true,
+        "name": "Glazed oxidized teal",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.03400000184774399,
+            0.33000001311302185,
+            0.28999999165534973,
+            1
+          ],
+          "metallicFactor": 0.5600000023841858,
+          "roughnessFactor": 0.2199999988079071
+        }
+      }
+    },
+    {
+      "material": "Warm lamp core",
+      "slots": 7,
+      "source": {
+        "Base Color": {
+          "links": [],
+          "default": [
+            0.44999998807907104,
+            0.1899999976158142,
+            0.029999999329447746,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "links": [],
+          "default": 0.25
+        },
+        "Metallic": {
+          "links": [],
+          "default": 0.20000000298023224
+        },
+        "Normal": {
+          "links": [],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Emission Color": {
+          "links": [],
+          "default": [
+            1.0,
+            0.3499999940395355,
+            0.03500000014901161,
+            1.0
+          ]
+        }
+      },
+      "gltf": {
+        "doubleSided": true,
+        "emissiveFactor": [
+          1,
+          0.3499999940395355,
+          0.03500000014901161
+        ],
+        "extensions": {
+          "KHR_materials_emissive_strength": {
+            "emissiveStrength": 4
+          }
+        },
+        "name": "Warm lamp core",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.44999998807907104,
+            0.1899999976158142,
+            0.029999999329447746,
+            1
+          ],
+          "metallicFactor": 0.20000000298023224,
+          "roughnessFactor": 0.25
+        }
+      }
+    },
+    {
+      "material": "Ion eye",
+      "slots": 7,
+      "source": {
+        "Base Color": {
+          "links": [],
+          "default": [
+            0.04800000041723251,
+            0.5799999833106995,
+            0.5199999809265137,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "links": [],
+          "default": 0.20000000298023224
+        },
+        "Metallic": {
+          "links": [],
+          "default": 0.2199999988079071
+        },
+        "Normal": {
+          "links": [],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Emission Color": {
+          "links": [],
+          "default": [
+            0.04800000041723251,
+            0.5799999833106995,
+            0.5199999809265137,
+            1.0
+          ]
+        }
+      },
+      "gltf": {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.06239999825358389,
+          0.7539999506473549,
+          0.6759999504089365
+        ],
+        "name": "Ion eye",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.04800000041723251,
+            0.5799999833106995,
+            0.5199999809265137,
+            1
+          ],
+          "metallicFactor": 0.2199999988079071,
+          "roughnessFactor": 0.20000000298023224
+        }
+      }
+    },
+    {
+      "material": "Worn ivory ceramic",
+      "slots": 6,
+      "source": {
+        "Base Color": {
+          "links": [
+            "ShaderNodeValToRGB"
+          ],
+          "default": [
+            0.8500000238418579,
+            0.7900000214576721,
+            0.6600000262260437,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "links": [],
+          "default": 0.4300000071525574
+        },
+        "Metallic": {
+          "links": [],
+          "default": 0.25999999046325684
+        },
+        "Normal": {
+          "links": [
+            "ShaderNodeBump"
+          ],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Emission Color": {
+          "links": [],
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "gltf": {
+        "doubleSided": true,
+        "name": "Worn ivory ceramic",
+        "pbrMetallicRoughness": {
+          "metallicFactor": 0.25999999046325684,
+          "roughnessFactor": 0.4300000071525574
+        }
+      }
+    },
+    {
+      "material": "Patinated deep enamel",
+      "slots": 4,
+      "source": {
+        "Base Color": {
+          "links": [
+            "ShaderNodeValToRGB"
+          ],
+          "default": [
+            0.07999999821186066,
+            0.33000001311302185,
+            0.3199999928474426,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "links": [],
+          "default": 0.4300000071525574
+        },
+        "Metallic": {
+          "links": [],
+          "default": 0.550000011920929
+        },
+        "Normal": {
+          "links": [
+            "ShaderNodeBump"
+          ],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Emission Color": {
+          "links": [],
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "gltf": {
+        "doubleSided": true,
+        "name": "Patinated deep enamel",
+        "pbrMetallicRoughness": {
+          "metallicFactor": 0.550000011920929,
+          "roughnessFactor": 0.4300000071525574
+        }
+      }
+    },
+    {
+      "material": "Black pressure seal",
+      "slots": 1,
+      "source": {
+        "Base Color": {
+          "links": [],
+          "default": [
+            0.017000000923871994,
+            0.02800000086426735,
+            0.029999999329447746,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "links": [],
+          "default": 0.3700000047683716
+        },
+        "Metallic": {
+          "links": [],
+          "default": 0.4300000071525574
+        },
+        "Normal": {
+          "links": [],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Emission Color": {
+          "links": [],
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "gltf": {
+        "doubleSided": true,
+        "name": "Black pressure seal",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.017000000923871994,
+            0.02800000086426735,
+            0.029999999329447746,
+            1
+          ],
+          "metallicFactor": 0.4300000071525574,
+          "roughnessFactor": 0.3700000047683716
+        }
+      }
+    },
+    {
+      "material": "Dark amethyst glass",
+      "slots": 1,
+      "source": {
+        "Base Color": {
+          "links": [],
+          "default": [
+            0.07900000363588333,
+            0.035999998450279236,
+            0.1599999964237213,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "links": [],
+          "default": 0.125
+        },
+        "Metallic": {
+          "links": [],
+          "default": 0.47999998927116394
+        },
+        "Normal": {
+          "links": [],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Emission Color": {
+          "links": [],
+          "default": [
+            0.25,
+            0.029999999329447746,
+            0.550000011920929,
+            1.0
+          ]
+        }
+      },
+      "gltf": {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.07000000029802322,
+          0.008399999848008155,
+          0.15400000399351121
+        ],
+        "name": "Dark amethyst glass",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.07900000363588333,
+            0.035999998450279236,
+            0.1599999964237213,
+            1
+          ],
+          "metallicFactor": 0.47999998927116394,
+          "roughnessFactor": 0.125
+        }
+      }
+    }
+  ],
+  "gltf_images": 0
+}
