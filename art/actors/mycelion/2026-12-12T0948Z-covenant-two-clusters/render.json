@@ -1,0 +1,20 @@
+{
+  "1": {
+    "size": [
+      630,
+      921
+    ],
+    "changed_alpha": 0,
+    "changed_rgb_gt5": 0,
+    "max_difference": 0
+  },
+  "31": {
+    "size": [
+      630,
+      921
+    ],
+    "changed_alpha": 0,
+    "changed_rgb_gt5": 0,
+    "max_difference": 0
+  }
+}

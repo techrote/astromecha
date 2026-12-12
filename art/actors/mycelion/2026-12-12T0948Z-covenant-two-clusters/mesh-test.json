@@ -1,0 +1,17 @@
+{
+  "rest_and_active": {
+    "1": {
+      "pre_post_vertices": 108,
+      "preserved_faces": 180,
+      "max_position_delta_m": 1.7881393432617188e-07
+    },
+    "31": {
+      "pre_post_vertices": 108,
+      "preserved_faces": 180,
+      "max_position_delta_m": 1.9082797281243946e-07
+    }
+  },
+  "joined_nodules": 9,
+  "only_carrier": "ClusterTrim_02",
+  "new_mesh_count": 137
+}

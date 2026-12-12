@@ -1,0 +1,36 @@
+delta {'Detach_Cluster_02': 8}
+{
+  "original_sha256": "5561676f8e71c38861d2c9b8e6ace7f35cdac6da7fc9ba1fc3107977ff7e5267",
+  "batched_sha256": "37f6e52c2d650f4102c77663fb676640ac5d94a147c1e9ee4c72304faa8f5514",
+  "clips": 18,
+  "exact_channels": 18,
+  "original_primitives": {
+    "Detach_Cluster_01": 15,
+    "Detach_Cluster_02": 23,
+    "Detach_Cluster_03": 23,
+    "Detach_Cluster_04": 23,
+    "Detach_Petal_L": 3,
+    "Detach_Petal_R": 3,
+    "Detach_Propulsion_L": 2,
+    "Detach_Propulsion_R": 2,
+    "retained": 44,
+    "Detach_ExchangePod": 7
+  },
+  "batched_primitives": {
+    "Detach_Cluster_01": 15,
+    "Detach_Cluster_02": 15,
+    "Detach_Cluster_03": 23,
+    "Detach_Cluster_04": 23,
+    "Detach_Petal_L": 3,
+    "Detach_Petal_R": 3,
+    "Detach_Propulsion_L": 2,
+    "Detach_Propulsion_R": 2,
+    "retained": 44,
+    "Detach_ExchangePod": 7
+  },
+  "negative_channel": [
+    "operate_ClusterTrim_02",
+    "ClusterTrim_02",
+    "rotation"
+  ]
+}
