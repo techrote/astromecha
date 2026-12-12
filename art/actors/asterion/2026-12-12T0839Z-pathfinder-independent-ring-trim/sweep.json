@@ -1,0 +1,35 @@
+{
+  "poses": 243,
+  "comparisons": 7776,
+  "shell_parts": 16,
+  "nozzle_parts": 2,
+  "range_degrees": [
+    [
+      "RingCarrier",
+      0,
+      9
+    ],
+    [
+      "L_ThrusterYaw",
+      2,
+      13
+    ],
+    [
+      "L_ThrusterPitch",
+      0,
+      8
+    ],
+    [
+      "R_ThrusterYaw",
+      2,
+      13
+    ],
+    [
+      "R_ThrusterPitch",
+      0,
+      8
+    ]
+  ],
+  "counts_by_pair": {},
+  "first_overlaps": []
+}
