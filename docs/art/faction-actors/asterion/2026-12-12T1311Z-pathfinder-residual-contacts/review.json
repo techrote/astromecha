@@ -1,0 +1,24 @@
+{
+  "Cap of separable ring root.007": {
+    "min_advance_mm": 0,
+    "last_advance_mm": 15,
+    "arc_meshes": [
+      "Cap of separable ring root"
+    ]
+  },
+  "Cap of separable ring root.002": {
+    "min_advance_mm": 0,
+    "last_advance_mm": 15,
+    "arc_meshes": [
+      "Cap of separable ring root.001"
+    ]
+  },
+  "Independent carrier strut": {
+    "min_advance_mm": 0,
+    "last_advance_mm": 85,
+    "arc_meshes": [
+      "Closed ivory ring segment",
+      "Front pale marbled rim rail"
+    ]
+  }
+}
