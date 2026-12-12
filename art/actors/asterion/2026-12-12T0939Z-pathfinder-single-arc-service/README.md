@@ -1,0 +1,7 @@
+# AC-74 Pathfinder · first arc release fixture
+
+[Editable service fixture](pathfinder-arc-service.blend) · [parked arc in rear view](arc-parked.png). Source [Pathfinder](https://github.com/techrote/astromecha/commit/4926e65eed99290d758e4f47fd9d97627887cfd9), Blender blob `6b8d8f3bb3ea552b98a3301ec89c8a3c19bedf53`. Follows the [closed caps and separate ownership check](https://github.com/techrote/astromecha/commit/ddddf505b7e2ca1dd2f07b23cf5357b8a7f0b8e6). The original actor and its animation/graphics export are untouched.
+
+Arc 01 detaches at exact world transform, then its 18 meshes are staged outward along +X/+Z by 1.25 m. At the neutral start, two tested contact pairs intersect; at every following 25 mm sample through the park location, the detached arc has no triangle-surface crossings against the 58 selected neighboring arc and nozzle meshes. An inward 0.20 m adverse shift exposes 18 intersecting pairs. With the parked arc unchanged, tested the retained carrier in 1° increments from −9° to +9°: no overlaps against that same park in the 19 samples. The other three arcs remain on the moving carrier. It reopens with separate Arc 01 and no external libraries. [Script](ring.py) · [data](clearance.json) · [reopen](reopen.txt).
+
+This is a compositional service fixture and a discrete geometry test, not gameplay motion, launch impulse, continuous collision, engine release authority or all-hull clearance. The seated contacts need classification before an automatic release path.

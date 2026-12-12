@@ -1,0 +1,5 @@
+PASS 3 retained arcs, separate Arc 01, local data
+Blender 4.3.2
+Read blend: "pathfinder-arc-service.blend"
+
+Blender quit
