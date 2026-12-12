@@ -1,0 +1,20 @@
+{
+  "actor_objects": 183,
+  "mesh_count": 153,
+  "source_faces": 2950,
+  "actions": 18,
+  "detach": {
+    "Detach_Cluster_01": "ActorRoot",
+    "Detach_Cluster_02": "ActorRoot",
+    "Detach_Cluster_03": "ActorRoot",
+    "Detach_Cluster_04": "ActorRoot",
+    "Detach_Petal_L": "ActorRoot",
+    "Detach_Petal_R": "ActorRoot",
+    "Detach_Propulsion_L": "ActorRoot",
+    "Detach_Propulsion_R": "ActorRoot",
+    "Detach_ExchangePod": "Mount_Exchange"
+  },
+  "units": "metres",
+  "mass_kg": null,
+  "proxy": "convex groups, ignore decorative nodes"
+}
