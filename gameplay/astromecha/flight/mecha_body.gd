@@ -167,7 +167,7 @@ func submit_command(input: Dictionary) -> Dictionary:
 	for field in ["translation", "rotation"]:
 		if not input.get(field, Vector3.ZERO) is Vector3 or not (input.get(field, Vector3.ZERO) as Vector3).is_finite():
 			return {"accepted": false, "reason": "invalid_or_nonfinite_vector", "field": field}
-	for field in ["brake", "translation_assist", "rotation_assist", "responsive_rotation"]:
+	for field in ["brake", "translation_assist", "rotation_assist", "responsive_rotation", "constrained_propulsion", "rotation_rate_override"]:
 		if input.has(field) and not input[field] is bool:
 			return {"accepted": false, "reason": "invalid_boolean", "field": field}
 	var throttle: Variant = input.get("main_throttle", 0.0)
@@ -185,6 +185,8 @@ func submit_command(input: Dictionary) -> Dictionary:
 		"translation_assist": bool(input.get("translation_assist", propulsion.command.translation_assist)),
 		"rotation_assist": bool(input.get("rotation_assist", propulsion.command.rotation_assist)),
 		"responsive_rotation": bool(input.get("responsive_rotation", false)),
+		"constrained_propulsion": bool(input.get("constrained_propulsion", false)),
+		"rotation_rate_override": bool(input.get("rotation_rate_override", false)),
 	}
 	if input.has("reference_velocity_world_m_s"):
 		_pending_command["reference_velocity_world_m_s"] = input.reference_velocity_world_m_s
@@ -240,6 +242,11 @@ func get_telemetry() -> Dictionary:
 		"reference_velocity_world_m_s": _reference_velocity_world_m_s,
 		"main_throttle": float(reported_command.get("main_throttle", 0.0)),
 		"main_output": float(last.get("main_output", 0.0)),
+		"main_spool_fraction": float(last.get("main_spool_fraction", 0.0)),
+		"constrained_propulsion": bool(reported_command.get("constrained_propulsion", false)),
+		"requested_rcs_force_n": last.get("requested_rcs_force_n", Vector3.ZERO),
+		"commanded_rcs_force_n": last.get("commanded_rcs_force_n", Vector3.ZERO),
+		"delivered_rcs_force_n": last.get("delivered_rcs_force_n", Vector3.ZERO),
 		"brake": bool(reported_command.get("brake", false)),
 		"translation_assist": bool(propulsion.command.translation_assist),
 		"rotation_assist": bool(propulsion.command.rotation_assist),
