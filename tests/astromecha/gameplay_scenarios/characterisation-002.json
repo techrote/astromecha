@@ -1393,7 +1393,7 @@
       [
         "setting",
         "camera_omega",
-        1.0
+        1
       ],
       [
         "press",
@@ -1474,7 +1474,7 @@
       [
         "setting",
         "camera_omega",
-        2.0
+        2
       ],
       [
         "press",
@@ -1576,7 +1576,7 @@
       [
         "setting",
         "camera_omega",
-        2.0
+        2
       ],
       [
         "press",
@@ -1673,7 +1673,7 @@
       [
         "setting",
         "camera_distance",
-        45.0
+        45
       ],
       [
         "setting",
@@ -1898,7 +1898,7 @@
       [
         "setting",
         "camera_omega",
-        2.0
+        2
       ],
       [
         "hold",
@@ -1932,7 +1932,7 @@
   },
   "research_regressions": {
     "target_s": 60,
-    "description": "Paired immutablefirstcandidate/corrected controlregressions: strongomega1 three-dimensional tether lateral\u2192R, then20s manualmode Falignment and release. Physicalauthority retained; sourceandrunner identitiesexplicit.",
+    "description": "Paired immutablefirstcandidate/corrected controlregressions: strongomega1 three-dimensional tether lateral→R, then20s manualmode Falignment and release. Physicalauthority retained; sourceandrunner identitiesexplicit.",
     "actions": [
       [
         "setting",
@@ -1942,7 +1942,7 @@
       [
         "setting",
         "camera_omega",
-        1.0
+        1
       ],
       [
         "press",
@@ -2094,12 +2094,12 @@
       [
         "setting",
         "camera_omega",
-        2.0
+        2
       ],
       [
         "setting",
         "camera_damping",
-        1.0
+        1
       ],
       [
         "check",
@@ -2128,7 +2128,7 @@
       [
         "setting",
         "camera_omega",
-        2.0
+        2
       ],
       [
         "press",
@@ -2394,7 +2394,7 @@
       [
         "setting",
         "camera_distance",
-        45.0
+        45
       ],
       [
         "setting",
@@ -2461,7 +2461,7 @@
       [
         "setting",
         "camera_distance",
-        24.0
+        24
       ],
       [
         "setting",
@@ -2471,12 +2471,12 @@
       [
         "setting",
         "camera_omega",
-        1.0
+        1
       ],
       [
         "setting",
         "camera_damping",
-        1.0
+        1
       ],
       [
         "press",
@@ -2702,7 +2702,7 @@
       [
         "setting",
         "camera_omega",
-        2.0
+        2
       ],
       [
         "hold",
@@ -2792,6 +2792,734 @@
       [
         "ticks",
         120
+      ]
+    ]
+  },
+  "integrated_perf_smoke": {
+    "target_s": 12,
+    "actions": [
+      [
+        "press",
+        "Digit1"
+      ],
+      [
+        "wait",
+        "astromechaState.mode === 'manual'"
+      ],
+      [
+        "burn",
+        2
+      ],
+      [
+        "checkpoint",
+        "01-burn"
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "brake",
+        0.2
+      ],
+      [
+        "press",
+        "Digit2"
+      ],
+      [
+        "move",
+        20,
+        -5
+      ],
+      [
+        "ticks",
+        60
+      ],
+      [
+        "fire",
+        120
+      ],
+      [
+        "checkpoint",
+        "02-fired"
+      ],
+      [
+        "ticks",
+        240
+      ]
+    ]
+  },
+  "integrated_perf_flight": {
+    "target_s": 60,
+    "actions": [
+      [
+        "press",
+        "Digit1"
+      ],
+      [
+        "wait",
+        "astromechaState.mode === 'manual'"
+      ],
+      [
+        "burn",
+        7
+      ],
+      [
+        "checkpoint",
+        "01-burn"
+      ],
+      [
+        "ticks",
+        300
+      ],
+      [
+        "checkpoint",
+        "02-coast"
+      ],
+      [
+        "brake",
+        0.2
+      ],
+      [
+        "checkpoint",
+        "03-brake"
+      ],
+      [
+        "press",
+        "Digit2"
+      ],
+      [
+        "hold",
+        "KeyA",
+        480
+      ],
+      [
+        "hold",
+        "Space",
+        300
+      ],
+      [
+        "hold",
+        "KeyD",
+        480
+      ],
+      [
+        "hold",
+        "KeyV",
+        300
+      ],
+      [
+        "checkpoint",
+        "04-trim"
+      ],
+      [
+        "burn",
+        4
+      ],
+      [
+        "ticks",
+        240
+      ],
+      [
+        "brake",
+        0.2
+      ],
+      [
+        "ticks",
+        900
+      ]
+    ]
+  },
+  "integrated_perf_excavation": {
+    "target_s": 120,
+    "actions": [
+      [
+        "press",
+        "Digit2"
+      ],
+      [
+        "burn",
+        5
+      ],
+      [
+        "ticks",
+        180
+      ],
+      [
+        "brake",
+        0.2
+      ],
+      [
+        "press",
+        "KeyC"
+      ],
+      [
+        "checkpoint",
+        "01-before"
+      ],
+      [
+        "fire",
+        1200
+      ],
+      [
+        "checkpoint",
+        "02-first"
+      ],
+      [
+        "move",
+        25,
+        -15
+      ],
+      [
+        "fire",
+        900
+      ],
+      [
+        "checkpoint",
+        "03-second"
+      ],
+      [
+        "move",
+        -50,
+        20
+      ],
+      [
+        "fire",
+        900
+      ],
+      [
+        "hold",
+        "KeyA",
+        300
+      ],
+      [
+        "press",
+        "KeyC"
+      ],
+      [
+        "fire",
+        900
+      ],
+      [
+        "checkpoint",
+        "04-reposition"
+      ],
+      [
+        "press",
+        "@tool"
+      ],
+      [
+        "fire",
+        1200
+      ],
+      [
+        "hold",
+        "KeyD",
+        360
+      ],
+      [
+        "move",
+        25,
+        -5
+      ],
+      [
+        "fire",
+        900
+      ],
+      [
+        "brake",
+        0.2
+      ],
+      [
+        "ticks",
+        480
+      ]
+    ]
+  },
+  "integrated_perf_combined": {
+    "target_s": 180,
+    "actions": [
+      [
+        "press",
+        "Digit1"
+      ],
+      [
+        "wait",
+        "astromechaState.mode === 'manual'"
+      ],
+      [
+        "burn",
+        7
+      ],
+      [
+        "checkpoint",
+        "01-burn"
+      ],
+      [
+        "ticks",
+        300
+      ],
+      [
+        "brake",
+        0.2
+      ],
+      [
+        "checkpoint",
+        "02-brake"
+      ],
+      [
+        "press",
+        "Digit2"
+      ],
+      [
+        "hold",
+        "KeyA",
+        300
+      ],
+      [
+        "hold",
+        "Space",
+        180
+      ],
+      [
+        "press",
+        "KeyC"
+      ],
+      [
+        "fire",
+        1200
+      ],
+      [
+        "checkpoint",
+        "03-excavate"
+      ],
+      [
+        "move",
+        30,
+        -15
+      ],
+      [
+        "fire",
+        900
+      ],
+      [
+        "mouse_down",
+        "right"
+      ],
+      [
+        "move",
+        80,
+        20
+      ],
+      [
+        "ticks",
+        300
+      ],
+      [
+        "mouse_up",
+        "right"
+      ],
+      [
+        "ticks",
+        300
+      ],
+      [
+        "checkpoint",
+        "04-orbit"
+      ],
+      [
+        "wheel",
+        -120
+      ],
+      [
+        "ticks",
+        180
+      ],
+      [
+        "press",
+        "KeyR"
+      ],
+      [
+        "ticks",
+        300
+      ],
+      [
+        "hold",
+        "ArrowLeft",
+        120
+      ],
+      [
+        "hold",
+        "KeyQ",
+        120
+      ],
+      [
+        "checkpoint",
+        "05-hull"
+      ],
+      [
+        "press",
+        "KeyC"
+      ],
+      [
+        "hold",
+        "@align",
+        240
+      ],
+      [
+        "hold",
+        "KeyB",
+        240
+      ],
+      [
+        "fire",
+        900
+      ],
+      [
+        "checkpoint",
+        "06-fire"
+      ],
+      [
+        "hold",
+        "KeyD",
+        480
+      ],
+      [
+        "hold",
+        "KeyV",
+        240
+      ],
+      [
+        "press",
+        "KeyC"
+      ],
+      [
+        "burn",
+        4
+      ],
+      [
+        "ticks",
+        240
+      ],
+      [
+        "brake",
+        0.2
+      ],
+      [
+        "press",
+        "@tool"
+      ],
+      [
+        "fire",
+        1200
+      ],
+      [
+        "move",
+        -35,
+        10
+      ],
+      [
+        "fire",
+        900
+      ],
+      [
+        "checkpoint",
+        "07-reposition"
+      ],
+      [
+        "hold",
+        "KeyA",
+        300
+      ],
+      [
+        "fire",
+        900
+      ],
+      [
+        "brake",
+        0.2
+      ],
+      [
+        "ticks",
+        900
+      ]
+    ]
+  },
+  "integrated_settings_canary": {
+    "target_s": 2,
+    "description": "Ordinary flight-console input gate. Verify every popup family and spring slider before launching broader gameplay; this is UI qualification, not a flight-feel session.",
+    "actions": [
+      [
+        "setting",
+        "camera_follow",
+        "rigid"
+      ],
+      [
+        "setting",
+        "camera_follow",
+        "radial"
+      ],
+      [
+        "setting",
+        "camera_follow",
+        "elastic_3d"
+      ],
+      [
+        "setting",
+        "camera_follow",
+        "rigid"
+      ],
+      [
+        "setting",
+        "alignment_activation",
+        "toggle"
+      ],
+      [
+        "setting",
+        "alignment_activation",
+        "hold"
+      ],
+      [
+        "setting",
+        "camera_omega",
+        2
+      ],
+      [
+        "setting",
+        "camera_damping",
+        1
+      ],
+      [
+        "check",
+        "astromechaState.settings.camera_follow === 'rigid' && astromechaState.settings.alignment_activation === 'hold' && Math.abs(astromechaState.settings.camera_omega-2)<0.001 && !astromechaState.alignment.active",
+        "Actual console values read back and alignment inactive"
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "setting",
+        "render_profile",
+        "fast"
+      ],
+      [
+        "setting",
+        "render_profile",
+        "laboratory"
+      ],
+      [
+        "setting",
+        "render_scale",
+        0.375
+      ],
+      [
+        "setting",
+        "render_profile",
+        "laboratory-batched"
+      ],
+      [
+        "check",
+        "astromechaState.render_lab.batching.requested && astromechaState.render_lab.batching.sources > astromechaState.render_lab.batching.batches",
+        "Ordinary batched profile active"
+      ],
+      [
+        "setting",
+        "render_profile",
+        "standard"
+      ],
+      [
+        "setting",
+        "render_scale",
+        1
+      ],
+      [
+        "check",
+        "astromechaState.render_lab.profile === 'standard' && astromechaState.render_lab.scale_readback === 1",
+        "Ordinary Standard restored"
+      ],
+      [
+        "press",
+        "KeyR"
+      ],
+      [
+        "ticks",
+        240
+      ],
+      [
+        "check",
+        "astromechaState.camera.lock_requested",
+        "Ordinary R lock requested"
+      ],
+      [
+        "press",
+        "KeyR"
+      ],
+      [
+        "focus_cycle"
+      ],
+      [
+        "press",
+        "KeyP"
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "check",
+        "astromechaState.capturing",
+        "Performance capture begins through ordinary key"
+      ],
+      [
+        "press",
+        "KeyP"
+      ],
+      [
+        "ticks",
+        60
+      ],
+      [
+        "checkpoint",
+        "integrated-settings-confirmed"
+      ]
+    ]
+  },
+  "integrated_render_switch": {
+    "target_s": 20,
+    "description": "Switch profile and scale during motion while radial following and R lock remain active.",
+    "actions": [
+      [
+        "setting",
+        "camera_follow",
+        "radial"
+      ],
+      [
+        "press",
+        "KeyR"
+      ],
+      [
+        "ticks",
+        240
+      ],
+      [
+        "hold",
+        "KeyW",
+        180
+      ],
+      [
+        "checkpoint",
+        "moving-pre-switch"
+      ],
+      [
+        "press",
+        "KeyK"
+      ],
+      [
+        "wait",
+        "astromechaState.render_lab.profile === 'fast' && Math.abs(astromechaState.render_lab.scale_readback - 0.75) < 0.000001"
+      ],
+      [
+        "checkpoint",
+        "01-fast"
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "press",
+        "KeyK"
+      ],
+      [
+        "wait",
+        "astromechaState.render_lab.profile === 'laboratory' && Math.abs(astromechaState.render_lab.scale_readback - 0.5) < 0.000001"
+      ],
+      [
+        "checkpoint",
+        "02-lab"
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "press",
+        "KeyL"
+      ],
+      [
+        "wait",
+        "astromechaState.render_lab.profile === 'laboratory' && Math.abs(astromechaState.render_lab.scale_readback - 0.375) < 0.000001"
+      ],
+      [
+        "checkpoint",
+        "03-375"
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "press",
+        "KeyL"
+      ],
+      [
+        "wait",
+        "astromechaState.render_lab.profile === 'laboratory' && Math.abs(astromechaState.render_lab.scale_readback - 0.25) < 0.000001"
+      ],
+      [
+        "checkpoint",
+        "04-quarter"
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "press",
+        "KeyL"
+      ],
+      [
+        "wait",
+        "astromechaState.render_lab.profile === 'laboratory' && Math.abs(astromechaState.render_lab.scale_readback - 1) < 0.000001"
+      ],
+      [
+        "checkpoint",
+        "05-full"
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "press",
+        "KeyK"
+      ],
+      [
+        "wait",
+        "astromechaState.render_lab.profile === 'standard' && Math.abs(astromechaState.render_lab.scale_readback - 1) < 0.000001"
+      ],
+      [
+        "checkpoint",
+        "06-standard"
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "check",
+        "astromechaState.spawn_generation === 1 && astromechaState.camera.lock_requested && astromechaState.settings.camera_follow === 'radial'",
+        "Render controls preserve generation, camera lock and following mode"
+      ],
+      [
+        "hold",
+        "KeyB",
+        480
+      ],
+      [
+        "checkpoint",
+        "moving-post-switch"
       ]
     ]
   }

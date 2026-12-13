@@ -237,6 +237,9 @@ func _rebuild_mass_and_geometry() -> void:
 		material.vertex_color_use_as_albedo = true
 		material.roughness = 1.0
 		material.metallic = 0.05
+		# Presentation-only setting; collision, fracture geometry and mass are unchanged.
+		if ProjectSettings.get_setting("astromecha/lab_vertex_materials", false):
+			material.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
 		_visual.set_surface_override_material(surface_index, material)
 	_publish_native_mass_properties()
 

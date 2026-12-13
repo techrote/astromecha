@@ -106,7 +106,8 @@ func _base() -> Dictionary:
         "simulation_s": session_simulation_s, "craft_simulation_s": float(_ship.control_elapsed_s),
         "generation": int(_ship.generation), "process_frame": Engine.get_process_frames(),
         "render_frame": Engine.get_frames_drawn(), "paused": get_tree().paused,
-        "latest_input_sequence": _input_sequence}
+        "latest_input_sequence": _input_sequence, "render_profile": app.render_lab.profile,
+        "render_scale": app.render_lab.scale}
 
 func _project(camera: Camera3D, point: Vector3) -> Variant:
     return null if camera.is_position_behind(point) else serial(camera.unproject_position(point))
@@ -174,6 +175,10 @@ func _physics_process(delta: float) -> void:
     if not enabled or get_tree().paused or not _bind_sources():
         return
     session_simulation_s += delta
+    # Preserve the session clock even when explicitly thinning the physics stream.
+    var stride: int = app.render_lab.telemetry_stride
+    if stride == 0 or Engine.get_physics_frames() % stride != 0:
+        return
     totals.physics += 1
     if samples.size() >= STREAM_CAP:
         dropped.physics += 1
@@ -305,7 +310,7 @@ func _process(_delta: float) -> void:
         "collisions": collisions, "inputs": inputs, "clock_pairs": clocks,
         "totals": totals, "drops": dropped,
         "dropped_total": int(dropped.physics + dropped.render + dropped.shot + dropped.collision + dropped.input),
-        "previous_transfer": _previous_transfer, "physics_hz_requested": Engine.physics_ticks_per_second,
+        "previous_transfer": _previous_transfer, "physics_hz_requested": Engine.physics_ticks_per_second, "physics_sample_stride": app.render_lab.telemetry_stride,
         "render_observation": "RenderingServer.frame_post_draw; not display scanout",
         "flush_engine_us": now, "simulation_s": session_simulation_s}
     var encode_start: int = Time.get_ticks_usec()

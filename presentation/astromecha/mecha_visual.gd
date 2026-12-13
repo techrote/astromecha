@@ -11,6 +11,12 @@ var _materials: Dictionary = {}
 var _built: bool = false
 var _tool_recoil: float = 0.0
 var _tool_slide: Node3D
+var _placeholder: bool = false
+var _batch_enabled: bool = false
+var _batch_dirty: bool = false
+var _batch_sources: Array[MeshInstance3D] = []
+var _batch_nodes: Array[MeshInstance3D] = []
+var _batch_triangles: int = 0
 
 func _ready() -> void:
 	if not _built:
@@ -33,6 +39,7 @@ func build() -> void:
 	}
 	if _try_external_asset():
 		return
+	_placeholder = true
 	# Compressed torso, protected low cockpit, open shoulder frame and underslung
 	# equipment keel make a zero-gravity industrial machine rather than a walking robot.
 	_bevel_box(self, "ReactorChassis", Vector3(3.5, 3.8, 2.6), Vector3(0, 0.25, 0.15), "dark")
@@ -181,6 +188,8 @@ func update_visuals(telemetry: Dictionary, delta: float) -> void:
 		var width_m: float = (0.35 + 0.25 * output) if main else (0.07 + 0.1 * output)
 		plume.scale = Vector3(width_m, length_m, width_m)
 		plume.position.y = length_m * 0.5
+	if _batch_enabled and _batch_dirty:
+		_rebuild_render_batches()
 
 func _make_jet(position_m: Vector3, direction: Vector3, group: String, identifier: String) -> Node3D:
 	var node := Node3D.new()
@@ -214,6 +223,8 @@ func _make_jet(position_m: Vector3, direction: Vector3, group: String, identifie
 		nozzle.free()
 	else:
 		add_child(nozzle)
+		if _batch_enabled:
+			_batch_dirty = true
 	var plume := MeshInstance3D.new()
 	plume.name = "Plume"
 	var mesh := CylinderMesh.new()
@@ -242,6 +253,8 @@ func _material(color: Color, roughness: float, metallic: float, emission: Color 
 	mat.albedo_color = color
 	mat.roughness = roughness
 	mat.metallic = metallic
+	if ProjectSettings.get_setting("astromecha/lab_vertex_materials", false):
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
 	if energy > 0.0:
 		mat.emission_enabled = true
 		mat.emission = emission
@@ -308,3 +321,115 @@ func _mesh(parent_node: Node3D, part_name: String, mesh: Mesh, at: Vector3, mat_
 	node.material_override = _materials[mat_name]
 	parent_node.add_child(node)
 	return node
+
+# Experimental presentation-only batching: built-in rigid hull meshes only.
+# Articulation, recoil slide, all hardpoints and actual-output plumes are excluded.
+func set_render_batching(enabled: bool) -> void:
+	var wanted: bool = enabled and _placeholder
+	if wanted == _batch_enabled:
+		return
+	_batch_enabled = wanted
+	if wanted:
+		_rebuild_render_batches()
+	else:
+		_clear_render_batches()
+
+func render_batch_receipt() -> Dictionary:
+	return {"requested": _batch_enabled, "placeholder": _placeholder,
+		"sources": _batch_sources.size(), "batches": _batch_nodes.size(),
+		"triangles": _batch_triangles}
+
+func _clear_render_batches() -> void:
+	for original: MeshInstance3D in _batch_sources:
+		if is_instance_valid(original):
+			original.visible = true
+	for merged: MeshInstance3D in _batch_nodes:
+		if is_instance_valid(merged):
+			remove_child(merged)
+			merged.queue_free()
+	_batch_sources.clear()
+	_batch_nodes.clear()
+	_batch_triangles = 0
+	_batch_dirty = false
+
+func _rebuild_render_batches() -> void:
+	_clear_render_batches()
+	var groups: Dictionary = {}
+	for child: Node in get_children():
+		if not child is MeshInstance3D:
+			continue
+		var part: MeshInstance3D = child as MeshInstance3D
+		if not part.visible or part.mesh == null or part.mesh.get_surface_count() != 1:
+			continue
+		# Only the known plain-colour placeholder materials; no external meshes.
+		if part.material_override == null or part.material_override not in _materials.values():
+			continue
+		if part.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_ON:
+			continue
+		if part.mesh is ArrayMesh and (part.mesh as ArrayMesh).surface_get_primitive_type(0) != Mesh.PRIMITIVE_TRIANGLES:
+			continue
+		var material: Material = part.material_override
+		if not groups.has(material):
+			groups[material] = []
+		groups[material].append(part)
+	for material: Material in groups:
+		var parts: Array = groups[material]
+		if parts.size() < 2:
+			continue
+		var vertices := PackedVector3Array()
+		var normals := PackedVector3Array()
+		var indices := PackedInt32Array()
+		var valid: bool = true
+		for part: MeshInstance3D in parts:
+			var src: Array = part.mesh.surface_get_arrays(0)
+			var src_vertices: PackedVector3Array = src[Mesh.ARRAY_VERTEX]
+			if src[Mesh.ARRAY_NORMAL] == null:
+				valid = false
+				break
+			var src_normals: PackedVector3Array = src[Mesh.ARRAY_NORMAL]
+			if src_vertices.is_empty() or src_normals.size() != src_vertices.size():
+				valid = false
+				break
+			var offset: int = vertices.size()
+			var normal_basis: Basis = part.transform.basis.inverse().transposed()
+			for i: int in range(src_vertices.size()):
+				vertices.append(part.transform * src_vertices[i])
+				normals.append((normal_basis * src_normals[i]).normalized())
+			var src_indices := PackedInt32Array()
+			if src[Mesh.ARRAY_INDEX] != null:
+				src_indices = src[Mesh.ARRAY_INDEX]
+			if src_indices.is_empty():
+				for i: int in range(src_vertices.size()):
+					indices.append(offset + i)
+				if src_vertices.size() % 3 != 0:
+					valid = false
+			else:
+				if src_indices.size() % 3 != 0:
+					valid = false
+				for i: int in src_indices:
+					if i < 0 or i >= src_vertices.size():
+						valid = false
+					indices.append(offset + i)
+		if not valid or indices.is_empty():
+			continue
+		# Placeholder materials have no UV textures or tangent-space normal maps.
+		# Preserve topology, local transforms, normals and original material.
+		var arrays: Array = []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = vertices
+		arrays[Mesh.ARRAY_NORMAL] = normals
+		arrays[Mesh.ARRAY_INDEX] = indices
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		if mesh.get_surface_count() != 1:
+			continue
+		var merged := MeshInstance3D.new()
+		merged.name = "RenderBatch_%d" % _batch_nodes.size()
+		merged.mesh = mesh
+		merged.material_override = material
+		add_child(merged)
+		_batch_nodes.append(merged)
+		_batch_triangles += indices.size() / 3
+		for part: MeshInstance3D in parts:
+			part.visible = false
+			_batch_sources.append(part)

@@ -71,6 +71,7 @@ def capture_observation(page, result, output):
         metadata:{capture_snapshot_browser_ms:performance.now(),
           capture_state:small(window.astromechaState),observation_clock:lab.clock || null,
           instrumented_browser_drops:window.astromechaLabBrowserDrops || 0,
+           render_browser_drops:window.astromechaRenderBrowserDrops || 0,
           highrate_browser_metadata:small(window.astromechaLabMetadata),
           highrate_browser_drops:small(window.astromechaLabDrops)},
         arrays:{observation_samples:copy(lab.samples) || [],observation_events:copy(lab.events) || [],
@@ -78,7 +79,8 @@ def capture_observation(page, result, output):
           highrate_browser_events:copy(window.astromechaLabBrowserEvents),
           highrate_browser_frames:copy(window.astromechaLabFrames),
           highrate_browser_sync:copy(window.astromechaLabSync),
-          instrumented_batches:copy(window.astromechaLabBatches)}
+          instrumented_batches:copy(window.astromechaLabBatches),
+           render_batches:copy(window.astromechaRenderBatches) || []}
       };
     }""")
     try:
@@ -87,7 +89,7 @@ def capture_observation(page, result, output):
         result["observation"]={"clock":metadata.pop("observation_clock"),"samples":[],"events":[],"frames":[]}
         result.update(metadata)
         receipt={"status":"IN_PROGRESS","method":"Atomic shallow read-only reference snapshot, bounded protocol slices while ordinary console pause is active",
-                 "counts_expected":header["counts"],"counts_received":{},"chunk_limits":{"instrumented_batches":4,"other_streams":256}}
+                 "counts_expected":header["counts"],"counts_received":{},"chunk_limits":{"instrumented_batches":4,"render_batches":16,"other_streams":256}}
         result["observation_capture"]=receipt
         for key,total in header["counts"].items():
             target=[] if total is not None else None
@@ -98,7 +100,7 @@ def capture_observation(page, result, output):
             receipt["counts_received"][key]=0 if total is not None else None
             if total is None:
                 continue
-            limit=4 if key=="instrumented_batches" else 256
+            limit=4 if key=="instrumented_batches" else 16 if key=="render_batches" else 256
             for start in range(0,total,limit):
                 end=min(start+limit,total)
                 chunk=snapshot.evaluate("(s,p) => s.arrays[p.key].slice(p.start,p.end)",{"key":key,"start":start,"end":end})
@@ -484,6 +486,9 @@ def main():
     ap.add_argument("--width",type=int,default=1280)
     ap.add_argument("--height",type=int,default=720)
     ap.add_argument("--expected-seed",type=int,default=1701)
+    ap.add_argument("--render-profile",choices=["standard","fast","laboratory","shadows-off","half-scale","single-light","laboratory-batched","laboratory-vertex","laboratory-audio-off","diagnostic-hud-hidden","diagnostic-minimal","laboratory-nearest"])
+    ap.add_argument("--render-scale",choices=["1","0.75","0.5","0.375","0.25"])
+    ap.add_argument("--render-telemetry",choices=["off","low","high","normal"],default="normal")
     args = ap.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     args.video.mkdir(parents=True,exist_ok=True)
@@ -511,6 +516,11 @@ def main():
         query=urlencode({"lab":"1" if args.instrumentation=="true" else "0",
                          "lab_sync":"1" if args.sync_marker=="true" else "0"})
         url = "http://127.0.0.1:"+str(server.server_port)+"/index.html?"+query
+        if args.render_profile:
+            render_settings = {"render":args.render_profile,"measure":"1","telemetry":args.render_telemetry}
+            if args.render_scale: render_settings["scale"]=args.render_scale
+            url += "&" + urlencode(render_settings)
+            r["render_requested"]=render_settings
         with sync_playwright() as pw:
             if args.browser=="chromium":
                 browser=pw.chromium.launch(headless=False,args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--disable-dev-shm-usage"])
@@ -522,6 +532,27 @@ def main():
                 opts.update(record_video_dir=str(args.video),record_video_size={"width":args.width,"height":args.height})
             r["context_created_monotonic_s"]=time.monotonic()
             context=browser.new_context(**opts)
+            if args.render_profile:
+                context.add_init_script("""(() => {
+                  const original = HTMLCanvasElement.prototype.getContext;
+                  HTMLCanvasElement.prototype.getContext = function(...args) {
+                    const gl = original.apply(this,args);
+                    if (gl && this.id === "canvas" && ["webgl","webgl2","experimental-webgl"].includes(args[0])) {
+                      try {
+                        const ext=gl.getExtension("WEBGL_debug_renderer_info");
+                        window.astromechaRenderContextInfo = () => ({
+                          version:gl.getParameter(gl.VERSION), renderer:gl.getParameter(gl.RENDERER),
+                          unmasked:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):null,
+                          vendor:ext?gl.getParameter(ext.UNMASKED_VENDOR_WEBGL):null,
+                          width:gl.drawingBufferWidth,height:gl.drawingBufferHeight,
+                          user_agent:navigator.userAgent
+                        });
+                      } catch(e) { window.astromechaRenderContextError=String(e); }
+                      HTMLCanvasElement.prototype.getContext = original;
+                    }
+                    return gl;
+                  };
+                })()""")
             page=context.new_page()
             video=page.video
             r["page_created_monotonic_s"]=time.monotonic()
@@ -544,7 +575,33 @@ def main():
                 if r["initial_state"]["field"]["seed"]!=args.expected_seed:
                     raise RuntimeError("ordinary field seed differs from requested observed seed")
                 p.checkpoint("00-initial")
+                if args.render_profile:
+                    observed=p.state().get("render_lab",{})
+                    if observed.get("profile")!=args.render_profile or not observed.get("measuring"):
+                        raise RuntimeError("requested rendering profile not active: "+repr(observed))
+                    expected_scale=float(args.render_scale) if args.render_scale else (.5 if args.render_profile.startswith(("laboratory","diagnostic-")) or args.render_profile=="half-scale" else .75 if args.render_profile=="fast" else 1.)
+                    if args.render_profile == "laboratory-batched":
+                        batch=observed.get("batching",{})
+                        if not batch.get("requested") or batch.get("sources",0)<=batch.get("batches",0) or batch.get("triangles",0)<=0:
+                            raise RuntimeError(f"Placeholder batch not active: {batch}")
+                    if args.render_profile == "laboratory-vertex" and not observed.get("vertex_lighting"):
+                        raise RuntimeError("Vertex lighting not active")
+                    if args.render_profile == "laboratory-audio-off" and observed.get("audio_synthesis") is not False:
+                        raise RuntimeError("Audio synthesis not disabled")
+                    if args.render_profile.startswith("diagnostic-") and (not observed.get("diagnostic_only") or observed.get("hud_visible")):
+                        raise RuntimeError("Diagnostic HUD not hidden")
+                    if args.render_profile == "diagnostic-minimal" and observed.get("world_visible"):
+                        raise RuntimeError("Diagnostic world not hidden")
+                    if abs(observed.get("scale_readback",-1)-expected_scale)>1e-5:
+                        raise RuntimeError("viewport scale readback mismatch")
+                    if observed.get("physics_hz")!=60:
+                        raise RuntimeError("physics rate changed")
+                    r["render_initial"]=observed
+                    r["render_context"]=page.evaluate("window.astromechaRenderContextInfo ? window.astromechaRenderContextInfo() : null")
+                    r["render_window_start"]=page.evaluate("({ms:performance.now(),tick:astromechaState.physics_tick,engine_us:astromechaState.render_engine_us})")
                 p.execute(scenario["actions"])
+                if args.render_profile:
+                    r["render_window_end"]=page.evaluate("({ms:performance.now(),tick:astromechaState.physics_tick,engine_us:astromechaState.render_engine_us})")
                 p.checkpoint("99-final")
                 r["status"]="SCRIPT_COMPLETE" if not r["page_errors"] and not r["request_failures"] and not any(x["status"]>=400 for x in r["responses"]) else "SCRIPT_COMPLETE_WITH_ERRORS"
             except Exception as exc:
