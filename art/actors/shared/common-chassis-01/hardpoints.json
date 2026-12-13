@@ -1,0 +1,162 @@
+{
+  "Shared_Frame": {
+    "parent": null,
+    "world_blender_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "Core_Keel": {
+    "parent": "Shared_Frame",
+    "world_blender_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "Prow_Cassette": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      0.0,
+      -2.12,
+      0.17
+    ]
+  },
+  "Dorsal_Shell": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      0.0,
+      -0.45,
+      0.76
+    ]
+  },
+  "Aft_Drive_Bridge": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      0.0,
+      2.39,
+      0.37
+    ]
+  },
+  "Sensor_Insert": {
+    "parent": "Prow_Cassette",
+    "world_blender_xyz": [
+      0.0,
+      -3.24,
+      0.24
+    ]
+  },
+  "Port_Nacelle_Yaw": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      -1.65,
+      0.35,
+      0.42
+    ]
+  },
+  "Port_Lift_Pod": {
+    "parent": "Port_Nacelle_Yaw",
+    "world_blender_xyz": [
+      -1.82,
+      0.52,
+      -0.41
+    ]
+  },
+  "Port_Ventral_Fin": {
+    "parent": "Port_Nacelle_Yaw",
+    "world_blender_xyz": [
+      -1.94,
+      1.27,
+      0.12
+    ]
+  },
+  "Port_Armour_Rail": {
+    "parent": "Port_Nacelle_Yaw",
+    "world_blender_xyz": [
+      -1.91,
+      0.35,
+      0.81
+    ]
+  },
+  "Port_Utility_Socket": {
+    "parent": "Port_Nacelle_Yaw",
+    "world_blender_xyz": [
+      -1.59,
+      -0.72,
+      0.05
+    ]
+  },
+  "Port_Aft_Thruster": {
+    "parent": "Port_Nacelle_Yaw",
+    "world_blender_xyz": [
+      -1.76,
+      2.51,
+      0.46
+    ]
+  },
+  "Port_Dorsal_Fin": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      -1.32,
+      1.41,
+      0.9
+    ]
+  },
+  "Starboard_Nacelle_Yaw": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      1.65,
+      0.35,
+      0.42
+    ]
+  },
+  "Starboard_Lift_Pod": {
+    "parent": "Starboard_Nacelle_Yaw",
+    "world_blender_xyz": [
+      1.82,
+      0.52,
+      -0.41
+    ]
+  },
+  "Starboard_Ventral_Fin": {
+    "parent": "Starboard_Nacelle_Yaw",
+    "world_blender_xyz": [
+      1.94,
+      1.27,
+      0.12
+    ]
+  },
+  "Starboard_Armour_Rail": {
+    "parent": "Starboard_Nacelle_Yaw",
+    "world_blender_xyz": [
+      1.91,
+      0.35,
+      0.81
+    ]
+  },
+  "Starboard_Utility_Socket": {
+    "parent": "Starboard_Nacelle_Yaw",
+    "world_blender_xyz": [
+      1.59,
+      -0.72,
+      0.05
+    ]
+  },
+  "Starboard_Aft_Thruster": {
+    "parent": "Starboard_Nacelle_Yaw",
+    "world_blender_xyz": [
+      1.76,
+      2.51,
+      0.46
+    ]
+  },
+  "Starboard_Dorsal_Fin": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      1.32,
+      1.41,
+      0.9
+    ]
+  }
+}
