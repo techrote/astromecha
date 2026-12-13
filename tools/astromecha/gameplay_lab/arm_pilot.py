@@ -224,7 +224,8 @@ class ArmPilot(Pilot):
             self.setting("arm_lab_" + course, True)
         self.ticks(30)
         self.check("explicit course reset created a physical arm", self.state().get("arms", {}).get("count", 0) > 0)
-        self.check("course starts in manual flight", self.state().get("mode") == "manual", self.state().get("mode"))
+        expected_mode = "acro" if self.result.get("control_preset") == "esdf" else "manual"
+        self.check("course starts in " + expected_mode + " flight", self.state().get("mode") == expected_mode, self.state().get("mode"))
         self.result["course_initial_state"] = self.state()
         self.checkpoint("01-course-initial")
 
@@ -532,7 +533,11 @@ def main():
             page = context.new_page()
             video = page.video
             observe(page, result)
-            pilot = ArmPilot(page, result, args.output, time.monotonic() + args.max_wall + 240)
+            pilot_type = ArmPilot
+            if args.control_preset == "esdf":
+                from esdf_arm_pilot import ESDFArmPilot
+                pilot_type = ESDFArmPilot
+            pilot = pilot_type(page, result, args.output, time.monotonic() + args.max_wall + 240)
             try:
                 result["cold_start_ms"] = ready(page, url)
                 if page.evaluate("astromechaBuild.commit") != args.source or pilot.state()["rapier"] != "0.36.1":

@@ -367,8 +367,8 @@ func _build_menu() -> void:
 		_button(fields, density.to_upper() + " FIELD", "density", density)
 	_heading(column, "EXPERIMENTAL PHYSICAL ARM LABORATORY")
 	_label(column, "Each course explicitly resets the physical initial condition. ESDF approach: Shift main engine, X retrograde alignment, Shift braking burn; arrive slowly. U arms · I reach · O grip · [ pull · ] push.", 13, MUTED)
-	for course: String in ["landing", "transit", "moving", "fragment"]:
-		var label: String = {"landing": "COMPLIANT CONTACT  ·  massive asteroid", "transit": "POWERED APPROACH  ·  main burn, brake and contact", "moving": "DYNAMIC ANCHOR  ·  moving / rotating asteroid", "fragment": "FRAGMENT HANDLING  ·  freely moving small body"}[course]
+	for course: String in ["field", "field_comparison", "landing", "transit", "moving", "fragment"]:
+		var label: String = {"field": "ORDINARY FIELD  ·  articulated arm", "field_comparison": "ORDINARY FIELD  ·  arm-free comparison", "landing": "COMPLIANT CONTACT  ·  massive asteroid", "transit": "POWERED APPROACH  ·  main burn, brake and contact", "moving": "DYNAMIC ANCHOR  ·  moving / rotating asteroid", "fragment": "FRAGMENT HANDLING  ·  freely moving small body"}[course]
 		var button: Button = _button(column, label, "arm_laboratory", course)
 		button.set_meta("observation_action", "arm_laboratory")
 		button.set_meta("observation_value", course)
@@ -391,11 +391,17 @@ func get_settings_observation() -> Dictionary:
 		return {}
 	var result: Dictionary = {}
 	var clip: Rect2 = _menu_scroll.get_global_rect()
+	var scrollbar: VScrollBar = _menu_scroll.get_v_scroll_bar()
+	var scrollbar_rect: Rect2 = scrollbar.get_global_rect()
 	for key in _settings_widgets:
 		var control: Control = _settings_widgets[key]
 		var rect: Rect2 = control.get_global_rect()
 		var row: Dictionary = {"rect": [rect.position.x, rect.position.y, rect.size.x, rect.size.y],
-			"clip_rect": [clip.position.x, clip.position.y, clip.size.x, clip.size.y]}
+			"clip_rect": [clip.position.x, clip.position.y, clip.size.x, clip.size.y],
+			"scrollbar_rect": [scrollbar_rect.position.x, scrollbar_rect.position.y, scrollbar_rect.size.x, scrollbar_rect.size.y],
+			"scrollbar_value": scrollbar.value, "scrollbar_min": scrollbar.min_value,
+			"scrollbar_max": scrollbar.max_value, "scrollbar_page": scrollbar.page,
+			"scrollbar_visible": scrollbar.is_visible_in_tree()}
 		if control is OptionButton:
 			row.type = "option"
 			row.value = control.get_item_metadata(control.selected)

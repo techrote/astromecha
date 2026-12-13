@@ -24,6 +24,7 @@ SUITES = [
     ("application", "res://tests/astromecha/application_route.gd", "ASTROMECHA_APPLICATION_RESULT "),
     ("render-profile", "res://tests/astromecha/render_profile_test.gd", "ASTROMECHA_RENDER_PROFILE_RESULT "),
     ("esdf-propulsion", "res://tests/astromecha/esdf_propulsion_test.gd", "ASTROMECHA_ESDF_RESULT "),
+    ("esdf-articulation", "res://tests/astromecha/esdf_articulation_test.gd", "ASTROMECHA_ESDF_ARTICULATION_RESULT "),
     ("arms-articulation", "res://tests/astromecha/arm_articulation_test.gd", "ARM_ARTICULATION_RESULT "),
     ("arms-actuator-wrench", "res://tests/astromecha/arms/actuator_wrench_test.gd", "ARM_ACTUATOR_WRENCH_RESULT "),
     ("arms-grip", "res://tests/astromecha/arms/grip_test.gd", "ASTROMECHA_GRIP_RESULT "),
@@ -35,6 +36,8 @@ SUITES = [
 ]
 
 MINIMUM_ARM_CHECKS = {
+    "esdf-propulsion": 84,
+    "esdf-articulation": 27,
     "arms-articulation": 77,
     "arms-actuator-wrench": 20,
     "arms-grip": 285,
@@ -54,10 +57,10 @@ def run(stage: Path, output: Path) -> dict:
               "owner_hardware_performance": "NOT_RUN"}
     for name, script, marker in SUITES:
         log = output / (name + ".log")
-        evidence_flags = ["--", "--report=" + str((output / (name + "-trace.json")).resolve())] if name.startswith("arms-") else []
+        evidence_flags = ["--", "--report=" + str((output / (name + "-trace.json")).resolve())] if name.startswith("arms-") or name == "esdf-articulation" else []
         row = run_logged([staged["engine"], "--headless", "--path", str(stage),
                           "--fixed-fps", "60", "--script", script, "--",
-                          "--esdf-controls" if name == "esdf-propulsion" else "--legacy-controls",
+                          "--esdf-controls" if name.startswith("esdf-") else "--legacy-controls",
                           *evidence_flags[1:]], log,
                          timeout=900 if name == "application" else 300, abort_on_script_error=True)
         text = log.read_text(encoding="utf-8", errors="replace")

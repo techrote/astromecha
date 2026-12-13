@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "mission": "CUMULATIVE-FLIGHT-AND-ARTICULATION-INTEGRATION-001",
+  "repository": "techrote/astromecha",
+  "branch": "integration/cumulative-flight-and-articulation-001",
+  "pull_request": "https://github.com/techrote/astromecha/pull/11",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "mainline_merge_authorised": false,
+  "started_utc": "2026-12-13T04:08:18Z",
+  "hard_stop_utc": "2026-12-13T07:08:18Z",
+  "selected_application": null,
+  "initial_published_preflight": {
+    "commit": "9000b4032e74a783d0200323fe279711f50ac9bb",
+    "tree": "a88e567e241fa42d5f603bff7612013bd825d560",
+    "parents": ["36c45cf8c5096419a847e8ad2a7cd6909b676226", "84938c5e2ca44097db875e91146876d1a978cc52"],
+    "native_run": 49065501580,
+    "native_windows": "PASS",
+    "native_linux": "PASS",
+    "web_run": 49065501547,
+    "web_status": "IN_PROGRESS_WITH_RETAINED_FAILURES"
+  },
+  "qualification_status": "CORRECTIVE_INTEGRATION_IN_PROGRESS",
+  "retained_failures": [
+    {"programme": "esdf", "case": "D reduces setpoint", "run": 49059383641, "artifact": 16652749781},
+    {"programme": "esdf", "case": "stationkeeping separation reversal", "run": 49059383641, "artifact": 16652749932},
+    {"programme": "articulation", "case": "transit bounded physical pad contact", "run": 49062009803, "artifact": 16654297954},
+    {"programme": "cumulative-preflight", "case": "console select_target scroll visibility", "run": 49065501547, "job": 150927011281, "artifact": 16655767652}
+  ],
+  "outstanding": [
+    "Publish and qualify integrated corrective source with ordinary articulated default and grip-aware ESDF authority",
+    "Resolve actual browser input/scroll/approach failures without weakening predicates",
+    "Complete continuous same-generation recorded cumulative sequence and inspect footage",
+    "Authenticate portable Windows and Web payloads against selected source",
+    "Publish immutable IO payload, verify actual live browsers, then select and verify the selected route"
+  ],
+  "publication": {
+    "status": "NOT_STARTED",
+    "prior_io_selection": "a00f12ead806594a924a041309519d0175f00865",
+    "prior_immutable_route": "https://techrote.github.io/astromecha/builds/a00f12ead806594a924a041309519d0175f00865/",
+    "live_selection_verified": false,
+    "owner_hardware_performance": "NOT_RUN",
+    "subjective_owner_acceptance": "NOT_RUN"
+  }
+}

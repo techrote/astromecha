@@ -53,6 +53,18 @@ func pure_tests() -> void:
 	check("setpoint bounded", pilot.setpoint == 1.0)
 	pilot.adjust(-20.0)
 	check("setpoint bounded below", pilot.setpoint == 0.0)
+	var repeatable = MANAGEMENT.new()
+	repeatable.tap_adjust(1)
+	check("fresh E is exactly one tap step", is_equal_approx(repeatable.setpoint, 0.525))
+	for tick in range(30):
+		repeatable.hold_adjust(1, 1.0 / 60.0)
+	check("held E uses physical time", absf(repeatable.setpoint - 0.7) < 0.000001)
+	repeatable.tap_adjust(-1)
+	for tick in range(30):
+		repeatable.hold_adjust(-1, 1.0 / 60.0)
+	check("equal held D returns retained setpoint", absf(repeatable.setpoint - 0.5) < 0.000001)
+	var receipt: Dictionary = repeatable.observation().adjustment
+	check("adjustment receipt counts admitted taps and physical ticks", receipt.sequence == 2 and receipt.up_ticks == 30 and receipt.down_ticks == 30 and receipt.up_taps == 1 and receipt.down_taps == 1)
 	for profile_id in PROFILES.ids():
 		var model = SYSTEM.new()
 		check(profile_id + " configured", model.configure(profile_id))
@@ -95,6 +107,17 @@ func actual_application() -> void:
 	if not app.backend_valid:
 		check("authenticated ordinary application", false)
 		return
+	# These retained free-flight predicates measure the original isolated hull.
+	# The cumulative assembly's ordinary arm/COM conservation has its own suite.
+	# Select the owner-accessible comparison reset rather than weakening coast.
+	var initial_generation: int = app.spawn_generation
+	app.request_arm_lab("field_comparison")
+	for tick in range(120):
+		await physics_frame
+		if app.spawn_generation > initial_generation:
+			break
+	await ticks(12)
+	check("historical isolated-hull comparison explicitly selected", app.spawn_generation > initial_generation and app.physical_arms.is_empty() and absf(app.ship.mass - 14000.0) < 0.01)
 	var rig: Node = app.rig
 	var ship: RigidBody3D = app.ship
 	check("ESDF ordinary default", rig.settings.control_preset == "esdf" and rig.mode == "acro")
@@ -108,6 +131,13 @@ func actual_application() -> void:
 	key(KEY_X, false)
 	await ticks(4)
 	var original: float = rig.engine_management.setpoint
+	tap(KEY_E)
+	key(KEY_E, true, true)
+	key(KEY_E, false)
+	check("fresh throttle press is repeat-safe before physics sampling", absf(rig.engine_management.setpoint - original - 0.025) < 0.000001)
+	tap(KEY_D)
+	check("fresh D decreases in standby without a held frame", absf(rig.engine_management.setpoint - original) < 0.000001)
+	var adjust_before: Dictionary = rig.engine_management.observation().adjustment
 	key(KEY_E, true)
 	await ticks(24)
 	key(KEY_E, false)
@@ -118,10 +148,18 @@ func actual_application() -> void:
 	key(KEY_D, false)
 	await ticks(4)
 	check("ordinary D reduces retained setpoint", absf(rig.engine_management.setpoint - original) < 0.03)
+	var adjust_after: Dictionary = rig.engine_management.observation().adjustment
+	var expected_adjustment: float = 0.025 * float((int(adjust_after.up_taps) - int(adjust_before.up_taps)) - (int(adjust_after.down_taps) - int(adjust_before.down_taps))) + 0.35 * ((float(adjust_after.up_s) - float(adjust_before.up_s)) - (float(adjust_after.down_s) - float(adjust_before.down_s)))
+	check("ordinary throttle equals admitted input receipt", absf(rig.engine_management.setpoint - original - expected_adjustment) < 0.000001)
 	key(KEY_SHIFT, true)
 	key(KEY_SHIFT, true, true)
 	await ticks(40)
 	check("Shift echo does not retoggle", rig.engine_management.engaged)
+	var engaged_setpoint: float = rig.engine_management.setpoint
+	tap(KEY_E)
+	check("fresh E adjusts while engaged", rig.engine_management.engaged and absf(rig.engine_management.setpoint - engaged_setpoint - 0.025) < 0.000001)
+	tap(KEY_D)
+	check("fresh D adjusts while engaged", rig.engine_management.engaged and absf(rig.engine_management.setpoint - engaged_setpoint) < 0.000001)
 	key(KEY_SHIFT, false)
 	await ticks(100)
 	check("release keeps main engaged and finite spool delivers output", rig.engine_management.engaged and float(ship.propulsion.last_result.main_output) > 0.3 and ship.linear_velocity.length() > 1.0)

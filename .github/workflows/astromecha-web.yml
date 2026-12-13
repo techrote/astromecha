@@ -102,18 +102,19 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: contact-firefox, browser: firefox, scenario: contact, profile: laboratory-batched, scale: '0.25'}
-          - {id: contact-chromium, browser: chromium, scenario: contact, profile: laboratory-batched, scale: '0.25'}
-          - {id: contact-standard, browser: firefox, scenario: contact, profile: standard, scale: '1'}
-          - {id: transit, browser: firefox, scenario: transit, profile: laboratory-batched, scale: '0.25'}
-          - {id: moving, browser: firefox, scenario: moving, profile: laboratory-batched, scale: '0.25'}
-          - {id: fragment, browser: firefox, scenario: fragment, profile: laboratory-batched, scale: '0.25'}
-          - {id: swing, browser: firefox, scenario: swing, profile: laboratory-batched, scale: '0.25'}
-          - {id: recoil, browser: firefox, scenario: recoil, profile: laboratory-batched, scale: '0.25'}
+          - {id: contact-firefox, browser: firefox, scenario: contact, preset: legacy, profile: laboratory-batched, scale: '0.25'}
+          - {id: contact-chromium, browser: chromium, scenario: contact, preset: legacy, profile: laboratory-batched, scale: '0.25'}
+          - {id: contact-standard, browser: firefox, scenario: contact, preset: legacy, profile: standard, scale: '1'}
+          - {id: transit, browser: firefox, scenario: transit, preset: esdf, profile: laboratory-batched, scale: '0.25'}
+          - {id: moving, browser: firefox, scenario: moving, preset: legacy, profile: laboratory-batched, scale: '0.25'}
+          - {id: fragment, browser: firefox, scenario: fragment, preset: legacy, profile: laboratory-batched, scale: '0.25'}
+          - {id: swing, browser: firefox, scenario: swing, preset: legacy, profile: laboratory-batched, scale: '0.25'}
+          - {id: recoil, browser: firefox, scenario: recoil, preset: legacy, profile: laboratory-batched, scale: '0.25'}
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
       BROWSER: ${{ matrix.browser }}
       SCENARIO: ${{ matrix.scenario }}
+      CONTROL_PRESET: ${{ matrix.preset }}
       PROFILE: ${{ matrix.profile }}
       SCALE: ${{ matrix.scale }}
     steps:
@@ -135,7 +136,7 @@ jobs:
           sudo apt-get install -y ffmpeg
           python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
       - name: Record ordinary arm input against exact source export
-        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/arm_pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --scenario "$SCENARIO" --control-preset legacy --render-profile "$PROFILE" --render-scale "$SCALE" --max-wall 1200 --output "$RUNNER_TEMP/arms/evidence" --video "$RUNNER_TEMP/arms/video"
+        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/arm_pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --scenario "$SCENARIO" --control-preset "$CONTROL_PRESET" --render-profile "$PROFILE" --render-scale "$SCALE" --max-wall 1200 --output "$RUNNER_TEMP/arms/evidence" --video "$RUNNER_TEMP/arms/video"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -358,4 +359,108 @@ jobs:
           name: ASTROMECHA-ESDF-${{ matrix.browser }}-${{ matrix.scenario }}-${{ github.sha }}
           path: ${{ runner.temp }}/esdf/
           if-no-files-found: warn
+          retention-days: 30
+
+  cumulative-gameplay:
+    if: github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001'
+    needs: export
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: firefox-accelerated, browser: firefox, profile: laboratory-batched, scale: '0.25'}
+          - {id: chromium-accelerated, browser: chromium, profile: laboratory-batched, scale: '0.25'}
+          - {id: firefox-standard, browser: firefox, profile: standard, scale: '1'}
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      BROWSER: ${{ matrix.browser }}
+      PROFILE: ${{ matrix.profile }}
+      SCALE: ${{ matrix.scale }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.sha }}
+          path: ${{ runner.temp }}/specimen
+      - name: Provision actual browser and synchronized recording
+        run: |
+          python -m pip install playwright==1.66.0 matplotlib==3.10.8 opencv-python-headless==4.11.0.86
+          python -m playwright install --with-deps "$BROWSER"
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
+      - name: Continuous ordinary ESDF, arm, reacquisition and excavation session
+        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/cumulative_pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --render-profile "$PROFILE" --render-scale "$SCALE" --max-wall 1600 --output "$RUNNER_TEMP/cumulative/evidence" --video "$RUNNER_TEMP/cumulative/video"
+      - name: Preserve mixed gameplay timing and recording metadata
+        if: always()
+        run: |
+          set +e
+          python tools/astromecha/gameplay_lab/render_metrics.py "$RUNNER_TEMP/cumulative/evidence" --mixed-gameplay
+          timing_rc=$?
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of json "$RUNNER_TEMP/cumulative/video/gameplay.webm" > "$RUNNER_TEMP/cumulative/evidence/video-metadata.json"
+          video_rc=$?
+          test "$timing_rc" -eq 0 && test "$video_rc" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-CUMULATIVE-001-${{ matrix.id }}-${{ github.sha }}
+          path: ${{ runner.temp }}/cumulative/
+          if-no-files-found: warn
+          retention-days: 30
+
+  donor-input-evidence:
+    if: github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Recover retained adverse ESDF browser observations
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: techrote/astromecha
+          run-id: 49059383641
+          artifact-ids: 16652749781,16652749932
+          path: ${{ runner.temp }}/donor-input
+      - name: Read exact adverse input and setpoint evidence
+        shell: python
+        run: |
+          import json, os
+          from pathlib import Path
+          base=Path(os.environ['RUNNER_TEMP'])/'donor-input'
+          summaries=[]
+          for path in sorted(base.rglob('run.json')):
+              r=json.loads(path.read_text())
+              actions=r.get('actions',[])
+              relevant=[a for a in actions if any(k in a.get('args',[]) for k in ('KeyE','KeyD'))]
+              samples=[]
+              for batch in r.get('instrumented_batches',[]):
+                  for s in batch.get('payload',{}).get('samples',[]):
+                      pm=s.get('propulsion_management',{})
+                      if pm.get('adjustment') or any(abs(s.get('tick',-10000)-a.get('tick',10000))<90 for a in relevant):
+                          samples.append({'tick':s.get('tick'),'propulsion_management':pm,'input':s.get('input')})
+              item={'path':str(path.relative_to(base)),'source':r.get('source'),'scenario':r.get('scenario'),
+                    'status':r.get('status'),'error':r.get('error'),'checks':r.get('checks',[]),
+                    'adjustment_actions':relevant,'bounded_adjacent_samples':samples[:300],
+                    'checkpoints':[{'name':c.get('name'),'state':c.get('state')} for c in r.get('checkpoints',[])],
+                    'note':'Original failed observations retained unchanged beside this extraction.'}
+              summaries.append(item)
+              print(json.dumps(item,ensure_ascii=False))
+          if not summaries: raise SystemExit('Required adverse run.json absent')
+          (base/'adverse-input-summary.json').write_text(json.dumps(summaries,indent=2)+'\n')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-CUMULATIVE-donor-input-${{ github.sha }}
+          path: ${{ runner.temp }}/donor-input/
+          if-no-files-found: error
           retention-days: 30

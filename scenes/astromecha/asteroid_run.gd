@@ -22,6 +22,7 @@ var arm_course: Dictionary = {}
 var arm_course_target: RigidBody3D
 var selected_profile: String = "industrial"
 var selected_density: String = "standard"
+var ordinary_arm_count: int = 1
 var field_seed: int = 1701
 var spawn_generation: int = 0
 var backend_valid: bool = false
@@ -33,6 +34,12 @@ func _ready() -> void:
     backend_valid = _authenticate_backend()
     if not backend_valid:
         return
+    # Historical regression launch is an explicit arm-free comparison. The
+    # cumulative industrial spacecraft carries its real port machinery in the
+    # ordinary asteroid field, not only in laboratory initial conditions.
+    var arguments: PackedStringArray = OS.get_cmdline_user_args()
+    if arguments.has("--legacy-controls") or arguments.has("--astromecha-smoke"):
+        ordinary_arm_count = 0
     _create_environment()
     field = FIELD.new()
     field.name = "PhysicalAsteroidField"
@@ -109,7 +116,7 @@ func _spawn_player(profile_id: String) -> void:
     spawn_generation += 1
     ship = FLIGHT.new()
     ship.name = "PlayerMecha"
-    var arm_count: int = int(arm_course.get("arm_count", 0))
+    var arm_count: int = int(arm_course.get("arm_count", ordinary_arm_count if profile_id == "industrial" else 0))
     ship.configure(profile_id, {"articulated_arm_count": arm_count, "arm_mass_kg": 1200.0})
     ship.generation = spawn_generation
     ship.position = arm_course.get("ship_position_m", Vector3(0.0, 0.0, 45.0))
@@ -140,8 +147,9 @@ func _spawn_player(profile_id: String) -> void:
             add_child(grip)
             grip.configure(arm)
             physical_grips.append(grip)
-        rig._set_mode("manual")
-        rig.notify("ARM LAB / explicit reset — U arm controls, I reach, O grip/release, [ pull, ] push. Fly and brake normally.", 12.0)
+        if str(rig.settings.control_preset) == "legacy" and not arm_course.is_empty():
+            rig._set_mode("manual")
+        rig.notify("PHYSICAL PORT ARM — U arm controls, I reach, O grip/release, [ pull, ] push. Main propulsion stays under pilot authority.", 12.0)
     arm_controls = ARM_CONTROLS.new()
     arm_controls.name = "ArmControls"
     add_child(arm_controls)
@@ -210,9 +218,13 @@ func _retire_arms() -> void:
     physical_arms.clear()
 
 func request_arm_lab(scenario: String = "landing") -> void:
-    if _restart_pending or scenario not in ["landing", "moving", "fragment", "transit"]:
+    if _restart_pending or scenario not in ["landing", "moving", "fragment", "transit", "field", "field_comparison"]:
         return
     _restart_pending = true
+    if scenario in ["field", "field_comparison"]:
+        ordinary_arm_count = 1 if scenario == "field" else 0
+        _respawn_deferred.call_deferred("industrial", true, "standard")
+        return
     _start_arm_lab.call_deferred(scenario)
 
 func _start_arm_lab(scenario: String) -> void:

@@ -244,11 +244,115 @@ class Pilot:
         self.page.screenshot(path=str(self.output/(name+".png")), timeout=15000)
 
     def hold(self, key, ticks):
+        if key in ("KeyE", "KeyD") and self.result.get("control_preset") == "esdf":
+            return self.hold_throttle(key, ticks)
         self.action("down",key)
         try:
             self.ticks(ticks)
         finally:
             self.action("up",key)
+
+    def hold_throttle(self, key, ticks):
+        """Hold ordinary E/D against admitted physical ticks, then observe release.
+
+        Browser event dispatch, observer publication and physics are different
+        clocks. The old global-tick wait could end before the final key state
+        was observed. Keep the original setpoint predicates, and additionally
+        verify the exact admitted taps + physical-time adjustment, unclamped.
+        """
+        before = self.state()["propulsion_management"]
+        receipt = before["adjustment"]
+        count_key = "up_ticks" if key == "KeyE" else "down_ticks"
+        direction = 1 if key == "KeyE" else -1
+        self.action("down", key)
+        try:
+            self.wait("astromechaState.propulsion_management.adjustment.sequence > " + str(receipt["sequence"]) +
+                      " && astromechaState.propulsion_management.adjustment.last_direction === " + str(direction) +
+                      " && astromechaState.propulsion_management.adjustment." + count_key + " >= " + str(receipt[count_key] + ticks),
+                      max(8, ticks / 60 * 8))
+        finally:
+            self.action("up", key)
+        released = self.wait("astromechaState.propulsion_management.adjustment.held_axis === 0", 8)["propulsion_management"]
+        a = released["adjustment"]
+        expected_delta = .025 * ((a["up_taps"] - receipt["up_taps"]) - (a["down_taps"] - receipt["down_taps"])) + .35 * ((a["up_s"] - receipt["up_s"]) - (a["down_s"] - receipt["down_s"]))
+        expected = max(0., min(1., before["setpoint"] + expected_delta))
+        passed = abs(released["setpoint"] - expected) < .00001 and direction * (released["setpoint"] - before["setpoint"]) > .02
+        self.result.setdefault("throttle_trials", []).append({"key": key, "requested_physical_ticks": ticks,
+            "before": before, "after": released, "expected_setpoint": expected, "pass": passed})
+        if not passed:
+            raise AssertionError("Throttle adjustment disagrees with admitted ordinary input")
+
+    def transverse_attitude(self):
+        """Pilot finite yaw with a stopping lead instead of overshooting 90 degrees."""
+        initial = self.state()
+        if float(initial["target_hull_angle_deg"]) > 15:
+            raise AssertionError("Transverse acquisition requires deliberate initial target alignment")
+        self.action("down", "KeyA")
+        try:
+            for _ in range(180):
+                state = self.state()
+                rate = float(state["angular_speed"])
+                # Healthy industrial angular authority from the retained
+                # profile; this is a pilot planning estimate, never a force.
+                stop_deg = math.degrees(rate * rate / (2 * .275) + rate * .22)
+                if float(state["target_hull_angle_deg"]) + stop_deg >= 90:
+                    break
+                self.ticks(3)
+            else:
+                raise TimeoutError("Finite yaw failed to reach planned transverse release")
+        finally:
+            self.action("up", "KeyA")
+        self.wait("astromechaState.angular_speed < .025", 30)
+        for _ in range(5):
+            error = 90 - float(self.state()["target_hull_angle_deg"])
+            if abs(error) <= 5:
+                break
+            self.hold("KeyA" if error > 0 else "KeyG", max(3, min(12, int(abs(error) * .65))))
+            self.wait("astromechaState.angular_speed < .025", 30)
+        final = self.state()
+        self.result.setdefault("transverse_trials", []).append({"initial": initial, "final": final,
+            "planning_acceleration_rad_s2": .275, "planning_latency_s": .22})
+        if not 85 <= float(final["target_hull_angle_deg"]) <= 95:
+            raise AssertionError("Transverse attitude did not settle within five degrees")
+
+    def lateral_recover(self, arrest=False):
+        """Pilot actual radial motion using the existing finite lateral RCS."""
+        initial = self.state()
+        range_start = float(initial["target_center_range_m"])
+        lateral_fraction = abs(float(initial["target_local_offset"][0])) / max(range_start, .001)
+        tangent = float(initial["target_relative_tangential_speed_m_s"])
+        radial_authority = .4 * lateral_fraction - tangent * tangent / max(range_start, .001)
+        if radial_authority <= .04:
+            raise AssertionError("Pilot must reorient or reduce tangential speed before radial correction")
+        closing = float(initial["target_relative_radial_speed_m_s"])
+        bound_s = min(35., 2.5 * (abs(closing) + 1.) / radial_authority + 4.)
+        final_tick = int(initial["physics_tick"] + math.ceil(bound_s * 60))
+        toward = "KeyF" if float(initial["target_local_offset"][0]) > 0 else "KeyS"
+        away = "KeyS" if toward == "KeyF" else "KeyF"
+        key = away if arrest else toward
+        self.action("down", key)
+        try:
+            while True:
+                state = self.state()
+                radial = float(state["target_relative_radial_speed_m_s"])
+                separation = float(state["target_center_range_m"])
+                if (radial <= .10 if arrest else radial >= .35 and separation <= range_start - .30):
+                    break
+                if int(state["physics_tick"]) >= final_tick:
+                    raise TimeoutError("Finite lateral correction exhausted its measured acceleration budget")
+                self.ticks(6)
+        finally:
+            self.action("up", key)
+        self.ticks(45)
+        final = self.state()
+        self.result.setdefault("lateral_recovery_trials", []).append({"kind": "arrest" if arrest else "reverse_and_recover",
+            "initial": initial, "final": final, "ordinary_key": key,
+            "estimated_radial_authority_m_s2": radial_authority, "physical_budget_s": bound_s})
+        if arrest:
+            if abs(float(final["target_relative_radial_speed_m_s"])) > .30:
+                raise AssertionError("Opposite lateral burn did not control the inward approach")
+        elif not (float(final["target_center_range_m"]) < range_start - .20 and float(final["target_relative_radial_speed_m_s"]) > .20):
+            raise AssertionError("Inward lateral burn must reverse outward separation and recover range")
 
     def fire(self, ticks):
         self.action("mouse_down","left")
@@ -284,6 +388,8 @@ class Pilot:
         self.action("press","KeyM")
         self.wait("astromechaState.menu && astromechaState.paused")
         self.page.wait_for_function("window.astromechaState.menu_controls && Object.keys(window.astromechaState.menu_controls).length")
+        scroll_trial = {"key": key, "attempts": []}
+        self.result.setdefault("console_scroll_trials", []).append(scroll_trial)
         for attempt in range(24):
             state=self.state()
             controls=state["menu_controls"]
@@ -303,16 +409,27 @@ class Pilot:
             clip=screen_rect(item.get("clip_rect",[0,0,measured_viewport[0],measured_viewport[1]]))
             if y>=clip[1]+8 and y+h<=clip[1]+clip[3]-8:
                 break
-            # Ordinary scroll within the actual console, not a game-state call.
-            self.page.mouse.move(clip[0]+clip[2]*.5,clip[1]+clip[3]*.5)
-            self.action("wheel",360 if y+h>clip[1]+clip[3]-8 else -360)
+            # Scroll on the observed scrollbar. The centre of the content may
+            # contain a slider or dropdown that consumes wheel input itself.
+            # Every interaction remains an ordinary browser mouse event.
+            scrollbar = screen_rect(item["scrollbar_rect"]) if item.get("scrollbar_visible") else [clip[0]+clip[2]-6,clip[1],6,clip[3]]
+            pointer = [scrollbar[0]+scrollbar[2]*.5, scrollbar[1]+scrollbar[3]*.5]
+            wheel = min(360, max(80, abs(y+h*.5 - (clip[1]+clip[3]*.5))*.7))
+            wheel *= 1 if y+h>clip[1]+clip[3]-8 else -1
+            scroll_trial["attempts"].append({"control_rect_css": [x,y,w,h], "clip_rect_css": clip,
+                "scrollbar_rect_css": scrollbar, "scrollbar_value": item.get("scrollbar_value"),
+                "wheel_css": wheel, "pointer_css": pointer, "clock": self.clock()})
+            self.page.mouse.move(*pointer)
+            self.action("wheel",wheel)
             self.page.wait_for_timeout(240)
         else:
+            scroll_trial["failure_state"] = self.state()
+            self.page.screenshot(path=str(self.output/("console-scroll-failed-"+key+".png")),timeout=15000)
             raise RuntimeError("console setting could not be scrolled into view: "+key)
         interaction={"key":key,"requested":value,"observed_control":item,"applied_screen_rect":[x,y,w,h],"canvas_mapping":canvas,"clock":self.clock(),"attempts":[]}
         self.result.setdefault("setting_interactions",[]).append(interaction)
         kind=item["type"]
-        if kind == "action":
+        if kind == "action" and item.get("action") == "arm_laboratory":
             # An observed visible button can explicitly reset a course. This
             # retains the real UI path; it does not call any in-game setter.
             generation=self.state().get("spawn_generation")
@@ -437,6 +554,12 @@ class Pilot:
                 toward="KeyF" if local_x>0 else "KeyS"
                 away="KeyS" if local_x>0 else "KeyF"
                 self.hold(toward if direction=="toward" else away,count)
+            elif op == "transverse_attitude":
+                self.transverse_attitude()
+            elif op == "lateral_recover":
+                self.lateral_recover()
+            elif op == "lateral_arrest":
+                self.lateral_recover(arrest=True)
             elif op == "orbit":
                 dx,dy,segments,pause_ticks=args
                 self.result.setdefault("orbital_strokes",[]).append({"requested_total_css_px":[dx,dy],"segments":segments,

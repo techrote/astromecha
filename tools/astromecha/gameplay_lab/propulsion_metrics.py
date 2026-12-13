@@ -73,6 +73,11 @@ def analyse(run):
             check("lateral away thrust increases separation", b["target_center_range_m"] > a["target_center_range_m"] + .2)
             check("lateral toward thrust reduces separation", c["target_center_range_m"] < b["target_center_range_m"] - .2)
             check("drive-by retains tangential speed", c["target_relative_tangential_speed_m_s"] > .5)
+            check("inward thrust reverses outward radial motion", b["target_relative_radial_speed_m_s"] < -.20 and c["target_relative_radial_speed_m_s"] > .20)
+            start = points.get("sideways-start", {})
+            check("planned transverse attitude is within five degrees", 85 <= float(start.get("target_hull_angle_deg", -1)) <= 95)
+            controlled = points.get("station-inward-controlled", {})
+            check("subsequent inward approach is controlled by opposite lateral thrust", abs(float(controlled.get("target_relative_radial_speed_m_s", 1000))) <= .30)
         else:
             check("measured asteroid-relative station-keeping checkpoints present", False)
     batches = run.get("instrumented_batches") or []
@@ -91,6 +96,8 @@ def analyse(run):
     if "combined-excavation" in points and "00-initial" in points:
         m["detached_cells_delta"] = points["combined-excavation"]["field"]["detached_cells"]-points["00-initial"]["field"]["detached_cells"]
         check("physical excavation changed represented material", m["detached_cells_delta"] > 0)
+    for index, trial in enumerate(run.get("throttle_trials", [])):
+        check("admitted throttle trial %d follows tap and physical-time semantics" % index, trial.get("pass", False))
     check("complete ordinary-input scenario", run.get("status") == "SCRIPT_COMPLETE")
     check("high-rate propulsion telemetry present", bool(rows))
     out["pass"] = all(c["pass"] for c in checks)

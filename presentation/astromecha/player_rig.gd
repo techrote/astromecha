@@ -985,10 +985,14 @@ func _esdf_key_press(key: int) -> void:
 	match key:
 		KEY_SHIFT:
 			if _input_armed:
-				engine_management.toggle(Input.is_physical_key_pressed(KEY_X), _retro_ready and not _retro_blocked)
+				if _mechanical_grip_active():
+					engine_management.cut("GRIP ACTIVE — RELEASE THEN RE-ENGAGE")
+					notify("Main engine inhibited while gripping; release O, then deliberately re-engage Shift")
+				else:
+					engine_management.toggle(Input.is_physical_key_pressed(KEY_X), _retro_ready and not _retro_blocked)
 		KEY_E, KEY_D:
 			if _input_armed:
-				engine_management.adjust(ESDF.TAP_STEP if key == KEY_E else -ESDF.TAP_STEP)
+				engine_management.tap_adjust(1 if key == KEY_E else -1)
 		KEY_Q:
 			if _input_armed and not _freelook and not Input.is_physical_key_pressed(KEY_X) and str(settings.alignment_activation) == "toggle":
 				if _alignment_latched:
@@ -1014,7 +1018,11 @@ func _esdf_key_press(key: int) -> void:
 			pass
 
 func _read_esdf_command(delta: float) -> Dictionary:
-	engine_management.adjust((float(Input.is_physical_key_pressed(KEY_E)) - float(Input.is_physical_key_pressed(KEY_D))) * ESDF.ADJUST_PER_S * maxf(0.0, delta))
+	engine_management.hold_adjust(int(Input.is_physical_key_pressed(KEY_E)) - int(Input.is_physical_key_pressed(KEY_D)), delta)
+	var mechanically_constrained: bool = _mechanical_grip_active()
+	if mechanically_constrained and engine_management.engaged:
+		engine_management.cut("GRIP ACTIVE — RELEASE THEN RE-ENGAGE")
+		notify("Grip established; main engine inhibited, existing spool decays physically")
 	var descend: bool = Input.is_physical_key_pressed(KEY_Z) or ((not OS.has_feature("web") or bool(settings.ctrl_descent)) and Input.is_physical_key_pressed(KEY_CTRL))
 	var translation := Vector3(float(Input.is_physical_key_pressed(KEY_F)) - float(Input.is_physical_key_pressed(KEY_S)),
 		float(Input.is_physical_key_pressed(KEY_SPACE)) - float(descend), 0.0)
@@ -1030,7 +1038,17 @@ func _read_esdf_command(delta: float) -> Dictionary:
 	var manual_attitude: bool = rotation.length_squared() > 0.000001
 	var held: bool = Input.is_physical_key_pressed(KEY_X)
 	var rate_override: bool = false
-	if held:
+	if mechanically_constrained:
+		# The arm/grip owns mechanical motion. Passive velocity/rate assistance
+		# and retained alignment must not oppose a legitimate swing or pull.
+		# Explicit manual RCS inputs remain available with their finite authority.
+		if _alignment_active or _alignment_latched:
+			_clear_alignment(true)
+		_retro_held = held
+		_retro_ready = false
+		_retro_blocked = held
+		_retro_status = "GRIP ACTIVE — RELEASE BEFORE RETROGRADE" if held else "INACTIVE"
+	elif held:
 		if not _retro_held:
 			_retro_blocked = false
 			if engine_management.engaged:
@@ -1073,8 +1091,18 @@ func _read_esdf_command(delta: float) -> Dictionary:
 	return {"translation": translation.clamp(-Vector3.ONE, Vector3.ONE),
 		"rotation": rotation.clamp(-Vector3.ONE, Vector3.ONE), "main_throttle": float(engine_management.effective()),
 		"brake": false, "constrained_propulsion": true, "rotation_rate_override": rate_override,
-		"translation_assist": bool(settings.translation_assist), "rotation_assist": bool(settings.rotation_assist),
+		"translation_assist": bool(settings.translation_assist) and not mechanically_constrained,
+		"rotation_assist": bool(settings.rotation_assist) and not mechanically_constrained,
 		"responsive_rotation": bool(settings.responsive_rotation)}
+
+func _mechanical_grip_active() -> bool:
+	var controls: Node = get_parent().get_node_or_null("ArmControls")
+	if not is_instance_valid(controls):
+		return false
+	for grip: Node in controls.grips:
+		if is_instance_valid(grip) and bool(grip.active):
+			return true
+	return false
 
 func _retrograde_rotation(frame: Basis) -> Vector3:
 	# World-space velocity is authoritative for this explicit burn policy.
@@ -1113,6 +1141,8 @@ func _retrograde_rotation(frame: Basis) -> Vector3:
 func get_propulsion_observation() -> Dictionary:
 	var result: Dictionary = engine_management.observation()
 	result["preset"] = str(settings.control_preset)
+	result["mechanically_constrained"] = _mechanical_grip_active()
+	result["assistance_policy"] = "manual_finite_rcs_only_while_gripped" if _mechanical_grip_active() else "selected_flight_mode"
 	if not is_instance_valid(ship):
 		return result
 	var last: Dictionary = ship.propulsion.last_result

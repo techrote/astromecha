@@ -7,6 +7,41 @@ var setpoint: float = INITIAL_SETPOINT
 var engaged: bool = false
 var retrograde_burn: bool = false
 var inhibition: String = ""
+var adjustment_sequence: int = 0
+var last_adjustment_direction: int = 0
+var held_axis: int = 0
+var held_up_ticks: int = 0
+var held_down_ticks: int = 0
+var held_up_s: float = 0.0
+var held_down_s: float = 0.0
+var tap_up_count: int = 0
+var tap_down_count: int = 0
+
+func tap_adjust(direction: int) -> void:
+	# Fresh presses are admitted once by the input adapter, independently of
+	# OS repeat. Held adjustment uses the fixed physics delta below.
+	var axis: int = clampi(direction, -1, 1)
+	if axis == 0:
+		return
+	adjustment_sequence += 1
+	last_adjustment_direction = axis
+	if axis > 0:
+		tap_up_count += 1
+	else:
+		tap_down_count += 1
+	adjust(float(axis) * TAP_STEP)
+
+func hold_adjust(direction: int, delta: float) -> void:
+	held_axis = clampi(direction, -1, 1)
+	if not is_finite(delta) or delta <= 0.0:
+		return
+	if held_axis > 0:
+		held_up_ticks += 1
+		held_up_s += delta
+	elif held_axis < 0:
+		held_down_ticks += 1
+		held_down_s += delta
+	adjust(float(held_axis) * ADJUST_PER_S * delta)
 
 func adjust(amount: float) -> void:
 	if is_finite(amount):
@@ -34,4 +69,8 @@ func effective() -> float:
 
 func observation() -> Dictionary:
 	return {"setpoint": setpoint, "engaged": engaged, "effective": effective(),
-		"retrograde_burn": retrograde_burn, "inhibition": inhibition}
+		"retrograde_burn": retrograde_burn, "inhibition": inhibition,
+		"adjustment": {"sequence": adjustment_sequence, "last_direction": last_adjustment_direction,
+			"held_axis": held_axis, "up_ticks": held_up_ticks, "down_ticks": held_down_ticks,
+			"up_s": held_up_s, "down_s": held_down_s,
+			"up_taps": tap_up_count, "down_taps": tap_down_count}}

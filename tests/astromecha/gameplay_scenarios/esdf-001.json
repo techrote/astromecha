@@ -1018,7 +1018,7 @@
   },
   "esdf-stationkeeping": {
     "target_s": 45,
-    "description": "Actual asteroid selection, explicit aim alignment, transverse drive-by and measured separation corrections using ordinary input only",
+    "description": "Actual transverse attitude with finite yaw stopping lead; tangential main burn, deliberate outward translation, feedback inward lateral reversal/range recovery and opposite lateral arrest using ordinary inputs only. Original failed trajectory retained in docs.",
     "actions": [
       [
         "check",
@@ -1055,21 +1055,7 @@
         "station-aligned"
       ],
       [
-        "down",
-        "KeyA"
-      ],
-      [
-        "wait",
-        "astromechaState.target_hull_angle_deg >= 80",
-        90
-      ],
-      [
-        "up",
-        "KeyA"
-      ],
-      [
-        "ticks",
-        90
+        "transverse_attitude"
       ],
       [
         "check",
@@ -1104,7 +1090,7 @@
       [
         "lateral_relative",
         "away",
-        150
+        120
       ],
       [
         "ticks",
@@ -1115,17 +1101,18 @@
         "sideways-port"
       ],
       [
-        "lateral_relative",
-        "toward",
-        360
-      ],
-      [
-        "ticks",
-        120
+        "lateral_recover"
       ],
       [
         "checkpoint",
         "sideways-starboard"
+      ],
+      [
+        "lateral_arrest"
+      ],
+      [
+        "checkpoint",
+        "station-inward-controlled"
       ],
       [
         "check",
