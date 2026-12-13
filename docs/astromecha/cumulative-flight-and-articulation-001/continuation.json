@@ -24,7 +24,7 @@
     "web_jobs_passed": 28,
     "web_jobs_failed": 4
   },
-  "qualification_status": "FINAL_SOURCE_IN_PROGRESS_PRECEDING_NATIVE_PASS_COMPLETE_PHYSICAL_WITNESS_AVAILABLE_CROSS_BROWSER_HOLD",
+  "qualification_status": "FINAL_NATIVE_PASS_FINAL_WEB_IN_PROGRESS_COMPLETE_HISTORICAL_PHYSICAL_WITNESS_AVAILABLE",
   "retained_failures": [
     {
       "programme": "esdf",
@@ -218,7 +218,6 @@
     }
   ],
   "outstanding": [
-    "Complete final-source Windows/Linux and extracted portable qualification and authenticate final payloads",
     "Complete all three final-source cumulative Firefox accelerated, Firefox Standard and Chromium sequences with retained predicates",
     "Inspect final-source recordings/native telemetry and complete the applicable full Web campaign",
     "Transfer qualified unchanged immutable Web payload through prepared IO infrastructure",
@@ -238,7 +237,9 @@
       "control_preset": "esdf",
       "flight_mode": "acro",
       "ordinary_arm_count": 1
-    }
+    },
+    "prepared_exact_request": "../cumulative-flight-articulation-001/publication-preparation/astromecha-evaluation-request.json",
+    "prepared_pending_manifest": "../cumulative-flight-articulation-001/publication-preparation/astromecha-pending-version.json"
   },
   "latest_application": {
     "commit": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
@@ -248,19 +249,25 @@
     "status": "FINAL_CORRECTIVE_CANDIDATE_IN_QUALIFICATION"
   },
   "native_qualification": {
-    "status": "FINAL_SOURCE_IN_PROGRESS",
-    "preceding_application": "59e52cccefd0983c01743b976744fe1a20760fac",
-    "preceding_status": "PASS",
+    "status": "PASS",
+    "application": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "native_run": 49079139030,
     "platforms": [
       "Windows",
       "Linux"
     ],
     "source_suite_count_per_platform": 26,
     "source_assertions_per_platform": 1512,
+    "extracted_release_probe_count_per_platform": 5,
     "extracted_release_assertions_per_platform": 159,
     "cumulative_release_checks_per_platform": 35,
-    "evidence": "../cumulative-flight-articulation-001/native-59e52.json",
-    "source_normalization": "../cumulative-flight-articulation-001/native-59e52-source-comparison.json"
+    "payload_files_verified_per_platform": 370,
+    "canonical_git_source_files_verified": 490,
+    "cross_platform_identical_files": 475,
+    "exact_lf_to_crlf_files": 15,
+    "unexplained_source_differences": 0,
+    "evidence": "../cumulative-flight-articulation-001/native-c7fd714.json",
+    "source_normalization": "../cumulative-flight-articulation-001/native-c7fd714-source-comparison.json"
   },
   "candidate_history": [
     {
@@ -378,17 +385,12 @@
   ],
   "active_ci": [
     {
-      "run": 49079139030,
-      "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
-      "scope": "final native Windows/Linux and portable evaluators"
-    },
-    {
       "run": 49079139050,
       "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
       "scope": "final complete Web export and actual browser qualification"
     }
   ],
-  "updated_utc": "2026-12-13T06:58:30Z",
+  "updated_utc": "2026-12-13T07:02:00Z",
   "web_export": {
     "status": "AUTHENTICATED_FINAL_BROWSER_QUALIFICATION_PENDING",
     "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
@@ -448,14 +450,17 @@
     "No ASTROMECHA mainline merge; further agent work beyond07:08:18Z requires owner authorization"
   ],
   "portable_windows": {
-    "source": "59e52cccefd0983c01743b976744fe1a20760fac",
-    "filename": "ASTROMECHA-CUMULATIVE-001-59e52cccefd0-Windows.zip",
-    "bytes": 71709536,
-    "sha256": "4a80f527ec851575120a9bf1a9da027226d91fd3d0e6a7d870dd9f53334dbb3f",
-    "native_run": 49076865167,
+    "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "tree": "31f0ee407eb83311a4ed968da652d5898380f741",
+    "filename": "ASTROMECHA-CUMULATIVE-001-c7fd71462d4e-Windows.zip",
+    "bytes": 71710582,
+    "sha256": "d73e7f26bb4cc6bb989cfb8a55f4f97159e87fafde2d174a9578010140e593df",
+    "native_run": 49079139030,
+    "job": 150969920230,
+    "artifact": 16661757505,
     "payload_files_independently_verified": 370,
     "launch": "Extract complete folder and run 000PLAY.bat",
-    "status": "SOURCE_MATCHED_NATIVE_PASS_WEB_ADMISSION_HOLD"
+    "status": "SOURCE_MATCHED_FINAL_NATIVE_PASS_WEB_ADMISSION_PENDING"
   },
   "complete_physical_witness": {
     "source": "f396a3e10cb2918039cc95e67dd8db8dfaa44ffd",
@@ -485,7 +490,17 @@
     "independent_native_review": "native-admission-witnesses/f396-firefox-complete-loop.json",
     "media_and_clock_manifest": "../cumulative-flight-articulation-001/complete-loop-f396.json",
     "original_clock_summary": "../cumulative-flight-articulation-001/render-summary-f396-original.json",
-    "scope": "One full Firefox physical sequence passed; original job failed at postcapture scenario allowlist. Other f396 cumulative browser jobs genuinely failed. This does not establish complete browser admission."
+    "scope": "One full Firefox physical sequence passed; original job failed at postcapture scenario allowlist. Other f396 cumulative browser jobs genuinely failed. This does not establish complete browser admission.",
+    "root_actual_video_review_intervals_seconds": [
+      [
+        308,
+        314
+      ],
+      [
+        318,
+        326
+      ]
+    ]
   },
   "final_corrections": {
     "application_physics_changed_after_59": false,
@@ -497,5 +512,21 @@
     "test_predicates_relaxed": false,
     "pose_or_velocity_setters_added": false,
     "qualification_status": "PENDING"
-  }
+  },
+  "esdf_browser_qualification": {
+    "status": "PASS",
+    "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "scenarios_passed": 7,
+    "scenarios_failed": 0,
+    "strict_checks_passed": 49,
+    "evidence": "../cumulative-flight-articulation-001/propulsion-browser-c7fd714.json"
+  },
+  "completed_final_ci": [
+    {
+      "run": 49079139030,
+      "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+      "scope": "Windows/Linux source and extracted portable qualification",
+      "status": "PASS"
+    }
+  ]
 }
