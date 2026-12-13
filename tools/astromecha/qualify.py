@@ -23,6 +23,9 @@ SUITES = [
     ("recoil-comparison", "res://tests/astromecha/presentation_recoil_comparison.gd", "ASTROMECHA_RECOIL_RESULT "),
     ("application", "res://tests/astromecha/application_route.gd", "ASTROMECHA_APPLICATION_RESULT "),
     ("render-profile", "res://tests/astromecha/render_profile_test.gd", "ASTROMECHA_RENDER_PROFILE_RESULT "),
+    ("arms-articulation", "res://tests/astromecha/arm_articulation_test.gd", "ARM_ARTICULATION_RESULT "),
+    ("arms-grip", "res://tests/astromecha/arms/grip_test.gd", "ASTROMECHA_GRIP_RESULT "),
+    ("arms-application", "res://tests/astromecha/arms/application_test.gd", "ASTROMECHA_ARM_APPLICATION_RESULT "),
 ]
 
 
@@ -34,8 +37,9 @@ def run(stage: Path, output: Path) -> dict:
               "owner_hardware_performance": "NOT_RUN"}
     for name, script, marker in SUITES:
         log = output / (name + ".log")
+        evidence_flags = ["--", "--report=" + str((output / (name + "-trace.json")).resolve())] if name.startswith("arms-") else []
         row = run_logged([staged["engine"], "--headless", "--path", str(stage),
-                          "--fixed-fps", "60", "--script", script], log,
+                          "--fixed-fps", "60", "--script", script, *evidence_flags], log,
                          timeout=900 if name == "application" else 300, abort_on_script_error=True)
         text = log.read_text(encoding="utf-8", errors="replace")
         found = [line.split(marker, 1)[1] for line in text.splitlines() if marker in line]

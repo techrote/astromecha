@@ -67,6 +67,16 @@ def validate_release_stress(result: dict) -> bool:
                 and result["engine"].get("string") == "4.7.2-stable (official)")
 
 
+def validate_arms_smoke(result: dict) -> bool:
+    return bool(result and result.get("failures") == 0 and result.get("checks", 0) >= 23
+                and result.get("is_exported") is True
+                and result.get("backend_3d") == "RapierPhysicsServer3D"
+                and result.get("rapier_version") == "0.36.1"
+                and result.get("engine") == "4.7.2-stable (official)"
+                and len(result.get("cases", [])) == result["checks"]
+                and all(row.get("pass") is True for row in result["cases"]))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -151,7 +161,8 @@ def main() -> int:
             if path.is_file():
                 shutil.copy2(path, notices / filename)
         for source_name, product_name in [("owner-guide.md", "START-HERE.md"), ("assets-blender-integration.md", "BLENDER-INTEGRATION.md"),
-                                           ("controls-and-first-flight.md", "CONTROLS.md"), ("qualification.md", "QUALIFICATION-NOTES.md")]:
+                                           ("controls-and-first-flight.md", "CONTROLS.md"), ("qualification.md", "QUALIFICATION-NOTES.md"),
+                                           ("articulated-contact-001/OWNER-GUIDE.md", "ARM-LAB-CONTROLS.md")]:
             source = stage / "docs/astromecha" / source_name
             if source.exists():
                 if product_name == "START-HERE.md":
@@ -201,6 +212,19 @@ def main() -> int:
         report["extracted_result"] = result
         if row["returncode"] or row["script_errors"] or not validate_smoke(result):
             raise RuntimeError("Actual extracted application failed qualification")
+        arm_log = args.output / "extracted-arm-application.log"
+        arm_row = run_logged(
+            [str(test_executable), "--headless", "--fixed-fps", "60", "--", "--astromecha-arms-smoke",
+             "--report=" + str(args.output / "extracted-arm-application-trace.json")],
+            arm_log, timeout=300, cwd=extracted, abort_on_script_error=True)
+        report["checks"].append({"step": "extracted-arm-application", **arm_row})
+        arm_text = arm_log.read_text(encoding="utf-8", errors="replace")
+        arm_found = [line.split("ASTROMECHA_ARM_APPLICATION_RESULT ", 1)[1]
+                     for line in arm_text.splitlines() if "ASTROMECHA_ARM_APPLICATION_RESULT " in line]
+        arm_result = json.loads(arm_found[0]) if len(arm_found) == 1 else None
+        report["extracted_arm_application"] = arm_result
+        if arm_row["returncode"] or arm_row["script_errors"] or not validate_arms_smoke(arm_result):
+            raise RuntimeError("Extracted articulated-contact application qualification failed")
         # Measure the full native debris budget with the actual release binary.
         # Source/editor timings are a different workload and are not substituted
         # for this run; neither one is owner-machine rendering acceptance.

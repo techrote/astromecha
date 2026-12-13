@@ -6,6 +6,7 @@ signal reset_requested(density: String)
 signal profile_requested(profile_id: String)
 signal capture_requested(enabled: bool)
 signal tool_fired(receipt: Dictionary)
+signal arm_laboratory_requested(scenario: String)
 
 const VISUAL = preload("res://presentation/astromecha/mecha_visual.gd")
 const HUD = preload("res://presentation/astromecha/flight_hud.gd")
@@ -741,6 +742,9 @@ func _on_console_action(action: String, value: Variant) -> void:
 			var current_profile: String = str(ship.get_telemetry().get("profile_id", "industrial"))
 			_set_menu(false)
 			profile_requested.emit(current_profile)
+		"arm_laboratory":
+			_set_menu(false)
+			arm_laboratory_requested.emit(str(value))
 		"density":
 			_set_menu(false)
 			reset_requested.emit(str(value))
