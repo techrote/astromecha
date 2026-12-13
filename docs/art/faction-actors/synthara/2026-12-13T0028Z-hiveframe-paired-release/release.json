@@ -1,0 +1,782 @@
+{
+  "rows": 63,
+  "poses": [
+    1,
+    45,
+    90
+  ],
+  "axis_units_m": true,
+  "offset_mm": [
+    0,
+    300,
+    5
+  ],
+  "trials": [
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 14,
+          "first_mm": 0,
+          "last_mm": 65
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.001",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 9,
+          "first_mm": 0,
+          "last_mm": 40
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.001",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 14,
+          "first_mm": 0,
+          "last_mm": 65
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.001",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.002",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.002",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 14,
+          "first_mm": 0,
+          "last_mm": 65
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.002",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.003",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 9,
+          "first_mm": 0,
+          "last_mm": 40
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.003",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 14,
+          "first_mm": 0,
+          "last_mm": 65
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.003",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.004",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 9,
+          "first_mm": 0,
+          "last_mm": 40
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.004",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 14,
+          "first_mm": 0,
+          "last_mm": 65
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.004",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.005",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.005",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 14,
+          "first_mm": 0,
+          "last_mm": 65
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.005",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.006",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 9,
+          "first_mm": 0,
+          "last_mm": 40
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.006",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 14,
+          "first_mm": 0,
+          "last_mm": 65
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "petal": "Shaped ceramic flower diaphragm.006",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 12,
+          "first_mm": 0,
+          "last_mm": 55
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 16,
+          "first_mm": 0,
+          "last_mm": 75
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 11,
+          "first_mm": 0,
+          "last_mm": 50
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.001",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 18,
+          "first_mm": 0,
+          "last_mm": 85
+        },
+        "Shaped ceramic flower diaphragm": {
+          "count": 8,
+          "first_mm": 65,
+          "last_mm": 145
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.001",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 12,
+          "first_mm": 0,
+          "last_mm": 55
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.001",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 11,
+          "first_mm": 0,
+          "last_mm": 50
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.002",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 19,
+          "first_mm": 0,
+          "last_mm": 90
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.002",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 12,
+          "first_mm": 0,
+          "last_mm": 55
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.002",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 12,
+          "first_mm": 0,
+          "last_mm": 55
+        },
+        "Shaped ceramic flower diaphragm.003": {
+          "count": 26,
+          "first_mm": 150,
+          "last_mm": 275
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.003",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 14,
+          "first_mm": 0,
+          "last_mm": 65
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.003",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 14,
+          "first_mm": 0,
+          "last_mm": 65
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.003",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 11,
+          "first_mm": 0,
+          "last_mm": 50
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.004",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 11,
+          "first_mm": 0,
+          "last_mm": 50
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.004",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 18,
+          "first_mm": 0,
+          "last_mm": 85
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.004",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 11,
+          "first_mm": 0,
+          "last_mm": 50
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.005",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.005",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 21,
+          "first_mm": 0,
+          "last_mm": 100
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.005",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 12,
+          "first_mm": 0,
+          "last_mm": 55
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.006",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.006",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 20,
+          "first_mm": 0,
+          "last_mm": 95
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "petal": "Shaped ceramic flower diaphragm.006",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 11,
+          "first_mm": 0,
+          "last_mm": 50
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 14,
+          "first_mm": 0,
+          "last_mm": 65
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.001",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 9,
+          "first_mm": 0,
+          "last_mm": 40
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.001",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 14,
+          "first_mm": 0,
+          "last_mm": 65
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.001",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.002",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.002",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 14,
+          "first_mm": 0,
+          "last_mm": 65
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.002",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.003",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 9,
+          "first_mm": 0,
+          "last_mm": 40
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.003",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 14,
+          "first_mm": 0,
+          "last_mm": 65
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.003",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.004",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 9,
+          "first_mm": 0,
+          "last_mm": 40
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.004",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 14,
+          "first_mm": 0,
+          "last_mm": 65
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.004",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.005",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.005",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 14,
+          "first_mm": 0,
+          "last_mm": 65
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.005",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.006",
+      "direction": "radial",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 9,
+          "first_mm": 0,
+          "last_mm": 40
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.006",
+      "direction": "lift",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 14,
+          "first_mm": 0,
+          "last_mm": 65
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "petal": "Shaped ceramic flower diaphragm.006",
+      "direction": "diagonal",
+      "contacts": {
+        "Flower mechanical hub": {
+          "count": 10,
+          "first_mm": 0,
+          "last_mm": 45
+        }
+      }
+    }
+  ]
+}
