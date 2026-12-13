@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+{"anchors":18,"animation_tracks":6,"detach_drift":0.0,"errors":[],"opposite_drift":0.0,"port_motion":0.200162678956985,"rest_error":0.0000000945372704563852}

@@ -1,0 +1,434 @@
+{
+  "Shared_Frame": {
+    "parent": null,
+    "world_blender_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "local_translate_blender_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "center"
+  },
+  "Core_Keel": {
+    "parent": "Shared_Frame",
+    "world_blender_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "local_translate_blender_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "center"
+  },
+  "Fore_Face_Seat": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      0.0,
+      -1.23,
+      0.28
+    ],
+    "local_translate_blender_xyz": [
+      0.0,
+      -1.23,
+      0.28
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "center"
+  },
+  "Dorsal_Load_Deck": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      0.0,
+      0.31,
+      0.48
+    ],
+    "local_translate_blender_xyz": [
+      0.0,
+      0.31,
+      0.48
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "center"
+  },
+  "Aft_Pack_Bridge": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      0.0,
+      1.26,
+      0.27
+    ],
+    "local_translate_blender_xyz": [
+      0.0,
+      1.26,
+      0.27
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "center"
+  },
+  "Ventral_Core_Seat": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      0.0,
+      0.1,
+      -0.47
+    ],
+    "local_translate_blender_xyz": [
+      0.0,
+      0.1,
+      -0.47
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "center"
+  },
+  "Port_Arm_Swing": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      -0.94,
+      -0.59,
+      -0.08
+    ],
+    "local_translate_blender_xyz": [
+      -0.94,
+      -0.59,
+      -0.08
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "port"
+  },
+  "Port_Elbow": {
+    "parent": "Port_Arm_Swing",
+    "world_blender_xyz": [
+      -1.11,
+      -1.03,
+      -0.74
+    ],
+    "local_translate_blender_xyz": [
+      -0.17,
+      -0.44,
+      -0.66
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "port"
+  },
+  "Port_Tool_Seat": {
+    "parent": "Port_Elbow",
+    "world_blender_xyz": [
+      -1.18,
+      -1.61,
+      -1.01
+    ],
+    "local_translate_blender_xyz": [
+      -0.07,
+      -0.58,
+      -0.27
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "port"
+  },
+  "Port_Cheek_Shell": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      -0.78,
+      -0.79,
+      0.36
+    ],
+    "local_translate_blender_xyz": [
+      -0.78,
+      -0.79,
+      0.36
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "port"
+  },
+  "Port_Backpack_Socket": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      -1.09,
+      0.82,
+      0.28
+    ],
+    "local_translate_blender_xyz": [
+      -1.09,
+      0.82,
+      0.28
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "port"
+  },
+  "Port_Lift_Gimbal": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      -0.65,
+      0.3,
+      -0.49
+    ],
+    "local_translate_blender_xyz": [
+      -0.65,
+      0.3,
+      -0.49
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "port"
+  },
+  "Starboard_Arm_Swing": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      0.94,
+      -0.59,
+      -0.08
+    ],
+    "local_translate_blender_xyz": [
+      0.94,
+      -0.59,
+      -0.08
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "starboard"
+  },
+  "Starboard_Elbow": {
+    "parent": "Starboard_Arm_Swing",
+    "world_blender_xyz": [
+      1.11,
+      -1.03,
+      -0.74
+    ],
+    "local_translate_blender_xyz": [
+      0.17,
+      -0.44,
+      -0.66
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "starboard"
+  },
+  "Starboard_Tool_Seat": {
+    "parent": "Starboard_Elbow",
+    "world_blender_xyz": [
+      1.18,
+      -1.61,
+      -1.01
+    ],
+    "local_translate_blender_xyz": [
+      0.07,
+      -0.58,
+      -0.27
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "starboard"
+  },
+  "Starboard_Cheek_Shell": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      0.78,
+      -0.79,
+      0.36
+    ],
+    "local_translate_blender_xyz": [
+      0.78,
+      -0.79,
+      0.36
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "starboard"
+  },
+  "Starboard_Backpack_Socket": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      1.09,
+      0.82,
+      0.28
+    ],
+    "local_translate_blender_xyz": [
+      1.09,
+      0.82,
+      0.28
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "starboard"
+  },
+  "Starboard_Lift_Gimbal": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      0.65,
+      0.3,
+      -0.49
+    ],
+    "local_translate_blender_xyz": [
+      0.65,
+      0.3,
+      -0.49
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "starboard"
+  }
+}
