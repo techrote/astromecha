@@ -77,6 +77,15 @@ def validate_arms_smoke(result: dict) -> bool:
                 and all(row.get("pass") is True for row in result["cases"]))
 
 
+def validate_arms_recoil(result: dict) -> bool:
+    return bool(result and result.get("failures") == 0 and result.get("checks", 0) >= 66
+                and result.get("shots", 0) >= 8 and result.get("is_exported") is True
+                and result.get("main_scene") == MAIN_SCENE
+                and result.get("backend_3d") == "RapierPhysicsServer3D"
+                and result.get("rapier_version") == "0.36.1"
+                and result.get("engine") == "4.7.2-stable (official)")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -229,6 +238,19 @@ def main() -> int:
         report["extracted_arm_application"] = arm_result
         if arm_row["returncode"] or arm_row["script_errors"] or not validate_arms_smoke(arm_result):
             raise RuntimeError("Extracted articulated-contact application qualification failed")
+        recoil_log = args.output / "extracted-arm-recoil.log"
+        recoil_row = run_logged(
+            [str(test_executable), "--headless", "--fixed-fps", "60", "--", "--astromecha-arms-recoil-smoke",
+             "--report=" + str(args.output / "extracted-arm-recoil-trace.json")],
+            recoil_log, timeout=300, cwd=extracted, abort_on_script_error=True)
+        report["checks"].append({"step": "extracted-arm-recoil-lifecycle", **recoil_row})
+        recoil_text = recoil_log.read_text(encoding="utf-8", errors="replace")
+        recoil_found = [line.split("ASTROMECHA_ARM_RECOIL_RESULT ", 1)[1]
+                        for line in recoil_text.splitlines() if "ASTROMECHA_ARM_RECOIL_RESULT " in line]
+        recoil_result = json.loads(recoil_found[0]) if len(recoil_found) == 1 else None
+        report["extracted_arm_recoil_lifecycle"] = recoil_result
+        if recoil_row["returncode"] or recoil_row["script_errors"] or not validate_arms_recoil(recoil_result):
+            raise RuntimeError("Extracted arm recoil and material lifecycle qualification failed")
         # Measure the full native debris budget with the actual release binary.
         # Source/editor timings are a different workload and are not substituted
         # for this run; neither one is owner-machine rendering acceptance.

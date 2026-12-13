@@ -25,6 +25,7 @@ var request_sequence: int = 0
 var events: Array[Dictionary] = []
 var event_drops: int = 0
 var _reaching: Dictionary = {}
+var _reach_targets: Dictionary = {}
 var _pending: Array[String] = []
 var _last_extension: float = 0.0
 var _focus_rearm: bool = false
@@ -107,6 +108,11 @@ func _physics_process(_delta: float) -> void:
 	for index: int in range(arms.size()):
 		if is_instance_valid(arms[index]):
 			arms[index].set_extension_input(extension if index == selected_index else 0.0)
+	if absf(extension) > 0.001:
+		# Explicit free extension takes over the reference from assisted reach.
+		_reach_targets.erase(selected_index)
+	if operation_mode:
+		_update_reach_targets()
 	if extension != _last_extension:
 		_record("extension", {"request": extension})
 		_last_extension = extension
@@ -142,6 +148,7 @@ func _execute(action: String) -> void:
 				last_reason = "No physical grip is installed"
 				return
 			if bool(grip.active):
+				_reach_targets.erase(selected_index)
 				grip.release("operator")
 				last_reason = "Released; physical momentum retained"
 				_record("release_request", {"reason": "operator"})
@@ -169,6 +176,7 @@ func _request_reach() -> void:
 		_record("reach_refused", {"reason": "grip_active"})
 		return
 	if bool(_reaching.get(selected_index, false)):
+		_reach_targets.erase(selected_index)
 		arm.stow()
 		_reaching[selected_index] = false
 		last_reason = "Stowing through finite actuators"
@@ -193,11 +201,67 @@ func _request_reach() -> void:
 		_record("reach_refused", receipt)
 		return
 	_reaching[selected_index] = true
+	_remember_reach_target(selected_index, hit, target)
 	last_reason = "Reaching; approach slowly until CONTACT" if distance > arm.reach_limit_m() else "Reaching aimed surface through finite actuators"
 	receipt["surface_distance_m"] = distance
 	receipt["surface_world_m"] = target
 	receipt["within_reach"] = distance <= arm.reach_limit_m()
 	_record("reach_request", receipt)
+
+func _remember_reach_target(index: int, hit: Dictionary, target_world: Vector3) -> void:
+	var body: Node3D = hit.get("collider") as Node3D
+	if not is_instance_valid(body) or not body.is_inside_tree() or body.is_queued_for_deletion():
+		return
+	if body.has_method("cell_for_shape") and int(hit.get("shape", -1)) < 0:
+		return # Never invoke an asteroid's nearest-cell fallback for a bad ray.
+	var frame: Transform3D = _reach_material_frame(body)
+	var cell_id: int = int(body.call("cell_for_shape", int(hit.get("shape", -1)), target_world)) if body.has_method("cell_for_shape") else -1
+	_reach_targets[index] = {"body_ref": weakref(body), "body_instance_id": body.get_instance_id(),
+		"material_point_m": frame.affine_inverse() * target_world, "generation": _reach_generation(body),
+		"cell_id": cell_id, "world_m": target_world}
+
+static func _reach_material_frame(body: Node3D) -> Transform3D:
+	return body.call("hull_transform") if body.has_method("hull_transform") else body.global_transform
+
+static func _reach_generation(body: Node3D) -> int:
+	return int(body.get("generation")) if body.has_method("get_cell") else int(body.get_meta("grip_generation", 0))
+
+func _update_reach_targets() -> void:
+	# I captures one real surface point, not a mouse target updated every frame.
+	# Follow that material as body/COM/principal frames move. This updates only
+	# the bounded actuator reference; the physical machinery still owns motion.
+	for index: int in _reach_targets.keys():
+		if index < 0 or index >= arms.size() or not is_instance_valid(arms[index]):
+			_reach_targets.erase(index)
+			continue
+		if index < grips.size() and is_instance_valid(grips[index]) and bool(grips[index].active):
+			_reach_targets.erase(index)
+			continue
+		var reference: Dictionary = _reach_targets[index]
+		var body: Node3D = (reference.body_ref as WeakRef).get_ref() as Node3D
+		var reason: String = ""
+		if not is_instance_valid(body) or not body.is_inside_tree() or body.is_queued_for_deletion():
+			reason = "body_removed"
+		elif _reach_generation(body) != int(reference.generation):
+			# Reach references retire conservatively on reconstruction. The grip
+			# subsystem separately revalidates unchanged supporting material.
+			reason = "reach_material_changed"
+		elif body.has_method("get_cell") and body.call("get_cell", int(reference.cell_id)).is_empty():
+			reason = "support_removed"
+		if reason.is_empty():
+			var target_world: Vector3 = _reach_material_frame(body) * (reference.material_point_m as Vector3)
+			var receipt: Dictionary = arms[index].set_target_world(target_world)
+			if bool(receipt.get("accepted", false)):
+				reference.world_m = target_world
+				_reach_targets[index] = reference
+				continue
+			reason = str(receipt.get("reason", "invalid_target_or_assembly"))
+		_reach_targets.erase(index)
+		_reaching[index] = false
+		arms[index].stow()
+		if index == selected_index:
+			last_reason = _reason_text(reason)
+		_record("reach_tracking_retired", {"arm_index": index, "reason": reason})
 
 func _selected_arm() -> Node:
 	return arms[selected_index] if selected_index >= 0 and selected_index < arms.size() and is_instance_valid(arms[selected_index]) else null
@@ -225,6 +289,8 @@ func _record(kind: String, data: Dictionary) -> void:
 	events.append(row)
 
 func _on_grip_changed(event: Dictionary, index: int) -> void:
+	if str(event.get("kind", "")) in ["acquired", "released"]:
+		_reach_targets.erase(index)
 	if index == selected_index:
 		var reason: String = str(event.get("reason", ""))
 		last_reason = "Grip engaged" if reason == "grip_engaged" else _reason_text(reason)
@@ -237,6 +303,11 @@ func _refresh_snapshot() -> void:
 			continue
 		var row: Dictionary = {"index": index, "arm": arms[index].snapshot()}
 		row["grip"] = grips[index].snapshot() if index < grips.size() and is_instance_valid(grips[index]) else {}
+		var reference: Dictionary = _reach_targets.get(index, {})
+		row["reach_reference"] = {"tracking": not reference.is_empty(), "kind": "material_relative_actuator_reference",
+			"body_instance_id": reference.get("body_instance_id", 0), "generation": reference.get("generation", -1),
+			"cell_id": reference.get("cell_id", -1), "material_point_m": reference.get("material_point_m", Vector3.ZERO),
+			"world_m": reference.get("world_m", Vector3.ZERO)}
 		arm_rows.append(row)
 	_cached = {"schema": 1, "operation_mode": operation_mode, "selected_index": selected_index,
 		"count": arms.size(), "course": selected_course, "last_reason": last_reason,
@@ -260,6 +331,7 @@ static func _reason_text(reason: String) -> String:
 		"obstructed": return "Pad path obstructed by nearer material"
 		"invalid_material", "support_removed": return "Supporting material removed; grip released"
 		"body_removed": return "Attached body retired; grip released"
+		"reach_material_changed": return "Reach material changed; aim again and press I"
 		"body_frozen": return "Body is fixed; this grip requires simulated material"
 		"invalid_contact_normal": return "Pad is deeply overlapped; back away and reapproach"
 		"outside_contact_envelope": return "Pad is outside the contact envelope"

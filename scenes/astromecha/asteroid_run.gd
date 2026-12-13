@@ -60,7 +60,11 @@ func _ready() -> void:
         "seed": field_seed, "profile": selected_profile, "density": selected_density,
         "startup_ms": startup_ms, "scene": scene_file_path, "disposition": "DRAFT_HOLD"}))
     for argument: String in OS.get_cmdline_user_args():
-        if argument == "--astromecha-arms-smoke":
+        if argument == "--astromecha-arms-recoil-smoke":
+            var probe: Node = load("res://tests/astromecha/arms/recoil_probe.gd").new()
+            add_child(probe)
+            probe.run(self)
+        elif argument == "--astromecha-arms-smoke":
             var probe: Node = load("res://tests/astromecha/arms/application_probe.gd").new()
             add_child(probe)
             probe.run(self)
@@ -129,6 +133,8 @@ func _spawn_player(profile_id: String) -> void:
                 arm.queue_free()
                 continue
             physical_arms.append(arm)
+            if is_instance_valid(arm_course_target) and arm_course_target is RigidBody3D:
+                arm.track_contact_body(arm_course_target)
             var grip: Node3D = load("res://gameplay/astromecha/arms/physical_grip.gd").new()
             grip.name = "PhysicalGripPort" if index == 0 else "PhysicalGripStarboard"
             add_child(grip)
@@ -241,10 +247,96 @@ func get_arm_course_observation() -> Dictionary:
         result["support_exists"] = not arm_course_target.get_cell(int(arm_course.support_cell_id)).is_empty()
     return result
 
+func get_arm_assembly_observation(include_bodies: bool = false) -> Dictionary:
+    # Lightweight native ledger for browser feedback. Internal arm movement
+    # changes hull velocity, so free coast belongs to the complete assembly.
+    var bodies: Array = [ship]
+    for arm: Node3D in physical_arms:
+        if is_instance_valid(arm):
+            bodies.append_array(arm.get_bodies())
+    var members: Dictionary = {}
+    for item: Variant in bodies:
+        if is_instance_valid(item) and item is RigidBody3D and item.is_inside_tree() and not item.is_queued_for_deletion():
+            members[item.get_instance_id()] = item
+    var rows: Array[Dictionary] = []
+    var mass_kg: float = 0.0
+    var weighted_center := Vector3.ZERO
+    var linear := Vector3.ZERO
+    var angular := Vector3.ZERO
+    var kinetic: float = 0.0
+    var native_contact_count: int = 0
+    var environment_contact_count: int = 0
+    var contacts_observed: bool = not members.is_empty()
+    for identity: int in members:
+        var body: RigidBody3D = members[identity]
+        var rid: RID = body.get_rid()
+        # Read transform and velocity from one native observation phase. A
+        # render callback can otherwise pair fresh velocity with a cached pose.
+        var transform: Transform3D = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_TRANSFORM)
+        var center: Vector3 = transform * body.center_of_mass
+        var basis: Basis = transform.basis.orthonormalized()
+        var tensor: Basis = basis * Basis.from_scale(body.inertia) * basis.transposed()
+        var velocity: Vector3 = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY)
+        var spin: Vector3 = PhysicsServer3D.body_get_state(rid, PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY)
+        var p: Vector3 = body.mass * velocity
+        var l: Vector3 = center.cross(p) + tensor * spin
+        var energy: float = 0.5 * body.mass * velocity.length_squared() + 0.5 * spin.dot(tensor * spin)
+        var direct: PhysicsDirectBodyState3D = PhysicsServer3D.body_get_direct_state(rid)
+        var body_contact_count: int = direct.get_contact_count() if direct != null else -1
+        var body_environment_count: int = 0
+        var contact_ids: Array[int] = []
+        if direct == null:
+            contacts_observed = false
+        else:
+            native_contact_count += body_contact_count
+            for contact in range(body_contact_count):
+                var other: int = direct.get_contact_collider_id(contact)
+                if not contact_ids.has(other):
+                    contact_ids.append(other)
+                # Unknown collider identities are conservatively external.
+                if not members.has(other):
+                    body_environment_count += 1
+            environment_contact_count += body_environment_count
+        mass_kg += body.mass
+        weighted_center += center * body.mass
+        linear += p
+        angular += l
+        kinetic += energy
+        rows.append({"id": identity, "rid_id": rid.get_id(), "name": str(body.name),
+            "is_mech_assembly": true, "mass_kg": body.mass,
+            "position_m": transform.origin, "center_world_m": center,
+            "orientation_xyzw": basis.get_rotation_quaternion(), "inertia_world_kg_m2": tensor,
+            "linear_velocity_m_s": velocity, "angular_velocity_rad_s": spin,
+            "linear_momentum_ns": p, "angular_momentum_world_nms": l, "kinetic_energy_j": energy,
+            "native_contacts_observed": direct != null, "native_contact_count": body_contact_count,
+            "environment_contact_count": body_environment_count, "contact_body_ids": contact_ids})
+    var active_grips: int = 0
+    for grip: Node3D in physical_grips:
+        if is_instance_valid(grip) and bool(grip.active):
+            active_grips += 1
+    var result: Dictionary = {"physics_tick": Engine.get_physics_frames(), "body_ids": members.keys(),
+        "total_mass_kg": mass_kg, "center_of_mass_world_m": weighted_center / maxf(mass_kg, 0.001),
+        "linear_momentum_ns": linear, "angular_momentum_world_nms": angular, "kinetic_energy_j": kinetic,
+        "active_grips": active_grips, "native_contacts_observed": contacts_observed,
+        "native_contact_count": native_contact_count, "environment_contact_count": environment_contact_count,
+        "external_linear_impulse_ns": ship.cumulative_control_impulse_n_s + rig.tool.cumulative_shooter_recoil_ns,
+        "external_angular_impulse_world_nms": ship.cumulative_control_world_angular_impulse_nm_s + rig.tool.cumulative_shooter_world_angular_impulse_nms,
+        "external_impulse_scope": "mech assembly only: positioned thrusters and actual shooter recoil; arm joints and motors are internal; material contact/grip exchange is excluded and must be absent for free coast",
+        "contact_measurement": "native Rapier direct-state contact points on hull and all links; internal assembly identities excluded from environment count",
+        "sampling_phase": "native_physics_server_transform_and_velocity"}
+    if include_bodies:
+        result["bodies"] = rows
+    return result
+
 func get_arm_physics_observation() -> Dictionary:
     # Opt-in research only. A closed material system includes every retained
     # fragment and counts the hull once even when multiple arms are installed.
     var bodies: Array = [ship]
+    var assembly: Dictionary = get_arm_assembly_observation(true)
+    var assembly_rows: Dictionary = {}
+    for row: Dictionary in assembly.bodies:
+        assembly_rows[int(row.id)] = row
+    assembly.erase("bodies")
     var arm_rows: Array[Dictionary] = []
     for index in range(physical_arms.size()):
         var arm: Node3D = physical_arms[index]
@@ -270,9 +362,22 @@ func get_arm_physics_observation() -> Dictionary:
         if seen.has(identity):
             continue
         seen[identity] = true
-        var center: Vector3 = body.center_world() if body.has_method("center_world") else body.to_global(body.center_of_mass)
-        var basis: Basis = body.global_basis.orthonormalized()
-        var tensor: Basis = body.world_inertia_tensor() if body.has_method("world_inertia_tensor") else basis * Basis.from_scale(body.inertia) * basis.transposed()
+        if assembly_rows.has(identity):
+            var assembly_row: Dictionary = assembly_rows[identity]
+            total_mass += float(assembly_row.mass_kg)
+            weighted_center += (assembly_row.center_world_m as Vector3) * float(assembly_row.mass_kg)
+            linear += assembly_row.linear_momentum_ns
+            angular += assembly_row.angular_momentum_world_nms
+            kinetic += float(assembly_row.kinetic_energy_j)
+            rows.append(assembly_row)
+            continue
+        # Material bodies explicitly publish their principal inertia frame and
+        # custom COM after reconstruction. Observe that same native frame as
+        # their native velocity, including synchronous fracture transactions.
+        var native_transform: Transform3D = PhysicsServer3D.body_get_state(body.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM)
+        var center: Vector3 = native_transform * body.center_of_mass
+        var basis: Basis = native_transform.basis.orthonormalized()
+        var tensor: Basis = basis * Basis.from_scale(body.inertia) * basis.transposed()
         var velocity: Vector3 = PhysicsServer3D.body_get_state(body.get_rid(), PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY)
         var spin: Vector3 = PhysicsServer3D.body_get_state(body.get_rid(), PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY)
         var p: Vector3 = body.mass * velocity
@@ -283,12 +388,12 @@ func get_arm_physics_observation() -> Dictionary:
         linear += p
         angular += l
         kinetic += energy
-        rows.append({"id": identity, "rid_id": body.get_rid().get_id(), "name": str(body.name),
-            "mass_kg": body.mass, "position_m": body.global_position, "center_world_m": center,
+        rows.append({"id": identity, "rid_id": body.get_rid().get_id(), "name": str(body.name), "is_mech_assembly": false,
+            "mass_kg": body.mass, "position_m": native_transform.origin, "center_world_m": center,
             "orientation_xyzw": basis.get_rotation_quaternion(), "inertia_world_kg_m2": tensor,
             "linear_velocity_m_s": velocity, "angular_velocity_rad_s": spin,
             "linear_momentum_ns": p, "angular_momentum_world_nms": l, "kinetic_energy_j": energy})
-    return {"arms": arm_rows,
+    return {"arms": arm_rows, "assembly": assembly,
         "closed_system": {"bodies": rows, "total_mass_kg": total_mass,
             "center_of_mass_world_m": weighted_center / maxf(total_mass, 0.001),
             "linear_momentum_ns": linear, "angular_momentum_world_nms": angular, "kinetic_energy_j": kinetic},

@@ -20,6 +20,22 @@ mass or velocity and never submits flight controls. Menu and focus interruption
 zero extension intent; the operator must release arm keys before resuming actuation.
 A held physical grip remains a physical grip while the operation mode is idle.
 
+I captures the actual ray-hit body and material-local surface point. While arm
+operation remains enabled, assisted reach follows that same point through the
+body's current material frame, including translation, rotation and principal-frame
+changes. It submits only `set_target_world` references to the finite arm actuator;
+the cursor remains independent and the hull receives no position or velocity
+correction. This corrected a recorded long-approach failure in which a hull-local
+reference drifted away from the asteroid as the assembly changed attitude.
+
+The reference holds a weak body reference and retires on body removal, retirement,
+support removal or any material-generation change. Generation change conservatively
+cancels reach; the separate grip subsystem can preserve a proven attachment across
+unrelated excavation. Acquiring/releasing a grip, stowing, or issuing explicit free
+extension ends tracking so pull/push owns its own finite reference. `reach_reference`
+observations expose the body, material point and generation without serializing a
+live object reference. No ray from the camera can grant a grip by itself.
+
 ## Temporary controls
 
 | Input | Action |

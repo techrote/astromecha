@@ -41,42 +41,146 @@ def rotate_vector(q, vector):
 
 
 def qualify_first_contact(result):
-    """Retain the earliest native contact, including unsafe pilot arrivals.
+    """Prefer persistent native receipts so export cadence cannot hide contact.
 
-    A low speed observed after a collision is not proof of a gentle arrival.
-    The preceding exported physics sample bounds the approach independently of
-    the eventual successful grip. Native contact-point velocity remains a
-    distinct measurement; no hull-speed substitution is made for that field.
+    The predictive manifold and force-bearing event are separate measurements.
+    Native antecedents reconstruct material points one fixed tick before the
+    observed event; neither those estimates nor hull samples are exact TOI.
     """
     generation = result.get("course_initial_state", {}).get("spawn_generation")
-    previous = None
+    retained = {}
     for batch in result.get("instrumented_batches", []):
         for sample in batch.get("payload", {}).get("samples", []):
-            if sample.get("generation") != generation:
-                continue
-            arms = sample.get("mechanics", {}).get("arms", [])
-            contact = next((row.get("arm", {}) for row in arms
-                            if row.get("arm", {}).get("contact_count", 0) > 0), None)
-            if contact is None:
-                previous = sample
-                continue
-            current_speed = vector_distance(sample.get("velocity", [0, 0, 0]), [0, 0, 0])
-            preceding_speed = vector_distance((previous or sample).get("velocity", [0, 0, 0]), [0, 0, 0])
-            measurement = {"physics_tick": sample.get("tick"),
-                "previous_physics_tick": (previous or {}).get("tick"),
-                "hull_speed_at_first_report_m_s": current_speed,
-                "hull_speed_before_first_report_m_s": preceding_speed,
-                "contacts": contact.get("contacts", []),
-                "interpretation": "Hull approach speed is separate from each native contact-point relative velocity. The preceding sample is one exported step earlier, not a solver-internal pre-impact callback."}
-            result["first_contact_measurement"] = measurement
-            passed = max(current_speed, preceding_speed) <= .25
-            result.setdefault("checks", []).append({
-                "case": "earliest physical contact follows braking to at most 0.25 m/s hull speed",
-                "pass": passed, "measured": measurement})
-            if not passed:
+            if sample.get("generation") == generation:
+                retained[sample["tick"]] = sample
+    rows = [retained[tick] for tick in sorted(retained)]
+    receipt_keys = (("first_contact_measurement", "first native contact manifold", "first_native_contact_receipt"),
+                    ("first_force_bearing_contact_measurement", "first force-bearing physical contact", "first_force_bearing_contact_receipt"))
+    observations = {}
+    receipt_schema = any("first_native_contact_receipt" in arm.get("arm", {})
+                         for sample in rows for arm in sample.get("mechanics", {}).get("arms", []))
+    for sample in rows:
+        arms = sample.get("mechanics", {}).get("arms", [])
+        if receipt_schema:
+            for key, label, receipt_key in receipt_keys:
+                for entry in arms:
+                    receipt = entry.get("arm", {}).get(receipt_key) or {}
+                    if receipt and (key not in observations or receipt["observation_physics_tick"] < observations[key][2]["observation_physics_tick"]):
+                        observations[key] = (label, receipt.get("contacts", []), receipt, sample)
+        else:
+            contacts = [contact for entry in arms for contact in entry.get("arm", {}).get("contacts", [])]
+            bearing = [contact for contact in contacts if vector_distance(contact.get("impulse_ns", [0, 0, 0]), [0, 0, 0]) > 1e-4]
+            if any(entry.get("arm", {}).get("contact_count", 0) > 0 for entry in arms):
+                observations.setdefault("first_contact_measurement", (receipt_keys[0][1], contacts, {}, sample))
+            if bearing:
+                observations.setdefault("first_force_bearing_contact_measurement", (receipt_keys[1][1], bearing, {}, sample))
+    for key, (label, contacts, receipt, sample) in observations.items():
+        tick = receipt.get("observation_physics_tick", sample["tick"])
+        previous = retained.get(tick - 1)
+        native_hull = receipt.get("hull_native_at_observation", {})
+        current_speed = vector_distance(native_hull.get("linear_velocity_m_s", sample.get("velocity", [0, 0, 0])), [0, 0, 0])
+        preceding_speed = vector_distance(previous["velocity"], [0, 0, 0]) if previous else None
+        antecedents = [row.get("previous_tick_estimate", {}) for row in contacts if row.get("previous_tick_estimate", {}).get("available")]
+        measurement = {"physics_tick": tick, "previous_physics_tick": previous.get("tick") if previous else None,
+            "hull_speed_at_first_report_m_s": current_speed, "hull_speed_before_first_report_m_s": preceding_speed,
+            "contacts": contacts, "native_previous_tick_contact_estimates": antecedents,
+            "evidence_source": "persistent_native_receipt" if receipt else "highrate_scan_legacy_source",
+            "native_receipt": receipt,
+            "interpretation": "Hull speed is separate from material-point relative velocity. Native antecedents use one preceding fixed tick, not an exact time-of-impact callback. Predictive native manifold rows can have zero impulse; the force receipt declares its positive-impulse epsilon."}
+        result[key] = measurement
+        speed_passed = max(current_speed, preceding_speed if preceding_speed is not None else current_speed) <= .25
+        result.setdefault("checks", []).append({"case": label + " follows braking to at most 0.25 m/s hull speed",
+                                               "pass": speed_passed, "measured": measurement})
+        if not speed_passed:
+            result["status"] = "FAIL"
+            result.setdefault("error", "Unsafe ordinary-input arrival exceeded the exploratory 0.25 m/s hull-speed envelope")
+        largest = max((float(row["normal_closing_speed_m_s"]) for row in antecedents), default=None)
+        point_passed = bool(contacts) and len(antecedents) == len(contacts) and largest is not None and largest <= .251
+        result.setdefault("checks", []).append({
+            "case": label + " has native antecedent normal closing speed at most 0.25 m/s plus 0.001 tolerance",
+            "pass": point_passed, "measured_m_s": largest,
+            "measurement_phase": "one preceding native physics tick; missing native evidence fails the gate"})
+        if not point_passed:
+            result["status"] = "FAIL"
+            result.setdefault("error", "Native contact-point approach evidence is absent or exceeds the exploratory contact envelope")
+        if key == "first_force_bearing_contact_measurement" and receipt and result.get("actual_arm_contact_before_grip"):
+            prior_to_grip = receipt.get("gripped_at_observation") is False
+            result["checks"].append({"case": "force-bearing physical contact preceded grip acquisition", "pass": prior_to_grip, "measured": receipt})
+            if not prior_to_grip:
                 result["status"] = "FAIL"
-                result.setdefault("error", "Unsafe ordinary-input arrival exceeded the exploratory 0.25 m/s hull-speed envelope")
-            return
+                result.setdefault("error", "Force-bearing contact first occurred after grip acquisition; this is not a compliant pre-grip landing")
+    if result.get("actual_arm_contact_before_grip") and "first_force_bearing_contact_measurement" not in observations:
+        result.setdefault("checks", []).append({"case": "actual contact claim retains a force-bearing native witness", "pass": False})
+        result["status"] = "FAIL"
+        result.setdefault("error", "Recorded arm contact never retained a force-bearing native impulse")
+
+
+def qualify_free_coast(result):
+    """Qualify the complete released assembly in a contact-free native window.
+
+    Hull velocity is not a conservation measurement while internal links move.
+    Release, finite mechanical clearance, and the subsequent isolated coast are
+    intentionally separate phases. Every retained fixed tick must be present.
+    """
+    request = result.get("free_coast_observation")
+    if not request:
+        return
+    generation = result.get("course_initial_state", {}).get("spawn_generation")
+    start, end = request["start_tick"], request["end_tick"]
+    samples = {}
+    for batch in result.get("instrumented_batches", []):
+        for row in batch.get("payload", {}).get("samples", []):
+            if row.get("generation") == generation and start <= row["tick"] <= end:
+                samples[row["tick"]] = row
+    rows = [samples[tick] for tick in sorted(samples)]
+    assemblies = [row.get("mechanics", {}).get("assembly", {}) for row in rows]
+    complete = len(rows) == end - start + 1 and end - start >= 180
+    observed_clear = bool(assemblies) and all(
+        assembly.get("native_contacts_observed") is True
+        and assembly.get("environment_contact_count") == 0
+        and assembly.get("active_grips") == 0 for assembly in assemblies)
+    initial_assembly = result.get("course_initial_state", {}).get("arm_assembly", {})
+    expected_ids = sorted(initial_assembly.get("body_ids", []))
+    expected_mass = initial_assembly.get("total_mass_kg")
+    complete_assembly = len(expected_ids) >= 4 and isinstance(expected_mass, (float, int)) and all(
+        sorted(assembly.get("body_ids", [])) == expected_ids
+        and abs(float(assembly.get("total_mass_kg", 0)) - expected_mass) <= .01 for assembly in assemblies)
+    healthy_arms = bool(rows) and all(row.get("mechanics", {}).get("arms") and all(
+        arm.get("arm", {}).get("enabled") is True and arm.get("arm", {}).get("body_count") == 3
+        for arm in row["mechanics"]["arms"]) for row in rows)
+    measurement = {"generation": generation, "start_tick": start, "end_tick": end,
+        "duration_s": (end - start) / 60.0, "retained_samples": len(rows),
+        "expected_samples": end - start + 1, "all_native_contacts_observed_clear": observed_clear,
+        "expected_body_ids": expected_ids, "expected_assembly_mass_kg": expected_mass,
+        "complete_assembly_retained": complete_assembly, "enabled_physical_arms_retained": healthy_arms,
+        "scope": "Hull plus every physical arm body; isolated coast after finite retraction, not hull velocity or immediate release continuity"}
+    momenta_present = bool(assemblies) and all(all(key in assembly for key in (
+        "linear_momentum_ns", "external_linear_impulse_ns", "external_angular_impulse_world_nms"))
+        for assembly in assemblies)
+    checks = [("released coast retains every native fixed tick for at least three seconds", complete),
+              ("released assembly stays continuously contact-free with every native body observed", observed_clear),
+              ("released coast retains the complete original assembly with enabled physical arms", complete_assembly and healthy_arms)]
+    if momenta_present:
+        baseline = assemblies[0]
+        for output, key in (("maximum_assembly_momentum_change_ns", "linear_momentum_ns"),
+                            ("maximum_external_linear_impulse_change_ns", "external_linear_impulse_ns"),
+                            ("maximum_external_angular_impulse_change_nms", "external_angular_impulse_world_nms")):
+            measurement[output] = max(vector_distance(assembly[key], baseline[key]) for assembly in assemblies)
+        measurement["assembly_mass_kg"] = baseline.get("total_mass_kg")
+        checks.extend([
+            ("contact-free coast applies no external translation or attitude impulse",
+             measurement["maximum_external_linear_impulse_change_ns"] <= 1e-5
+             and measurement["maximum_external_angular_impulse_change_nms"] <= 1e-5),
+            ("contact-free complete-assembly momentum changes by at most 0.5 N s",
+             measurement["maximum_assembly_momentum_change_ns"] <= .5)])
+    else:
+        checks.append(("native complete-assembly momentum and external-impulse ledger is present", False))
+    result["free_coast_measurement"] = measurement
+    for label, passed in checks:
+        result.setdefault("checks", []).append({"case": label, "pass": passed, "measured": measurement})
+    if not all(passed for _, passed in checks):
+        result["status"] = "FAIL"
+        result.setdefault("error", "Released coast did not satisfy continuous native contact and complete-assembly impulse predicates")
 
 
 class ArmPilot(Pilot):
@@ -192,7 +296,8 @@ class ArmPilot(Pilot):
             state, row = self.state(), self.arm()
             arm, grip = row.get("arm", {}), row.get("grip", {})
             candidate = grip.get("candidate", {})
-            actual_contact = int(arm.get("contact_count", 0)) > 0 or float(arm.get("peak_contact_force_n", 0)) > 0
+            actual_contact = bool(arm.get("first_force_bearing_contact_receipt")) if "first_force_bearing_contact_receipt" in arm else \
+                int(arm.get("contact_count", 0)) > 0 or float(arm.get("peak_contact_force_n", 0)) > 0
             if actual_contact and first_contact is None:
                 first_contact = {"state": state, "clock": self.clock()}
                 self.result["first_physical_contact"] = first_contact
@@ -279,18 +384,46 @@ class ArmPilot(Pilot):
         self.checkpoint("09-pushed")
         self.check("push retained physical attachment until deliberate release", self.arm().get("grip", {}).get("active", False))
         self.check("physical push established outward relative momentum", self.outward_speed(self.state()) >= .06, self.outward_speed(self.state()))
+        self.release_and_coast("10")
+
+    def release_and_coast(self, checkpoint_prefix):
         before_release = self.state()
         self.action("press", "KeyO")
         self.wait("!astromechaState.arms.arms[0].grip.active", 15)
         at_release = self.state()
-        self.ticks(180)
-        self.checkpoint("10-inertial-release")
-        after_release = self.state()
-        self.check("release remained released", not self.arm().get("grip", {}).get("active", True))
-        self.check("release used no main thrust", after_release.get("main_throttle", 1) == 0)
         self.result["release_observation"] = {"before": before_release, "at_observation": at_release,
-            "after": after_release, "post_release_hull_displacement_m": vector_distance(at_release["position"], after_release["position"]),
-            "limitation": "Low-frequency browser snapshots do not resolve an instantaneous velocity jump. Use the native/high-rate release ledger for that predicate."}
+            "limitation": "Low-frequency browser snapshots do not resolve an instantaneous velocity jump. Native release continuity is qualified separately. Subsequent contact during mechanical clearance remains part of the recorded trajectory."}
+        self.checkpoint(checkpoint_prefix + "a-physical-release")
+        # Retained candidate485 footage showed the extended pad could continue
+        # touching the rock after release. Retract through actual finite motors
+        # before making any free-coast claim; no velocity or transform writes.
+        self.hold("BracketLeft", 120)
+        self.checkpoint(checkpoint_prefix + "b-actuated-clearance")
+        start = self.state()["physics_tick"]
+        clear_start = None
+        clear_state = None
+        while self.state()["physics_tick"] - start < 15 * 60:
+            state = self.state()
+            assembly = state.get("arm_assembly", {})
+            clear = assembly.get("native_contacts_observed") is True and \
+                assembly.get("environment_contact_count") == 0 and assembly.get("active_grips") == 0
+            if not clear:
+                clear_start = None
+                clear_state = None
+            elif clear_start is None:
+                clear_start = state["physics_tick"]
+                clear_state = state
+            elif state["physics_tick"] - clear_start >= 180:
+                self.result["free_coast_observation"] = {"start_tick": clear_start,
+                    "end_tick": state["physics_tick"], "before": clear_state, "after": state,
+                    "policy": "Three seconds of observed physical separation; every native fixed tick and assembly momentum checked after capture"}
+                self.result["release_observation"]["after_clear_coast"] = state
+                self.check("release remained released", not self.arm().get("grip", {}).get("active", True))
+                self.check("released coast used no main thrust", state.get("main_throttle", 1) == 0)
+                self.checkpoint(checkpoint_prefix + "c-contact-free-coast")
+                return
+            self.ticks(6)
+        raise TimeoutError("Finite arm retraction did not produce a continuously observed three-second contact-free coast")
 
     def outward_speed(self, state):
         course = state.get("arm_course") or {}
@@ -308,9 +441,7 @@ class ArmPilot(Pilot):
         self.result["swing_observation"] = {"before": before, "after": self.state(), "grip_retained": held,
             "external_input": "ordinary finite KeyA translation thrust for 90 requested physics ticks"}
         self.check("one-anchor lateral manoeuvre retained grip", held)
-        self.action("press", "KeyO")
-        self.ticks(180)
-        self.checkpoint("09-swing-release")
+        self.release_and_coast("09")
         self.check("swing release is disengaged", not self.arm().get("grip", {}).get("active", True))
 
     def anchored_recoil(self):
@@ -439,6 +570,7 @@ def main():
                         pilot.wait("astromechaState.menu && astromechaState.paused", 20)
                     capture_observation(page, result, args.output)
                     qualify_first_contact(result)
+                    qualify_free_coast(result)
                 except Exception as error:
                     result["observation_error"] = repr(error)
                     if result["status"] == "SCRIPT_COMPLETE":

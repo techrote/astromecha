@@ -145,6 +145,7 @@ func landing(speed: float) -> void:
 	# force, velocity correction or test-controlled attachment.
 	var initial_pad: Vector3 = arm.pad_world()
 	var rock: RigidBody3D = make_body(Vector3(initial_pad.x, initial_pad.y, initial_pad.z - 3.70), 400000.0, Vector3(8,8,6), Vector3.ZERO, 2)
+	arm.track_contact_body(rock)
 	var initial_p := Vector3(0,0,-speed * 14000.0)
 	var max_error: float = 0.0
 	var peak_deceleration: float = 0.0
@@ -153,6 +154,8 @@ func landing(speed: float) -> void:
 	var contacts: int = 0
 	var hull_contact_frames: int = 0
 	var first_contact: float = -1.0
+	var first_contact_rows: Array = []
+	var first_force_tick: int = -1
 	var max_hull_omega: float = 0.0
 	var previous_v: Vector3 = hull.linear_velocity
 	var samples: Array[Dictionary] = []
@@ -161,6 +164,13 @@ func landing(speed: float) -> void:
 		await ticks(1)
 		var data: Dictionary = arm.assembly_snapshot()
 		var arm_state: Dictionary = arm.snapshot()
+		if first_contact_rows.is_empty() and not arm_state.contacts.is_empty():
+			first_contact_rows = arm_state.contacts.duplicate(true)
+		if first_force_tick<0:
+			for contact in arm_state.contacts:
+				if (contact.impulse_ns as Vector3).length()>0.000001:
+					first_force_tick = int(contact.observation_physics_tick)
+					break
 		var rock_native_velocity: Vector3 = PhysicsServer3D.body_get_state(rock.get_rid(), PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY)
 		if int(arm_state.contact_count) > 0:
 			contacts += 1
@@ -181,13 +191,83 @@ func landing(speed: float) -> void:
 	check(max_error < 0.10, "landing_native_pin_error_below_100mm_" + str(speed))
 	check(max_p_error / maxf(initial_p.length(),1.0) < 0.003, "landing_linear_momentum_relative_error_below_0_3pct_" + str(speed))
 	check(hull.linear_velocity.z > -speed * 0.85, "arm_contact_decelerates_hull_" + str(speed))
+	var first_approach: float = 0.0
+	var antecedent_available: bool = not first_contact_rows.is_empty()
+	var native_points_finite: bool = not first_contact_rows.is_empty()
+	for contact in first_contact_rows:
+		var previous: Dictionary = contact.previous_tick_estimate
+		antecedent_available = antecedent_available and bool(previous.available)
+		if bool(previous.available): first_approach = maxf(first_approach,float(previous.normal_closing_speed_m_s))
+		native_points_finite = native_points_finite and (contact.post_solver_link_point_velocity_m_s as Vector3).is_finite() and (contact.post_solver_collider_point_velocity_m_s as Vector3).is_finite()
+	check(antecedent_available,"first_contact_has_immediately_preceding_native_states_"+str(speed))
+	check(native_points_finite,"native_post_solver_contact_point_velocity_supported_"+str(speed))
+	check(absf(first_approach-speed)<maxf(0.03,speed*0.10),"preceding_point_normal_approach_matches_unforced_initial_motion_"+str(speed))
+	var retained: Dictionary = arm.snapshot()
+	var first_force: Dictionary = retained.first_force_bearing_contact_receipt
+	check(not retained.first_native_contact_receipt.is_empty(),"first_native_manifold_receipt_persists_"+str(speed))
+	check(not first_force.is_empty() and int(first_force.get("observation_physics_tick",-2))==first_force_tick,"first_force_receipt_preserves_exact_first_observed_tick_"+str(speed))
+	var retained_force_valid: bool = not first_force.is_empty()
+	var first_force_approach: float = 0.0
+	for contact in first_force.get("contacts",[]):
+		retained_force_valid = retained_force_valid and (contact.impulse_ns as Vector3).length()>0.000001 and bool(contact.previous_tick_estimate.available)
+		if bool(contact.previous_tick_estimate.available): first_force_approach = maxf(first_force_approach,float(contact.previous_tick_estimate.normal_closing_speed_m_s))
+	check(retained_force_valid,"retained_first_force_rows_have_positive_impulse_and_antecedent_"+str(speed))
 	cases.append({"case": "compliant_landing", "initial_speed_m_s": speed, "samples": samples,
 		"contact_frames": contacts, "first_contact_s": first_contact, "minimum_reach_m": min_reach,
+		"first_contact_rows":first_contact_rows,"first_contact_previous_tick_normal_approach_m_s":first_approach,
+		"first_force_bearing_previous_tick_normal_approach_m_s":first_force_approach,
 		"hull_contact_frames": hull_contact_frames,
 		"peak_hull_acceleration_m_s2": peak_deceleration, "max_constraint_error_m": max_error,
 		"max_linear_momentum_error_ns": max_p_error, "max_hull_angular_velocity_rad_s": max_hull_omega,
 		"final_hull_velocity_m_s": hull.linear_velocity, "final_rock_velocity_m_s": rock.linear_velocity,
 		"final": arm.snapshot(), "operating_envelope": "EXPLORATORY_NOT_OWNER_ACCEPTANCE"})
+	arm.queue_free()
+	hull.queue_free()
+	rock.queue_free()
+	await ticks(2)
+
+func rotating_contact_velocity() -> void:
+	# Rotate the entire fixture away from world axes and let the contacted
+	# asteroid spin about a principal axis. A hull-speed proxy cannot pass the
+	# material point's known nonzero omega-cross-radius witness.
+	var frame := Basis.from_euler(Vector3(0.10,0.70,0.20))
+	var hull: RigidBody3D = make_hull(frame*Vector3(0,0,-0.25))
+	hull.global_basis = frame
+	var arm = ARM.new()
+	root.add_child(arm)
+	check(arm.configure(hull),"rotated_contact_arm_configures")
+	var center: Vector3 = frame*Vector3(0,-0.25,-7.90)
+	var rock: RigidBody3D = make_body(center,400000.0,Vector3(10,10,6),Vector3.ZERO,2)
+	rock.global_basis = frame
+	var initial_omega: Vector3 = frame*Vector3(0,0.025,0)
+	rock.angular_velocity = initial_omega
+	arm.track_contact_body(rock)
+	var observed: Array = []
+	for step in range(360):
+		await ticks(1)
+		var state: Dictionary = arm.snapshot()
+		if not state.contacts.is_empty():
+			observed = state.contacts.duplicate(true)
+			break
+	var available: bool = not observed.is_empty()
+	var maximum_error: float = 0.0
+	var point_rotation_speed: float = 0.0
+	var nontrivial_world_normal: bool = false
+	for row in observed:
+		var previous: Dictionary = row.previous_tick_estimate
+		available = available and bool(previous.available)
+		if bool(previous.available):
+			var expected: Vector3 = initial_omega.cross((previous.collider_point_world_m as Vector3)-center)
+			maximum_error = maxf(maximum_error,expected.distance_to(previous.collider_point_velocity_m_s))
+			point_rotation_speed = maxf(point_rotation_speed,(previous.collider_point_velocity_m_s as Vector3).length())
+			nontrivial_world_normal = nontrivial_world_normal or absf((previous.normal_world as Vector3).x)>0.5
+	check(available,"rotating_first_contact_has_previous_native_material_states")
+	check(point_rotation_speed>0.05,"rotating_contact_point_speed_includes_target_angular_motion")
+	check(maximum_error<0.005,"rotating_contact_point_velocity_matches_omega_cross_radius")
+	check(nontrivial_world_normal,"contact_normal_is_world_oriented_in_rotated_fixture")
+	cases.append({"case":"rotating_contact_velocity","first_contact_rows":observed,
+		"initial_target_center_world_m":center,"initial_target_angular_velocity_rad_s":initial_omega,
+		"maximum_target_point_velocity_error_m_s":maximum_error,"target_point_rotation_speed_m_s":point_rotation_speed})
 	arm.queue_free()
 	hull.queue_free()
 	rock.queue_free()
@@ -238,8 +318,13 @@ func _run() -> void:
 		return
 	await free_articulation()
 	for speed in [0.25, 0.5, 1.0, 2.0]: await landing(speed)
+	await rotating_contact_velocity()
 	for sign_value in [-1.0,1.0]: await mechanical_stops(sign_value)
+	var source: Dictionary = {}
+	if FileAccess.file_exists("res://astromecha-build.json"):
+		source = JSON.parse_string(FileAccess.get_file_as_string("res://astromecha-build.json"))
 	var result: Dictionary = {"schema": 1, "suite": "arm_articulation", "backend": PhysicsServer3D.get_class(),
+		"source":source,
 		"rapier": str(PhysicsServer3D.call("get_version")), "engine": Engine.get_version_info(),
 		"checks": checks, "failures": failures.size(), "failed_checks": failures,
 		"cases": cases, "status": "PASS" if failures.is_empty() else "FAIL", "owner_acceptance": "NOT_RUN"}

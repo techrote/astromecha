@@ -13,6 +13,9 @@ Choose **Compliant contact**. The 14-tonne assembly starts at rest, in manual
 flight, facing a real excavatable asteroid. Press **U** to enable arm controls,
 aim at a reachable part of the nearby face and press **I** to reach. The arm
 extends with finite motors; a target beyond reach produces a visible range limit.
+The reach request tracks that chosen material point as the asteroid or hull
+moves. Mouse aim remains independent; pressing I again stows the arm. Gripping
+hands the reference over to physical pull/push control.
 
 Use a short main-engine pulse or fine forward translation to approach. Brake
 before arrival. Start with residual speed **at or below 0.2 m/s**. Preliminary
@@ -23,7 +26,11 @@ When the pad establishes contact, **O** explicitly grips. The HUD reports why a
 request is refused: range, surface, orientation, speed, cooldown or overload.
 Leave the main engines disengaged. Hold **[** to pull/retract, then **]** to
 extend and push. Give extension time to reverse any inward momentum. Press **O**
-again to release and coast with the actual resulting velocity.
+again to release. Retract briefly with **[** to clear the surface, then release
+the key and coast. A released grip and a pad that is still touching the rock
+are different states: real contact can continue exchanging momentum until the
+arm is clear. Internal arm movement may change hull velocity while preserving
+the momentum of the complete assembly.
 
 ## Provisional controls
 

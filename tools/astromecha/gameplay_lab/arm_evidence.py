@@ -115,6 +115,71 @@ def native_grip(path, output):
             "scope": data.get("evidence_kind"), "metrics": data.get("metrics"), "failed_assertions": data.get("failed_assertions")}
 
 
+def native_combined(path, output):
+    """Plot an actual arm, hull and free target as one measured closed system."""
+    data = read(path)
+    report = {"identity": identity(path), "passed": data.get("passed"), "checks": data.get("checks"),
+        "backend": data.get("backend_3d"), "scope": data.get("scope"), "cases": []}
+    for case in data.get("cases", []):
+        rows = case.get("samples", [])
+        if not rows:
+            continue
+        times = [row["t_s"] for row in rows]
+        first = rows[0]
+        p0, l0 = first["closed"]["linear"], first["closed"]["angular"]
+        j0, k0 = first["applied_external_impulse_ns"], first["applied_external_angular_impulse_nms"]
+        p_error = [norm(sub(sub(row["closed"]["linear"], p0), sub(row["applied_external_impulse_ns"], j0))) for row in rows]
+        l_error = [norm(sub(sub(row["closed"]["angular"], l0), sub(row["applied_external_angular_impulse_nms"], k0))) for row in rows]
+        force = [norm(row["grip"].get("last_wrench", {}).get("delivered_force_n", [0, 0, 0])) / 1000 for row in rows]
+        assembly_p0 = first["closed"]["assembly"]["linear_momentum_ns"]
+        target_p0 = first["closed"]["target"]["linear_momentum_ns"]
+        fig, axes = plt.subplots(3, 2, figsize=(13, 11), constrained_layout=True)
+        axes[0, 0].plot(times, [row["arm"]["reach_m"] for row in rows], label="Physical shoulder-to-pad reach")
+        axes[0, 0].plot(times, [row["arm"]["target_reach_m"] for row in rows], linestyle="--", label="Finite actuator reference")
+        contact_rows = [row for row in rows if row["arm"].get("contact_count", 0)]
+        axes[0, 0].scatter([row["t_s"] for row in contact_rows], [row["arm"]["reach_m"] for row in contact_rows],
+                           color="#a73425", s=8, label="Native link/environment contact")
+        axes[0, 0].set(ylabel="m", title="Pull, push, release and actuated clearance")
+        axes[0, 0].legend(fontsize=7)
+        axes[0, 1].plot(times, force, color="#c77b28", label="Actual delivered point force")
+        axes[0, 1].fill_between(times, 0, force, where=[row["grip"].get("active", False) for row in rows], color="#c77b28", alpha=.15)
+        axes[0, 1].set(ylabel="kN", title="Finite compliant attachment load")
+        axes[1, 0].plot(times, [row["closed"]["assembly"]["linear_momentum_ns"][2] - assembly_p0[2] for row in rows], label="Mech assembly ΔPz")
+        axes[1, 0].plot(times, [row["closed"]["target"]["linear_momentum_ns"][2] - target_p0[2] for row in rows], label="Target ΔPz")
+        axes[1, 0].plot(times, [row["applied_external_impulse_ns"][2] - j0[2] for row in rows], linestyle="--", color="#777777", label="External Jz")
+        axes[1, 0].set(ylabel="N·s", title="Measured opposed reaction along the approach axis")
+        axes[1, 0].legend(fontsize=8)
+        axes[1, 1].plot(times, p_error, color="#3c917d")
+        axes[1, 1].set(ylabel="N·s", title="Closed-system |ΔP − external J|")
+        axes[2, 0].plot(times, l_error, color="#9c5c80")
+        axes[2, 0].set(ylabel="N·m·s", title="Angular ledger residual — retained native solver limitation")
+        axes[2, 1].plot(times, [row["closed"]["kinetic_j"] for row in rows], label="System kinetic energy")
+        axes[2, 1].plot(times, [row["closed"]["assembly"]["kinetic_energy_j"] for row in rows], label="Mech assembly kinetic energy")
+        axes[2, 1].plot(times, [row["closed"]["target"]["kinetic_energy_j"] for row in rows], label="Target kinetic energy")
+        axes[2, 1].set(ylabel="J", title="Powered and damped system; energy is not conserved")
+        axes[2, 1].legend(fontsize=8)
+        # Phase boundaries are authored experiment actions, not inferred events.
+        phase_rows = [rows[0]] + [row for before, row in zip(rows, rows[1:]) if row["phase"] != before["phase"]]
+        for ax in axes.flat:
+            ax.set_xlabel("Simulation time (s)")
+            for phase in phase_rows[1:]:
+                ax.axvline(phase["t_s"], color="#777777", alpha=.25, linewidth=.7)
+        style_axes(axes)
+        fig.suptitle("ASTROMECHA native coupled machinery — " + case["case"] +
+                     " / target " + str(case["actual_target_mass_kg"] / 1000) + " t", fontsize=14)
+        filename = "native-coupled-" + case["case"] + ".png"
+        fig.savefig(output / filename, dpi=170)
+        plt.close(fig)
+        summary = {key: value for key, value in case.items() if key not in ("samples", "final_arm", "final_grip")}
+        summary.update(plot=filename, retained_samples=len(rows),
+            retained_sample_maximum_linear_residual_ns=max(p_error),
+            retained_sample_maximum_angular_residual_nms=max(l_error),
+            phase_boundaries=[{"t_s": row["t_s"], "phase": row["phase"]} for row in phase_rows],
+            energy_scope="Native kinetic energies only. Actuator and grip work are omitted so historical and corrected work traces are never conflated; no energy-conservation predicate is imposed on powered or damped operations.")
+        report["cases"].append(summary)
+    return report
+
+
 def browser(path, output, native=False):
     data = read(path)
     retained = {}
@@ -166,8 +231,8 @@ def browser(path, output, native=False):
     axes[2, 0].plot(t, l_error, color="#9c5c80")
     axes[2, 0].set(ylabel="N·m·s", title="Observed angular ledger residual — no blanket acceptance")
     axes[2, 1].plot(t, [s["kinetic_energy_j"] for s in systems], label="System kinetic energy")
-    axes[2, 1].plot(t, [a.get("actuator_work_j", 0) for a in arms], label="Arm actuator work")
-    axes[2, 1].plot(t, [g.get("latch_work_j", 0) for g in grips], label="Grip latch work")
+    axes[2, 1].fill_between(t, 0, [s["kinetic_energy_j"] if g.get("active") else 0 for s, g in zip(systems, grips)],
+                            color="#4b9e8c", alpha=.15, label="Physical grip engaged")
     axes[2, 1].set(ylabel="J", title="Powered, dissipative system; not an energy-conservation test")
     axes[2, 1].legend(fontsize=8)
     for ax in axes.flat:
@@ -182,6 +247,7 @@ def browser(path, output, native=False):
         if event:
             events[(event.get("serial"), event.get("physics_tick"))] = event
     active_rows = [row for row, grip in zip(rows, grips) if grip.get("active")]
+    elapsed_s = (rows[-1].get("engine_us", 0) - rows[0].get("engine_us", 0)) / 1e6
     return {"identity": identity(path), "source": data.get("source"), "scenario": data.get("scenario"),
         "status": data.get("status"), "checks": data.get("checks"), "generation": generation,
         "retained_physics_samples": len(rows), "sample_start_tick": rows[0]["tick"], "sample_end_tick": rows[-1]["tick"],
@@ -190,12 +256,18 @@ def browser(path, output, native=False):
         "maximum_grip_load_ratio": max(g.get("load_ratio", 0) for g in grips),
         "maximum_grip_error_m": max(g.get("constraint_error_m", 0) for g in grips),
         "maximum_arm_error_m": max(a.get("constraint_error_m", 0) for a in arms),
+        "first_contact_measurement": data.get("first_contact_measurement"),
+        "first_force_bearing_contact_measurement": data.get("first_force_bearing_contact_measurement"),
+        "free_coast_measurement": data.get("free_coast_measurement"),
+        "observed_physics_hz_over_wall_span": (rows[-1]["tick"] - rows[0]["tick"]) / elapsed_s if elapsed_s > 0 else None,
+        "render_fps_monitor_physics_sampled": scalar_stats([row.get("render_fps_monitor") for row in rows]),
+        "physics_process_monitor_ms": scalar_stats([1000 * row["physics_process_monitor_s"] for row in rows if "physics_process_monitor_s" in row]),
         "arm_controller_cost_us": scalar_stats([a.get("last_cost_us") for a in arms]),
         "grip_running_mean_cost_us": scalar_stats([g.get("mean_step_cost_us") for g in grips]),
         "grip_events": list(events.values()), "body_ids_at_start": [b.get("id") for b in systems[0]["bodies"]],
         "ledger_scope": "Closed-system bodies and published external impulse integrals; native backend angular limitations remain independently reportable.",
         "evidence_scope": data.get("evidence") if native else "Recorded actual browser ordinary input",
-        "performance_scope": "Controller CPU observations only; no owner hardware or zero/one/two-arm comparative cost claim."}
+        "performance_scope": "Observed CI software-renderer wall span and engine monitors. Render monitor values are physics-sampled, not independent frames; Web clock costs are quantized. No owner hardware or zero/one/two-arm comparative cost claim."}
 
 
 def main():
@@ -204,6 +276,7 @@ def main():
     parser.add_argument("--grip", type=Path)
     parser.add_argument("--browser", type=Path)
     parser.add_argument("--application", type=Path, help="Native integrated ordinary-input application report")
+    parser.add_argument("--combined", type=Path, help="Native coupled arm/hull/target pull-push-release report")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
@@ -216,6 +289,8 @@ def main():
         report["browser"] = browser(args.browser, args.output)
     if args.application:
         report["native_application"] = browser(args.application, args.output, native=True)
+    if args.combined:
+        report["native_combined"] = native_combined(args.combined, args.output)
     (args.output / "evidence-summary.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"output": str(args.output), "sections": list(report)}))
     return 0

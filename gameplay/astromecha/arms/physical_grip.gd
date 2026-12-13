@@ -500,6 +500,13 @@ func step(delta: float) -> void:
 	_pending_pair_work = {"pad": weakref(pad), "target": weakref(body),
 		"force": delivered, "initial_relative": relative, "dt": delta,
 		"pad_lever": common - _center_world(pad), "target_lever": common - _center_world(body)}
+	# The pinned Rapier wrapper applies force*last_delta as an immediate native
+	# impulse. Close this work transaction now, before arm motors or contact
+	# constraints can change the same velocities. Waiting until the next frame
+	# would attribute those other mechanisms' work to this grip pair.
+	var work_before: float = total_pair_work_j
+	_account_previous_work()
+	wrench["delivered_pair_work_j"] = total_pair_work_j - work_before
 	total_damping_work_j += float(wrench.requested_damping_power_w) * delta
 	total_clamp_work_j += float(wrench.clamp_power_w) * delta
 	wrench["common_point_world_m"] = common

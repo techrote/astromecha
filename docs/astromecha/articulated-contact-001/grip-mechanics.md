@@ -85,7 +85,7 @@ Latch engagement does not instantly invent the spring energy associated with a f
 \Delta E_\text{latch}=\tfrac12\Delta k\lVert e\rVert^2\le P_\text{latch}\Delta t.
 \]
 
-Actual delivered pair work uses mean native generalized velocity before and after the solver step, retaining each delivered force's original lever arms. This captures acceleration from rest, which a pre-step velocity sample alone misses. Latch work, estimated damper work, force-clipping work, and strain discarded on release are separate fields. The mechanical system is actively powered and dissipative; total mechanical energy conservation is not its acceptance predicate.
+Actual delivered pair work uses mean native generalized velocity immediately before and after the force transaction, retaining each delivered force's original lever arms. The pinned Rapier wrapper delivers `apply_force` as an immediate `force * last_delta` impulse. Sampling its completed work before the later arm motors and contact solver avoids attributing those mechanisms' work to the grip. This also captures acceleration from rest, which a pre-impulse sample alone misses. Each wrench exposes `delivered_pair_work_j`; the running sum is `total_pair_work_j`. Latch work, estimated damper work, force-clipping work, and strain discarded on release are separate fields. The mechanical system is actively powered and dissipative; total mechanical energy conservation is not its acceptance predicate.
 
 ## Material custody and release
 
@@ -105,7 +105,7 @@ The archived reports and their hashes are indexed in `grip-development-evidence.
 
 The first explicit-damping campaign passed 259 of 260 checks. Its 180 kg free spherical pad attached to a 45 kg target, then developed approximately 6 m/s tangential relative motion under a 25 N lateral load and overloaded. The implicit effective-mass correction passed the same campaign. Both the original report and a source overlay whose three files match the original staged source hashes are preserved.
 
-The final standalone campaign has 267 passing checks. It covers analytic wrench balance, finite force, acquisition validity, duplicate attachment, unrelated excavation, support removal, body deletion, release, overload, reacquisition hysteresis, target mass ratios 0.25/1/10/10,000 relative to the 180 kg fixture, and the low-speed sleep regression. This fixture is distinct from the articulated arm's authored 100 kg pad.
+The first corrected standalone campaign has 267 passing checks. It covers analytic wrench balance, finite force, acquisition validity, duplicate attachment, unrelated excavation, support removal, body deletion, release, overload, reacquisition hysteresis, target mass ratios 0.25/1/10/10,000 relative to the 180 kg fixture, and the low-speed sleep regression. This fixture is distinct from the articulated arm's authored 100 kg pad. The later recoil/work audit extends this to 285 passing checks by measuring immediate native force-pair linear momentum, angular momentum, and kinetic work at three target masses; see `grip-recoil-work-audit.md`.
 
 The complete mechanism campaign uses the authored 14,000 kg assembly, real 100 kg pad, bounded arm motors, native angular limits, and actual material bodies. Each case performs hold, pull, a measured lateral perturbation while attached, push, release, physical retraction to clear contact, and coast. The three cases are a 400 t asteroid, a 5.2 t fragment, and a translating/rotating 400 t asteroid. All 50 checks passed in the development replay.
 
@@ -128,6 +128,7 @@ Stage the committed application using the repository's authenticated runtime too
 ```text
 Godot_v4.7.2-stable_linux.x86_64 --headless --fixed-fps 60 --path STAGE --script res://tests/astromecha/arms/grip_test.gd -- --report=grip.json
 Godot_v4.7.2-stable_linux.x86_64 --headless --fixed-fps 60 --path STAGE --script res://tests/astromecha/arms/arm_grip_test.gd -- --report=arm-grip.json
+Godot_v4.7.2-stable_linux.x86_64 --headless --fixed-fps 60 --path STAGE --script res://tests/astromecha/arms/recoil_test.gd -- --report=arm-recoil.json
 ```
 
 The final application runner must authenticate the source and backend, retain the full reports, and reject script errors rather than relying only on process exit status. `--diagnostic-no-contact` is a separately labelled standalone control experiment, not a gameplay qualification switch.

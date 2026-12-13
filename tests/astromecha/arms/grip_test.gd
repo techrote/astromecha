@@ -325,12 +325,54 @@ func overload_test() -> void:
 	metrics.overload = f.grip.snapshot()
 	await dispose(f)
 
+func native_immediate_wrench_tests() -> void:
+	var results: Array = []
+	for target_mass in [180.0, 5200.0, 400000.0]:
+		var f: Dictionary = make_fixture(target_mass, {}, true)
+		# Isolate each real force transaction from intervening solver/contact
+		# work. Collisions remain enabled; only this test schedules grip.step.
+		f.grip.set_physics_process(false)
+		f.body.angular_velocity = Vector3(0.0, 0.0, 0.02)
+		await ticks(3)
+		check(bool(f.grip.try_acquire().accepted), "instant_native_pair_acquired_%s" % target_mass)
+		var max_linear: float = 0.0
+		var max_angular: float = 0.0
+		var max_work: float = 0.0
+		var accumulated_absolute_work: float = 0.0
+		var rows: Array = []
+		for index in range(40):
+			await ticks(1)
+			var before: Dictionary = total_snapshot(f)
+			var old_work: float = f.grip.total_pair_work_j
+			f.grip.step(1.0 / 60.0)
+			var after: Dictionary = total_snapshot(f)
+			var work: float = f.grip.total_pair_work_j - old_work
+			var energy_delta: float = after.kinetic_j - before.kinetic_j
+			max_linear = maxf(max_linear, (after.linear - before.linear).length())
+			max_angular = maxf(max_angular, (after.angular - before.angular).length())
+			max_work = maxf(max_work, absf(work - energy_delta))
+			accumulated_absolute_work += absf(work)
+			rows.append({"tick": Engine.get_physics_frames(), "linear_residual_ns": after.linear - before.linear,
+				"angular_residual_nms": after.angular - before.angular, "kinetic_change_j": energy_delta,
+				"delivered_work_j": work, "work_residual_j": work - energy_delta,
+				"delivered_force_n": f.grip.last_wrench.get("delivered_force_n", Vector3.ZERO)})
+		check(max_linear < 0.01, "instant_native_pair_linear_balance_%s" % target_mass)
+		check(max_angular < 0.01, "instant_native_pair_angular_balance_%s" % target_mass)
+		check(max_work < 0.01, "instant_native_pair_work_matches_kinetic_change_%s" % target_mass)
+		check(accumulated_absolute_work > 0.1, "instant_native_work_evidence_is_nonzero_%s" % target_mass)
+		results.append({"target_mass_kg": target_mass, "maximum_linear_residual_ns": max_linear,
+			"maximum_angular_residual_nms": max_angular, "maximum_work_residual_j": max_work,
+			"accumulated_absolute_work_j": accumulated_absolute_work, "samples": rows})
+		await dispose(f)
+	metrics.instant_native_wrench_transactions = results
+
 func _run() -> void:
 	check(PhysicsServer3D.get_class() == "RapierPhysicsServer3D", "actual_rapier_3d_backend")
 	check(str(Engine.get_version_info().string).begins_with("4.7.2"), "pinned_godot_472")
 	analytic_tests()
 	await acquisition_lifecycle_tests()
 	await native_momentum_tests()
+	await native_immediate_wrench_tests()
 	await overload_test()
 	check(checks >= 260, "all_planned_cases_executed")
 	var report: Dictionary = {"schema": 1, "mission": "ARTICULATED-CONTACT-AND-GRAPPLE-LOCOMOTION-001",

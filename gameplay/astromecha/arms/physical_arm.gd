@@ -6,6 +6,7 @@ extends Node3D
 const CONFIG = preload("res://gameplay/astromecha/arms/mechanical_config.gd")
 const PAD_LOCAL := Vector3(0.0, 0.0, -0.32)
 const PAD_FORWARD := Vector3.FORWARD
+const CONTACT_IMPULSE_EPSILON_NS: float = 0.000001
 
 signal state_changed(state: String)
 
@@ -42,7 +43,10 @@ var _last_contacts: Array[Dictionary] = []
 var _peak_contact_force_n: float = 0.0
 var _initial_link_transforms: Array[Transform3D] = []
 var _retired: bool = false
-var _pending_work: Array[Dictionary] = []
+var _contact_motion_refs: Dictionary = {}
+var _previous_contact_motion: Dictionary = {}
+var _first_native_contact_receipt: Dictionary = {}
+var _first_force_bearing_contact_receipt: Dictionary = {}
 
 func configure(parent_hull: RigidBody3D, options: Dictionary = {}) -> bool:
 	if _configured or not is_inside_tree() or not is_instance_valid(parent_hull) or not parent_hull.is_inside_tree():
@@ -54,6 +58,8 @@ func configure(parent_hull: RigidBody3D, options: Dictionary = {}) -> bool:
 	config = CONFIG.make(float(options.get("side", -1.0)))
 	arm_id = str(options.get("arm_id", "port" if float(config.side) < 0.0 else "starboard"))
 	generation = int(options.get("generation", 0))
+	_first_native_contact_receipt.clear()
+	_first_force_bearing_contact_receipt.clear()
 	# Only explicitly authored scalar tuning is admitted. Geometry and mass stay
 	# a single versioned contract; loadout changes happen at assembly creation.
 	for key in ["shoulder_torque_nm", "elbow_torque_nm", "wrist_torque_nm", "target_speed_m_s"]:
@@ -189,6 +195,70 @@ func get_bodies() -> Array[RigidBody3D]:
 		if is_instance_valid(body): result.append(body)
 	return result
 
+func track_contact_body(body: RigidBody3D) -> bool:
+	# Optional evidence registration, not collision or attachment authority.
+	# A known laboratory target can be observed before its first native contact
+	# without scanning the world or retaining a strong reference to fragments.
+	if not is_instance_valid(body) or not body.is_inside_tree() or body.is_queued_for_deletion(): return false
+	_contact_motion_refs[body.get_instance_id()] = weakref(body)
+	return true
+
+func _contact_generation(body: RigidBody3D) -> int:
+	return int(body.get("generation")) if body.has_method("get_cell") else int(body.get_meta("grip_generation",0))
+
+func _native_contact_motion(body: RigidBody3D) -> Dictionary:
+	var rid: RID = body.get_rid()
+	var transform: Transform3D = PhysicsServer3D.body_get_state(rid,PhysicsServer3D.BODY_STATE_TRANSFORM)
+	var direct: PhysicsDirectBodyState3D = PhysicsServer3D.body_get_direct_state(rid)
+	var local_com: Vector3 = direct.center_of_mass_local if direct != null else body.center_of_mass
+	return {"tick":Engine.get_physics_frames(),"generation":_contact_generation(body),"transform":transform,
+		"center_world_m":transform*local_com,
+		"linear_velocity_m_s":PhysicsServer3D.body_get_state(rid,PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY),
+		"angular_velocity_rad_s":PhysicsServer3D.body_get_state(rid,PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY)}
+
+func _cache_contact_motion() -> void:
+	if _contact_motion_refs.is_empty(): return
+	var next: Dictionary = {}
+	for identity in _contact_motion_refs.keys():
+		var body = _contact_motion_refs[identity].get_ref()
+		if not is_instance_valid(body) or not body.is_inside_tree() or body.is_queued_for_deletion():
+			_contact_motion_refs.erase(identity)
+			continue
+		next[identity] = _native_contact_motion(body)
+	if not _contact_motion_refs.is_empty():
+		for body in get_bodies(): next[body.get_instance_id()] = _native_contact_motion(body)
+	_previous_contact_motion = next
+
+func _previous_contact_estimate(body: RigidBody3D, collider: Object, link_point: Vector3, collider_point: Vector3, normal: Vector3, delta: float) -> Dictionary:
+	var tick: int = Engine.get_physics_frames()
+	var unavailable: Dictionary = {"available":false,"reason":"target_not_tracked_before_contact","observation_tick":tick}
+	if not is_instance_valid(collider) or not collider is RigidBody3D: return unavailable
+	var previous_link: Dictionary = _previous_contact_motion.get(body.get_instance_id(),{})
+	var previous_collider: Dictionary = _previous_contact_motion.get(collider.get_instance_id(),{})
+	if previous_link.is_empty() or previous_collider.is_empty(): return unavailable
+	if tick-int(previous_link.tick)!=1 or tick-int(previous_collider.tick)!=1:
+		unavailable.reason = "preceding_native_tick_unavailable"
+		return unavailable
+	if int(previous_collider.generation)!=_contact_generation(collider):
+		unavailable.reason = "material_generation_changed"
+		return unavailable
+	var current_link: Transform3D = PhysicsServer3D.body_get_state(body.get_rid(),PhysicsServer3D.BODY_STATE_TRANSFORM)
+	var current_collider: Transform3D = PhysicsServer3D.body_get_state(collider.get_rid(),PhysicsServer3D.BODY_STATE_TRANSFORM)
+	# Reconstruct the same observed material points in the preceding body frames.
+	# This is a one-step antecedent estimate, never an exact time-of-impact claim.
+	var previous_link_point: Vector3 = previous_link.transform*(current_link.affine_inverse()*link_point)
+	var previous_collider_point: Vector3 = previous_collider.transform*(current_collider.affine_inverse()*collider_point)
+	var previous_normal: Vector3 = (previous_collider.transform.basis*(current_collider.basis.transposed()*normal)).normalized()
+	var link_velocity: Vector3 = previous_link.linear_velocity_m_s + (previous_link.angular_velocity_rad_s as Vector3).cross(previous_link_point-previous_link.center_world_m)
+	var collider_velocity: Vector3 = previous_collider.linear_velocity_m_s + (previous_collider.angular_velocity_rad_s as Vector3).cross(previous_collider_point-previous_collider.center_world_m)
+	var relative: Vector3 = link_velocity-collider_velocity
+	return {"available":true,"sample_tick":previous_link.tick,"observation_tick":tick,"sample_interval_s":delta,
+		"method":"same_material_points_reconstructed_from_previous_native_rigid_state_not_exact_TOI",
+		"link_point_world_m":previous_link_point,"collider_point_world_m":previous_collider_point,"normal_world":previous_normal,
+		"link_point_velocity_m_s":link_velocity,"collider_point_velocity_m_s":collider_velocity,
+		"relative_point_velocity_m_s":relative,"relative_point_speed_m_s":relative.length(),
+		"signed_normal_speed_m_s":relative.dot(previous_normal),"normal_closing_speed_m_s":maxf(0.0,-relative.dot(previous_normal))}
+
 func shoulder_world() -> Vector3:
 	return hull.to_global(config.shoulder_local_m) if is_instance_valid(hull) and not config.is_empty() else global_position
 
@@ -272,7 +342,6 @@ func _physics_process(delta: float) -> void:
 		retire("hull_retired")
 		return
 	fixed_ticks += 1
-	_account_previous_work()
 	_last_actuators.clear()
 	saturation = 0.0
 	if enabled:
@@ -302,20 +371,56 @@ func _physics_process(delta: float) -> void:
 			var contact_impulse_magnitudes: float = 0.0
 			for contact in range(direct.get_contact_count()):
 				var impulse: Vector3 = direct.get_contact_impulse(contact)
+				# Pinned Rapier0.36.1 populates these getters in world coordinates
+				# after physics_pipeline.step, despite the Godot API's local names.
+				var point: Vector3 = direct.get_contact_local_position(contact)
+				var collider_point: Vector3 = direct.get_contact_collider_position(contact)
+				var normal: Vector3 = direct.get_contact_local_normal(contact).normalized()
+				var link_velocity: Vector3 = direct.get_contact_local_velocity_at_position(contact)
+				var collider_velocity: Vector3 = direct.get_contact_collider_velocity_at_position(contact)
+				var relative: Vector3 = link_velocity-collider_velocity
 				contact_impulse_magnitudes += impulse.length()
 				_last_contacts.append({"link_id": body.get_instance_id(), "link": str(body.name),
 					"collider_id": direct.get_contact_collider_id(contact), "impulse_ns": impulse,
 					"step_mean_force_n": impulse.length() / delta,
-					"reported_local_position_m": direct.get_contact_local_position(contact),
-					"reported_local_normal": direct.get_contact_local_normal(contact),
-					"collider_world_position_m": direct.get_contact_collider_position(contact)})
+					"reported_local_position_m": point,"reported_local_normal":normal,
+					"link_world_position_m":point,"collider_world_position_m":collider_point,"normal_world":normal,
+					"native_contact_coordinate_frame":"world_Rapier0.36.1","native_contact_velocity_phase":"post_solver_contact_callback",
+					"observation_physics_tick":Engine.get_physics_frames(),
+					"post_solver_link_point_velocity_m_s":link_velocity,"post_solver_collider_point_velocity_m_s":collider_velocity,
+					"post_solver_relative_point_velocity_m_s":relative,"post_solver_relative_point_speed_m_s":relative.length(),
+					"post_solver_signed_normal_speed_m_s":relative.dot(normal),
+					"post_solver_normal_closing_speed_m_s":maxf(0.0,-relative.dot(normal)),
+					"previous_tick_estimate":_previous_contact_estimate(body,direct.get_contact_collider_object(contact),point,collider_point,normal,delta)})
 			_peak_contact_force_n = maxf(_peak_contact_force_n, contact_impulse_magnitudes / delta)
+	_latch_first_contacts()
+	_cache_contact_motion()
 	if error > float(config.max_structural_error_m):
 		enabled = false
 		last_reason = "structural_constraint_error_actuators_disabled"
 		_set_state("fault")
 	last_cost_us = Time.get_ticks_usec() - begin
 	total_cost_us += last_cost_us
+
+func _latch_first_contacts() -> void:
+	if _last_contacts.is_empty(): return
+	if not _first_native_contact_receipt.is_empty() and not _first_force_bearing_contact_receipt.is_empty(): return
+	var receipt: Dictionary = {"observation_physics_tick":Engine.get_physics_frames(),"arm_id":arm_id,
+		"arm_generation":generation,"gripped_at_observation":gripped,
+		"native_velocity_phase":"post_solver_contact_callback","contacts":[],
+		"hull_native_at_observation":{"linear_velocity_m_s":PhysicsServer3D.body_get_state(hull.get_rid(),PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY),
+			"angular_velocity_rad_s":_native_omega(hull),"phase":"current_native_state_at_arm_observation_not_contact_TOI"}}
+	if _first_native_contact_receipt.is_empty():
+		_first_native_contact_receipt = receipt.duplicate()
+		_first_native_contact_receipt["contacts"] = _last_contacts.duplicate(true)
+	if _first_force_bearing_contact_receipt.is_empty():
+		var bearing: Array[Dictionary] = []
+		for row in _last_contacts:
+			if (row.impulse_ns as Vector3).length()>CONTACT_IMPULSE_EPSILON_NS: bearing.append(row.duplicate(true))
+		if not bearing.is_empty():
+			_first_force_bearing_contact_receipt = receipt.duplicate()
+			_first_force_bearing_contact_receipt["contacts"] = bearing
+			_first_force_bearing_contact_receipt["impulse_epsilon_ns"] = CONTACT_IMPULSE_EPSILON_NS
 
 func _servo(parent: RigidBody3D, child: RigidBody3D, desired_relative: Basis, joint_name: String, delta: float) -> void:
 	var desired_world: Basis = parent.global_basis.orthonormalized() * desired_relative
@@ -345,34 +450,32 @@ func _servo(parent: RigidBody3D, child: RigidBody3D, desired_relative: Basis, jo
 		Vector3.UP + pair_inv.y * response_scale, Vector3.BACK + pair_inv.z * response_scale)
 	var stable_request: Vector3 = response.inverse() * request
 	var delivered: Vector3 = stable_request.limit_length(torque_limit)
+	# Rapier0.36.1 applies torque*last_step as an immediate native impulse.
+	# Measure only this pair's before/after velocities, including the effects of
+	# earlier motors in this same tick, without changing the controller sample.
+	var initial_native_relative: Vector3 = _native_omega(child)-_native_omega(parent)
 	child.apply_torque(delivered)
 	parent.apply_torque(-delivered)
-	_pending_work.append({"parent": weakref(parent), "child": weakref(child), "torque_nm": delivered,
-		"initial_relative_omega": relative_omega, "dt": delta})
+	var final_native_relative: Vector3 = _native_omega(child)-_native_omega(parent)
+	var work: float = delivered.dot((initial_native_relative+final_native_relative)*0.5)*delta
+	actuator_work_j += maxf(0.0,work)
+	actuator_heat_j += maxf(0.0,-work)
 	var ratio: float = delivered.length() / torque_limit
 	saturation = maxf(saturation, ratio)
 	_last_actuators.append({"joint": joint_name, "requested_torque_nm": request, "delivered_torque_nm": delivered,
 		"limit_nm": torque_limit, "relative_angular_velocity_rad_s": relative_omega,
+		"native_initial_relative_angular_velocity_rad_s":initial_native_relative,
+		"native_final_relative_angular_velocity_rad_s":final_native_relative,"delivered_pair_work_j":work,
+		"work_measurement":"immediate_native_torque_pair_boundary_at_fixed_dt",
 		"angular_error_rad": angle, "stable_requested_torque_nm": stable_request, "saturation": ratio})
+
+func _native_omega(body: RigidBody3D) -> Vector3:
+	return PhysicsServer3D.body_get_state(body.get_rid(),PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY)
 
 func _world_inverse_inertia(body: RigidBody3D) -> Basis:
 	var frame: Basis = body.global_basis.orthonormalized()
 	var inverse_values := Vector3(1.0 / maxf(body.inertia.x, 0.0001), 1.0 / maxf(body.inertia.y, 0.0001), 1.0 / maxf(body.inertia.z, 0.0001))
 	return frame * Basis.from_scale(inverse_values) * frame.transposed()
-
-func _account_previous_work() -> void:
-	# Integrate delivered torque against the measured mean angular speed across
-	# its solver step, including acceleration from rest. Sampling only the speed
-	# before applying a force incorrectly reports zero startup work.
-	for row in _pending_work:
-		var parent: Object = (row.parent as WeakRef).get_ref()
-		var child: Object = (row.child as WeakRef).get_ref()
-		if not is_instance_valid(parent) or not is_instance_valid(child): continue
-		var final_relative: Vector3 = child.angular_velocity - parent.angular_velocity
-		var work: float = (row.torque_nm as Vector3).dot(((row.initial_relative_omega as Vector3) + final_relative) * 0.5) * float(row.dt)
-		actuator_work_j += maxf(0.0, work)
-		actuator_heat_j += maxf(0.0, -work)
-	_pending_work.clear()
 
 func constraint_error_m() -> float:
 	if not is_instance_valid(hull) or not is_instance_valid(end_effector): return 0.0
@@ -413,11 +516,12 @@ func assembly_snapshot() -> Dictionary:
 	var kinetic_j: float = 0.0
 	var rows: Array[Dictionary] = []
 	for body in bodies:
-		var center: Vector3 = body.to_global(body.center_of_mass)
-		var frame: Basis = body.global_basis.orthonormalized()
-		# Use the same authoritative native velocity reads as asteroid_body's
-		# momentum_snapshot. Mixing a cached node velocity with native target
-		# velocity can create an apparent impulse at different observation phases.
+		# Read pose and velocity through the same native state interface. Mixing
+		# a cached scene-node pose with a newer native velocity can fabricate
+		# angular residuals for moving anisotropic arm links.
+		var native_transform: Transform3D = PhysicsServer3D.body_get_state(body.get_rid(),PhysicsServer3D.BODY_STATE_TRANSFORM)
+		var center: Vector3 = native_transform*body.center_of_mass
+		var frame: Basis = native_transform.basis.orthonormalized()
 		var linear_velocity: Vector3 = PhysicsServer3D.body_get_state(body.get_rid(), PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY)
 		var angular_velocity: Vector3 = PhysicsServer3D.body_get_state(body.get_rid(), PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY)
 		var spin: Vector3 = frame * (body.inertia * (frame.transposed() * angular_velocity))
@@ -430,21 +534,22 @@ func assembly_snapshot() -> Dictionary:
 		kinetic_j += 0.5 * body.mass * linear_velocity.length_squared() + 0.5 * angular_velocity.dot(spin)
 		rows.append({"id": body.get_instance_id(), "name": str(body.name), "rid_id": body.get_rid().get_id(),
 			"mass_kg": body.mass, "local_com_m": body.center_of_mass, "world_com_m": center,
-			"inertia_kg_m2": body.inertia, "transform": body.global_transform,
+			"inertia_kg_m2": body.inertia, "transform": native_transform,
 			"linear_velocity_m_s": linear_velocity, "angular_velocity_rad_s": angular_velocity})
 	var assembly_com: Vector3 = weighted_com / maxf(total_mass, 0.001)
 	var inertia_x := Vector3.ZERO
 	var inertia_y := Vector3.ZERO
 	var inertia_z := Vector3.ZERO
-	for body in bodies:
-		var frame: Basis = body.global_basis.orthonormalized()
-		var native_tensor: Basis = frame * Basis.from_scale(body.inertia) * frame.transposed()
-		var r: Vector3 = body.to_global(body.center_of_mass) - assembly_com
+	for row in rows:
+		var frame: Basis = row.transform.basis.orthonormalized()
+		var native_tensor: Basis = frame * Basis.from_scale(row.inertia_kg_m2) * frame.transposed()
+		var r: Vector3 = row.world_com_m - assembly_com
 		# Parallel-axis theorem with all off-diagonal components retained.
-		inertia_x += native_tensor.x + body.mass * Vector3(r.y*r.y+r.z*r.z, -r.x*r.y, -r.x*r.z)
-		inertia_y += native_tensor.y + body.mass * Vector3(-r.y*r.x, r.x*r.x+r.z*r.z, -r.y*r.z)
-		inertia_z += native_tensor.z + body.mass * Vector3(-r.z*r.x, -r.z*r.y, r.x*r.x+r.y*r.y)
+		inertia_x += native_tensor.x + row.mass_kg * Vector3(r.y*r.y+r.z*r.z, -r.x*r.y, -r.x*r.z)
+		inertia_y += native_tensor.y + row.mass_kg * Vector3(-r.y*r.x, r.x*r.x+r.z*r.z, -r.y*r.z)
+		inertia_z += native_tensor.z + row.mass_kg * Vector3(-r.z*r.x, -r.z*r.y, r.x*r.x+r.y*r.y)
 	return {"total_mass_kg": total_mass, "center_of_mass_world_m": assembly_com,
+		"observation_phase":"native_body_state_pose_and_velocity_same_callback",
 		"inertia_about_assembly_com_world_kg_m2": Basis(inertia_x, inertia_y, inertia_z),
 		"linear_momentum_ns": linear_p, "angular_momentum_world_kg_m2_s": angular_l,
 		"angular_momentum_activity_scale_kg_m2_s": angular_scale,
@@ -465,6 +570,9 @@ func snapshot() -> Dictionary:
 		"contact_body_ids": _last_contact_bodies.duplicate(), "fixed_ticks": fixed_ticks,
 		"contacts": _last_contacts.duplicate(true), "peak_contact_force_n": _peak_contact_force_n,
 		"contact_force_measurement": "sum_of_native_contact_impulse_magnitudes_per_link_per_step_divided_by_dt",
+		"tracked_contact_motion_bodies":_contact_motion_refs.size(),
+		"first_native_contact_receipt":_first_native_contact_receipt.duplicate(true),
+		"first_force_bearing_contact_receipt":_first_force_bearing_contact_receipt.duplicate(true),
 		"last_cost_us": last_cost_us, "mean_cost_us": float(total_cost_us) / maxi(fixed_ticks, 1),
 		"physical_joint_count": _joints.size(), "body_count": get_bodies().size(),
 		"joint_architecture": "native_generic6dof_hard_limits_with_explicit_finite_torque_motors",
@@ -481,6 +589,8 @@ func retire(reason: String = "assembly_reset") -> void:
 	for joint in _joints:
 		if is_instance_valid(joint): joint.queue_free()
 	_joints.clear()
+	_contact_motion_refs.clear()
+	_previous_contact_motion.clear()
 	for body in get_bodies(): body.queue_free()
 	_configured = false
 
