@@ -1,0 +1,86 @@
+{
+  "seed": 202612130415,
+  "repeat_distance_fixture_units": 1.5,
+  "normal_convention": "+Y OpenGL, periodic central differences",
+  "normal_slope_gains": [
+    9.6,
+    15.7
+  ],
+  "ORM": "R neutral AO; G linear roughness; B zero metallic",
+  "maps": {
+    "carbon-base.png": {
+      "dimensions": [
+        512,
+        512
+      ],
+      "x_wrap_MAE": 1.1100260416666667,
+      "x_interior_MAE": 1.029016583088715,
+      "y_wrap_MAE": 1.39453125,
+      "y_interior_MAE": 1.0519355430528377,
+      "sha256": "cc347e02d9a24d8c8a81daab8e7b6ce48ef87587aef9190116533259e7efeaa8",
+      "space": "sRGB"
+    },
+    "carbon-fracture-base.png": {
+      "dimensions": [
+        512,
+        512
+      ],
+      "x_wrap_MAE": 1.5703125,
+      "x_interior_MAE": 1.4458374103065883,
+      "y_wrap_MAE": 1.8951822916666667,
+      "y_interior_MAE": 1.4588620658023483,
+      "sha256": "a0b1b77a8ef3a76117374ea3fcd5489c5aeae39829e2575a9fbdd82d7bd26d66",
+      "space": "sRGB"
+    },
+    "carbon-normal-gl.png": {
+      "dimensions": [
+        512,
+        512
+      ],
+      "x_wrap_MAE": 2.9108072916666665,
+      "x_interior_MAE": 2.3925449995923027,
+      "y_wrap_MAE": 3.3059895833333335,
+      "y_interior_MAE": 2.4213016756360077,
+      "sha256": "46b07c0bd91905438855effaf3dfdaf4070e856e720ae079f9c8c5ccde25f04d",
+      "space": "linear",
+      "max_normal_length_error": 0.005845613085600387
+    },
+    "carbon-orm.png": {
+      "dimensions": [
+        512,
+        512
+      ],
+      "x_wrap_MAE": 0.3548177083333333,
+      "x_interior_MAE": 0.3648394182159165,
+      "y_wrap_MAE": 0.404296875,
+      "y_interior_MAE": 0.36450561603065884,
+      "sha256": "266e7d012ab748a77e53a92431106bed25b61ced8ef8e02eff047b0c933f39a7",
+      "space": "linear"
+    },
+    "carbon-micro-normal-gl.png": {
+      "dimensions": [
+        512,
+        512
+      ],
+      "x_wrap_MAE": 18.802734375,
+      "x_interior_MAE": 18.470083934686887,
+      "y_wrap_MAE": 18.881510416666668,
+      "y_interior_MAE": 18.42139595564253,
+      "sha256": "88f9bfb2e69d1f1d30d1c8855919a1c5f0bb9351a3eabd885b66ee7319f88b78",
+      "space": "linear",
+      "max_normal_length_error": 0.006216941482118599
+    },
+    "carbon-micro-roughness.png": {
+      "dimensions": [
+        512,
+        512
+      ],
+      "x_wrap_MAE": 9.08203125,
+      "x_interior_MAE": 9.422387169765166,
+      "y_wrap_MAE": 9.23046875,
+      "y_interior_MAE": 9.34715936888454,
+      "sha256": "47c22f84949dc551af4f353ec9b0513352bc988f7f203524b36ef55abe1e6e27",
+      "space": "linear"
+    }
+  }
+}

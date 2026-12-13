@@ -1,0 +1,9 @@
+config_version=5
+[application]
+config/name="Carbon Rubble PBR Fixture"
+run/main_scene="res://fixture.tscn"
+[display]
+window/size/viewport_width=1080
+window/size/viewport_height=505
+[rendering]
+renderer/rendering_method="gl_compatibility"
