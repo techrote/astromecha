@@ -75,7 +75,8 @@ func _draw() -> void:
 	var align_text: String = "ALIGN ON / " + str(align.get("status", "ACQUIRING")) if bool(align.get("active", false)) else "ALIGN OFF"
 	if bool(align.get("manual_interrupted", false)):
 		align_text = str(align.get("status", "INTERRUPTED"))
-	_text_center(Vector2(size.x * 0.5, pad + 75.0 * s), align_text + ("  /  Q " if _esdf_hud() else "  /  F ") + str(align.get("activation_policy", "hold")).to_upper(), 11, CYAN if str(align.get("status", "")) == "ALIGNED" else AMBER)
+	var align_hint: String = "GRIP / MANUAL A G · C V" if _gripped_esdf() else align_text + ("  /  Q " if _esdf_hud() else "  /  F ") + str(align.get("activation_policy", "hold")).to_upper()
+	_text_center(Vector2(size.x * 0.5, pad + 75.0 * s), align_hint, 11, CYAN if str(align.get("status", "")) == "ALIGNED" else AMBER)
 	_text_center(Vector2(size.x * 0.5, pad + 94.0 * s), str(state.get("camera_label", "FREE VIEW")) + ("  /  T TOGGLE" if _esdf_hud() else "  /  R TOGGLE"), 11, CYAN)
 	_draw_target(pad, s)
 	_draw_flight_instruments(pad, s, tele, speed)
@@ -131,7 +132,7 @@ func _draw_tool(pad: float, s: float, tool: Dictionary) -> void:
 	if bool(state.get("retained_target_off_view", false)):
 		status = "TARGET OFF VIEW / FIRE INHIBITED"
 	elif bool(tool.get("aim_limited", false)):
-		status = "OUT OF ARC / Q TO ALIGN HULL" if _esdf_hud() else "OUT OF ARC / F TO ALIGN HULL"
+		status = _tool_arc_hint()
 	elif float(tool.get("cooldown_s", 0.0)) > 0.0:
 		status = "RECHARGING  %.1f s" % float(tool.get("cooldown_s", 0.0))
 	elif not bool(tool.get("ready", true)):
@@ -174,15 +175,15 @@ func _draw_reticles(s: float, tool: Dictionary) -> void:
 			draw_circle(heading, 4.0 * s, MUTED, false, 1.0, true)
 			_text(heading + Vector2(10.0, -8.0) * s, "HULL", 10, MUTED)
 		else:
-			_text_center(Vector2(center.x, 154.0 * s), "HULL HEADING OFF VIEW / T LOCK / Q ALIGN" if _esdf_hud() else "HULL HEADING OFF VIEW  /  R LOCK  /  F ALIGN", 11, MUTED)
+			_text_center(Vector2(center.x, 154.0 * s), _off_view_hint(), 11, MUTED)
 	elif bool(state.get("hull_off_view", false)):
-		_text_center(Vector2(center.x, 154.0 * s), "HULL HEADING OFF VIEW / T LOCK / Q ALIGN" if _esdf_hud() else "HULL HEADING OFF VIEW  /  R LOCK  /  F ALIGN", 11, MUTED)
+		_text_center(Vector2(center.x, 154.0 * s), _off_view_hint(), 11, MUTED)
 	if bool(state.get("retained_target_off_view", false)):
 		_text_center(Vector2(center.x, center.y + 98.0 * s), "WORLD TARGET OFF VIEW / FIRING INHIBITED / MOVE MOUSE TO RETARGET", 11, AMBER)
 	elif bool(state.get("alignment", {}).get("target_retained", false)):
 		_text(aim + Vector2(26.0, -25.0) * s, "WORLD AIM", 10, CYAN)
 	if bool(tool.get("aim_limited", false)):
-		_text_center(aim + Vector2(0, 38.0 * s), "OUT OF ARC / Q TO ALIGN HULL" if _esdf_hud() else "OUT OF ARC  /  F TO ALIGN HULL", 11, AMBER)
+		_text_center(aim + Vector2(0, 38.0 * s), _tool_arc_hint(), 11, AMBER)
 	if bool(state.get("tool_point_visible", false)):
 		var actual: Vector2 = state.get("tool_screen", aim)
 		var d: float = 7.0 * s
@@ -552,6 +553,19 @@ func _vector(value: Variant) -> String:
 	if value is Vector3:
 		return "[%+.0f %+.0f %+.0f]" % [value.x, value.y, value.z]
 	return str(value)
+
+func _gripped_esdf() -> bool:
+	return _esdf_hud() and bool(state.get("propulsion_management", {}).get("mechanically_constrained", false))
+
+func _tool_arc_hint() -> String:
+	if _gripped_esdf():
+		return "OUT OF ARC / MANUAL A G · C V"
+	return "OUT OF ARC / Q TO ALIGN HULL" if _esdf_hud() else "OUT OF ARC / F TO ALIGN HULL"
+
+func _off_view_hint() -> String:
+	if _gripped_esdf():
+		return "HULL OFF VIEW / T LOCK / MANUAL A G · C V"
+	return "HULL HEADING OFF VIEW / T LOCK / Q ALIGN" if _esdf_hud() else "HULL HEADING OFF VIEW  /  R LOCK  /  F ALIGN"
 
 func _esdf_hud() -> bool:
 	return str(state.get("settings", {}).get("control_preset", "esdf")) == "esdf"

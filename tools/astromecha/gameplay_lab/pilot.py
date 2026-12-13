@@ -89,7 +89,8 @@ def capture_observation(page, result, output):
         result["observation"]={"clock":metadata.pop("observation_clock"),"samples":[],"events":[],"frames":[]}
         result.update(metadata)
         receipt={"status":"IN_PROGRESS","method":"Atomic shallow read-only reference snapshot, bounded protocol slices while ordinary console pause is active",
-                 "counts_expected":header["counts"],"counts_received":{},"chunk_limits":{"instrumented_batches":4,"render_batches":16,"other_streams":256}}
+                 "counts_expected":header["counts"],"counts_received":{},"chunk_limits":{"instrumented_batches":4,"render_batches":16,"other_streams":256},
+                 "protocol_encoding":{"instrumented_batches":"bounded JSON text", "render_batches":"bounded JSON text", "other_streams":"unchanged structured protocol"}}
         result["observation_capture"]=receipt
         for key,total in header["counts"].items():
             target=[] if total is not None else None
@@ -103,7 +104,22 @@ def capture_observation(page, result, output):
             limit=4 if key=="instrumented_batches" else 16 if key=="render_batches" else 256
             for start in range(0,total,limit):
                 end=min(start+limit,total)
-                chunk=snapshot.evaluate("(s,p) => s.arrays[p.key].slice(p.start,p.end)",{"key":key,"start":start,"end":end})
+                parameters={"key":key,"start":start,"end":end}
+                if key in ("instrumented_batches", "render_batches"):
+                    # These native payloads entered the archive through
+                    # JSON.parse already. Preserve every row while avoiding
+                    # Playwright's recursive per-property protocol expansion.
+                    # Manual browser event objects retain their existing
+                    # structured transfer (including undefined fields).
+                    encoded=snapshot.evaluate("(s,p) => JSON.stringify(s.arrays[p.key].slice(p.start,p.end))",parameters)
+                    chunk=json.loads(encoded)
+                    if start == 0:
+                        reference=snapshot.evaluate("(s,p) => s.arrays[p.key].slice(p.start,p.end)",parameters)
+                        if chunk != reference:
+                            raise RuntimeError("bounded JSON transport changed captured values for "+key)
+                        receipt.setdefault("protocol_equivalence",{})[key]={"rows":len(chunk),"pass":True}
+                else:
+                    chunk=snapshot.evaluate("(s,p) => s.arrays[p.key].slice(p.start,p.end)",parameters)
                 if len(chunk)!=end-start:
                     raise RuntimeError("snapshot chunk length mismatch for "+key)
                 target.extend(chunk)
@@ -130,6 +146,17 @@ class Pilot:
         self.deadline = deadline
         self.keys, self.buttons = set(), set()
         self.cursor = None
+        self._journal_count = 0
+
+    def journal(self, phase, kind, args):
+        """Persist bounded host receipts even if a browser roundtrip hangs."""
+        if self._journal_count >= 4096:
+            return
+        row = {"sequence": self._journal_count, "phase": phase, "action": kind,
+               "args": repr(args)[:512], "host_monotonic_s": time.monotonic()}
+        with (self.output / "ordinary-input-journal.jsonl").open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(row, separators=(",", ":")) + "\n")
+        self._journal_count += 1
 
     def state(self):
         return self.page.evaluate("window.astromechaState")
@@ -166,9 +193,13 @@ class Pilot:
     def action(self, kind, *args):
         if time.monotonic() >= self.deadline and kind not in ("up","mouse_up"):
             raise TimeoutError("scenario wall budget exhausted")
+        # Host-only bookkeeping comes before clock/state calls. The retained
+        # 66d Chromium job stalled here and its final run.json never survived.
+        self.journal("before_browser_roundtrips", kind, args)
         p = self.page
         row = {"action":kind,"args":args,"start":self.clock(),"tick":self.state()["physics_tick"]}
         self.result["actions"].append(row)
+        self.journal("before_input_dispatch", kind, args)
         try:
             if kind == "down":
                 self.keys.add(args[0]); p.keyboard.down(args[0])
@@ -222,6 +253,7 @@ class Pilot:
             else:
                 raise ValueError(kind)
         finally:
+            self.journal("before_final_clock", kind, args)
             row["end"] = self.clock()
 
     def cleanup(self):
@@ -238,8 +270,12 @@ class Pilot:
 
     def checkpoint(self, name):
         s = self.state()
-        self.result["checkpoints"].append({"name":name, "clock":self.clock(), "state":s,
-                                           "instrumented":self.latest_sample()})
+        entry = {"name":name, "clock":self.clock(), "state":s,
+                 "instrumented":self.latest_sample()}
+        self.result["checkpoints"].append(entry)
+        # One successfully observed checkpoint, never the growing full stream.
+        # This survives external job cancellation or a later blocked browser.
+        write_json(self.output/(name+"-checkpoint.json"), entry)
         print(name, s["physics_tick"], s["speed"], s["shots"], s["field"]["detached_cells"], flush=True)
         self.page.screenshot(path=str(self.output/(name+".png")), timeout=15000)
 

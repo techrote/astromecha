@@ -26,7 +26,10 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 def write_json(path, value):
-    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    # Multi-gigabyte high-rate run archives keep the exact JSON population in
+    # compact form; human-facing manifests and summaries remain indented.
+    options = {"separators": (",", ":")} if Path(path).name == "run.json" else {"indent": 2}
+    path.write_text(json.dumps(value, sort_keys=True, **options) + "\n", encoding="utf-8")
 
 def digest(path):
     with path.open("rb") as stream:

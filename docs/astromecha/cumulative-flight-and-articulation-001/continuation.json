@@ -20,9 +20,11 @@
     "native_windows": "PASS",
     "native_linux": "PASS",
     "web_run": 49065501547,
-    "web_status": "IN_PROGRESS_WITH_RETAINED_FAILURES"
+    "web_status": "COMPLETED_FAILURE",
+    "web_jobs_passed": 28,
+    "web_jobs_failed": 4
   },
-  "qualification_status": "NATIVE_PASS_BROWSER_IN_PROGRESS",
+  "qualification_status": "CURRENT_SOURCE_IN_PROGRESS_PRECEDING_NATIVE_PASS_CUMULATIVE_WEB_HOLD",
   "retained_failures": [
     {
       "programme": "esdf",
@@ -115,12 +117,52 @@
       "run": 49067947063,
       "artifact": 16656869597,
       "correction": "66d846 explicit own-assembly presentation exclusions; native11 checks passed; actual browser footage renewal pending"
+    },
+    {
+      "programme": "cumulative-candidate-66d",
+      "case": "weak throttle admission caused hull collision during nominal retrograde braking",
+      "run": 49070744243,
+      "artifact": 16658686366,
+      "correction": "c4 precise ordinary throttle admission and full native contact-free approach predicate",
+      "evidence": "adverse-66d-initial-braking.json"
+    },
+    {
+      "programme": "cumulative-candidate-66d",
+      "case": "anchored tool point outside real35-degree arc after successful Standard reacquisition",
+      "run": 49070744243,
+      "job": 150943824529,
+      "artifact": 16659590284,
+      "correction": "b8 finite manual anchored attitude and opposite-key angular-rate arrest; renewal pending"
+    },
+    {
+      "programme": "cumulative-candidate-66d",
+      "case": "Chromium stalled after radial camera selection before course entry;35-minute runner limit",
+      "run": 49070744243,
+      "job": 150943824515,
+      "artifact": 16659536367,
+      "cause": "UNDER_INVESTIGATION"
+    },
+    {
+      "programme": "cumulative-candidate-66d",
+      "case": "first native coast tick6776 retained one environmental contact despite low-rate clear snapshot",
+      "run": 49070744243,
+      "artifact": 16659590284,
+      "correction": "Native online coast admission under review; strict original postcapture gate retained"
+    },
+    {
+      "programme": "cumulative-candidate-c4dd",
+      "case": "pilot waited for.09m/s while actual outward peak.0879003; valid>=.06 window103ticks",
+      "run": 49072586515,
+      "job": 150949594348,
+      "correction": "b8 prompt ordinary release trigger.075 with unchanged>=.06 native gate and direct pull key-up before logging",
+      "evidence": "adverse-c4dd-push-window.json"
     }
   ],
   "outstanding": [
-    "Complete current-source Firefox/Chromium and Standard recorded cumulative operating sequences",
+    "Complete current-source Firefox/Chromium and Standard continuous operating sequences with original contact/impulse/tool predicates",
+    "Review online native coast admission and actual Chromium pre-course stall",
     "Complete current-source applicable Web regression campaign and inspect continuous footage",
-    "Authenticate final Web export and stage its unchanged immutable IO payload",
+    "Authenticate final Web and portable Windows payloads; stage unchanged qualified immutable IO payload",
     "Verify actual served runtime/files in both browsers, then select and reverify the public route"
   ],
   "publication": {
@@ -140,23 +182,25 @@
     }
   },
   "latest_application": {
-    "commit": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
-    "tree": "70ee3df14a852c760a7836a8d82d4140be400ff3",
-    "native_run": 49070744408,
-    "web_run": 49070744243
+    "commit": "b8f9eae20bf0f713706fdc558ed804354b5a6c0b",
+    "tree": "4d1cb1126aa77dce76c6a0db85cf2f011ead31cc",
+    "native_run": 49074017638,
+    "web_run": 49074017637
   },
   "native_qualification": {
-    "status": "PASS",
+    "status": "CURRENT_SOURCE_IN_PROGRESS",
+    "preceding_application": "c4dd7523826f7d860a3e4b47e492aa6002f0f574",
+    "preceding_status": "PASS",
     "platforms": [
       "Windows",
       "Linux"
     ],
     "source_suite_count_per_platform": 26,
-    "source_assertions_per_platform": 1503,
-    "extracted_release_assertions_per_platform": 158,
-    "cumulative_release_checks_per_platform": 34,
-    "evidence": "../cumulative-flight-articulation-001/native-66d.json",
-    "source_normalization": "../cumulative-flight-articulation-001/native-66d-source-comparison.json"
+    "source_assertions_per_platform": 1504,
+    "extracted_release_assertions_per_platform": 159,
+    "cumulative_release_checks_per_platform": 35,
+    "evidence": "../cumulative-flight-articulation-001/native-c4dd.json",
+    "source_normalization": "../cumulative-flight-articulation-001/native-c4dd-source-comparison.json"
   },
   "candidate_history": [
     {
@@ -188,35 +232,72 @@
       "web_run": 49068102572,
       "native_windows": "PASS",
       "native_linux": "PASS",
-      "web_status": "IN_PROGRESS_WITH_RETAINED_CUMULATIVE_FAILURES"
+      "web_status": "COMPLETED_FAILURE",
+      "web_jobs_passed": 33,
+      "web_jobs_failed": 3
+    },
+    {
+      "commit": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+      "tree": "70ee3df14a852c760a7836a8d82d4140be400ff3",
+      "native_run": 49070744408,
+      "native_windows": "PASS",
+      "native_linux": "PASS",
+      "web_run": 49070744243,
+      "web_status": "COMPLETED_FAILURE",
+      "web_jobs_passed": 33,
+      "web_jobs_failed": 2,
+      "web_jobs_cancelled": 1,
+      "note": "Standard reached second grip; anchored tool aim and separately reviewed initial native coast boundary failed. Chromium stalled before course entry and reached job limit."
+    },
+    {
+      "commit": "c4dd7523826f7d860a3e4b47e492aa6002f0f574",
+      "tree": "521b08ff5311058769091eb1e96c399a313dbf62",
+      "native_run": 49072586523,
+      "native_windows": "PASS",
+      "native_linux": "PASS",
+      "web_run": 49072586515,
+      "web_status": "IN_PROGRESS_WITH_RETAINED_FAILURE",
+      "web_jobs_passed_at_checkpoint": 33,
+      "web_jobs_failed_at_checkpoint": 1,
+      "web_jobs_active_at_checkpoint": 2,
+      "note": "All33 noncumulative jobs passed. Accelerated Firefox reached valid first grip then pilot missed measured push-release window."
     }
   ],
   "active_ci": [
     {
-      "run": 49070744243,
-      "source": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+      "run": 49074017638,
+      "source": "b8f9eae20bf0f713706fdc558ed804354b5a6c0b",
+      "scope": "current complete native and portable evaluator qualification"
+    },
+    {
+      "run": 49074017637,
+      "source": "b8f9eae20bf0f713706fdc558ed804354b5a6c0b",
       "scope": "current complete Web qualification"
     },
     {
-      "run": 49068102572,
-      "source": "6399d636a0711d820731678c42fa88a110269588",
-      "scope": "retained preceding Web campaign"
+      "run": 49072586515,
+      "source": "c4dd7523826f7d860a3e4b47e492aa6002f0f574",
+      "scope": "retained preceding cumulative Firefox Standard and Chromium experiments"
     }
   ],
-  "updated_utc": "2026-12-13T05:27:00Z",
+  "updated_utc": "2026-12-13T05:59:00Z",
   "web_export": {
-    "status": "AUTHENTICATED_BROWSER_QUALIFICATION_PENDING",
-    "artifact": 16657603319,
-    "manifest_sha256": "071391e2a7ec23d9caf729ae86d0046ce1375b3f0655f495246264a9a264e70e",
+    "status": "CURRENT_EXPORT_COMPLETED_AUTHENTICATION_PENDING",
+    "preceding_source": "c4dd7523826f7d860a3e4b47e492aa6002f0f574",
+    "preceding_status": "AUTHENTICATED_BROWSER_QUALIFICATION_FAILED_PENDING_CORRECTION",
+    "artifact": 16658801525,
+    "manifest_sha256": "867c03fe0acf21e881955a3abab422e49d29237709b7bfe0f1df13cfc63768e3",
     "payload_files_verified": 367,
-    "evidence": "../cumulative-flight-articulation-001/web-export-66d846.json"
+    "evidence": "../cumulative-flight-articulation-001/web-export-c4dd752.json"
   },
   "known_limits": [
     {
       "source": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
       "scope": "ideal burn-distance display only",
       "description": "Residual hull mass makes one-arm ideal burn component8.57% below whole-assembly ideal; actual mass/forces unchanged, spool cutoff conservative",
-      "evidence": "../cumulative-flight-articulation-001/ADVISORY-LIMITS.md"
+      "evidence": "../cumulative-flight-articulation-001/ADVISORY-LIMITS.md",
+      "status": "CORRECTED_IN_C4DD_AND_RENEWED_NATIVE35",
+      "correction": "Ideal burn-distance advisory now uses14,000kg full assembly; actual forces unchanged; conservative spool cutoff retained."
     },
     {
       "scope": "provisional arm ergonomics",

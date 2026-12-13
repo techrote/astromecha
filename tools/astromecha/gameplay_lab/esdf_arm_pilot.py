@@ -136,18 +136,28 @@ class ESDFArmPilot(ArmPilot):
             count = "up_taps" if key == "KeyE" else "down_taps"
             row = {"action": "ordinary_throttle_adjustment", "key": key,
                 "start": self.clock(), "start_tick": self.state()["physics_tick"],
-                "policy": "ordinary key-up precedes all logging and observer reads"}
+                "policy": "single ordinary fresh press API; intentional zero-clamp hold only; key-up precedes logging and observation"}
             self.result["actions"].append(row)
             self.keys.add(key)
+            released = False
             try:
-                self.page.keyboard.down(key)
                 if zero:
+                    self.page.keyboard.down(key)
                     # Clamp in standby, then make fresh finite E/D taps. A
                     # late release at zero cannot create a weak unintended
                     # setpoint such as the retained .008333 failed trial.
                     self.page.wait_for_function("astromechaState.propulsion_management.setpoint <= 0.000001", timeout=15000)
+                else:
+                    # Separate host down/up calls admitted 3--5 physical ticks
+                    # in the retained b8 Chromium trial. One ordinary press
+                    # removes the host roundtrip between the browser events.
+                    # Actual held ticks are still measured below, never assumed
+                    # to be zero or excluded from the unchanged low window.
+                    self.page.keyboard.press(key, delay=0)
+                    released = True
             finally:
-                self.page.keyboard.up(key)
+                if not released:
+                    self.page.keyboard.up(key)
                 self.keys.discard(key)
             after = self.wait("astromechaState.propulsion_management.adjustment." + count + " > " + str(previous[count])
                 + " && astromechaState.propulsion_management.adjustment.held_axis === 0", 15)["propulsion_management"]

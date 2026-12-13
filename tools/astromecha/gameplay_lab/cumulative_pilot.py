@@ -55,28 +55,8 @@ class CumulativePilot(ESDFArmPilot):
         # retired the grip. Do not press O again and accidentally reacquire it.
         self.result["excavation_retired_grip"] = self.arm().get("grip", {})
         self.hold("BracketLeft", 120)
-        clear_start = None
-        clear_state = None
-        start = self.state()["physics_tick"]
-        while self.state()["physics_tick"] - start < 15 * 60:
-            current = self.state()
-            assembly = current.get("arm_assembly", {})
-            clear = (assembly.get("native_contacts_observed") is True
-                     and assembly.get("environment_contact_count") == 0
-                     and assembly.get("active_grips") == 0)
-            if not clear:
-                clear_start, clear_state = None, None
-            elif clear_start is None:
-                clear_start, clear_state = current["physics_tick"], current
-            elif current["physics_tick"] - clear_start >= 180:
-                self.result["free_coast_observation"] = {
-                    "start_tick": clear_start, "end_tick": current["physics_tick"],
-                    "before": clear_state, "after": current,
-                    "policy": "Support retirement followed by ordinary finite retraction and three-second separated coast"}
-                self.checkpoint("18-contact-free-after-excavation")
-                return
-            self.ticks(6)
-        raise TimeoutError("Excavation release did not establish three seconds of isolated coast")
+        self.result["free_coast_observation"] = self.wait_native_free_coast(self.state())
+        self.checkpoint("18-contact-free-after-excavation")
 
     def run_combined(self):
         initial = self.state()

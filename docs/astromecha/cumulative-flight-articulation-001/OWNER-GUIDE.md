@@ -21,7 +21,7 @@ initial condition. It is not an in-flight braking command.
 | A / G | Yaw. |
 | W / R | Roll. While RMB is held these roll the camera only. |
 | C / V | Pitch. |
-| Q | Deliberately align the hull with the independent aiming direction. |
+| Q | Deliberately align the free-flying hull with the independent aiming direction. Grip disables this automatic alignment. |
 | X | Request physical retrograde attitude alignment; Shift separately authorises the braking burn. |
 | Tab | Cycle Acro, Manual, Assisted and Precision. |
 | Mouse / LMB | Independent aim / operate mounted tool. |
@@ -79,6 +79,16 @@ the surface. A released grip may still have real pad contact; free coasting begi
 when the complete assembly has separated. Reacquire deliberately after physical
 transit, then independently aim and excavate with LMB. Removing supporting
 material may legitimately retire the grip.
+
+While gripping, ESDF inhibits main-engine engagement, Q/X alignment and passive
+translation/angular assistance. Explicit S/F, Space/Z and A/G, C/V, W/R remain
+finite physical controls. If the independent mounted tool is out of its 35-degree
+arc, use manual yaw/pitch to bring material into its working direction while the
+arm reacts physically. Apply opposite attitude input to arrest rotation; changing
+to Acro alone does not damp a gripping assembly. Precision reduces manual
+authority and can help with this deliberate adjustment. Re-aim with the mouse and
+verify the tool is ready before firing. Restoring Manual before release permits
+an unpowered whole-assembly coast.
 
 For the return approach, stow the arm and recover a clear working position first.
 Face approximately along the surface normal, then use S/F and Space/Z to bring

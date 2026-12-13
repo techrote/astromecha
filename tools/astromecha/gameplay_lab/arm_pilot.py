@@ -504,15 +504,18 @@ class ArmPilot(Pilot):
         push_before = self.state()
         push_start = push_before["physics_tick"]
         action = {"action": "physical_push_then_prompt_release", "start": self.clock(),
-                  "tick": push_start, "minimum_outward_m_s": .06, "pilot_margin_m_s": .075,
+                  "tick": push_start, "minimum_outward_m_s": .06, "pilot_trigger_m_s": .06,
                   "authority": "ordinary BracketRight down/up followed immediately by O; screenshots follow release"}
         self.result["actions"].append(action)
         self.keys.add("BracketRight")
         self.page.keyboard.down("BracketRight")
         pushed = None
+        # b8 Standard supplied 70 native ticks above the real .06 m/s release
+        # requirement but peaked at .06896. A fabricated .075 pilot margin
+        # missed that genuine physical window; use the unchanged native gate.
         try:
             pushed = self.tick_until(lambda state, row: state["physics_tick"] - push_start >= 30 and
-                (not row.get("grip", {}).get("active", False) or self.outward_speed(state) >= .075), seconds=8)
+                (not row.get("grip", {}).get("active", False) or self.outward_speed(state) >= .06), seconds=8)
         finally:
             self.page.keyboard.up("BracketRight")
             self.keys.discard("BracketRight")
@@ -551,29 +554,55 @@ class ArmPilot(Pilot):
         # before making any free-coast claim; no velocity or transform writes.
         self.hold("BracketLeft", 120)
         self.checkpoint(checkpoint_prefix + "b-actuated-clearance")
-        start = self.state()["physics_tick"]
-        clear_start = None
-        clear_state = None
+        self.result["free_coast_observation"] = self.wait_native_free_coast(self.state())
+        state = self.state()
+        self.result["release_observation"]["after_clear_coast"] = state
+        self.check("release remained released", not self.arm().get("grip", {}).get("active", True))
+        self.check("released coast used no main thrust", state.get("main_throttle", 1) == 0)
+        self.checkpoint(checkpoint_prefix + "c-contact-free-coast")
+
+    def wait_native_free_coast(self, initial):
+        """Read and admit a native coast window after either legitimate release lifecycle."""
+        start = initial["physics_tick"]
+        generation = initial["spawn_generation"]
         while self.state()["physics_tick"] - start < 15 * 60:
             state = self.state()
-            assembly = state.get("arm_assembly", {})
-            clear = assembly.get("native_contacts_observed") is True and \
-                assembly.get("environment_contact_count") == 0 and assembly.get("active_grips") == 0
-            if not clear:
-                clear_start = None
-                clear_state = None
-            elif clear_start is None:
-                clear_start = state["physics_tick"]
-                clear_state = state
-            elif state["physics_tick"] - clear_start >= 180:
-                self.result["free_coast_observation"] = {"start_tick": clear_start,
-                    "end_tick": state["physics_tick"], "before": clear_state, "after": state,
-                    "policy": "Three seconds of observed physical separation; every native fixed tick and assembly momentum checked after capture"}
-                self.result["release_observation"]["after_clear_coast"] = state
-                self.check("release remained released", not self.arm().get("grip", {}).get("active", True))
-                self.check("released coast used no main thrust", state.get("main_throttle", 1) == 0)
-                self.checkpoint(checkpoint_prefix + "c-contact-free-coast")
-                return
+            if state["spawn_generation"] != generation:
+                raise AssertionError("scene generation changed during the separated-coast observation")
+            # The retained 66d Standard low-rate observer declared clear one
+            # callback before native tick6776 (one hull contact). Select a real
+            # already-published consecutive native window online; do not trim
+            # a failed requested window after capture or waive its first tick.
+            window = self.page.evaluate("""p => {
+                const batches=window.astromechaLabBatches || [];
+                let expected=null, first=null, last=null, count=0;
+                const snapshot=r => ({physics_tick:r.tick,spawn_generation:r.generation,
+                    position:r.position,velocity:r.velocity,arm_course:r.arm_course,
+                    arm_assembly:r.mechanics.assembly,source:'native_fixed_tick_observation'});
+                for(let b=batches.length-1;b>=0;b--) {
+                    const rows=batches[b].payload.samples || [];
+                    for(let i=rows.length-1;i>=0;i--) {
+                        const r=rows[i];
+                        if(r.generation!==p.generation) continue;
+                        if(r.tick<p.minimum_tick) return {ready:false,reason:'insufficient_native_duration',count};
+                        if(expected!==null && r.tick>expected) continue;
+                        if(expected!==null && r.tick!==expected) return {ready:false,reason:'native_tick_gap',count};
+                        const a=(r.mechanics || {}).assembly || {};
+                        if(a.native_contacts_observed!==true || a.environment_contact_count!==0 || a.active_grips!==0)
+                            return {ready:false,reason:'native_contact_or_grip',tick:r.tick,count};
+                        if(last===null) last=snapshot(r);
+                        first=snapshot(r);count++;expected=r.tick-1;
+                        if(count>=181) return {ready:true,start_tick:first.physics_tick,end_tick:last.physics_tick,
+                            count,before:first,after:last};
+                    }
+                }
+                return {ready:false,reason:'insufficient_native_duration',count};
+            }""", {"generation": generation, "minimum_tick": start})
+            if window.get("ready"):
+                return {"start_tick": window["start_tick"],
+                    "end_tick": window["end_tick"], "before": window["before"], "after": window["after"],
+                    "native_samples_at_admission": window["count"],
+                    "policy": "Online admission requires 181 contiguous same-generation native contact-free samples after finite clearance; unchanged complete-assembly impulse and every-tick predicates rechecked after capture"}
             self.ticks(6)
         raise TimeoutError("Finite arm retraction did not produce a continuously observed three-second contact-free coast")
 

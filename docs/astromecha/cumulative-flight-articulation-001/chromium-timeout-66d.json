@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "status": "RETAINED_ADVERSE_EVIDENCE_CAUSE_UNPROVEN",
+  "source": {
+    "commit": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+    "tree": "70ee3df14a852c760a7836a8d82d4140be400ff3"
+  },
+  "workflow_run": 49070744243,
+  "job_id": 150943824515,
+  "job_started_at": "2026-12-13T05:18:12Z",
+  "job_completed_at": "2026-12-13T05:53:28Z",
+  "conclusion": "cancelled",
+  "configured_job_limit_minutes": 35,
+  "observed_log_error": "The operation was canceled.",
+  "artifact": {
+    "id": 16659536367,
+    "url": "https://github.com/techrote/astromecha/actions/runs/49070744243/artifacts/16659536367",
+    "sha256": "c1119b9dcf2cdd2f91c291f8d891e92b81071e36e97cbc0204b621071a6472cc",
+    "bytes": 3053085
+  },
+  "retained_files": [
+    "evidence/00a-cumulative-help.png",
+    "evidence/00b-physical-diagnostics.png",
+    "evidence/setting-camera_follow-radial.png",
+    "evidence/video-metadata.json",
+    "video/page@efb24ce91fd54bea3e96737403238e31.webm"
+  ],
+  "observations": [
+    "Last logged checkpoint was setting-camera_follow-radial at physics tick829, before explicit course entry.",
+    "The checkpoint screenshot and final decodable partial-video frame show the flight console open with Radial elastic tether selected.",
+    "The raw page video is truncated and decodes through24.04 s; no completed gameplay.webm or run.json exists.",
+    "No browser/server error log or event-admission receipt survived. The next source operations are ordinary M resume, rearm and course entry."
+  ],
+  "limits": "The surviving evidence does not distinguish missed input, a blocked browser/renderer/transport call, or another cause. A specific application defect is not established.",
+  "corrective_instrumentation_local_commit": "15ef253",
+  "instrumentation": "Bounded append-only host action markers before browser roundtrips; persist already-read checkpoint state. No gameplay or input-order change."
+}

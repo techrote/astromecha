@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "status": "MEASURED_STAGING_AND_REACQUISITION_CLOSURE_ONLY",
+  "source": {
+    "checkout_rechecked_after_copy": true,
+    "commit": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+    "content_sha256": "02bf3fa7a558b27405d8e9ababda8b5193ec8382912a51a0960ab20b5128a9dd",
+    "dirty": false,
+    "file_count": 433,
+    "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "repository": "https://github.com/techrote/astromecha",
+    "status_porcelain": "",
+    "tree": "70ee3df14a852c760a7836a8d82d4140be400ff3"
+  },
+  "workflow_run": 49070744243,
+  "job_id": 150943824529,
+  "artifact": {
+    "id": 16659590284,
+    "url": "https://github.com/techrote/astromecha/actions/runs/49070744243/artifacts/16659590284",
+    "sha256": "ed1e01a65d3496c0054b69dbc23ea38b761dca6ff03c64f34541c6279569f169",
+    "bytes": 493345923
+  },
+  "scope": "Ordinary-input clear stow, finite normal slew, Precision transverse positioning and second physical contact. The complete cumulative run FAILED tool aiming and a separate earlier free-coast native-contact predicate.",
+  "clearance": {
+    "end_tick": 7855,
+    "hull_normal_gap_m": 7.010027142718747,
+    "main_engaged": false,
+    "measured_pad_radius_m": 5.164435679686849,
+    "native_constraint_error_m": 0.000730585888959467,
+    "native_contact_free": true,
+    "simulation_budget_s": 29.751589428981667,
+    "start_tick": 7199
+  },
+  "normal_attitude": [
+    {
+      "completed": true,
+      "end_tick": 8287,
+      "error_rad": 0.023214848605951195,
+      "start_tick": 7868
+    }
+  ],
+  "transverse_stage": {
+    "initial_tangential_error_m": 6.111730606339694,
+    "final_tangential_error_m": 0.30261525659984184,
+    "final_tangential_speed_m_s": 0.027896700079968747,
+    "final_normal_alignment": 0.99881408573622,
+    "start_tick": 8365,
+    "end_tick": 14975,
+    "simulation_s": 110.16666666666667,
+    "simulation_budget_s": 129.02662471291836,
+    "remaining_budget_s": 18.85995804625169,
+    "net_error_reduction_m_s": 0.05273024523213178,
+    "observed_hull_normal_gap_m": [
+      8.901339612109878,
+      29.75269049383533
+    ]
+  },
+  "paired_clocks": {
+    "start_tick": 8378,
+    "end_tick": 14975,
+    "start_clock": {
+      "browser_ms": 147424,
+      "host_monotonic_s": 217.9613494045,
+      "roundtrip_ms": 44.32462699998041
+    },
+    "end_clock": {
+      "browser_ms": 257384,
+      "host_monotonic_s": 327.93493890950003,
+      "roundtrip_ms": 12.21798099999205
+    },
+    "simulation_s": 109.95,
+    "browser_wall_s": 109.96,
+    "host_wall_s": 109.97358950500004,
+    "scope": "Same first-pulse to settled-check interval; clocks are observed independently."
+  },
+  "native_pulse_review": {
+    "source": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+    "artifact_id": 16659590284,
+    "start_tick": 8365,
+    "end_tick": 14975,
+    "retained_native_ticks": 6611,
+    "continuous": true,
+    "simulation_s": 110.16666666666667,
+    "tangential_speed_mean_m_s": 0.053450796094911886,
+    "tangential_speed_median_m_s": 0.05445814348404143,
+    "any_pilot_rcs_duty": 0.29571925578581154,
+    "axes": {
+      "0": {
+        "pulse_count": 19,
+        "admitted_ticks": 227,
+        "duty": 0.03433671154137044,
+        "pulse_ticks_min": 8,
+        "pulse_ticks_max": 15,
+        "pulse_ticks_median": 12
+      },
+      "1": {
+        "pulse_count": 167,
+        "admitted_ticks": 1907,
+        "duty": 0.2884586295567993,
+        "pulse_ticks_min": 5,
+        "pulse_ticks_max": 17,
+        "pulse_ticks_median": 12
+      }
+    }
+  },
+  "physical_profile": {
+    "precision_authority": 0.24,
+    "nominal_lateral_acceleration_m_s2": 0.096,
+    "nominal_vertical_acceleration_m_s2": 0.072,
+    "uncommanded_lateral_damping_gain_s_inverse": 0.42,
+    "rcs_spool_up_s": 0.065,
+    "rcs_spool_down_s": 0.045,
+    "nominal_velocity_retention_over_9_tick_gap": 0.9389434736891332,
+    "qualification": "Source-derived nominal values; actual delivered forces include finite allocation, spool and articulation."
+  },
+  "reacquisition_contact": {
+    "all_native_ticks_retained": true,
+    "end_tick": 26810,
+    "generation": 2,
+    "hull_speed_m_s": 0.14466614245328432,
+    "interpretation": "Native material-point antecedents reconstruct the preceding fixed tick; they are not exact time-of-impact measurements",
+    "maximum_antecedent_normal_closing_m_s": 0.135129034519196,
+    "physics_tick": 26702,
+    "preceding_hull_speed_m_s": 0.14537425646947869,
+    "retained_ticks": 19805,
+    "source": "fresh native force-bearing contact after separated coast",
+    "start_tick": 7006
+  },
+  "second_main_approach_simulation_s": 194.73333333333332,
+  "decision": "No pulse or timeout change: measured average progress was below the .065 m/s planning term, but the existing added35 s allowance left18.86 s margin for the observed6.11 m transverse correction. Full final-source cumulative admission remains required."
+}

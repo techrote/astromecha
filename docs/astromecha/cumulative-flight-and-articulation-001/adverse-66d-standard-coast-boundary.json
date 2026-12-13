@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "source": {
+    "checkout_rechecked_after_copy": true,
+    "commit": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+    "content_sha256": "02bf3fa7a558b27405d8e9ababda8b5193ec8382912a51a0960ab20b5128a9dd",
+    "dirty": false,
+    "file_count": 433,
+    "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "repository": "https://github.com/techrote/astromecha",
+    "status_porcelain": "",
+    "tree": "70ee3df14a852c760a7836a8d82d4140be400ff3"
+  },
+  "provenance": {
+    "source": {
+      "checkout_rechecked_after_copy": true,
+      "commit": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+      "content_sha256": "02bf3fa7a558b27405d8e9ababda8b5193ec8382912a51a0960ab20b5128a9dd",
+      "dirty": false,
+      "file_count": 433,
+      "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+      "repository": "https://github.com/techrote/astromecha",
+      "status_porcelain": "",
+      "tree": "70ee3df14a852c760a7836a8d82d4140be400ff3"
+    },
+    "run": "49070744243",
+    "artifact": "16659590284",
+    "archive_sha256": "ed1e01a65d3496c0054b69dbc23ea38b761dca6ff03c64f34541c6279569f169",
+    "archive_bytes": 493345923,
+    "run_member": "evidence/run.json",
+    "run_member_bytes": 2090746161
+  },
+  "whole_session_status": "FAIL",
+  "whole_session_remains_unqualified": true,
+  "independent_pre_reach_flight_gate": {
+    "start_tick": 1004,
+    "end_tick": 4183,
+    "native_ticks_retained": 3180,
+    "complete": true,
+    "missing_native_observations": 0,
+    "environment_contact_ticks": 0,
+    "first_environment_contact": null,
+    "pass_gate": true
+  },
+  "independent_actual_push_release": {
+    "release_event_tick": 6554,
+    "adjacent_samples_retained": true,
+    "outward_m_s": 0.12021748560872494,
+    "pass_gate": true
+  },
+  "independent_fresh_reacquisition": {
+    "start_tick": 7006,
+    "end_tick": 26810,
+    "native_ticks_retained": 19805,
+    "all_ticks_retained": true,
+    "first_tick": 26702,
+    "hull_speed_m_s": 0.14466614245328432,
+    "preceding_hull_speed_m_s": 0.14537425646947869,
+    "maximum_native_antecedent_normal_closing_m_s": 0.135129034519196,
+    "speed_bounds_pass": true
+  },
+  "adverse_coast": {
+    "original_start_tick": 6776,
+    "original_end_tick": 6969,
+    "native_samples": 194,
+    "failed_native_ticks": [
+      6776
+    ],
+    "environment_contact_count_at_failed_tick": 1,
+    "all_later_native_ticks_clear": true,
+    "original_result": "FAIL",
+    "interpretation": "Low-rate observer selection included one native hull-contact tick at its boundary. Zero external thruster impulse and small momentum variation do not waive the strict native contact-free predicate."
+  },
+  "new_online_selector_regression": {
+    "original_window": {
+      "start": 6776,
+      "end": 6969,
+      "status": "FAIL",
+      "reason": "native environment contact at6776"
+    },
+    "before_duration": {
+      "ready": false,
+      "count": 180,
+      "reason": "native_contact_or_grip"
+    },
+    "first_admissible_new_online_window": {
+      "ready": true,
+      "start_tick": 6777,
+      "end_tick": 6957,
+      "count": 181
+    },
+    "missing_tick_negative_case": {
+      "ready": false,
+      "reason": "native_tick_gap"
+    },
+    "interpretation": "Offline regression on retained native observations validates future online selection; original recorded coast remains failed."
+  },
+  "unchanged_qualification_requirements": {
+    "native_samples": 181,
+    "minimum_duration_s": 3,
+    "environment_contacts": 0,
+    "active_grips": 0,
+    "full_assembly_ids_and_mass_retained": true,
+    "every_native_tick_observed": true,
+    "maximum_momentum_change_ns": 0.5,
+    "external_linear_and_angular_impulse_change_max": 1e-05,
+    "pilot_simulation_budget_s": 15
+  },
+  "remaining_original_failure": "Mounted tool target remained outside unchanged35degree gimbal after reacquisition; independent C corrective helper addresses physical hull orientation."
+}
