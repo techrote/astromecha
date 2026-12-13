@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "mission": "CAMERA-AND-RENDERING-INTEGRATION-003",
-  "disposition": "EXPERIMENTAL_DRAFT_HOLD_NATIVE_INITIAL_WEB_AND_DUAL_CANARY_PASS",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD_NATIVE_WEB_CANARY_MATCHED_SMOKE_ELASTIC_PASS",
   "branch": "integration/camera-and-rendering-003",
   "ancestor": "6411963e37bcfe6dccbb51a844449921f3b35374",
   "camera": {
@@ -21,22 +21,22 @@
     "web_artifact": 16640355789
   },
   "selection": {
-    "state": "UNCHANGED_EXACT_PAYLOAD_COLLECTED_FOR_PREVIEW",
+    "state": "PRIOR_SELECTION_RETAINED_UNSELECTED_IMMUTABLE_BUILD_MERGED_TO_IO_MAIN_LIVE_PENDING",
     "rollback": "a00f12ead806594a924a041309519d0175f00865",
     "url": "https://techrote.github.io/astromecha/evaluation/"
   },
   "qualification": {
     "native": "PASS_WINDOWS_LINUX_683_EACH",
-    "browser": "INITIAL_AND_INTEGRATED_SETTINGS_PASS_BOTH; EXTENDED_GAMEPLAY_PENDING",
-    "live": "NOT_RUN"
+    "browser": "INITIAL_AND_INTEGRATED_SETTINGS_PASS_BOTH; MATCHED_SMOKE_AND_ELASTIC_PASS; EXTENDED_MATRIX_RUNNING",
+    "live": "UNSELECTED_NATIVE_PAGES_BUILD_AND_LIVE_PROBE_QUEUED"
   },
   "notes": [
     "Candidate C is the application foundation; documentation heads are merge parents, not qualified application identities.",
     "C observer and bounded snapshot are retained; compact render frame timestamps are collected only when explicitly measured.",
     "Normal observation preserves C's full physical tick cadence; low/off thin only the physics sample stream, not its simulation clock.",
     "K preserves original three-profile cycling; console also offers Laboratory-batched and scale selection. Rendering state is session-scoped; Standard default remains.",
-    "Firefox bounded pointer strokes and first-event priming retained; quantitative equivalence not yet established.",
-    "Do not publish until native, exact integrated browser and source-matched performance evidence reviewed."
+    "Both bounded post-priming browser pointer paths are quantitatively matched for the recorded small probes; arbitrary long paths remain unproven.",
+    "Retain old selector until exact versioned live qualification passes, then select and verify actual public route."
   ],
   "delivery_004": {
     "application": "2b698b85bc4d63eb1a9f31c830ed7fe1a656a4b5",
@@ -137,9 +137,9 @@
       "branch": "platform/astromecha-web-evaluation-001",
       "staging_request_commit": "c23d09e4b282351eedfebba74b96a81d83af84ff",
       "stage_run": 49045668940,
-      "state": "COLLECT_PASS_EXACT_TRANSFER; STAGE_QUEUED",
+      "state": "EXACT_STAGE_PASS_UNSELECTED_IO_MAIN_MERGED_LIVE_PENDING",
       "production_selection": "UNCHANGED",
-      "preview_gate": "Exact native and both integrated canaries, actual payload manifest hash. Public selection remains separately gated by integrated core gameplay evidence and live preview.",
+      "preview_gate": "Site-wide PR preview failed to start (no runner jobs, prior evaluator had the same failure). Native Pages unselected immutable build deployment and dual-browser actual versioned live probe precede selection. Final selection requires actual selected-route live verification.",
       "stage_job": 150864084709,
       "collection_job": 150862353312,
       "collection_zip_sha256": "cc92b37de1c1361a98061e9c4aef9405f4ce1fb2060949d20fab7628dcf4767f",
@@ -148,7 +148,16 @@
       "rollback_selector_blobs": {
         "index": "1decf804cecc0214820084e0a622a268d5aaf541",
         "selection": "f48a88d6c0a8945ef77062840db17e45bcff4110"
-      }
+      },
+      "stage_commit": "9e15aee2e8fc5425ff5da8975ea1c876e2fb0cf4",
+      "io_pr": 26,
+      "preview_run": 49046714059,
+      "preview_result": "STARTUP_FAILURE_NO_JOBS",
+      "publication_head": "c5ab05a7bf25d969ac57a4e099b446ee9cd03a86",
+      "io_main_merge": "d07423e401cf11c4e746ce7c071d602426df7828",
+      "native_pages_run": 49046900128,
+      "unselected_live_run": 49046901637,
+      "immutable_url": "https://techrote.github.io/astromecha/builds/2b698b85bc4d63eb1a9f31c830ed7fe1a656a4b5/"
     },
     "canary_render_observations": {
       "method": "Contiguous unpaused actual frame_post_draw intervals, grouped by profile/scale/generation. Separate unmatched short settings-session windows, not representative controlled gameplay or displayed FPS.",
@@ -255,6 +264,49 @@
         "median_interval_ms",
         "p95_interval_ms"
       ]
+    },
+    "matched_smoke": {
+      "status": "PASS",
+      "artifact": 16647338854,
+      "zip_sha256": "fbe2f6fc20d7cd56c3cb80b4c1ae6d4f591d080adbdd84adcb1fe104110929f0",
+      "browser": "firefox",
+      "renderer": "llvmpipe",
+      "same_runner": true,
+      "full_tick_observation": true,
+      "standard": {
+        "draws_per_s": 23.81758663506039,
+        "simulation_wall_ratio": 0.987696,
+        "median_frame_ms": 40,
+        "p95_frame_ms": 51,
+        "simulated_seconds": 17.5,
+        "shots": 2,
+        "detached_cells": 3
+      },
+      "laboratory_batched": {
+        "draws_per_s": 33.93690923585013,
+        "simulation_wall_ratio": 0.99647,
+        "median_frame_ms": 28,
+        "p95_frame_ms": 39,
+        "simulated_seconds": 17.5,
+        "shots": 2,
+        "detached_cells": 3
+      },
+      "drops": 0
+    },
+    "elastic": {
+      "status": "PASS",
+      "artifact": 16647860669,
+      "zip_sha256": "9b7c3c47b2e077f97f94bb0a1a12fce562b541d6a0af24e06f048173e5934803",
+      "scenario": "tether_radial_soft_clean",
+      "browser": "firefox",
+      "profile": "laboratory",
+      "max_spring_displacement_m": 0.747535586,
+      "p95_spring_displacement_m": 0.38336,
+      "render_rows": 2876,
+      "unprojectable": 0,
+      "cropped": 0,
+      "blocked": 0,
+      "observer_browser_drops": 0
     }
   }
 }
