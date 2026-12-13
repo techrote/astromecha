@@ -81,3 +81,9 @@ The 66d Standard continuous experiment independently demonstrated the complete p
 ### Hold-onset correction conflict resolution
 
 The specialist hold-onset correction touched the minimum-check table from an older local base. Integration retains the 11-check own-assembly camera suite and 35-check cumulative suite, while raising the ESDF propulsion minimum from 84 to 92. The eight added assertions cover discrete short taps, post-onset physical-time integration, receipt semantics, release/direction reset and actual engaged short E/D input. No historical camera or articulation population was removed.
+
+## Final corrective source and evidence resolution
+
+The final corrective application is `c7fd71462d4ecb0adbf6f0c077793787b9263646`, tree `31f0ee407eb83311a4ed968da652d5898380f741`. The three reviewed pilot corrections combine cleanly: one observed engine cut, explicitly selected finite Precision attitude pulses, and fresh material-ray-verified ordinary reach. No application force, velocity, transform, contact envelope or acceptance predicate changed after the native-qualified59e52 application. Both authoritative donor commits remain ancestors.
+
+The duplicated Web-custody documentation paragraph was resolved to distinguish verification of every staged payload file from actual served manifest/runtime/executable verification and browser startup. No claim that every payload file was fetched over the public network is made. The full successful f396 physical witness, original clock report and all adverse59/f396 observations are retained. Documentation-only commits after the final application do not change its qualification identity.
