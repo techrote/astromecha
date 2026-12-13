@@ -65,6 +65,16 @@ def analyse(run):
                 m[name+"_geometry"] = {"target_center_range_m": norm(offset),
                     "hull_target_angle_deg": math.degrees(math.acos(max(-1.,min(1.,cosine)))),
                     "aimed_range_m": row.get("target_range_m"), "closing_speed_m_s": row.get("target_closing_speed_m_s")}
+    if run.get("scenario") == "esdf-stationkeeping":
+        a, b, c = (points.get(k, {}) for k in ("station-tangential-coast", "sideways-port", "sideways-starboard"))
+        if all("target_center_range_m" in r for r in (a,b,c)):
+            m["station_separation_m"] = [r["target_center_range_m"] for r in (a,b,c)]
+            m["station_tangential_speed_m_s"] = [r["target_relative_tangential_speed_m_s"] for r in (a,b,c)]
+            check("lateral away thrust increases separation", b["target_center_range_m"] > a["target_center_range_m"] + .2)
+            check("lateral toward thrust reduces separation", c["target_center_range_m"] < b["target_center_range_m"] - .2)
+            check("drive-by retains tangential speed", c["target_relative_tangential_speed_m_s"] > .5)
+        else:
+            check("measured asteroid-relative station-keeping checkpoints present", False)
     batches = run.get("instrumented_batches") or []
     rows = [r for batch in batches for r in batch.get("payload", batch).get("samples", [])]
     rows = [r for r in rows if r.get("propulsion_management", {}).get("preset") == "esdf"]

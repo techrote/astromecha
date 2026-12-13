@@ -339,6 +339,9 @@ class Pilot:
                         self.checkpoint("setting-retry-"+key+"-"+str(attempt+1))
                 else:
                     raise RuntimeError("ordinary popup selection did not reach "+key+"="+str(value)+"; observed "+str(actual))
+        elif kind == "action" and key == "select_target":
+            self.action("click",x+w/2,y+h/2)
+            self.wait("Array.isArray(astromechaState.selected_target_position)",limit=10)
         elif kind in ("toggle","CheckButton","CheckBox"):
             if bool(item["value"])!=bool(value):self.action("click",x+w/2,y+h/2)
         elif kind in ("range","slider","HSlider"):
@@ -354,8 +357,9 @@ class Pilot:
             raise ValueError("unsupported visible console widget: "+kind)
         quoted=json.dumps(key)
         expected=json.dumps(value)
-        self.wait("Math.abs(Number(astromechaState.settings["+quoted+"])-Number("+expected+")) < .0001" if isinstance(value,(int,float)) and not isinstance(value,bool) else
-                  "astromechaState.settings["+quoted+"] === "+expected,limit=8)
+        if kind != "action":
+            self.wait("Math.abs(Number(astromechaState.settings["+quoted+"])-Number("+expected+")) < .0001" if isinstance(value,(int,float)) and not isinstance(value,bool) else
+                      "astromechaState.settings["+quoted+"] === "+expected,limit=8)
         self.checkpoint("setting-"+key+"-"+str(value).replace(".","_"))
         self.action("press","KeyM")
         self.wait("!astromechaState.menu && !astromechaState.paused")
@@ -411,6 +415,17 @@ class Pilot:
                 self.setting(*args)
             elif op == "aim_world":
                 self.aim_world(args)
+            elif op == "aim_selected":
+                self.aim_world(self.state()["selected_target_position"])
+            elif op == "lateral_relative":
+                # Read-only observed local geometry determines which ordinary
+                # lateral key to hold; never set the ship position or velocity.
+                direction,count=args
+                local_x=float(self.state()["target_local_offset"][0])
+                if abs(local_x)<.01: raise AssertionError("No lateral target geometry")
+                toward="KeyF" if local_x>0 else "KeyS"
+                away="KeyS" if local_x>0 else "KeyF"
+                self.hold(toward if direction=="toward" else away,count)
             elif op == "orbit":
                 dx,dy,segments,pause_ticks=args
                 self.result.setdefault("orbital_strokes",[]).append({"requested_total_css_px":[dx,dy],"segments":segments,

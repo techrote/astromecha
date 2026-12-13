@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: astromecha-web-${{ github.ref }}
+  group: astromecha-web-${{ github.ref }}-${{ github.ref == 'refs/heads/renaissance/esdf-propulsion-inertial-controls-001' && github.sha || 'branch' }}
   cancel-in-progress: false
 
 jobs:
@@ -260,6 +260,7 @@ jobs:
           - {browser: firefox, scenario: esdf-retrograde-medium, profile: laboratory}
           - {browser: firefox, scenario: esdf-modes, profile: laboratory}
           - {browser: firefox, scenario: esdf-combined, profile: laboratory}
+          - {browser: firefox, scenario: esdf-stationkeeping, profile: laboratory}
     env:
       LIBGL_ALWAYS_SOFTWARE: "1"
       BROWSER: ${{ matrix.browser }}

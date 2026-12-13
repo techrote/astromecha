@@ -395,7 +395,7 @@ func get_settings_observation() -> Dictionary:
 			row.max = control.max_value
 			row.step = control.step
 		elif control is BaseButton:
-			row.type = "toggle"
+			row.type = "toggle" if control.toggle_mode else "action"
 			row.value = control.button_pressed
 		result[key] = row
 	return result
@@ -447,6 +447,8 @@ func _button(parent: Control, text: String, action: String, value: Variant) -> B
 	button.add_theme_stylebox_override("pressed", _style(Color("204c58"), AMBER, 10))
 	button.pressed.connect(func(): action_requested.emit(action, value))
 	parent.add_child(button)
+	if action == "select_target":
+		_settings_widgets[action] = button
 	return button
 
 func _toggle(parent: Control, text: String, key: String) -> void:
