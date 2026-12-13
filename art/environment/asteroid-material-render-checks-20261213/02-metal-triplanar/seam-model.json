@@ -1,0 +1,78 @@
+{
+  "uncut": {
+    "counts": {
+      "edges": 57,
+      "different_dominant_axes": 20
+    },
+    "samples": {
+      "authored / other-edges / face-UV": {
+        "n": 855,
+        "mean": 6.007,
+        "p95": 33.333
+      },
+      "authored / other-edges / tri-weighted": {
+        "n": 855,
+        "mean": 4.416,
+        "p95": 15.639
+      },
+      "phase-only / other-edges / face-UV": {
+        "n": 855,
+        "mean": 6.007,
+        "p95": 33.333
+      },
+      "phase-only / other-edges / tri-weighted": {
+        "n": 855,
+        "mean": 4.416,
+        "p95": 15.639
+      }
+    }
+  },
+  "split": {
+    "counts": {
+      "edges": 81,
+      "different_dominant_axes": 29
+    },
+    "samples": {
+      "authored / fracture-boundary / face-UV": {
+        "n": 240,
+        "mean": 16.293,
+        "p95": 40.717
+      },
+      "authored / fracture-boundary / tri-weighted": {
+        "n": 240,
+        "mean": 14.834,
+        "p95": 34.859
+      },
+      "authored / other-edges / face-UV": {
+        "n": 975,
+        "mean": 3.145,
+        "p95": 21.1
+      },
+      "authored / other-edges / tri-weighted": {
+        "n": 975,
+        "mean": 2.868,
+        "p95": 13.603
+      },
+      "phase-only / fracture-boundary / face-UV": {
+        "n": 240,
+        "mean": 16.675,
+        "p95": 37.683
+      },
+      "phase-only / fracture-boundary / tri-weighted": {
+        "n": 240,
+        "mean": 14.992,
+        "p95": 36.59
+      },
+      "phase-only / other-edges / face-UV": {
+        "n": 975,
+        "mean": 3.145,
+        "p95": 21.1
+      },
+      "phase-only / other-edges / tri-weighted": {
+        "n": 975,
+        "mean": 2.868,
+        "p95": 13.603
+      }
+    }
+  }
+}

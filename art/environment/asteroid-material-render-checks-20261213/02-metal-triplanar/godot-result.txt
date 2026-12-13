@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+{"exterior_triangles":38,"fracture_face_triangles":14,"fractured_triangles":54,"maps":[{"height":512,"map":"breccia-base.png","mipmaps":9,"width":512},{"height":512,"map":"breccia-fracture-base.png","mipmaps":9,"width":512},{"height":512,"map":"breccia-normal-gl.png","mipmaps":9,"width":512},{"height":512,"map":"breccia-orm.png","mipmaps":9,"width":512}],"stock_pbr_material":true,"tangent_uv_repeat_units":1.5}
+{"application":"stock StandardMaterial3D; local XYZ, no micro","controls_pass":true,"projection_scale":0.666666686534882,"triplanar_sharpness":2.0}
