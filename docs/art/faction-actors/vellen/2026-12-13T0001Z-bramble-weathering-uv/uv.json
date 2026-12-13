@@ -1,0 +1,645 @@
+{
+  "images": 0,
+  "textures": 0,
+  "clips": 15,
+  "primitives": 53,
+  "nodes": 53,
+  "missingUV": 4,
+  "degenerateUVBounds": 0,
+  "material": {
+    "doubleSided": true,
+    "name": "Cobalt slate steel",
+    "pbrMetallicRoughness": {
+      "metallicFactor": 0.6800000071525574,
+      "roughnessFactor": 0.4300000071525574,
+      "baseColorFactor": [
+        0.1899999976158142,
+        0.2199999988079071,
+        0.23999999463558197,
+        1.0
+      ]
+    }
+  },
+  "uses": [
+    {
+      "mesh": 5,
+      "primitive": 0,
+      "nodes": [
+        "Drill recoil sleeve"
+      ],
+      "uv": 19,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 6,
+      "primitive": 0,
+      "nodes": [
+        "Drill recoil sleeve.001"
+      ],
+      "uv": 22,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 7,
+      "primitive": 0,
+      "nodes": [
+        "Drill recoil sleeve.002"
+      ],
+      "uv": 25,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 23,
+      "primitive": 0,
+      "nodes": [
+        "Protective gauntlet slab"
+      ],
+      "uv": 74,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 24,
+      "primitive": 0,
+      "nodes": [
+        "Massive articulated shoulder cover"
+      ],
+      "uv": 77,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 40,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace"
+      ],
+      "uv": 128,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 41,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.001"
+      ],
+      "uv": 132,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 42,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.002"
+      ],
+      "uv": 135,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 43,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.003"
+      ],
+      "uv": 138,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 44,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.004"
+      ],
+      "uv": 141,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 45,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.005"
+      ],
+      "uv": 144,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 46,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.006"
+      ],
+      "uv": 147,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 47,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.007"
+      ],
+      "uv": 150,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 48,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.008"
+      ],
+      "uv": 153,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 49,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.009"
+      ],
+      "uv": 156,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 50,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.010"
+      ],
+      "uv": 159,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 51,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.011"
+      ],
+      "uv": 162,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 53,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster collar 1"
+      ],
+      "uv": 168,
+      "vertices": 144,
+      "unique": 98,
+      "withinUnit": 142,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 67,
+      "primitive": 0,
+      "nodes": [
+        "Raised lamp mounting pack"
+      ],
+      "uv": 210,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 68,
+      "primitive": 0,
+      "nodes": [
+        "Recess lamp holder"
+      ],
+      "uv": 213,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 69,
+      "primitive": 0,
+      "nodes": [
+        "Recess lamp holder.001"
+      ],
+      "uv": 216,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 70,
+      "primitive": 0,
+      "nodes": [
+        "Recess lamp holder.002"
+      ],
+      "uv": 219,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 71,
+      "primitive": 0,
+      "nodes": [
+        "Recess lamp holder.003"
+      ],
+      "uv": 222,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 72,
+      "primitive": 0,
+      "nodes": [
+        "Bolt-on deep slate side armour"
+      ],
+      "uv": null
+    },
+    {
+      "mesh": 94,
+      "primitive": 0,
+      "nodes": [
+        "Massive articulated shoulder cover.001"
+      ],
+      "uv": 292,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 100,
+      "primitive": 0,
+      "nodes": [
+        "Protective gauntlet slab.001"
+      ],
+      "uv": 310,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 121,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.012"
+      ],
+      "uv": 372,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 122,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.013"
+      ],
+      "uv": 375,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 123,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.014"
+      ],
+      "uv": 378,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 124,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.015"
+      ],
+      "uv": 381,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 125,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.016"
+      ],
+      "uv": 384,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 126,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.017"
+      ],
+      "uv": 387,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 127,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.018"
+      ],
+      "uv": 390,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 128,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.019"
+      ],
+      "uv": 393,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 129,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.020"
+      ],
+      "uv": 396,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 130,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.021"
+      ],
+      "uv": 399,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 131,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.022"
+      ],
+      "uv": 402,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 132,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster brace.023"
+      ],
+      "uv": 405,
+      "vertices": 48,
+      "unique": 34,
+      "withinUnit": 48,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 134,
+      "primitive": 0,
+      "nodes": [
+        "Layered belly thruster collar 1.001"
+      ],
+      "uv": 411,
+      "vertices": 144,
+      "unique": 98,
+      "withinUnit": 142,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 148,
+      "primitive": 0,
+      "nodes": [
+        "Raised lamp mounting pack.001"
+      ],
+      "uv": 452,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 149,
+      "primitive": 0,
+      "nodes": [
+        "Recess lamp holder.004"
+      ],
+      "uv": 455,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 150,
+      "primitive": 0,
+      "nodes": [
+        "Recess lamp holder.005"
+      ],
+      "uv": 458,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 151,
+      "primitive": 0,
+      "nodes": [
+        "Recess lamp holder.006"
+      ],
+      "uv": 461,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 152,
+      "primitive": 0,
+      "nodes": [
+        "Recess lamp holder.007"
+      ],
+      "uv": 464,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 153,
+      "primitive": 0,
+      "nodes": [
+        "Bolt-on deep slate side armour.001"
+      ],
+      "uv": null
+    },
+    {
+      "mesh": 206,
+      "primitive": 0,
+      "nodes": [
+        "Closed pressure vessel"
+      ],
+      "uv": null
+    },
+    {
+      "mesh": 227,
+      "primitive": 0,
+      "nodes": [
+        "Flanged roof panel"
+      ],
+      "uv": 688,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 228,
+      "primitive": 0,
+      "nodes": [
+        "Flanged roof panel.001"
+      ],
+      "uv": 691,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 229,
+      "primitive": 0,
+      "nodes": [
+        "Flanged roof panel.002"
+      ],
+      "uv": 694,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 230,
+      "primitive": 0,
+      "nodes": [
+        "Flanged roof panel.003"
+      ],
+      "uv": 697,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 231,
+      "primitive": 0,
+      "nodes": [
+        "Flanged roof panel.004"
+      ],
+      "uv": 700,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 232,
+      "primitive": 0,
+      "nodes": [
+        "Flanged roof panel.005"
+      ],
+      "uv": 703,
+      "vertices": 24,
+      "unique": 14,
+      "withinUnit": 24,
+      "degenerateBounds": false
+    },
+    {
+      "mesh": 272,
+      "primitive": 0,
+      "nodes": [
+        "Thick cast brow over pressure glazing"
+      ],
+      "uv": null
+    }
+  ]
+}
