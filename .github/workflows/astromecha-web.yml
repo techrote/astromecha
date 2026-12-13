@@ -289,8 +289,18 @@ jobs:
       - name: Measure propulsion and preserve adverse evidence
         if: always()
         run: |
+          set +e
           python tools/astromecha/gameplay_lab/propulsion_metrics.py "$RUNNER_TEMP/esdf/evidence"
-          python tools/astromecha/gameplay_lab/render_metrics.py "$RUNNER_TEMP/esdf/evidence"
+          physical_rc=$?
+          case "$SCENARIO" in
+            esdf-compatibility|esdf-combined|esdf-stationkeeping)
+              python tools/astromecha/gameplay_lab/render_metrics.py "$RUNNER_TEMP/esdf/evidence" --mixed-gameplay ;;
+            *) python tools/astromecha/gameplay_lab/render_metrics.py "$RUNNER_TEMP/esdf/evidence" ;;
+          esac
+          timing_rc=$?
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of json "$RUNNER_TEMP/esdf/video/gameplay.webm" > "$RUNNER_TEMP/esdf/evidence/video-metadata.json"
+          video_rc=$?
+          test "$physical_rc" -eq 0 && test "$timing_rc" -eq 0 && test "$video_rc" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
