@@ -1,0 +1,66 @@
+{
+  "source_commit": "034ee4cde299d8b449ba49d976e08e6bb7984893",
+  "verified_map_hashes": [
+    "carbon-base.png",
+    "carbon-fracture-base.png",
+    "carbon-normal-gl.png",
+    "carbon-orm.png"
+  ],
+  "roughness_range": [
+    0.7450980392156863,
+    0.9098039215686274
+  ],
+  "metallic_unique": [
+    0
+  ],
+  "AO_neutral_unique": [
+    255
+  ],
+  "normal_length_max_abs_error": 0.005845613085600387,
+  "normal_Y_sign_control_mean_dot_lobe_difference": 0.0843532345351025,
+  "normal_flat_Y_control_mean_dot_lobe_difference": 0.042617494861893306,
+  "analytic_box_mip_tilt": {
+    "512": {
+      "median_tilt_deg": 2.4802244240262143,
+      "p95_tilt_deg": 22.481697153596667,
+      "max_tilt_deg": 45.003934489152
+    },
+    "128": {
+      "median_tilt_deg": 2.3120624683920497,
+      "p95_tilt_deg": 14.420535979318096,
+      "max_tilt_deg": 25.02219456508172
+    },
+    "64": {
+      "median_tilt_deg": 2.0337938122111194,
+      "p95_tilt_deg": 9.022860625349724,
+      "max_tilt_deg": 15.229985342851526
+    },
+    "32": {
+      "median_tilt_deg": 1.710674467982724,
+      "p95_tilt_deg": 4.609489197979068,
+      "max_tilt_deg": 7.750056467639221
+    },
+    "16": {
+      "median_tilt_deg": 1.1500692369774654,
+      "p95_tilt_deg": 2.600890914132432,
+      "max_tilt_deg": 3.9866486972140684
+    }
+  },
+  "uncut_UV": {
+    "faces": 38,
+    "degenerate_uv_faces": 0,
+    "shared_edges": 57,
+    "UV_phase_discontinuities": 20,
+    "cut_outline_edges": 0,
+    "cut_outline_phase_discontinuities": 0
+  },
+  "fractured_UV": {
+    "faces": 54,
+    "degenerate_uv_faces": 0,
+    "shared_edges": 81,
+    "UV_phase_discontinuities": 29,
+    "cut_outline_edges": 16,
+    "cut_outline_phase_discontinuities": 16
+  },
+  "engine_display": "unavailable; Xorg display 88 and 89 could not open local listening sockets. Headless stock Godot import is separate."
+}
