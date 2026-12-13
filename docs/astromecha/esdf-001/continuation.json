@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "mission": "ESDF-PROPULSION-AND-INERTIAL-CONTROLS-001",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "pr": 10,
+  "branch": "renaissance/esdf-propulsion-inertial-controls-001",
+  "foundation": {
+    "commit": "2b698b85bc4d63eb1a9f31c830ed7fe1a656a4b5",
+    "tree": "2c3c46ae9bf0a44eb023144e88c755d208529244"
+  },
+  "application": {
+    "commit": "21ea4d710a0fcd01052eeef345c4610a5e51094d",
+    "tree": "36788361f97af4783abe09e345d220303db83e11"
+  },
+  "historical_evidence": {
+    "commit": "89c06a8f53315085910704714b155859d9f02bed",
+    "tree": "db914b46d57f287ee23400a52c69c66cd7f32afd",
+    "native_run": 49058396359,
+    "linux_artifact": 16652647988,
+    "windows_artifact": 16653030527,
+    "esdf_assertions_each": 74,
+    "esdf_linux": "PASS",
+    "esdf_windows": "PASS",
+    "full_native": "FAIL",
+    "retained_failures": [
+      "presentation typed Array[String] assignment",
+      "camera-control-002 historical F trial reset to new preset; two physical assertions"
+    ],
+    "web_run": 49058396369,
+    "web_export_artifact": 16652672825,
+    "web_export": "PASS_UNQUALIFIED",
+    "metrics": {
+      "coast_velocity_delta_m_s": [
+        0,
+        0,
+        0
+      ],
+      "coast_ticks": 90,
+      "turn_s": 8.08333333333333,
+      "turn_displacement_m": 33.8563804626465,
+      "initial_speed_m_s": 4.18841552734375,
+      "alignment_error_rad": 0.0571231544017792,
+      "burn_including_tail_s": 4.3,
+      "burn_displacement_m": 6.14899110794067,
+      "residual_speed_m_s": 0.10081235319376
+    }
+  },
+  "corrective": {
+    "commit": "070bdc904ea320bae6bcc80c9e2ea959fbd707db",
+    "tree": "b0bcab5d798a69a245a2d4385aece643160a4b99",
+    "native_run": 49058657682,
+    "web_run": 49058657607
+  },
+  "current_qualification": {
+    "native_run": 49058836873,
+    "web_run": 49058836949,
+    "status": "PENDING_AT_DOCUMENTATION",
+    "preview": "NOT_PUBLISHED",
+    "footage": "NOT_YET_VERIFIED",
+    "owner_acceptance": "NOT_CLAIMED"
+  },
+  "remaining": [
+    "Inspect exact-source native package gates",
+    "Inspect Chromium and Firefox ordinary-input legacy and ESDF qualification",
+    "Inspect continuous footage and high-rate telemetry; measure wall/simulation time and actual station-keeping",
+    "Refine from genuine browser gameplay observations, if necessary",
+    "Only after qualification publish and authenticate separate preview; preserve historical selected evaluator"
+  ],
+  "locomotion": {
+    "out_of_scope": true,
+    "handoff": "README.md",
+    "target_relative_retrograde": "NOT_IMPLEMENTED",
+    "full_remapping": "NOT_IMPLEMENTED"
+  }
+}
