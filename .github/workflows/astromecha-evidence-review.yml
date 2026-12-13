@@ -17,9 +17,17 @@ jobs:
   review:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: cumulative, prefix: cumulative-gameplay, expected: 3, artifacts: 'ASTROMECHA-CUMULATIVE-001-*'}
+          - {id: browser, prefix: 'browser (', expected: 2, artifacts: 'ASTROMECHA-Web-*-evidence-*'}
     env:
-      SOURCE_RUN: '49066198627'
-      SOURCE_SHA: 'cc54262181d563df19379a0f3b75a3ba65243166'
+      JOB_PREFIX: ${{ matrix.prefix }}
+      EXPECTED_JOBS: ${{ matrix.expected }}
+      SOURCE_RUN: '49067947063'
+      SOURCE_SHA: '8aadd15c976bac7cf299ba9993379666a88b33d7'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,10 +50,10 @@ jobs:
               source=get(base)
               if source['head_sha']!=sha:raise SystemExit('Wrong requested source run')
               jobs=get(base+'/jobs?per_page=100')['jobs']
-              wanted=[j for j in jobs if j['name'].startswith('cumulative-gameplay')]
+              wanted=[j for j in jobs if j['name'].startswith(os.environ['JOB_PREFIX'])]
               print(json.dumps({'source':sha,'recording_jobs':[{'id':j['id'],'name':j['name'],'status':j['status'],'conclusion':j['conclusion']} for j in wanted]}),flush=True)
-              if len(wanted)==3 and all(j['status']=='completed' for j in wanted):break
-              if source['status']=='completed' and len(wanted)!=3:raise SystemExit('Frozen run did not produce three cumulative recording jobs')
+              if len(wanted)==int(os.environ['EXPECTED_JOBS']) and all(j['status']=='completed' for j in wanted):break
+              if source['status']=='completed' and len(wanted)!=int(os.environ['EXPECTED_JOBS']):raise SystemExit('Frozen run did not produce expected source evidence jobs')
               time.sleep(20)
           else:raise SystemExit('Timed out waiting for frozen cumulative evidence; original campaigns left untouched')
       - name: Read original retained recording artifacts
@@ -54,7 +62,7 @@ jobs:
           github-token: ${{ github.token }}
           repository: techrote/astromecha
           run-id: ${{ env.SOURCE_RUN }}
-          pattern: ASTROMECHA-CUMULATIVE-001-*
+          pattern: ${{ matrix.artifacts }}
           path: ${{ runner.temp }}/original-evidence
       - name: Install image and video inspection tools
         run: |
@@ -66,50 +74,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ASTROMECHA-media-review-${{ env.SOURCE_SHA }}
-          path: |
-            ${{ runner.temp }}/media-review/
-            ${{ runner.temp }}/original-evidence/
-          if-no-files-found: warn
-          retention-days: 30
-
-  immediate-diagnostics:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {id: predecessor-recoil, run: '49065501547', artifact: '16656051963', source: '9000b4032e74a783d0200323fe279711f50ac9bb'}
-          - {id: current-cumulative-standard, run: '49066198627', artifact: '16656347599', source: 'cc54262181d563df19379a0f3b75a3ba65243166'}
-          - {id: current-firefox-core, run: '49066198627', artifact: '16655548360', source: 'cc54262181d563df19379a0f3b75a3ba65243166'}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          repository: techrote/astromecha
-          run-id: ${{ matrix.run }}
-          artifact-ids: ${{ matrix.artifact }}
-          path: ${{ runner.temp }}/original-evidence
-      - name: Install read-only image and video inspection tools
-        run: |
-          python -m pip install Pillow==11.3.0
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
-      - name: Read exact adverse observation and representative original media
-        env:
-          SOURCE_SHA: ${{ matrix.source }}
-          SOURCE_RUN: ${{ matrix.run }}
-          ARTIFACT_ID: ${{ matrix.artifact }}
-        run: python tools/astromecha/gameplay_lab/review_media.py --input "$RUNNER_TEMP/original-evidence" --output "$RUNNER_TEMP/media-review" --source "$SOURCE_SHA" --source-run "$SOURCE_RUN" --artifact-id "$ARTIFACT_ID" --max-jpeg-bytes 40000
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ASTROMECHA-media-diagnostic-${{ matrix.id }}-${{ matrix.source }}
+          name: ASTROMECHA-media-review-${{ matrix.id }}-${{ env.SOURCE_SHA }}
           path: |
             ${{ runner.temp }}/media-review/
             ${{ runner.temp }}/original-evidence/

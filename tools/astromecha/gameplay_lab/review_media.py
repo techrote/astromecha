@@ -77,7 +77,9 @@ def compact_run(run):
             aim_samples.append({k: v for k, v in sample.items() if k in ("tick", "position", "velocity")
                 or any(t in k for t in ("aim", "camera", "hull", "physical_ray", "physical_hit", "muzzle", "view_hit"))})
     return {"source": run.get("source"), "scenario": run.get("scenario"),
-        "status": run.get("status"), "error": run.get("error"),
+        "status": run.get("status"), "error": run.get("error"), "traceback": run.get("traceback"),
+        "last_actions": run.get("actions", [])[-12:],
+        "failed_approach_tail": run.get("esdf_failed_approach_trace", [])[-6:],
         "environment": run.get("environment"),
         "wall_seconds": wall, "continuous_simulation_seconds": run.get("continuous_duration_simulation_s"),
         "continuous_generation": run.get("continuous_generation"),
@@ -199,7 +201,7 @@ def main():
         print("ASTROMECHA_REVIEW_SUMMARY " + json.dumps({**provenance, "report": report, "observations": observations}), flush=True)
         images = []
         for shot in sorted(path.parent.rglob("*.png"))[:6]:
-            images.append(emit_image(Image.open(shot), args.output, "browser-" + shot.stem,
+            images.append(emit_image(Image.open(shot), args.output, "browser-" + path.relative_to(args.input).parts[0][:80] + "-" + shot.stem,
                 {**provenance, "derivation": "Bounded derivative of original browser gate screenshot",
                  "original_screenshot": identity(shot)}, args.max_jpeg_bytes))
         manifests.append({**provenance, "images": images, "videos": []})
