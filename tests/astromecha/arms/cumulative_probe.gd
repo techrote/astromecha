@@ -73,6 +73,23 @@ func _exercise() -> void:
     await ticks(12)
     check("ordinary ESDF starts Acro with installed physical arm", app.rig.settings.control_preset == "esdf" and app.rig.mode == "acro" and app.physical_arms.size() == 1)
     check("ordinary heavy assembly reserves link mass", absf(app.ship.mass - 12800.0) < 0.01 and absf(float(app.physical_arms[0].assembly_snapshot().total_mass_kg) - 14000.0) < 0.01)
+    phase = "focus_input_admission"
+    tap(KEY_U)
+    await ticks(3)
+    app.rig.notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+    app.arm_controls.notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+    key(KEY_S, true)
+    await ticks(3)
+    var guarded_sequence: int = app.arm_controls.request_sequence
+    key(KEY_I, true)
+    await ticks(6)
+    key(KEY_I, false)
+    tap(KEY_O)
+    await ticks(6)
+    check("unarmed flight rejects fresh arm reach and grip acquisition", not app.rig._input_armed and app.physical_arms[0].state == "stowed" and app.arm_controls.request_sequence == guarded_sequence and app.physical_grips[0].acquisition_count == 0)
+    key(KEY_S, false)
+    await ticks(6)
+    check("focus recovery does not replay blocked arm commands", app.rig._input_armed and app.physical_arms[0].state == "stowed" and app.arm_controls.request_sequence == guarded_sequence)
     # Explicit fixture entry is distinguishable from subsequent physical travel.
     var initial_generation: int = app.spawn_generation
     app.request_arm_lab("transit")
@@ -298,6 +315,15 @@ func _exercise() -> void:
     check("transit and reacquisition preserve the physical scene generation", app.spawn_generation == course_generation)
     metrics["reacquisition"] = {"antecedent_closing_m_s": largest_reacquire_closing,
         "hull_speed_m_s": greatest_reacquire_hull_speed, "grip": SERIAL.serial_mechanics(grip.snapshot())}
+    phase = "explicit_release_while_unarmed"
+    app.rig.notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+    app.arm_controls.notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+    key(KEY_S, true)
+    key(KEY_O, true)
+    await ticks(3)
+    check("fresh explicit O release remains available while flight input is unarmed", not app.rig._input_armed and not grip.active and grip.last_reason == "operator")
+    key(KEY_O, false)
+    key(KEY_S, false)
     metrics["contact_receipt"] = SERIAL.serial_mechanics(receipt)
     metrics["assembly_coast_max_momentum_change_ns"] = maximum_momentum_change
     metrics["acquisition_count"] = grip.acquisition_count

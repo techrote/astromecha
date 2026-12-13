@@ -69,11 +69,13 @@ func _input(event: InputEvent) -> void:
 		KEY_MODE:
 			_pending.append("mode")
 		KEY_REACH:
-			if operation_mode:
+			if operation_mode and bool(app.rig._input_armed):
 				_pending.append("reach")
 		KEY_GRIP:
 			# A deliberately available release remains safe outside operation mode.
-			if operation_mode or _selected_gripped():
+			if _selected_gripped():
+				_pending.append("release")
+			elif operation_mode and bool(app.rig._input_armed):
 				_pending.append("grip")
 		KEY_SELECT:
 			if operation_mode:
@@ -95,6 +97,12 @@ func _physics_process(_delta: float) -> void:
 		return
 	if _focus_rearm:
 		if Input.is_physical_key_pressed(KEY_RETRACT) or Input.is_physical_key_pressed(KEY_EXTEND) or Input.is_physical_key_pressed(KEY_GRIP) or Input.is_physical_key_pressed(KEY_REACH):
+			# Only a newly requested explicit release survives the focus guard.
+			# Never defer a fresh reach/acquire until the held key is released.
+			for pending_action: String in _pending:
+				if pending_action == "release":
+					_execute(pending_action)
+			_pending.clear()
 			_zero_extension()
 			_refresh_snapshot()
 			return
@@ -141,8 +149,9 @@ func _execute(action: String) -> void:
 			last_reason = "Arm %d selected" % (selected_index + 1)
 			_record("selection", {"selected_index": selected_index})
 		"reach":
-			_request_reach()
-		"grip":
+			if bool(app.rig._input_armed):
+				_request_reach()
+		"grip", "release":
 			var grip: Node = _selected_grip()
 			if not is_instance_valid(grip):
 				last_reason = "No physical grip is installed"
@@ -152,7 +161,7 @@ func _execute(action: String) -> void:
 				grip.release("operator")
 				last_reason = "Released; physical momentum retained"
 				_record("release_request", {"reason": "operator"})
-			else:
+			elif action == "grip" and bool(app.rig._input_armed):
 				var receipt: Dictionary = grip.try_acquire()
 				last_reason = "Grip engaged" if bool(receipt.get("accepted", false)) else _reason_text(str(receipt.get("reason", "no_contact")))
 				_record("grip_request", receipt)

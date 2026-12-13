@@ -137,3 +137,11 @@ muzzle rays both hit the correct material body, but the tool correctly refused t
 fire. The pilot now first aims at the observed material plane along the physical
 mount's hull-forward direction, and still requires an unclamped aim and actual
 muzzle hit before firing. Tool limits and recoil physics remain unchanged.
+
+New reach and acquisition requests now follow the flight controller's input-armed
+state. A fresh O release remains available even while flight input is disarmed.
+The arm focus guard discards stale queued reach/acquire commands rather than
+executing them later when a held key is released. Existing real grip, finite
+actuators and material-relative references continue to evolve physically. The
+shared native probe exercises synthetic focus loss, blocked fresh requests,
+clean rearming and explicit disarmed release in addition to the cumulative loop.

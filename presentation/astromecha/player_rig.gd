@@ -772,6 +772,11 @@ func _set_menu(open: bool) -> void:
 	if open:
 		_input_armed = false
 		_pending_fire = false
+		if OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge"):
+			# This particular pointer release is a consequence of an already
+			# admitted menu pause, not a second independent focus-loss event.
+			var bridge: Object = Engine.get_singleton("JavaScriptBridge")
+			bridge.call("eval", "window.astromechaPrepareMenuRelease && window.astromechaPrepareMenuRelease()")
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	else:
 		if DisplayServer.get_name() != "headless" and not OS.has_feature("web"):

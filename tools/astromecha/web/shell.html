@@ -13,8 +13,8 @@ main{position:relative;flex:1;min-height:0}canvas{display:block;width:100%;heigh
 </style>
 </head>
 <body>
-<header><strong>ASTROMECHA</strong><span>ARTICULATED CONTACT 001 / HOLD</span><span id="identity">Reading build identity…</span><button id="fullscreen">Fullscreen</button><button id="focus" title="Return keyboard focus to the game canvas">Focus game</button><a href="https://techrote.github.io/astromecha/builds/a00f12ead806594a924a041309519d0175f00865/">Original evaluator</a><a href="https://techrote.github.io/">Project index</a><a id="json" hidden>Download JSON</a><a id="csv" hidden>Download CSV</a></header>
-<main><canvas id="canvas" tabindex="0">WebGL canvas required.</canvas><section id="launch"><h1>ASTROMECHA</h1><button id="play" disabled>Play</button><progress id="progress" hidden></progress><div id="message">Authenticating build identity…</div><small>Click the game canvas to capture the pointer. F: align hull · G: tool · R: view lock · RMB: spherical orbit · RMB+Q/E: view roll. M: console · H: controls · J: diagnostics · P: capture · K: render profile · L: world resolution.</small></section></main>
+<header><strong>ASTROMECHA</strong><span>CUMULATIVE FLIGHT + ARTICULATION 001 / HOLD</span><span id="identity">Reading build identity…</span><button id="fullscreen">Fullscreen</button><button id="focus" title="Return keyboard focus to the game canvas">Focus game</button><a href="https://techrote.github.io/astromecha/builds/a00f12ead806594a924a041309519d0175f00865/">Original evaluator</a><a href="https://techrote.github.io/">Project index</a><a id="json" hidden>Download JSON</a><a id="csv" hidden>Download CSV</a></header>
+<main><canvas id="canvas" tabindex="0">WebGL canvas required.</canvas><section id="launch"><h1>ASTROMECHA</h1><button id="play" disabled>Play</button><progress id="progress" hidden></progress><div id="message">Authenticating build identity…</div><small>Click the game canvas to capture the pointer. ESDF / Acro: Shift main engine · E/D throttle · S/F lateral · Space/Z vertical · Q align · X retrograde · T view lock.<br>U arm operation · I reach/stow · O grip/release · [ / ] pull/push · LMB mounted tool · RMB spherical orbit · RMB+W/R view roll.<br>M console · H full controls · J diagnostics · P capture · K render profile · L world resolution. Historical controls remain selectable in the console.</small></section></main>
 <script src="$GODOT_URL"></script>
 <script>
 "use strict";
@@ -119,9 +119,20 @@ window.astromechaRenderBatch = raw => {
 };
 window.astromechaFocusEpoch = 0;
 let wasLocked = false;
+let menuReleasePending = false;
+// The real console has already paused, cut propulsion and disarmed input.
+// Tag only its one requested unlock, so a late browser event cannot undo a
+// subsequent explicit resume. Genuine blur/hidden events keep their own epoch.
+window.astromechaPrepareMenuRelease = () => {
+  menuReleasePending = document.pointerLockElement === canvas;
+};
 document.addEventListener("pointerlockchange", () => {
   const locked = document.pointerLockElement === canvas;
-  if (wasLocked && !locked) window.astromechaFocusEpoch++;
+  if (wasLocked && !locked) {
+    if (!menuReleasePending) window.astromechaFocusEpoch++;
+    menuReleasePending = false;
+  }
+  if (locked) menuReleasePending = false;
   wasLocked = locked;
 });
 window.addEventListener("blur", () => { if (window.astromechaState) window.astromechaFocusEpoch++; });

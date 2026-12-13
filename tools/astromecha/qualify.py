@@ -39,7 +39,7 @@ SUITES = [
 MINIMUM_ARM_CHECKS = {
     "esdf-propulsion": 84,
     "esdf-startup": 14,
-    "esdf-articulation": 31,
+    "esdf-articulation": 34,
     "arms-articulation": 77,
     "arms-actuator-wrench": 20,
     "arms-grip": 285,
