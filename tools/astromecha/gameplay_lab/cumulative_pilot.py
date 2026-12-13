@@ -25,7 +25,7 @@ from urllib.parse import urlencode
 from playwright.sync_api import sync_playwright
 
 from arm_pilot import qualify_first_contact, qualify_free_coast, vector_distance
-from esdf_arm_pilot import ESDFArmPilot
+from esdf_arm_pilot import ESDFArmPilot, qualify_reacquisition
 from pilot import OBSERVE, capture_observation
 from qualify import Handler, verify_site, ready, observe, write_json
 
@@ -164,6 +164,7 @@ class CumulativePilot(ESDFArmPilot):
 def qualify_cumulative(result):
     """Retain subsystem gates and require an uninterrupted generation/recording."""
     qualify_first_contact(result)
+    qualify_reacquisition(result)
     final_coast = result.get("free_coast_observation")
     for label, request in (("first transit coast", result.get("first_free_coast_observation")),
                            ("final free-flight coast", final_coast)):

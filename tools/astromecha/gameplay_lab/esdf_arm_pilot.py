@@ -28,6 +28,55 @@ def bounded(a, maximum):
     return scaled(a, min(1.0, maximum / max(size, 1e-12)))
 
 
+def qualify_reacquisition(result):
+    """Admit the second encounter from retained native fixed-tick evidence."""
+    preparation = result.get("esdf_reacquisition_preparation", {})
+    encounter = result.get("esdf_reacquisition", {})
+    start = preparation.get("physics_tick")
+    end = encounter.get("after", {}).get("physics_tick")
+    generation = preparation.get("spawn_generation")
+    rows = {}
+    if start is not None and end is not None:
+        for batch in result.get("instrumented_batches", []):
+            for row in batch.get("payload", {}).get("samples", []):
+                if row.get("generation") == generation and start <= row.get("tick", -1) <= end:
+                    rows[row["tick"]] = row
+    first = None
+    for tick in sorted(rows):
+        row = rows[tick]
+        contacts = [contact for selected in row.get("mechanics", {}).get("arms", [])
+                    for contact in selected.get("arm", {}).get("contacts", [])
+                    if vector_distance(contact.get("impulse_ns", [0, 0, 0]), [0, 0, 0]) > 1e-6]
+        if contacts:
+            first = (row, contacts)
+            break
+    measurement = {"start_tick": start, "end_tick": end, "generation": generation,
+                   "retained_ticks": len(rows), "source": "fresh native force-bearing contact after separated coast"}
+    contiguous = start is not None and end is not None and len(rows) == end - start + 1
+    measurement["all_native_ticks_retained"] = contiguous
+    passed = False
+    if first:
+        row, contacts = first
+        antecedents = [contact.get("previous_tick_estimate", {}) for contact in contacts]
+        complete = all(entry.get("available") for entry in antecedents)
+        closing = max((float(entry.get("normal_closing_speed_m_s", math.inf)) for entry in antecedents), default=math.inf)
+        previous = rows.get(row["tick"] - 1)
+        speed = vector_distance(row.get("velocity", [math.inf, 0, 0]), [0, 0, 0])
+        preceding = vector_distance(previous["velocity"], [0, 0, 0]) if previous else math.inf
+        measurement.update(physics_tick=row["tick"], contacts=contacts,
+                           maximum_antecedent_normal_closing_m_s=closing,
+                           hull_speed_m_s=speed, preceding_hull_speed_m_s=preceding,
+                           interpretation="Native material-point antecedents reconstruct the preceding fixed tick; they are not exact time-of-impact measurements")
+        passed = contiguous and complete and closing <= .251 and max(speed, preceding) <= .25
+    result["reacquisition_contact_measurement"] = measurement
+    result.setdefault("checks", []).append({
+        "case": "fresh force-bearing reacquisition preserves the 0.25 m/s hull and native material-point approach envelope",
+        "pass": passed, "measured": measurement})
+    if not passed:
+        result["status"] = "FAIL"
+        result.setdefault("error", "Safe physical reacquisition evidence is absent or exceeds the retained contact envelope")
+
+
 class ESDFArmPilot(ArmPilot):
     """A geometry-aware pilot of the same ordinary controls available to owners."""
 
@@ -129,7 +178,7 @@ class ESDFArmPilot(ArmPilot):
         self.aim_world(point)
         self.action("down", "KeyQ")
         try:
-            self.wait("astromechaState.alignment.active && astromechaState.alignment.error_rad < .025", 120)
+            self.wait("astromechaState.alignment.active && astromechaState.alignment.error_rad < .02 && astromechaState.angular_speed < .03", 120)
             self.ticks(60)
         finally:
             self.action("up", "KeyQ")
@@ -146,6 +195,38 @@ class ESDFArmPilot(ArmPilot):
 
     def _clear_trim(self):
         self._trim_keys(set())
+
+    def _trim_pulse(self, wanted):
+        """Release ordinary inputs before the next telemetry/logging roundtrip.
+
+        The retained Standard trial held keys across several synchronous browser
+        reads and produced >.20 m/s transverse residual. Admission is observed
+        on the real input command; no game callback or physical setter is used.
+        """
+        if not wanted:
+            self.ticks(6)
+            return
+        row = {"action": "bounded_transverse_pulse", "keys": sorted(wanted),
+               "start": self.clock(), "start_tick": self.state()["physics_tick"],
+               "policy": "ordinary keydown, observe command admission, keyup before logging, finite spool clearance"}
+        self.result["actions"].append(row)
+        predicates = []
+        for key in wanted:
+            axis, sign = {"KeyS": (0, -1), "KeyF": (0, 1), "Space": (1, 1), "KeyZ": (1, -1)}[key]
+            predicates.append("astromechaState.requested_translation[" + str(axis) + "] * " + str(sign) + " > .5")
+        try:
+            for key in sorted(wanted):
+                self.keys.add(key)
+                self.page.keyboard.down(key)
+            self.page.wait_for_function("window.astromechaState && astromechaState.physics_tick > "
+                + str(row["start_tick"]) + " && " + " && ".join(predicates), timeout=2000)
+        finally:
+            for key in sorted(wanted):
+                self.page.keyboard.up(key)
+                self.keys.discard(key)
+        row["end"] = self.clock()
+        row["end_tick"] = self.state()["physics_tick"]
+        self.ticks(9)
 
     def _contact_approach(self, *, reacquisition=False):
         initial = self.state()
@@ -207,7 +288,7 @@ class ESDFArmPilot(ArmPilot):
                 shoulder = arm.get("shoulder_world_m", state["position"])
                 error = sub(surface, shoulder)
                 tangent_error = sub(error, scaled(normal, dot(error, normal)))
-                tangent_request = bounded(scaled(tangent_error, .08), .08)
+                tangent_request = bounded(scaled(tangent_error, .05), .04)
                 desired = [target_velocity[i] + tangent_request[i] - normal[i] * .12 for i in range(3)]
                 sample = self.latest_sample()
                 quaternion = sample["hull_quaternion"]
@@ -216,9 +297,9 @@ class ESDFArmPilot(ArmPilot):
                 correction = sub(desired, state["velocity"])
                 dx, dy = dot(correction, right), dot(correction, up)
                 wanted = set()
-                if abs(dx) > .022:
+                if abs(dx) > .028:
                     wanted.add("KeyF" if dx > 0 else "KeyS")
-                if abs(dy) > .022:
+                if abs(dy) > .028:
                     wanted.add("Space" if dy > 0 else "KeyZ")
                 closing = -dot(sub(state["velocity"], target_velocity), normal)
                 engine = state.get("propulsion_management", {})
@@ -227,13 +308,12 @@ class ESDFArmPilot(ArmPilot):
                     self.action("press", "ShiftLeft")
                 elif not engine.get("engaged") and closing < .055 and not actual_contact and dot(forward, scaled(normal, -1)) > .7:
                     self.action("press", "ShiftLeft")
-                self._trim_keys(wanted)
                 if not trace or state["physics_tick"] - trace[-1]["tick"] >= 30:
                     trace.append({"tick": state["physics_tick"], "velocity_m_s": state["velocity"],
                         "normal_closing_m_s": closing, "tangent_error_m": tangent_error,
                         "trim_keys": sorted(wanted), "candidate": candidate,
                         "actual_force_contact": actual_contact, "main_engaged": engine.get("engaged", False)})
-                self.ticks(6)
+                self._trim_pulse(wanted)
         finally:
             self._clear_trim()
             self.cut_engine()
@@ -260,9 +340,25 @@ class ESDFArmPilot(ArmPilot):
         before = self.state()
         self.check("reacquisition begins physically released", not self.arm().get("grip", {}).get("active", True))
         self.check("reacquisition preserves the current scene generation", before["spawn_generation"] == self.result["course_initial_state"]["spawn_generation"])
-        # Retain manual flight: the deliberate main pulse reverses the measured
-        # push-off component, and ordinary transverse inputs trim the approach.
+        self.result["esdf_reacquisition_preparation"] = before
+        # The retained Manual-only native experiment reacquired at an unsafe
+        # material-point closing speed: real link reaction had rotated the hull.
+        # Deliberately select finite Acro attitude control after the qualified
+        # free coast, then physically turn back to an operating attitude with Q.
+        for _ in range(4):
+            if self.state().get("mode") == "acro":
+                break
+            self.action("press", "Tab")
+            self.ticks(6)
+        self.check("ordinary Tab selects finite Acro authority for the new approach", self.state().get("mode") == "acro")
+        self.ticks(90)
+        self.face_operating_surface()
         self.set_throttle(.025)
+        # Pull/push leaves the old reach toggle active even after its material
+        # reference is cleared. I stows it through finite actuators before a
+        # fresh aim/reach request; no link or hull transform is assigned.
+        self.action("press", "KeyI")
+        self.ticks(60)
         self._select_reach_now()
         self._contact_approach(reacquisition=True)
         self.check("grip count proves a second physical acquisition", self.arm().get("grip", {}).get("acquisition_count", 0) >= 2)

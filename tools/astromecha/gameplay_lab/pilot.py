@@ -596,9 +596,13 @@ class Pilot:
                 self.rearm()
             elif op == "check":
                 expression,label=args
-                observed=self.page.evaluate("Boolean("+expression+")")
-                self.result.setdefault("checks",[]).append({"case":label,"pass":observed,"clock":self.clock(),"state":self.state()})
-                if not observed:raise AssertionError(label)
+                # Predicate and diagnostic state must describe the same sample.
+                # The retained D failure recorded a later, passing state beside
+                # an earlier failed Boolean because these were separate reads.
+                observed=self.page.evaluate("() => ({passed:Boolean("+expression+"), state:window.astromechaState, browser_ms:performance.now()})")
+                self.result.setdefault("checks",[]).append({"case":label,"pass":observed["passed"],"clock":self.clock(),
+                    "state":observed["state"],"predicate_sample_browser_ms":observed["browser_ms"]})
+                if not observed["passed"]:raise AssertionError(label)
             elif op == "burn":
                 # Feedback-driven real main-engine input, not direct velocity.
                 self.action("down","KeyW")

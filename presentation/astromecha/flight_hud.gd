@@ -564,11 +564,18 @@ func _draw_esdf_engine(pad: float, y: float, s: float) -> void:
 	var actual: float = float(p.get("actual_output", 0.0))
 	_text(Vector2(pad + 18.0 * s, y + 91.0 * s), "%s · SET %d%% · OUT %d%%" % ["ENGAGED" if engaged else "STANDBY", roundi(setpoint * 100.0), roundi(actual * 100.0)], 12, AMBER if engaged else MUTED)
 	_bar(Rect2(pad + 18.0 * s, y + 98.0 * s, 326.0 * s, 7.0 * s), actual, AMBER)
+	var constrained: bool = bool(p.get("mechanically_constrained", false))
 	var retro: Dictionary = p.get("retrograde", {})
 	var label_text: String = str(retro.get("status", "INACTIVE"))
 	if not inhibition.is_empty():
 		label_text = inhibition
+	elif constrained:
+		label_text = "GRIP — MAIN ENGINE INHIBITED"
 	_text(Vector2(pad + 18.0 * s, y + 120.0 * s), label_text, 11, CYAN if bool(retro.get("ready", false)) else AMBER)
+	if constrained:
+		_text(Vector2(pad + 18.0 * s, y + 138.0 * s), "GRIP · PASSIVE ASSIST OFF · MANUAL RCS", 10, CYAN)
+		_text(Vector2(pad + 18.0 * s, y + 153.0 * s), "RELEASE O, THEN DELIBERATELY RE-ENGAGE SHIFT", 9, MUTED)
+		return
 	var distance: float = float(p.get("ideal_burn_distance_m", -1.0))
 	var turn: float = float(p.get("reorientation_estimate_m", p.get("reorientation_floor_m", 0.0)))
 	var spool: float = float(p.get("spool_allowance_m", 0.0))

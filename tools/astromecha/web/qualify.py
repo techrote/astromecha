@@ -90,6 +90,19 @@ def ticks(page, count):
     target = state(page)["physics_tick"] + count
     return expect_state(page, "window.astromechaState.physics_tick >= " + str(target), 90000)
 
+def resume_console(page):
+    # Opening the console releases pointer capture asynchronously.  A second M
+    # before the Web observer consumes that release can correctly trigger the
+    # focus-loss safety pause again.  Admit the completed ordinary menu action
+    # before asking to resume; never disable the focus safety or retry a toggle.
+    page.wait_for_function("""() => {
+        const s = window.astromechaState;
+        return s && s.paused && s.menu && document.pointerLockElement === null
+            && s.focus_epoch === window.astromechaFocusEpoch;
+    }""", timeout=20000)
+    page.keyboard.press("KeyM")
+    return expect_state(page, "!window.astromechaState.paused && !window.astromechaState.menu")
+
 def ordinary(browser, url, output, commit):
     context = browser.new_context(viewport={"width": 1280, "height": 720}, accept_downloads=True)
     page = context.new_page()
@@ -166,8 +179,7 @@ def ordinary(browser, url, output, commit):
         page.keyboard.press("KeyM")
         expect_state(page, "window.astromechaState.paused && window.astromechaState.menu")
         check(result, "settings pause", True)
-        page.keyboard.press("KeyM")
-        expect_state(page, "!window.astromechaState.paused && !window.astromechaState.menu")
+        resume_console(page)
         if not page.evaluate("document.pointerLockElement === document.getElementById('canvas')"):
             canvas.click()
             page.wait_for_function("document.pointerLockElement === document.getElementById('canvas')", timeout=20000)
@@ -193,8 +205,7 @@ def ordinary(browser, url, output, commit):
         # Clicking a real browser toolbar download must restore keyboard focus.
         page.wait_for_function("document.activeElement === document.getElementById('canvas')", timeout=15000)
         check(result, "download toolbar returns canvas keyboard focus", True)
-        page.keyboard.press("KeyM")
-        expect_state(page, "!window.astromechaState.paused")
+        resume_console(page)
         canvas.click()
         page.wait_for_function("document.pointerLockElement === document.getElementById('canvas')", timeout=20000)
         expect_state(page, "window.astromechaState.armed && window.astromechaState.mouse_captured")
@@ -208,8 +219,7 @@ def ordinary(browser, url, output, commit):
         s = expect_state(page, "window.astromechaState.paused && !window.astromechaState.armed", 15000)
         check(result, "browser focus loss pauses simulation and disarms input", True, s)
         page.locator("#focus").click()
-        page.keyboard.press("KeyM")
-        expect_state(page, "!window.astromechaState.paused")
+        resume_console(page)
         canvas.click()
         page.wait_for_function("document.pointerLockElement === document.getElementById('canvas')", timeout=20000)
         expect_state(page, "window.astromechaState.armed && window.astromechaState.mouse_captured")

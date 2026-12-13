@@ -448,19 +448,43 @@ class ArmPilot(Pilot):
     def anchored_recoil(self):
         # Recoil candidate 44086ac retained the port contact reticle. The actual
         # starboard tool correctly refused to fire outside its 35 degree arc.
-        # Re-aim by ordinary mouse at observed hull-relative material patches;
-        # accept only the actual muzzle ray hitting the contacted body.
+        # Retained 9000b403 footage showed that a far point behind the rock can
+        # also project onto a near surface outside the mount's arc. Aim first
+        # at its observed material plane along the actual hull-forward mount
+        # direction, then retain the older independent search as a fallback.
+        # Every attempt still requires the unchanged tool-arc and real-hit gates.
         trials = []
-        for offset_x in (3.15, 2.0, 1.0, 0.0, -1.0):
+        searches = [("material-plane", x) for x in (0.0, .35, -.35)] + [
+            ("historical-distant-patch", x) for x in (3.15, 2.0, 1.0, 0.0, -1.0)]
+        for policy, offset_x in searches:
             sample = self.latest_sample()
-            offset = rotate_vector(sample["hull_quaternion"], [offset_x, -1.35, -20.0])
-            point = [sample["position"][i] + offset[i] for i in range(3)]
+            course = self.state().get("arm_course") or {}
+            if policy == "material-plane":
+                normal, surface = course.get("normal_world"), course.get("surface_world_m")
+                if not normal or not surface:
+                    continue
+                # The selected industrial profile's authenticated physical
+                # tool hardpoint is (3.15,-1.35,-.65), as in mecha_visual.gd.
+                offset = rotate_vector(sample["hull_quaternion"], [3.15 + offset_x, -1.35, -.65])
+                origin = [sample["position"][i] + offset[i] for i in range(3)]
+                forward = rotate_vector(sample["hull_quaternion"], [0, 0, -1])
+                divisor = sum(forward[i] * normal[i] for i in range(3))
+                if divisor >= -.05:
+                    continue
+                distance = sum((surface[i] - origin[i]) * normal[i] for i in range(3)) / divisor
+                if not 0 < distance < 60:
+                    continue
+                point = [origin[i] + forward[i] * distance - normal[i] * .02 for i in range(3)]
+            else:
+                offset = rotate_vector(sample["hull_quaternion"], [offset_x, -1.35, -20.0])
+                point = [sample["position"][i] + offset[i] for i in range(3)]
             self.aim_world(point)
             observed = self.latest_sample()
             target_id = (self.state().get("arm_course") or {}).get("target_body_id")
             valid = not observed.get("aim_limited", True) and observed.get("physical_hit_id") == target_id
-            trials.append({"requested_world_m": point, "physics_tick": observed.get("tick"),
+            trials.append({"policy": policy, "requested_world_m": point, "physics_tick": observed.get("tick"),
                 "aim_limited": observed.get("aim_limited"), "muzzle_hit_id": observed.get("physical_hit_id"),
+                "camera_ray_target": observed.get("camera_ray_target"), "muzzle_origin": observed.get("muzzle_origin"),
                 "target_body_id": target_id, "valid": valid})
             if valid:
                 break

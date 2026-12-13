@@ -43,6 +43,7 @@ func _process(delta: float) -> void:
         "hull_forward": [-ship.global_basis.z.x, -ship.global_basis.z.y, -ship.global_basis.z.z],
         "position": [ship.global_position.x, ship.global_position.y, ship.global_position.z],
         "starfield": rig.settings.starfield, "paused": get_tree().paused, "menu": rig.menu_open,
+        "focus_epoch": focus_epoch,
         "armed": rig._input_armed, "shots": rig.tool.shots_fired, "field": app.field.get_stats(),
         "capturing": app.capture.active, "capture_status": app.capture.last_summary.get("save_status", ""),
         "fps": Engine.get_frames_per_second(), "profile": app.selected_profile, "density": app.selected_density,

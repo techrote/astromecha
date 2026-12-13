@@ -23,6 +23,7 @@ var arm_course_target: RigidBody3D
 var selected_profile: String = "industrial"
 var selected_density: String = "standard"
 var ordinary_arm_count: int = 1
+var selected_ordinary_arm_course: String = "landing"
 var field_seed: int = 1701
 var spawn_generation: int = 0
 var backend_valid: bool = false
@@ -67,7 +68,11 @@ func _ready() -> void:
         "seed": field_seed, "profile": selected_profile, "density": selected_density,
         "startup_ms": startup_ms, "scene": scene_file_path, "disposition": "DRAFT_HOLD"}))
     for argument: String in OS.get_cmdline_user_args():
-        if argument == "--astromecha-arms-recoil-smoke":
+        if argument == "--astromecha-cumulative-smoke":
+            var probe: Node = load("res://tests/astromecha/arms/cumulative_probe.gd").new()
+            add_child(probe)
+            probe.run(self)
+        elif argument == "--astromecha-arms-recoil-smoke":
             var probe: Node = load("res://tests/astromecha/arms/recoil_probe.gd").new()
             add_child(probe)
             probe.run(self)
@@ -154,7 +159,7 @@ func _spawn_player(profile_id: String) -> void:
     arm_controls.name = "ArmControls"
     add_child(arm_controls)
     arm_controls.setup(self, physical_arms, physical_grips)
-    arm_controls.selected_course = str(arm_course.get("scenario", "landing"))
+    arm_controls.selected_course = str(arm_course.get("scenario", selected_ordinary_arm_course))
     arm_controls.laboratory_reset_requested.connect(request_arm_lab)
     rig.arm_laboratory_requested.connect(request_arm_lab)
     if is_instance_valid(render_lab):
@@ -223,6 +228,7 @@ func request_arm_lab(scenario: String = "landing") -> void:
     _restart_pending = true
     if scenario in ["field", "field_comparison"]:
         ordinary_arm_count = 1 if scenario == "field" else 0
+        selected_ordinary_arm_course = scenario
         _respawn_deferred.call_deferred("industrial", true, "standard")
         return
     _start_arm_lab.call_deferred(scenario)

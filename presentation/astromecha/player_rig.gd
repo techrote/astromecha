@@ -138,6 +138,11 @@ func _finish_setup() -> void:
 		settings.translation_assist = false
 		settings.rotation_assist = true
 	mode = "acro" if _is_esdf() else "assisted"
+	if _is_esdf():
+		# A fresh session starts in Acro. Persisted flags from a prior Assisted
+		# or Manual session must match that advertised inertial/rate policy.
+		settings.translation_assist = false
+		settings.rotation_assist = true
 	artwork = VISUAL.new()
 	ship.add_child(artwork)
 	artwork.build()

@@ -75,3 +75,65 @@ normal material-point closing speed was 0.116423614 m/s. A deliberate push produ
 changed complete-assembly momentum by at most 0.004157565 N s. This development
 stage had explicitly copied changed source files and is not final-source release
 qualification. Final qualification must rerun the committed integrated source.
+
+## Evidence-driven reacquisition refinement
+
+A separate native development continuation of the same generation released and
+coasted for three contact-free seconds, then attempted a second approach in Manual.
+It did acquire a real second grip, but its observed antecedent material-point
+normal closing speed reached 0.687836 m/s. That experiment is adverse evidence,
+not an admitted safe transit result. Finite link reactions had changed hull attitude
+and an unchanged Manual approach could drive the pad into the face too quickly.
+
+The corrected ordinary-input trajectory explicitly selects Acro after the isolated
+coast, waits for finite angular stabilization, uses Q to recover a contact operating
+attitude, and issues I stow/reach through the actual actuators. Low main thrust and
+S/F plus Space/Z trim then reacquire contact. It returns to Manual before grip so
+subsequent unpowered and isolated-coast predicates retain their intended meaning.
+The corrected development experiment measured 0.099097 m/s maximum antecedent
+normal closing speed, approximately 0.139 m/s hull speed at acquisition, and
+0.104625 m/s pad-to-material relative speed in the bounded grip candidate. No
+second scene reset, force increase, position assignment or velocity assignment
+was used. These development results motivate a new exact-source native and Web
+campaign; they are not a substitute for it.
+
+The native physical probe is shared between `esdf_articulation_test.gd` and the
+ordinary exported application hook `--astromecha-cumulative-smoke`, selected with
+`--esdf-controls`. Its result marker is `ASTROMECHA_ESDF_ARTICULATION_RESULT`.
+The browser continuation separately derives the first fresh force-bearing contact
+after the isolated coast from retained fixed-tick telemetry and requires the same
+0.25 m/s hull and 0.251 m/s antecedent normal material-point envelope.
+
+## Recorded cumulative Standard corrective iteration
+
+The first cumulative Standard recording on `cc54262181d563df19379a0f3b75a3ba65243166`
+([run 49066198627, artifact 16656347599](https://github.com/techrote/astromecha/actions/runs/49066198627/artifacts/16656347599))
+reached contact, grip, inhibited main engagement, unpowered hold, camera orbit and
+pull, then failed to establish the required outward push within its eight-second
+physical budget. Its retained first force-bearing contact also failed the existing
+hull-speed gate: 0.260546 m/s, despite acceptable antecedent normal material-point
+closing speed of 0.129053 m/s. Both failures remain identifiable.
+
+This was consequential transverse approach momentum, followed by real one-anchor
+swing. At grip the hull velocity was `(-0.066210,-0.213326,-0.119273)` m/s. Its y
+position continued from -2.298 m at grip to -3.439 m during unpowered hold, -4.629 m
+after pull and -5.643 m at the failed push. The hull pitched beneath its anchor.
+The grip stayed valid, with approximately 6.7% rated load at the failed checkpoint;
+shoulder torque was approximately 25% of its existing cap. The arm reference had
+reached 5.42 m while actual reach was 5.134 m. Increasing joint authority or widening
+the grip envelope would address neither the arrival error nor the intended pilot task.
+
+The pilot had kept lateral/vertical keys down across several synchronous observation
+and logging calls. The corrective trajectory bounds each ordinary input pulse,
+observes its real command admission, releases the keys before further inspection,
+and allows the physical nozzle spool to decay. Transverse requested speed is limited
+to 0.04 m/s. The original pull/push success predicate and time budget are retained;
+this correction is a new recorded experiment, not a retroactive pass for the old one.
+
+The retained `9000b403` recoil failure was separately traced to near-surface aiming
+geometry. A requested point far behind the rock projected onto a much nearer visible
+surface outside the unchanged 35-degree mounted-tool arc. The actual camera and
+muzzle rays both hit the correct material body, but the tool correctly refused to
+fire. The pilot now first aims at the observed material plane along the physical
+mount's hull-forward direction, and still requires an unclamped aim and actual
+muzzle hit before firing. Tool limits and recoil physics remain unchanged.
