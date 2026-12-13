@@ -1,0 +1,123 @@
+{
+  "poses": 75,
+  "step_mm": 4,
+  "traverse_mm": 120,
+  "samples": 27900,
+  "half_extents_mm": {
+    "compact": [
+      14,
+      30,
+      18
+    ],
+    "broad": [
+      27,
+      30,
+      20
+    ],
+    "oversize": [
+      45,
+      46,
+      45
+    ]
+  },
+  "paths": {
+    "compact": {
+      "front": {
+        "contact_paths": 0,
+        "contact_samples": 0,
+        "first": null
+      },
+      "rear": {
+        "contact_paths": 0,
+        "contact_samples": 0,
+        "first": null
+      },
+      "upper": {
+        "contact_paths": 0,
+        "contact_samples": 0,
+        "first": null
+      },
+      "lower": {
+        "contact_paths": 0,
+        "contact_samples": 0,
+        "first": null
+      }
+    },
+    "broad": {
+      "front": {
+        "contact_paths": 0,
+        "contact_samples": 0,
+        "first": null
+      },
+      "rear": {
+        "contact_paths": 0,
+        "contact_samples": 0,
+        "first": null
+      },
+      "upper": {
+        "contact_paths": 0,
+        "contact_samples": 0,
+        "first": null
+      },
+      "lower": {
+        "contact_paths": 0,
+        "contact_samples": 0,
+        "first": null
+      }
+    },
+    "oversize": {
+      "front": {
+        "contact_paths": 27,
+        "contact_samples": 837,
+        "first": {
+          "pose": [
+            0,
+            0.5,
+            0
+          ],
+          "offset_mm": 120,
+          "mesh": "Closed chitin grab member.001"
+        }
+      },
+      "rear": {
+        "contact_paths": 75,
+        "contact_samples": 1905,
+        "first": {
+          "pose": [
+            0,
+            0,
+            0
+          ],
+          "offset_mm": 120,
+          "mesh": "Closed chitin grab member"
+        }
+      },
+      "upper": {
+        "contact_paths": 27,
+        "contact_samples": 459,
+        "first": {
+          "pose": [
+            0,
+            0.5,
+            0
+          ],
+          "offset_mm": 64,
+          "mesh": "Closed chitin grab member.001"
+        }
+      },
+      "lower": {
+        "contact_paths": 27,
+        "contact_samples": 459,
+        "first": {
+          "pose": [
+            0,
+            0.5,
+            0
+          ],
+          "offset_mm": 64,
+          "mesh": "Closed chitin grab member.001"
+        }
+      }
+    }
+  }
+}
