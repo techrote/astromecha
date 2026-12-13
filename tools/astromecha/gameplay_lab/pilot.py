@@ -273,7 +273,7 @@ class Pilot:
         self.action("move",0,0)
         self.action("move",12,-6)
         self.action("move",-12,6)
-        self.action("press","KeyC")
+        self.action("press","Backspace" if self.result.get("control_preset")=="esdf" else "KeyC")
         self.ticks(30)
         for row in self.result["actions"][first:]:row["purpose"]="capture_calibration"
         self.result.setdefault("capture_calibrations",[]).append({"start":begin,"end":self.clock(),
@@ -423,7 +423,7 @@ class Pilot:
                     finally:
                         self.action("mouse_up","right")
                     self.action("move",-dx/segments,-dy/segments)
-                self.action("press","KeyC")
+                self.action("press","Backspace" if self.result.get("control_preset")=="esdf" else "KeyC")
             elif op == "pause_resume":
                 self.action("press","KeyM")
                 self.wait("astromechaState.menu && astromechaState.paused")
@@ -478,6 +478,7 @@ def main():
     ap.add_argument("--browser",choices=["chromium","firefox"],default="chromium")
     ap.add_argument("--scenario",required=True)
     ap.add_argument("--binding-profile",choices=["reference","candidate"],default="reference")
+    ap.add_argument("--control-preset",choices=["legacy","esdf"],default="legacy")
     ap.add_argument("--definitions",type=Path,default=Path(__file__).resolve().parents[3]/"tests/astromecha/gameplay_scenarios/initial.json")
     ap.add_argument("--instrumentation",choices=["true","false"],default="true")
     ap.add_argument("--sync-marker",choices=["true","false"],default="true")
@@ -498,7 +499,7 @@ def main():
          "definition":scenario,"status":"FAIL","console":[],"page_errors":[],"request_failures":[],
          "responses":[],"actions":[],"checkpoints":[],"cleanup_errors":[],"recording":args.record,
          "instrumentation_requested":args.instrumentation,"sync_marker_requested":args.sync_marker,
-         "definitions_file":str(args.definitions),"binding_profile":args.binding_profile,
+         "definitions_file":str(args.definitions),"binding_profile":args.binding_profile,"control_preset":args.control_preset,
          "environment":{"platform":platform.platform(),"host":platform.node(),"cpu_count":os.cpu_count(),
                         "cpuinfo":Path("/proc/cpuinfo").read_text().splitlines()[:8],
                         "meminfo":Path("/proc/meminfo").read_text().splitlines()[:4],
@@ -514,7 +515,7 @@ def main():
         server = ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(args.site)))
         threading.Thread(target=server.serve_forever,daemon=True).start()
         query=urlencode({"lab":"1" if args.instrumentation=="true" else "0",
-                         "lab_sync":"1" if args.sync_marker=="true" else "0"})
+                         "lab_sync":"1" if args.sync_marker=="true" else "0","controls":args.control_preset})
         url = "http://127.0.0.1:"+str(server.server_port)+"/index.html?"+query
         if args.render_profile:
             render_settings = {"render":args.render_profile,"measure":"1","telemetry":args.render_telemetry}

@@ -35,7 +35,7 @@ def run(stage: Path, output: Path) -> dict:
     for name, script, marker in SUITES:
         log = output / (name + ".log")
         row = run_logged([staged["engine"], "--headless", "--path", str(stage),
-                          "--fixed-fps", "60", "--script", script], log,
+                          "--fixed-fps", "60", "--script", script, "--", "--legacy-controls"], log,
                          timeout=900 if name == "application" else 300, abort_on_script_error=True)
         text = log.read_text(encoding="utf-8", errors="replace")
         found = [line.split(marker, 1)[1] for line in text.splitlines() if marker in line]

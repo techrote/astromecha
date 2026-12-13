@@ -95,7 +95,7 @@ func _translation_request(local_velocity: Vector3, authority: float, main_demand
 	var force := Vector3.ZERO
 	var brake: bool = bool(command.brake) and not bool(command.get("constrained_propulsion", false))
 	var constrained: bool = bool(command.get("constrained_propulsion", false))
-	var damp: bool = mode not in ["manual", "acro"] and bool(command.translation_assist)
+	var damp: bool = mode != "manual" and bool(command.translation_assist)
 	var gain: float = float(profile.brake_gain_s) if brake else float(profile.translation_gain_s) * float(tuning.assist_strength)
 	for axis in range(3):
 		# ESDF has no dedicated axial RCS translation or axial damping.

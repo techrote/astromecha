@@ -164,6 +164,8 @@ play.addEventListener("click", () => {
   const scale = query.get("scale");
   const telemetry = query.get("telemetry");
   const renderArgs = [];
+  if (query.get("controls") === "legacy") renderArgs.push("--legacy-controls");
+  if (query.get("controls") === "esdf") renderArgs.push("--esdf-controls");
   if (["standard","fast","laboratory","shadows-off","half-scale","single-light","laboratory-batched","laboratory-vertex","laboratory-audio-off","diagnostic-hud-hidden","diagnostic-minimal","laboratory-nearest"].includes(preset))
     renderArgs.push("--render-profile=" + preset);
   if (["1","0.75","0.5","0.375","0.25"].includes(scale))

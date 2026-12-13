@@ -97,7 +97,7 @@ def ordinary(browser, url, output, commit):
               "request_failures": [], "responses": [], "status": "FAIL"}
     observe(page, result)
     try:
-        result["cold_start_ms"] = ready(page, url)
+        result["cold_start_ms"] = ready(page, url + "?controls=legacy")
         s = state(page)
         check(result, "actual ordinary main scene / backend / version",
               s["scene"] == "res://scenes/astromecha/asteroid_run.tscn" and s["rapier"] == "0.36.1"
@@ -220,7 +220,7 @@ def ordinary(browser, url, output, commit):
         page.wait_for_timeout(1000)
         page.screenshot(path=str(output / "ordinary.png"))
         # Reload the same immutable directory using the same browser context.
-        result["warm_start_ms"] = ready(page, url)
+        result["warm_start_ms"] = ready(page, url + "?controls=legacy")
         check(result, "warm reload retains exact build and real backend",
               page.evaluate("astromechaBuild.commit") == commit and state(page)["backend"] == "RapierPhysicsServer3D")
         check(result, "settings persist on warm reload", abs(state(page)["camera_distance"] - zoom) < .01, {"saved": zoom, "loaded": state(page)["camera_distance"]})

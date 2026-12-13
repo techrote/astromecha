@@ -17,7 +17,7 @@ const DEFAULTS: Dictionary = {
 	"control_preset": "esdf", "rotation_frame": "hull", "ctrl_descent": false,
 	"invert_y": false, "mouse_sensitivity": 1.0, "follow_hull": false,
 	"controller_deadzone": 0.14, "controller_curve": 1.55, "controller_invert_y": false,
-	"translation_assist": true, "rotation_assist": true,
+	"translation_assist": false, "rotation_assist": true,
 	"assist_strength": 1.0, "precision_scale": 0.24,
 	"camera_distance": 24.0, "orbit_sensitivity": 1.0,
 	"audio_level": 0.65, "landmark_markers": true, "translation_frame": "hull",
@@ -129,6 +129,7 @@ func _finish_setup() -> void:
 	if args.has("--legacy-controls") or args.has("--astromecha-smoke"):
 		settings.control_preset = "legacy"
 		settings.translation_frame = "camera"
+		settings.translation_assist = true
 	elif args.has("--esdf-controls"):
 		settings.control_preset = "esdf"
 	mode = "acro" if _is_esdf() else "assisted"
@@ -735,6 +736,9 @@ func _set_mode(next_mode: String) -> void:
 	if not ["manual", "assisted", "precision", "acro"].has(next_mode):
 		return
 	mode = next_mode
+	if _is_esdf():
+		settings.translation_assist = mode in ["assisted", "precision"]
+		settings.rotation_assist = mode != "manual"
 	ship.set_flight_mode(mode)
 	notify(mode.to_upper() + " FLIGHT", 2.5)
 
@@ -829,6 +833,7 @@ func _on_console_action(action: String, value: Variant) -> void:
 			settings = DEFAULTS.duplicate(true)
 			settings.control_preset = previous_preset
 			settings.translation_frame = "hull" if _is_esdf() else "camera"
+			settings.translation_assist = not _is_esdf() or mode in ["assisted", "precision"]
 			_apply_tuning()
 			hud.state.settings = get_effective_settings()
 			hud.set_menu_open(true)
@@ -952,6 +957,9 @@ func _set_control_preset(next_preset: String) -> void:
 	settings.translation_frame = "hull" if _is_esdf() else "camera"
 	settings.rotation_frame = "hull"
 	_set_mode("acro" if _is_esdf() else "assisted")
+	if not _is_esdf():
+		settings.translation_assist = true
+		settings.rotation_assist = true
 	if is_instance_valid(hud):
 		hud.state.settings = get_effective_settings()
 		hud.state.mode = mode
@@ -1094,6 +1102,8 @@ func get_propulsion_observation() -> Dictionary:
 		return result
 	var last: Dictionary = ship.propulsion.last_result
 	result["actual_output"] = float(last.get("main_output", 0.0))
+	if not _is_esdf():
+		return result
 	result["spool_fraction"] = float(last.get("main_spool_fraction", 0.0))
 	result["commanded_rcs_force_n"] = last.get("commanded_rcs_force_n", Vector3.ZERO)
 	result["delivered_rcs_force_n"] = last.get("delivered_rcs_force_n", Vector3.ZERO)
@@ -1102,9 +1112,16 @@ func get_propulsion_observation() -> Dictionary:
 		"cutoff_speed_m_s": _retro_cutoff_speed, "reference": "world"}
 	var speed: float = ship.linear_velocity.length()
 	var main_capacity: float = 0.0
+	var delivered_main: float = 0.0
 	for nozzle in ship.propulsion.thrusters:
 		if str(nozzle.group) == "main":
 			main_capacity += float(nozzle.max_force_n) * float(nozzle.health)
+	for report in last.get("thrusters", []):
+		if str(report.group) == "main":
+			delivered_main += (report.force_n as Vector3).length()
+	result["delivered_main_force_n"] = delivered_main
+	result["available_main_force_n"] = main_capacity
+	result["actual_output"] = delivered_main / maxf(1.0, float(ship.propulsion.profile.main_force_n))
 	var deceleration: float = main_capacity / ship.mass * float(engine_management.setpoint)
 	var angle: float = (-ship.global_basis.z).angle_to(-ship.linear_velocity.normalized()) if speed > 0.001 else 0.0
 	var profile: Dictionary = ship.propulsion.profile
