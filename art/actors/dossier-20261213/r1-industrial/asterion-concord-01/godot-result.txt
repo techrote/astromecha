@@ -1,0 +1,3 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+{"core_hash_match":true,"detach_error":0.0,"failures":[],"loose_meshes":0,"mount_error":0.0,"mounts":18,"opposite_drift":0.0,"port_motion":0.281181782484055,"preview_animations":0,"shell_surfaces":18,"shell_triangles":3308}
