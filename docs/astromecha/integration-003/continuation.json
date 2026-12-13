@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "mission": "CAMERA-AND-RENDERING-INTEGRATION-003",
-  "disposition": "EXPERIMENTAL_DRAFT_HOLD_UNQUALIFIED_INTEGRATION",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD_NATIVE_AND_INITIAL_WEB_PASS",
   "branch": "integration/camera-and-rendering-003",
   "ancestor": "6411963e37bcfe6dccbb51a844449921f3b35374",
   "camera": {
@@ -21,13 +21,13 @@
     "web_artifact": 16640355789
   },
   "selection": {
-    "state": "UNCHANGED",
+    "state": "UNCHANGED_PREVIEW_STAGE_REQUESTED",
     "rollback": "a00f12ead806594a924a041309519d0175f00865",
     "url": "https://techrote.github.io/astromecha/evaluation/"
   },
   "qualification": {
-    "native": "NOT_RUN",
-    "browser": "NOT_RUN",
+    "native": "PASS_WINDOWS_LINUX_683_EACH",
+    "browser": "INITIAL_PASS_BOTH; FIREFOX_INTEGRATED_CANARY_PASS; CHROMIUM_AND_EXTENDED_PENDING",
     "live": "NOT_RUN"
   },
   "notes": [
@@ -37,5 +37,79 @@
     "K preserves original three-profile cycling; console also offers Laboratory-batched and scale selection. Rendering state is session-scoped; Standard default remains.",
     "Firefox bounded pointer strokes and first-event priming retained; quantitative equivalence not yet established.",
     "Do not publish until native, exact integrated browser and source-matched performance evidence reviewed."
-  ]
+  ],
+  "delivery_004": {
+    "application": "2b698b85bc4d63eb1a9f31c830ed7fe1a656a4b5",
+    "tree": "2c3c46ae9bf0a44eb023144e88c755d208529244",
+    "native_run": 49042673247,
+    "web_run": 49042673238,
+    "native": {
+      "linux": {
+        "status": "PASS",
+        "checks": 683,
+        "artifact": 16646248169
+      },
+      "windows": {
+        "status": "PASS",
+        "checks": 683,
+        "artifact": 16646412705
+      }
+    },
+    "initial_browser": {
+      "firefox": {
+        "status": "PASS",
+        "ordinary_checks": 24,
+        "smoke_checks": 4,
+        "stress_checks": 3,
+        "artifact": 16646493079
+      },
+      "chromium": {
+        "status": "PASS",
+        "ordinary_checks": 24,
+        "smoke_checks": 4,
+        "stress_checks": 3,
+        "artifact": 16647205429
+      }
+    },
+    "export": {
+      "status": "PASS",
+      "artifact": 16645569460,
+      "zip_sha256": "c853e001c92d5b729931c2f62aa8a135800387d322869ddae66da0f5bf811c9c",
+      "manifest_sha256": "3875da430357b81508925485167056bb1b05c31f2106ea7a6e7656e7b66ef00d",
+      "verified_manifest_files": 367
+    },
+    "canaries": {
+      "firefox": {
+        "status": "PASS",
+        "artifact": 16646159396,
+        "checks": 5,
+        "setting_interactions": 14,
+        "recording_duration_s": 109.4,
+        "observation_archive": "COMPLETE",
+        "workload_end_covered": true
+      },
+      "chromium": {
+        "status": "IN_PROGRESS_AT_SNAPSHOT"
+      }
+    },
+    "calibration": {
+      "firefox_nonzero_probes": 32,
+      "requested_to_trusted_browser_error_css_px_max": 0,
+      "trusted_browser_to_game_screen_relative_error_px_max": 0,
+      "engine_relative_to_cursor_error_viewport_px_max": 3.9984016331981573e-7,
+      "capture_priming_probes": 16,
+      "first_event_bias_css_px_median": 43,
+      "first_event_bias_css_px_max": 85,
+      "limitations": "Action-window sums and bracketing clock pair interpolation, bounded reversible 12/-6px probes only; no arbitrary pointer-lock path equivalence claim."
+    },
+    "hosting": {
+      "repository": "techrote/techrote.github.io",
+      "branch": "platform/astromecha-web-evaluation-001",
+      "staging_request_commit": "c23d09e4b282351eedfebba74b96a81d83af84ff",
+      "stage_run": 49045668940,
+      "state": "QUEUED_AT_SNAPSHOT",
+      "production_selection": "UNCHANGED",
+      "preview_gate": "Exact native and both integrated canaries, actual payload manifest hash. Public selection remains separately gated by integrated core gameplay evidence and live preview."
+    }
+  }
 }
