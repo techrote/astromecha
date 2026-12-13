@@ -10,3 +10,20 @@ Application: `2b698b85bc4d63eb1a9f31c830ed7fe1a656a4b5`, tree `2c3c46ae9bf0a44eb
 - Local browser validation was attempted but the environment rejected loopback browser navigation; use actual CI browser jobs rather than representing local execution as successful.
 
 IO staging request [c23d09e4](https://github.com/techrote/techrote.github.io/commit/c23d09e4b282351eedfebba74b96a81d83af84ff) / [run 49045668940](https://github.com/techrote/techrote.github.io/actions/runs/49045668940) on the existing publication branch permits isolated early preview staging only after exact native success and both integrated settings canaries. Exact CI payload transfer and manifest digest are mandatory for this request. The public selector remains unchanged. Live verifier now checks the integrated console, playable profiles, K/L switches preserving generation and lock, R/F, LMB and direct immutable startup in addition to previous live payload/backend/reload checks. Public admission must remain separate: review exact integrated core gameplay and performance results, verify actual preview, then publish and verify actual production. No ASTROMECHA mainline merge.
+
+## Dual-browser evidence and publication readiness checkpoint
+
+Chromium integrated settings canary [16647148290](https://github.com/techrote/astromecha/actions/runs/49042673238/artifacts/16647148290) now PASS: 14 ordinary settings interactions, 5 explicit checks, complete bounded archive, workload end covered, no page/request errors and zero reported observer/browser drops. Both native delivery archives were also retrieved and verified, including their inner portable ZIP digests, 26 extracted ordinary checks and 9 extracted release-debris-stress checks per platform. The initial ordinary browser evidence independently records an actual physical hit and one fragment in both browsers.
+
+The Chromium small-probe analysis matches all 32 nonzero post-priming browser and game screen-relative deltas (max residual 0 CSS px); engine-to-cursor residual <= 4e-7 logical viewport px. Its 16 zero-request priming strokes have median magnitude 0 and maximum 42 CSS px. Firefox and Chromium results are bounded-probe evidence, not arbitrary pointer path equivalence.
+
+Unpaused recorded settings-session draw cadence (separate hosts, no matched destruction claim):
+
+| Browser | Standard | Fast | Laboratory 50% | Laboratory-batched 50% | Laboratory 37.5% |
+|---|---:|---:|---:|---:|---:|
+| Firefox | 40.27 | 46.10 | 51.16 | 52.95 | 53.36 |
+| Chromium | 6.31 | 7.58 | 8.23 | 8.39 | 8.57 |
+
+All are engine draws/s, not displayed FPS. Firefox simulation/wall ~1.00; Chromium Standard 0.8395 and accelerated ~0.993–1.002. Chromium's slow software Standard remains adverse evidence. Exact profile interval durations and p50/p95 values are in the continuation manifest. Full matched gameplay comparisons still run separately.
+
+IO collection job [150862353312](https://github.com/techrote/techrote.github.io/actions/runs/49045668940/job/150862353312) passed both-canary/native admission and exact original CI artifact transfer. Stage job [150864084709](https://github.com/techrote/techrote.github.io/actions/runs/49045668940/job/150864084709) queued. A separate [publication preparation branch](https://github.com/techrote/techrote.github.io/tree/publication/astromecha-integrated-004) carries the enhanced live verifier only, avoiding merging the one-off early staging workflow into production. After stage, integrate only scoped ASTROMECHA payload/evidence/selector and verifier into publication branch, open IO preview PR, review core qualification and actual live preview. Merge IO PR only once genuinely qualified, verify actual live production, preserve exact historical selector blobs for rollback. Current public selector unchanged.
