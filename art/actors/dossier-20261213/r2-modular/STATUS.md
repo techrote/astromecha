@@ -1,12 +1,12 @@
 # Dossier row 2 · modular platforms
 
-05:26 UTC scheduled slot: [Array Collective body pack 01](array-collective-01/README.md) authored against the exact [frozen shared skeleton](https://github.com/techrote/astromecha/tree/d6f5aaeb6f44853ff26b4f9c9f4c1c90aebf1ab3/art/actors/dossier-20261213/r2-modular/skeleton-01). The commit introducing this status update is the kit's exact Git pin. No owner approval or in-game qualification.
+06:26 UTC slot: [Scav Coalition shell 01](scav-coalition-01/README.md) retained the exact shared chassis and added long decks, stepped habitation and open balconies. The commit introducing this entry is the publication pin for Scav. No game, gallery, main or other row changes.
 
 | Item | Gate |
 |---|---|
-| Shared skeleton 01 | Verified as pinned by the 04:36 review. Unchanged. |
-| Array Collective | Author-verified mount mechanics, visual WIP pending shepherd review. |
-| Scav Coalition | Not started. |
+| [Shared skeleton 01](https://github.com/techrote/astromecha/tree/d6f5aaeb6f44853ff26b4f9c9f4c1c90aebf1ab3/art/actors/dossier-20261213/r2-modular/skeleton-01) | Frozen and independently verified. |
+| [Array Collective](https://github.com/techrote/astromecha/tree/77f3af1d8b297c394208a92c861d3cbbfe2e99bf/art/actors/dossier-20261213/r2-modular/array-collective-01) | Independent mount and detach check passed; visual WIP, simplified rear. |
+| Scav Coalition | Author-verified pose and fit; independent shepherd review next. |
 | Luminant Covenant | Not started. |
 
-Core GLB SHA-256 `1c38129860b4214798e2586f2c807dd623c37cba9416984bdc63cf4c7108ac2f`. No change to its geometry, scale or hierarchy. Only Row 2 files changed. Active shepherd directive: none. Next: shepherd verifies Array; then Scav shell only, preserving the same immutable skeleton even when the overhanging salvage decks are longer.
+Unmodified core SHA-256 `1c38129860b4214798e2586f2c807dd623c37cba9416984bdc63cf4c7108ac2f`. No active shepherd directive. Next after review: Luminant shell only; full diamond front, narrow trailing spars and an independent straight-segment aft loop. No owner approval or in-game acceptance implied.
