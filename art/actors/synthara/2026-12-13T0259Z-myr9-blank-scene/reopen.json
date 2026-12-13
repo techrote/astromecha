@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "scope": "editable assembly reopen only",
+  "version": "4.3.2",
+  "meshes": 169,
+  "pivots": 18,
+  "external_images": [],
+  "export_tested": false,
+  "interference_tested": false
+}
