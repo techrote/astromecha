@@ -1,0 +1,37 @@
+{
+  "rail_90mm": {
+    "initial": [
+      "Cap of separable ring root",
+      "Cap of separable ring root.001",
+      "Closed ivory ring segment",
+      "Service_Keeper_RingArc01"
+    ],
+    "new": [],
+    "reentry": [],
+    "tail": [
+      "Cap of separable ring root",
+      "Cap of separable ring root.001",
+      "Closed ivory ring segment"
+    ],
+    "arc_samples": 361,
+    "rail_samples": 0
+  },
+  "keeper_matched_241": {
+    "initial": [
+      "Closed ivory ring segment",
+      "Independent carrier strut"
+    ],
+    "new": [],
+    "reentry": [],
+    "tail": [
+      "Independent carrier strut"
+    ],
+    "arc_samples": 121,
+    "rail_samples": 0
+  },
+  "arc_fixed": 301,
+  "arc_moving": 24,
+  "arc_steps": 241,
+  "arc_base_occupied": [],
+  "arc_parked_occupied": []
+}
