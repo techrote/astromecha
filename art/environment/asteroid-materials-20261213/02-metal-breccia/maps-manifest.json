@@ -1,0 +1,87 @@
+{
+  "seed": 202612130515,
+  "dimension": 512,
+  "tile_period": 512,
+  "type": "RGB8 unless L8 noted",
+  "dominant_normal_gain": 10.5,
+  "micro_normal_gain": 8.4,
+  "roughness_limits": [
+    0.3,
+    0.99
+  ],
+  "metallic_coverage_over_0_5": 0.03423309326171875,
+  "files": {
+    "breccia-base.png": {
+      "space": "sRGB",
+      "sha256": "9cbd5a2c52bb069daf151587ca6184c3351cb810c337cd187fc95049b1dd4f98",
+      "wrap_mean_xy": [
+        1.057,
+        1.749
+      ],
+      "interior_mean_xy": [
+        1.428,
+        1.421
+      ]
+    },
+    "breccia-fracture-base.png": {
+      "space": "sRGB",
+      "sha256": "bc0c1a49aa4c7acb36e7146ce0062fa97babffae464bed84a24ea4b84dd778e7",
+      "wrap_mean_xy": [
+        1.081,
+        1.764
+      ],
+      "interior_mean_xy": [
+        1.401,
+        1.393
+      ]
+    },
+    "breccia-normal-gl.png": {
+      "space": "linear RGB normal OpenGL +Y",
+      "sha256": "9964006f993c40b1afb322dede70752c10b8988d59f35e250ca3010e6770997f",
+      "wrap_mean_xy": [
+        3.03,
+        3.507
+      ],
+      "interior_mean_xy": [
+        3.148,
+        3.137
+      ]
+    },
+    "breccia-orm.png": {
+      "space": "linear: R=255, G=roughness, B=metalness",
+      "sha256": "72fd1ef3a53d91370597bfae5435150a9da7b6b7cc87c004fce6b6013435d7c6",
+      "wrap_mean_xy": [
+        0.826,
+        1.904
+      ],
+      "interior_mean_xy": [
+        1.342,
+        1.334
+      ]
+    },
+    "breccia-micro-normal-gl.png": {
+      "space": "linear RGB normal OpenGL +Y; optional",
+      "sha256": "6873fa2419332eca0cd0075d4d6ebf48767bb8da304f32c440a4145543aba395",
+      "wrap_mean_xy": [
+        5.254,
+        5.428
+      ],
+      "interior_mean_xy": [
+        5.469,
+        5.497
+      ]
+    },
+    "breccia-micro-roughness.png": {
+      "space": "linear L8, optional modulator",
+      "sha256": "6b1e506d96578fd40398171c937c1c5196a6b12e8cab3c14b3cc4704d2744b14",
+      "wrap_mean_xy": [
+        8.258,
+        8.756
+      ],
+      "interior_mean_xy": [
+        8.104,
+        8.139
+      ]
+    }
+  }
+}
