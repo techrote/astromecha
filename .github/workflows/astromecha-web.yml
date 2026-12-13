@@ -2,7 +2,7 @@ name: ASTROMECHA Web export and actual browser qualification
 
 on:
   push:
-    branches: ["platform/web-evaluation-foundation-001", "integration/camera-and-rendering-003"]
+    branches: ["platform/web-evaluation-foundation-001", "integration/camera-and-rendering-003", "renaissance/articulated-contact-grapple-locomotion-001"]
     paths-ignore: ["docs/**", "README.md"]
   pull_request:
     branches: ["renaissance/inertial-mecha-flight-001"]
@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: astromecha-web-${{ github.ref }}
+  group: astromecha-web-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
