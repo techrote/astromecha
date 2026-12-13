@@ -1,0 +1,7 @@
+# Ketra Syndicate · removable body pack 01
+
+Built on the unchanged [Industrial 01a skeleton](https://github.com/techrote/astromecha/tree/073c7ade135278e5baee5a43b6502ebfaf757f03/art/actors/dossier-20261213/r1-industrial/skeleton-01a), with no changes to Asterion, Vellen or Bramble. A long sloped cab opening split by pale framing and broad angular red cheeks establishes the front profile. The long independent outboard support banks and uneven rooted aft fins carry the side and rear. Shorter mechanical cladding leaves open service-arm gaps. The dossier shows more segmented cheek bracing and finer upper masts than this WIP. Rear service-panel details are partly obscured; rear hardpoint dressing is an interpretation, not an orthographic fidelity claim.
+
+- 2,788 shell triangles, 18 separately removable rigid modules and 18 mesh surfaces. Flat polygon faces and straight chamfers only; no loose debris, smoothing, curves or operational hardware.
+- Exact readback in Godot 4.7.2 found 18 modules, .281181782 units of port motion, zero opposite drift, zero mount/detach transform error, and no loose shell meshes. Editable .blend and shell GLB exclude the chassis; assembled GLB is a static preview, not a replacement for its animated core.
+- Reproduce by placing the pinned 01a GLB and hardpoints.json next to build.py, then running `blender -b -P build.py`, `python sheet.py`, `godot --headless --path godot -s res://verify.gd` and `sha256sum -c SHA256SUMS`. Independent shepherd review pending. No measured frame time, collision or gameplay claims.
