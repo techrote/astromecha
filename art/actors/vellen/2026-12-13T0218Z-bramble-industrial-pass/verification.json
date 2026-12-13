@@ -1,0 +1,33 @@
+{
+  "reopened": true,
+  "blender": "4.3.2",
+  "model_objects": {
+    "MESH": 402,
+    "CURVE": 18,
+    "EMPTY": 9,
+    "FONT": 1
+  },
+  "named_groups": [
+    "Detachable main hover bell 1",
+    "Detachable main hover bell 2",
+    "Detachable main hover bell 3",
+    "Port elbow pitch",
+    "Port primary hardpoint \u00b7 extraction auger",
+    "Port shoulder yaw",
+    "Starboard elbow pitch",
+    "Starboard shoulder yaw",
+    "Starboard utility wrist \u00b7 jaw"
+  ],
+  "mesh_vertices_before_modifiers": 7884,
+  "mesh_faces_before_modifiers": 5909,
+  "no_external_image_dependencies": true,
+  "animated_groups": 8,
+  "world_transforms_changed_at_pose_27": 145,
+  "restored_exactly_at_frame_100": true,
+  "one_detach_world_transform_max_abs_error": 2.384185791015625e-07,
+  "not_checked": [
+    "full joint clearance or gameplay collision",
+    "Godot import or GLB shader parity",
+    "optical equivalence to reference"
+  ]
+}
