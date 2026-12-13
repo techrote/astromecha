@@ -1,0 +1,234 @@
+{
+  "kit": "NX-7 Viper",
+  "root": "NX7_Viper_Shell",
+  "chassis_glb_sha256": "1fc0bed427a8217a59ffa3755dd5eea0a0b02a6519ea0c3573474e574deaf169",
+  "chassis_blend_sha256": "8791c7e2f468cc6745481348bb7e60e7e1f16c0819c8e1c82a55bdbde4c08350",
+  "wrappers": {
+    "Prow_Cassette": {
+      "wrapper": "Kit__Prow_Cassette",
+      "mesh": "ShellMesh__Prow_Cassette",
+      "world_blender_xyz": [
+        0.0,
+        -2.119999885559082,
+        0.17000000178813934
+      ],
+      "glTF_translation": [
+        0.0,
+        0.17000000178813934,
+        2.119999885559082
+      ]
+    },
+    "Sensor_Insert": {
+      "wrapper": "Kit__Sensor_Insert",
+      "mesh": "ShellMesh__Sensor_Insert",
+      "world_blender_xyz": [
+        0.0,
+        -3.240000009536743,
+        0.23999999463558197
+      ],
+      "glTF_translation": [
+        0.0,
+        0.23999999463558197,
+        3.240000009536743
+      ]
+    },
+    "Dorsal_Shell": {
+      "wrapper": "Kit__Dorsal_Shell",
+      "mesh": "ShellMesh__Dorsal_Shell",
+      "world_blender_xyz": [
+        0.0,
+        -0.44999998807907104,
+        0.7599999904632568
+      ],
+      "glTF_translation": [
+        0.0,
+        0.7599999904632568,
+        0.44999998807907104
+      ]
+    },
+    "Aft_Drive_Bridge": {
+      "wrapper": "Kit__Aft_Drive_Bridge",
+      "mesh": "ShellMesh__Aft_Drive_Bridge",
+      "world_blender_xyz": [
+        0.0,
+        2.390000104904175,
+        0.3700000047683716
+      ],
+      "glTF_translation": [
+        0.0,
+        0.3700000047683716,
+        -2.390000104904175
+      ]
+    },
+    "Port_Armour_Rail": {
+      "wrapper": "Kit__Port_Armour_Rail",
+      "mesh": "ShellMesh__Port_Armour_Rail",
+      "world_blender_xyz": [
+        -1.909999966621399,
+        0.3499999940395355,
+        0.8100000023841858
+      ],
+      "glTF_translation": [
+        -1.909999966621399,
+        0.8100000023841858,
+        -0.3499999940395355
+      ]
+    },
+    "Port_Aft_Thruster": {
+      "wrapper": "Kit__Port_Aft_Thruster",
+      "mesh": "ShellMesh__Port_Aft_Thruster",
+      "world_blender_xyz": [
+        -1.7599999904632568,
+        2.509999990463257,
+        0.46000000834465027
+      ],
+      "glTF_translation": [
+        -1.7599999904632568,
+        0.46000000834465027,
+        -2.509999990463257
+      ]
+    },
+    "Port_Dorsal_Fin": {
+      "wrapper": "Kit__Port_Dorsal_Fin",
+      "mesh": "ShellMesh__Port_Dorsal_Fin",
+      "world_blender_xyz": [
+        -1.3200000524520874,
+        1.409999966621399,
+        0.8999999761581421
+      ],
+      "glTF_translation": [
+        -1.3200000524520874,
+        0.8999999761581421,
+        -1.409999966621399
+      ]
+    },
+    "Port_Ventral_Fin": {
+      "wrapper": "Kit__Port_Ventral_Fin",
+      "mesh": "ShellMesh__Port_Ventral_Fin",
+      "world_blender_xyz": [
+        -1.940000057220459,
+        1.2699999809265137,
+        0.11999999731779099
+      ],
+      "glTF_translation": [
+        -1.940000057220459,
+        0.11999999731779099,
+        -1.2699999809265137
+      ]
+    },
+    "Port_Utility_Socket": {
+      "wrapper": "Kit__Port_Utility_Socket",
+      "mesh": "ShellMesh__Port_Utility_Socket",
+      "world_blender_xyz": [
+        -1.590000033378601,
+        -0.7200000286102295,
+        0.05000000074505806
+      ],
+      "glTF_translation": [
+        -1.590000033378601,
+        0.05000000074505806,
+        0.7200000286102295
+      ]
+    },
+    "Port_Lift_Pod": {
+      "wrapper": "Kit__Port_Lift_Pod",
+      "mesh": "ShellMesh__Port_Lift_Pod",
+      "world_blender_xyz": [
+        -1.8200000524520874,
+        0.5199999809265137,
+        -0.4099999964237213
+      ],
+      "glTF_translation": [
+        -1.8200000524520874,
+        -0.4099999964237213,
+        -0.5199999809265137
+      ]
+    },
+    "Starboard_Armour_Rail": {
+      "wrapper": "Kit__Starboard_Armour_Rail",
+      "mesh": "ShellMesh__Starboard_Armour_Rail",
+      "world_blender_xyz": [
+        1.909999966621399,
+        0.3499999940395355,
+        0.8100000023841858
+      ],
+      "glTF_translation": [
+        1.909999966621399,
+        0.8100000023841858,
+        -0.3499999940395355
+      ]
+    },
+    "Starboard_Aft_Thruster": {
+      "wrapper": "Kit__Starboard_Aft_Thruster",
+      "mesh": "ShellMesh__Starboard_Aft_Thruster",
+      "world_blender_xyz": [
+        1.7599999904632568,
+        2.509999990463257,
+        0.46000000834465027
+      ],
+      "glTF_translation": [
+        1.7599999904632568,
+        0.46000000834465027,
+        -2.509999990463257
+      ]
+    },
+    "Starboard_Dorsal_Fin": {
+      "wrapper": "Kit__Starboard_Dorsal_Fin",
+      "mesh": "ShellMesh__Starboard_Dorsal_Fin",
+      "world_blender_xyz": [
+        1.3200000524520874,
+        1.409999966621399,
+        0.8999999761581421
+      ],
+      "glTF_translation": [
+        1.3200000524520874,
+        0.8999999761581421,
+        -1.409999966621399
+      ]
+    },
+    "Starboard_Ventral_Fin": {
+      "wrapper": "Kit__Starboard_Ventral_Fin",
+      "mesh": "ShellMesh__Starboard_Ventral_Fin",
+      "world_blender_xyz": [
+        1.940000057220459,
+        1.2699999809265137,
+        0.11999999731779099
+      ],
+      "glTF_translation": [
+        1.940000057220459,
+        0.11999999731779099,
+        -1.2699999809265137
+      ]
+    },
+    "Starboard_Utility_Socket": {
+      "wrapper": "Kit__Starboard_Utility_Socket",
+      "mesh": "ShellMesh__Starboard_Utility_Socket",
+      "world_blender_xyz": [
+        1.590000033378601,
+        -0.7200000286102295,
+        0.05000000074505806
+      ],
+      "glTF_translation": [
+        1.590000033378601,
+        0.05000000074505806,
+        0.7200000286102295
+      ]
+    },
+    "Starboard_Lift_Pod": {
+      "wrapper": "Kit__Starboard_Lift_Pod",
+      "mesh": "ShellMesh__Starboard_Lift_Pod",
+      "world_blender_xyz": [
+        1.8200000524520874,
+        0.5199999809265137,
+        -0.4099999964237213
+      ],
+      "glTF_translation": [
+        1.8200000524520874,
+        -0.4099999964237213,
+        -0.5199999809265137
+      ]
+    }
+  },
+  "triangles": 1824,
+  "mounting": "Set chassis and shell to matching local origin. Reparent each shell wrapper under exact named chassis anchor and set the wrapper local transform to identity. GLB is shell-only."
+}

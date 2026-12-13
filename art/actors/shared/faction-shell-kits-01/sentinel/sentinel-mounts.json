@@ -1,0 +1,199 @@
+{
+  "kit": "KD-9 Sentinel",
+  "root": "KD9_Sentinel_Shell",
+  "shell_only": true,
+  "shape_rule": "flat planar faces and straight edges, single chamfers only",
+  "chassis_sha256": {
+    "ASTROMECHA-Shared-Chassis.blend": "8791c7e2f468cc6745481348bb7e60e7e1f16c0819c8e1c82a55bdbde4c08350",
+    "ASTROMECHA-Shared-Chassis.glb": "1fc0bed427a8217a59ffa3755dd5eea0a0b02a6519ea0c3573474e574deaf169",
+    "hardpoints.json": "ff4d41cf66601f282eedd2117a82c893d9be78a97c721873fb0e7a84561072eb"
+  },
+  "axis": "Blender -Y nose/+Z up; glTF +Z nose/+Y up",
+  "bind": "Parent wrapper to equally named chassis anchor without Kit__ prefix, then set wrapper local translation/rotation to zero and scale to one. Preserve child mesh transforms.",
+  "triangles": 7088,
+  "mesh_parts": 18,
+  "material_count": 1,
+  "tessellation": "flat faces and straight segments",
+  "mounts": {
+    "Prow_Cassette": {
+      "wrapper": "Kit__Prow_Cassette",
+      "mesh": "KD9__Prow_Cassette",
+      "world_blender_xyz": [
+        0.0,
+        -2.12,
+        0.17
+      ],
+      "triangles": 920
+    },
+    "Sensor_Insert": {
+      "wrapper": "Kit__Sensor_Insert",
+      "mesh": "KD9__Sensor_Insert",
+      "world_blender_xyz": [
+        0.0,
+        -3.24,
+        0.24
+      ],
+      "triangles": 128
+    },
+    "Dorsal_Shell": {
+      "wrapper": "Kit__Dorsal_Shell",
+      "mesh": "KD9__Dorsal_Shell",
+      "world_blender_xyz": [
+        0.0,
+        -0.45,
+        0.76
+      ],
+      "triangles": 800
+    },
+    "Aft_Drive_Bridge": {
+      "wrapper": "Kit__Aft_Drive_Bridge",
+      "mesh": "KD9__Aft_Drive_Bridge",
+      "world_blender_xyz": [
+        0.0,
+        2.39,
+        0.37
+      ],
+      "triangles": 176
+    },
+    "Port_Nacelle_Yaw": {
+      "wrapper": "Kit__Port_Nacelle_Yaw",
+      "mesh": "KD9__Port_Nacelle_Yaw",
+      "world_blender_xyz": [
+        -1.65,
+        0.35,
+        0.42
+      ],
+      "triangles": 128
+    },
+    "Port_Armour_Rail": {
+      "wrapper": "Kit__Port_Armour_Rail",
+      "mesh": "KD9__Port_Armour_Rail",
+      "world_blender_xyz": [
+        -1.91,
+        0.35,
+        0.81
+      ],
+      "triangles": 940
+    },
+    "Port_Lift_Pod": {
+      "wrapper": "Kit__Port_Lift_Pod",
+      "mesh": "KD9__Port_Lift_Pod",
+      "world_blender_xyz": [
+        -1.82,
+        0.52,
+        -0.41
+      ],
+      "triangles": 696
+    },
+    "Port_Ventral_Fin": {
+      "wrapper": "Kit__Port_Ventral_Fin",
+      "mesh": "KD9__Port_Ventral_Fin",
+      "world_blender_xyz": [
+        -1.94,
+        1.27,
+        0.12
+      ],
+      "triangles": 188
+    },
+    "Port_Dorsal_Fin": {
+      "wrapper": "Kit__Port_Dorsal_Fin",
+      "mesh": "KD9__Port_Dorsal_Fin",
+      "world_blender_xyz": [
+        -1.32,
+        1.41,
+        0.9
+      ],
+      "triangles": 188
+    },
+    "Port_Aft_Thruster": {
+      "wrapper": "Kit__Port_Aft_Thruster",
+      "mesh": "KD9__Port_Aft_Thruster",
+      "world_blender_xyz": [
+        -1.76,
+        2.51,
+        0.46
+      ],
+      "triangles": 264
+    },
+    "Port_Utility_Socket": {
+      "wrapper": "Kit__Port_Utility_Socket",
+      "mesh": "KD9__Port_Utility_Socket",
+      "world_blender_xyz": [
+        -1.59,
+        -0.72,
+        0.05
+      ],
+      "triangles": 128
+    },
+    "Starboard_Nacelle_Yaw": {
+      "wrapper": "Kit__Starboard_Nacelle_Yaw",
+      "mesh": "KD9__Starboard_Nacelle_Yaw",
+      "world_blender_xyz": [
+        1.65,
+        0.35,
+        0.42
+      ],
+      "triangles": 128
+    },
+    "Starboard_Armour_Rail": {
+      "wrapper": "Kit__Starboard_Armour_Rail",
+      "mesh": "KD9__Starboard_Armour_Rail",
+      "world_blender_xyz": [
+        1.91,
+        0.35,
+        0.81
+      ],
+      "triangles": 940
+    },
+    "Starboard_Lift_Pod": {
+      "wrapper": "Kit__Starboard_Lift_Pod",
+      "mesh": "KD9__Starboard_Lift_Pod",
+      "world_blender_xyz": [
+        1.82,
+        0.52,
+        -0.41
+      ],
+      "triangles": 696
+    },
+    "Starboard_Ventral_Fin": {
+      "wrapper": "Kit__Starboard_Ventral_Fin",
+      "mesh": "KD9__Starboard_Ventral_Fin",
+      "world_blender_xyz": [
+        1.94,
+        1.27,
+        0.12
+      ],
+      "triangles": 188
+    },
+    "Starboard_Dorsal_Fin": {
+      "wrapper": "Kit__Starboard_Dorsal_Fin",
+      "mesh": "KD9__Starboard_Dorsal_Fin",
+      "world_blender_xyz": [
+        1.32,
+        1.41,
+        0.9
+      ],
+      "triangles": 188
+    },
+    "Starboard_Aft_Thruster": {
+      "wrapper": "Kit__Starboard_Aft_Thruster",
+      "mesh": "KD9__Starboard_Aft_Thruster",
+      "world_blender_xyz": [
+        1.76,
+        2.51,
+        0.46
+      ],
+      "triangles": 264
+    },
+    "Starboard_Utility_Socket": {
+      "wrapper": "Kit__Starboard_Utility_Socket",
+      "mesh": "KD9__Starboard_Utility_Socket",
+      "world_blender_xyz": [
+        1.59,
+        -0.72,
+        0.05
+      ],
+      "triangles": 128
+    }
+  }
+}
