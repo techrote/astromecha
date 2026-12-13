@@ -1,0 +1,86 @@
+{
+  "seed": 202612130615,
+  "dimension": 512,
+  "normal_gain": 10.8,
+  "micro_gain": 7.8,
+  "dominant_ice_area_gt_0_4_percent": 5.01,
+  "roughness_range": [
+    0.39,
+    0.97
+  ],
+  "repeat_units": 1.5,
+  "files": {
+    "cold-base.png": {
+      "space": "sRGB",
+      "sha256": "21a1f6d1410c1210d023fce765e374013a34fd4a786c049792612aa336f2c97f",
+      "wrap_mean_xy": [
+        1.555,
+        1.432
+      ],
+      "interior_mean_xy": [
+        1.718,
+        1.72
+      ]
+    },
+    "cold-fracture-base.png": {
+      "space": "sRGB",
+      "sha256": "f24109577246ab8b5bc509ef654529e0a30178413d76a34773a02e1aa2e8f5fb",
+      "wrap_mean_xy": [
+        1.596,
+        1.49
+      ],
+      "interior_mean_xy": [
+        1.788,
+        1.792
+      ]
+    },
+    "cold-normal-gl.png": {
+      "space": "linear RGB tangent normal OpenGL +Y",
+      "sha256": "bc46fa8f276b84e6fa902576152b762c3d5c16866f438635dc61a068cdeecb7a",
+      "wrap_mean_xy": [
+        1.394,
+        1.43
+      ],
+      "interior_mean_xy": [
+        1.492,
+        1.479
+      ]
+    },
+    "cold-orm.png": {
+      "space": "linear R=255 neutral AO, G=roughness, B=0",
+      "sha256": "e354fed3f049b73c7754bab44acd7a7fafabffaa8b5d3d8c20a3d5f549f8a90d",
+      "wrap_mean_xy": [
+        0.781,
+        0.732
+      ],
+      "interior_mean_xy": [
+        0.883,
+        0.89
+      ]
+    },
+    "cold-micro-normal-gl.png": {
+      "space": "optional linear positive-Y normal",
+      "sha256": "a1e7f9d9754b9babd971f0e67f154e533d053d02a396741b0f418ea0669f0448",
+      "wrap_mean_xy": [
+        1.646,
+        1.628
+      ],
+      "interior_mean_xy": [
+        1.588,
+        1.59
+      ]
+    },
+    "cold-micro-roughness.png": {
+      "space": "optional linear L8 roughness signal",
+      "sha256": "9bb2cefb7580ef454707a3cfec1d1f0496ac2668de16caba4028c20ff434c4b8",
+      "wrap_mean_xy": [
+        5.402,
+        5.236
+      ],
+      "interior_mean_xy": [
+        5.292,
+        5.301
+      ]
+    }
+  }
+}
