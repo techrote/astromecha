@@ -2,7 +2,7 @@ name: ASTROMECHA Web export and actual browser qualification
 
 on:
   push:
-    branches: ["platform/web-evaluation-foundation-001", "integration/camera-and-rendering-003"]
+    branches: ["platform/web-evaluation-foundation-001", "integration/camera-and-rendering-003", "renaissance/esdf-propulsion-inertial-controls-001"]
     paths-ignore: ["docs/**", "README.md"]
   pull_request:
     branches: ["renaissance/inertial-mecha-flight-001"]
@@ -242,5 +242,58 @@ jobs:
         with:
           name: ASTROMECHA-003-performance-${{ matrix.id }}-${{ github.sha }}
           path: ${{ runner.temp }}/comparison/
+          if-no-files-found: warn
+          retention-days: 30
+
+  esdf-gameplay:
+    if: github.ref == 'refs/heads/renaissance/esdf-propulsion-inertial-controls-001'
+    needs: export
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {browser: chromium, scenario: esdf-compatibility, profile: standard}
+          - {browser: firefox, scenario: esdf-compatibility, profile: laboratory}
+          - {browser: firefox, scenario: esdf-retrograde-low, profile: laboratory}
+          - {browser: firefox, scenario: esdf-retrograde-medium, profile: laboratory}
+          - {browser: firefox, scenario: esdf-modes, profile: laboratory}
+          - {browser: firefox, scenario: esdf-combined, profile: laboratory}
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      BROWSER: ${{ matrix.browser }}
+      SCENARIO: ${{ matrix.scenario }}
+      PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.sha }}
+          path: ${{ runner.temp }}/specimen
+      - name: Provision pinned browser and analysis
+        run: |
+          python -m pip install playwright==1.66.0 matplotlib==3.10.8 opencv-python-headless==4.11.0.86
+          python -m playwright install --with-deps "$BROWSER"
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
+      - name: Actual ordinary input on exact exported application
+        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/esdf-001.json --binding-profile candidate --control-preset esdf --instrumentation true --sync-marker true --record true --scenario "$SCENARIO" --render-profile "$PROFILE" --max-wall 1600 --output "$RUNNER_TEMP/esdf/evidence" --video "$RUNNER_TEMP/esdf/video"
+      - name: Measure propulsion and preserve adverse evidence
+        if: always()
+        run: |
+          python tools/astromecha/gameplay_lab/propulsion_metrics.py "$RUNNER_TEMP/esdf/evidence"
+          python tools/astromecha/gameplay_lab/render_metrics.py "$RUNNER_TEMP/esdf/evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-ESDF-${{ matrix.browser }}-${{ matrix.scenario }}-${{ github.sha }}
+          path: ${{ runner.temp }}/esdf/
           if-no-files-found: warn
           retention-days: 30

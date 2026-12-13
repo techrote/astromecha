@@ -61,6 +61,13 @@ func _process(delta: float) -> void:
         state["menu_controls"] = state["settings_observation"]
     state["settings"] = laboratory.serial(rig.get_effective_settings())
     state["propulsion_management"] = laboratory.serial(rig.get_propulsion_observation())
+    state["requested_translation"] = laboratory.serial(rig.last_command.get("translation", Vector3.ZERO))
+    state["requested_rotation"] = laboratory.serial(rig.last_command.get("rotation", Vector3.ZERO))
+    var status: Dictionary = rig.get_status()
+    state["target_range_m"] = status.get("target_distance_m", null)
+    state["target_closing_speed_m_s"] = status.get("closing_speed_m_s", null)
+    if is_instance_valid(rig.selected_target):
+        state["selected_target_position"] = laboratory.serial(rig.selected_target.global_position)
     var controller: Variant = rig.get("camera_controller") if "camera_controller" in rig else null
     if is_instance_valid(controller) and controller.has_method("get_observation"):
         state["camera"] = laboratory.serial(controller.get_observation())
