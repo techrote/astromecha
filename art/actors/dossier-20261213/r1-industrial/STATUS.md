@@ -1,8 +1,12 @@
 # Dossier row 1 · industrial frames
 
-**Phase:** bare skeleton 01 frozen as the working baseline for this WIP (author-qualified; no owner approval or runtime qualification implied). No gallery, game, or existing Vellen/Bramble changes. Only source geometry interfaces were reused from the shared-kit example.
+**05:10 UTC checkpoint:** narrow aft-socket repair `skeleton-01a` is the author-qualified candidate for the next shell, pending shepherd readback. Original `skeleton-01` remains unchanged at `2a7f1c4542d92ac49c4ceace4bdcbaf5bc8d063f`. The commit introducing this ledger update is the repair's exact pin.
 
-**Next wake:** Asterion Concord shell only. Use the exact skeleton-01 package from this branch. Verify the GLB hash below and immutable hardpoints.json. Do not alter the skeleton to fit a shell; report a clearance mismatch before proposing a separate revision. Active shepherd directive: none.
+04:20 UTC shepherd directive: two short planar risers now connect the existing rear braces to both transoms; two inboard planar diagonal ties show how the socket connects to those risers. Side and rear-oblique close-ups show both connections. Nothing outside the aft socket's geometry changed. No owner approval, model integration, gallery, game, or existing Bramble change.
+
+`hardpoints.json` is byte-identical. Godot reread all 20 anchors and six animation tracks; 0.277489 units of independent starboard elbow motion, zero opposite-side drift, zero detach position drift, and zero reported rest position error. New total: 1,684 triangles (+112), 19 mesh sections and 32 material surfaces (both unchanged). All support faces are planar. Actual Asterion shell fit is not yet tested.
+
+**Next wake:** after shepherd readback, use exactly the 01a GLB and hardpoint manifest for the separate Asterion Concord shell; no further chassis changes unless explicitly directed.
 
 | Faction | Gate | Fit/readability notes |
 |---|---|---|
@@ -10,13 +14,8 @@
 | Vellen Reclamation Corp. | Not started | Broad shoulders and under-arm voids retained front/rear, paired belly pods separated in the side outline. The bare cab is more open than the armoured inset; shell will fill it. Preserve the existing Bramble. |
 | Ketra Syndicate | Not started | Cab tilt and outboard bank mounts retain the upright stance and broaden the rear profile. Side thrust banks and dorsal spires are missing by design; their internal connections aren't visible and should stay separate. |
 
-[Views](skeleton-01/Dossier-R1-Industrial-Views.jpg) · [Editable Blender](skeleton-01/Dossier-R1-Industrial-Skeleton.blend) · [GLB](skeleton-01/Dossier-R1-Industrial-Skeleton.glb) · [Hardpoints](skeleton-01/hardpoints.json) · [Godot result](skeleton-01/godot-result.json) · [Checksum register](skeleton-01/SHA256SUMS).
+[Side and rear close-up](skeleton-01a/rear-support-audit.jpg) · [Editable Blender](skeleton-01a/Dossier-R1-Industrial-Skeleton.blend) · [GLB](skeleton-01a/Dossier-R1-Industrial-Skeleton.glb) · [Godot readback](skeleton-01a/godot-result.json) · [Checksums](skeleton-01a/SHA256SUMS)
 
-No fit or collision qualification yet for any actual kit. Godot verified 20 node transforms and parent names, six example animation tracks, 1,572 triangles/19 meshes/32 material surfaces, independent starboard elbow motion with zero opposite-side drift, and preservation of a provisional module's pose during detach. Geometry is flat faced; mounts are only authored game attachment points. Axes: Blender nose −Y, glTF nose +Z; nominal Blender units pending game scale.
+Frozen 01a GLB SHA-256: `2502f2662ac83053ff4ac6fd30a11e5734e1b7f56a87cafbc5224a2094e19eb3`
 
-Rebuild with Blender in background; then from skeleton-01 run:
-
-    blender -b --python build.py
-    godot --headless --path "$PWD/godot" -s res://verify.gd -- "$PWD/Dossier-R1-Industrial-Skeleton.glb" "$PWD/hardpoints.json"
-
-Frozen GLB SHA-256: 072a97b60ad97363ad0ab75d74e4b512211a5b4c174435410c3383550c2bd85f
+Rebuild from the 01a directory with `blender -b -P build.py`; then `godot --headless --path "$PWD/godot" -s res://verify.gd -- "$PWD/Dossier-R1-Industrial-Skeleton.glb" "$PWD/hardpoints.json"`. The small neutral stage is a Blender visual check, not a gameplay render.

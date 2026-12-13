@@ -1,0 +1,482 @@
+{
+  "Shared_Frame": {
+    "parent": null,
+    "world_blender_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "local_translate_blender_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "center"
+  },
+  "Core_Keel": {
+    "parent": "Shared_Frame",
+    "world_blender_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "local_translate_blender_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "center"
+  },
+  "Cab_Cradle": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      0.0,
+      -0.98,
+      0.69
+    ],
+    "local_translate_blender_xyz": [
+      0.0,
+      -0.98,
+      0.69
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "center"
+  },
+  "Dorsal_Bridge": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      0.0,
+      0.06,
+      1.44
+    ],
+    "local_translate_blender_xyz": [
+      0.0,
+      0.06,
+      1.44
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "center"
+  },
+  "Aft_Loop_Mount": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      0.0,
+      1.56,
+      0.78
+    ],
+    "local_translate_blender_xyz": [
+      0.0,
+      1.56,
+      0.78
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "center"
+  },
+  "Ventral_Service": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      0.0,
+      -0.39,
+      -0.58
+    ],
+    "local_translate_blender_xyz": [
+      0.0,
+      -0.39,
+      -0.58
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "center"
+  },
+  "Port_Shoulder_Yaw": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      -1.14,
+      -0.27,
+      0.65
+    ],
+    "local_translate_blender_xyz": [
+      -1.14,
+      -0.27,
+      0.65
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "port"
+  },
+  "Port_Elbow_Pitch": {
+    "parent": "Port_Shoulder_Yaw",
+    "world_blender_xyz": [
+      -1.59,
+      -0.53,
+      -0.25
+    ],
+    "local_translate_blender_xyz": [
+      -0.45,
+      -0.26,
+      -0.9
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "port"
+  },
+  "Port_Tool_Socket": {
+    "parent": "Port_Elbow_Pitch",
+    "world_blender_xyz": [
+      -1.77,
+      -1.14,
+      -0.91
+    ],
+    "local_translate_blender_xyz": [
+      -0.18,
+      -0.61,
+      -0.66
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "port"
+  },
+  "Port_Upper_Box": {
+    "parent": "Dorsal_Bridge",
+    "world_blender_xyz": [
+      -1.0,
+      0.27,
+      1.26
+    ],
+    "local_translate_blender_xyz": [
+      -1.0,
+      0.21,
+      -0.18
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "port"
+  },
+  "Port_Side_Bank": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      -1.58,
+      0.57,
+      0.72
+    ],
+    "local_translate_blender_xyz": [
+      -1.58,
+      0.57,
+      0.72
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "port"
+  },
+  "Port_Lift_Gimbal": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      -0.67,
+      0.57,
+      -0.66
+    ],
+    "local_translate_blender_xyz": [
+      -0.67,
+      0.57,
+      -0.66
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "port"
+  },
+  "Port_Armour_Socket": {
+    "parent": "Port_Shoulder_Yaw",
+    "world_blender_xyz": [
+      -1.16,
+      -0.59,
+      0.75
+    ],
+    "local_translate_blender_xyz": [
+      -0.02,
+      -0.32,
+      0.1
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "port"
+  },
+  "Starboard_Shoulder_Yaw": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      1.14,
+      -0.27,
+      0.65
+    ],
+    "local_translate_blender_xyz": [
+      1.14,
+      -0.27,
+      0.65
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "starboard"
+  },
+  "Starboard_Elbow_Pitch": {
+    "parent": "Starboard_Shoulder_Yaw",
+    "world_blender_xyz": [
+      1.59,
+      -0.53,
+      -0.25
+    ],
+    "local_translate_blender_xyz": [
+      0.45,
+      -0.26,
+      -0.9
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "starboard"
+  },
+  "Starboard_Tool_Socket": {
+    "parent": "Starboard_Elbow_Pitch",
+    "world_blender_xyz": [
+      1.77,
+      -1.14,
+      -0.91
+    ],
+    "local_translate_blender_xyz": [
+      0.18,
+      -0.61,
+      -0.66
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "starboard"
+  },
+  "Starboard_Upper_Box": {
+    "parent": "Dorsal_Bridge",
+    "world_blender_xyz": [
+      1.0,
+      0.27,
+      1.26
+    ],
+    "local_translate_blender_xyz": [
+      1.0,
+      0.21,
+      -0.18
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "starboard"
+  },
+  "Starboard_Side_Bank": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      1.58,
+      0.57,
+      0.72
+    ],
+    "local_translate_blender_xyz": [
+      1.58,
+      0.57,
+      0.72
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "starboard"
+  },
+  "Starboard_Lift_Gimbal": {
+    "parent": "Core_Keel",
+    "world_blender_xyz": [
+      0.67,
+      0.57,
+      -0.66
+    ],
+    "local_translate_blender_xyz": [
+      0.67,
+      0.57,
+      -0.66
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "starboard"
+  },
+  "Starboard_Armour_Socket": {
+    "parent": "Starboard_Shoulder_Yaw",
+    "world_blender_xyz": [
+      1.16,
+      -0.59,
+      0.75
+    ],
+    "local_translate_blender_xyz": [
+      0.02,
+      -0.32,
+      0.1
+    ],
+    "local_rotation": [
+      0,
+      0,
+      0
+    ],
+    "local_scale": [
+      1,
+      1,
+      1
+    ],
+    "side": "starboard"
+  }
+}
