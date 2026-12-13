@@ -38,7 +38,7 @@ The original f396 job failed after capture because the CLI scenario allowlist om
 
 The final c7fd candidate changes the ordinary-input pilot only after59e52: eliminate an observed second engine toggle, select existing Precision for bounded attitude pulses, and verify the actual material-body camera ray before fresh reach requests. All original contact, force, impulse, speed, angular, time and coast predicates remain. No teleportation, velocity assignment or force-limit relaxation was introduced.
 
-The exact c7fd full-Web outcome and remaining jobs are recorded in continuation.json and the final job register. Read these and live CI first; do not restart the whole campaign unnecessarily. If a final cumulative case fails, inspect its exact-source original recording and adjacent native trace before changing behaviour.
+At07:05:17 UTC the exact c7fd Web campaign had32/36 PASS, zero failures and four active jobs: the three cumulative sessions plus strict combined-performance. This is not complete admission. The source-specific outcome and every remaining job are recorded in continuation.json and qualification-register.json. Read these and live CI first; do not restart the whole campaign unnecessarily. If a final cumulative case fails, inspect its exact-source original recording and adjacent native trace before changing behaviour.
 
 ## Publication continuation
 

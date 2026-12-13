@@ -24,7 +24,7 @@
     "web_jobs_passed": 28,
     "web_jobs_failed": 4
   },
-  "qualification_status": "FINAL_NATIVE_PASS_FINAL_WEB_IN_PROGRESS_COMPLETE_HISTORICAL_PHYSICAL_WITNESS_AVAILABLE",
+  "qualification_status": "FINAL_NATIVE_PASS_WEB_32_PASS_0_FAIL_4_ACTIVE_HOLD",
   "retained_failures": [
     {
       "programme": "esdf",
@@ -224,7 +224,7 @@
     "Verify actual served files/runtime and both browsers before selecting and re-verifying the cumulative route"
   ],
   "publication": {
-    "status": "PREPARED_NOT_PUBLISHED_FULL_BROWSER_ADMISSION_PENDING",
+    "status": "NOT_PUBLISHED_PENDING_FOUR_FINAL_WEB_JOBS_AND_LIVE_VERIFICATION",
     "prior_io_selection": "a00f12ead806594a924a041309519d0175f00865",
     "prior_immutable_route": "https://techrote.github.io/astromecha/builds/a00f12ead806594a924a041309519d0175f00865/",
     "live_selection_verified": false,
@@ -390,7 +390,7 @@
       "scope": "final complete Web export and actual browser qualification"
     }
   ],
-  "updated_utc": "2026-12-13T07:02:00Z",
+  "updated_utc": "2026-12-13T07:05:17Z",
   "web_export": {
     "status": "AUTHENTICATED_FINAL_BROWSER_QUALIFICATION_PENDING",
     "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
@@ -443,6 +443,7 @@
   },
   "next_executable_actions": [
     "Read final native49079139030 and Web49079139050 before starting any new CI; inspect all36 Web jobs, not only first30",
+    "For a completed cumulative artifact, run review-tools/inspect_arm_native.py with --archive, --source, --sha256, --run, --artifact and --output; requires ijson and preserves original contact, release, coast and recoil gates",
     "If cumulative job fails, obtain its exact-source original artifact and use last checkpoint/native trace to diagnose the specific failed predicate; retain adverse evidence",
     "If all applicable current-source qualification passes, independently verify final export and Windows payload source/runtime correspondence",
     "Set both IO request and pending-version manifests to exact qualified source/tree/run/manifest digest; stage unchanged export on existing prepared hosting branch",
@@ -528,5 +529,37 @@
       "scope": "Windows/Linux source and extracted portable qualification",
       "status": "PASS"
     }
-  ]
+  ],
+  "web_qualification": {
+    "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "run": 49079139050,
+    "snapshot_utc": "2026-12-13T07:05:17Z",
+    "total_jobs": 36,
+    "passed": 32,
+    "failed": 0,
+    "active": 4,
+    "remaining_job_ids": [
+      150970185242,
+      150970185243,
+      150970185258,
+      150970185274
+    ],
+    "register": "qualification-register.json",
+    "status": "IN_PROGRESS_NOT_ADMITTED"
+  },
+  "articulation_browser_qualification": {
+    "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "status": "PASS",
+    "scenarios_passed": 8,
+    "scenarios_failed": 0,
+    "transit_control_preset": "esdf",
+    "register": "qualification-register.json"
+  },
+  "execution_boundary": {
+    "hard_stop_utc": "2026-12-13T07:08:18Z",
+    "specialist_stop_by_utc": "2026-12-13T07:07:00Z",
+    "no_extension_authorised": true,
+    "existing_ci_left_running": true,
+    "further_agent_session_requires_owner_authorisation": true
+  }
 }
