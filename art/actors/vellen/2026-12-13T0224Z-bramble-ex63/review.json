@@ -1,0 +1,40 @@
+{
+  "blender": "4.3.2",
+  "scene_reopened": true,
+  "vehicle_only": {
+    "MESH": 630,
+    "CURVE": 38,
+    "EMPTY": 10,
+    "FONT": 1
+  },
+  "articulation_groups": [
+    "P thruster gimbal 1",
+    "P thruster gimbal 2",
+    "P thruster gimbal 3",
+    "Port bearing yaw",
+    "Port elbow trunnion",
+    "Extraction head hardpoint",
+    "Starboard bearing yaw",
+    "Starboard elbow trunnion",
+    "Clamp jaw -1",
+    "Clamp jaw 1"
+  ],
+  "animated_group_count": 9,
+  "moved_objects_at_frame_25": 312,
+  "bind_pose_exact_at_90": true,
+  "detached_parts_held_pose": 38,
+  "detach_max_world_transform_error": 4.76837158203125e-07,
+  "closed_mesh_groups": {
+    "Thick cast bell": 3,
+    "Forged chalk crusher": 1,
+    "Abrasi": 1,
+    "Continuous faceted load": 1,
+    "Diago": 2
+  },
+  "external_image_dependencies": 0,
+  "not_run": [
+    "full rig limits; cyclic load or collision",
+    "GLB/Godot material transfer",
+    "owner visual acceptance"
+  ]
+}
