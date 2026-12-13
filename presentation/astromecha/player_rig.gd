@@ -132,6 +132,10 @@ func _finish_setup() -> void:
 		settings.translation_assist = true
 	elif args.has("--esdf-controls"):
 		settings.control_preset = "esdf"
+		settings.translation_frame = "hull"
+		settings.rotation_frame = "hull"
+		settings.translation_assist = false
+		settings.rotation_assist = true
 	mode = "acro" if _is_esdf() else "assisted"
 	artwork = VISUAL.new()
 	ship.add_child(artwork)
@@ -377,6 +381,11 @@ func _input(event: InputEvent) -> void:
 					_cycle_mode()
 
 func _read_command(delta: float = 1.0 / 60.0) -> Dictionary:
+	if _is_esdf() and OS.has_feature("web") and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		if engine_management.engaged:
+			engine_management.cut("POINTER NOT CAPTURED — RE-ENGAGE")
+		_input_armed = false
+		return _esdf_safe_command()
 	if not _input_armed:
 		var held: bool = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
 		for key in [KEY_SHIFT, KEY_W, KEY_Z, KEY_S, KEY_A, KEY_D, KEY_SPACE, KEY_CTRL, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_Q, KEY_E, KEY_B, KEY_F, KEY_G, KEY_R, KEY_C, KEY_V, KEY_X, KEY_T]:
