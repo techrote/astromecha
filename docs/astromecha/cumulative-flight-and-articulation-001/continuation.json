@@ -156,6 +156,33 @@
       "job": 150949594348,
       "correction": "b8 prompt ordinary release trigger.075 with unchanged>=.06 native gate and direct pull key-up before logging",
       "evidence": "adverse-c4dd-push-window.json"
+    },
+    {
+      "programme": "cumulative-candidate-b8",
+      "case": "Chromium fresh tap timing overshot unchanged low-throttle window",
+      "run": 49074017637,
+      "job": 150954017232,
+      "correction": "baee uses one ordinary fresh keypress API; original held-time arithmetic and acceptance window unchanged",
+      "evidence": "../cumulative-flight-articulation-001/throttle-pilot-b8-chromium-adverse.json"
+    },
+    {
+      "programme": "cumulative-candidate-b8",
+      "case": "Standard pilot missed70-tick native>=.06m/s push window by waiting for.075",
+      "run": 49074017637,
+      "job": 150954017225,
+      "correction": "baee pilot uses the unchanged actual native.06 requirement; adjacent-tick gate unchanged",
+      "evidence": "retained-adverse/b8-standard-push-window.json"
+    },
+    {
+      "programme": "cumulative-candidate-c4dd",
+      "case": "Chromium and Standard finite transverse staging timeout on rotating material plane",
+      "run": 49072586515,
+      "jobs": [
+        150949594392,
+        150949594408
+      ],
+      "measured_cause": "Outward coast increases rotating-plane projection drift; COM-relative velocity omits material frame rotation; short pulse duty does not sustain planned transverse progress",
+      "correction": "Bounded ordinary outward arrest and material-frame-relative pilot correction under review; no timeout, force or acceptance-limit waiver"
     }
   ],
   "outstanding": [
@@ -182,10 +209,10 @@
     }
   },
   "latest_application": {
-    "commit": "b8f9eae20bf0f713706fdc558ed804354b5a6c0b",
-    "tree": "4d1cb1126aa77dce76c6a0db85cf2f011ead31cc",
-    "native_run": 49074017638,
-    "web_run": 49074017637
+    "commit": "baee3382f929674c3caca8f72ed55159746c8c50",
+    "tree": "c9f060315ab4062591e85c19522de01e10c4a7fc",
+    "native_run": 49075330338,
+    "web_run": 49075330337
   },
   "native_qualification": {
     "status": "CURRENT_SOURCE_IN_PROGRESS",
@@ -256,39 +283,60 @@
       "native_windows": "PASS",
       "native_linux": "PASS",
       "web_run": 49072586515,
-      "web_status": "IN_PROGRESS_WITH_RETAINED_FAILURE",
+      "web_status": "COMPLETED_FAILURE",
       "web_jobs_passed_at_checkpoint": 33,
       "web_jobs_failed_at_checkpoint": 1,
       "web_jobs_active_at_checkpoint": 2,
-      "note": "All33 noncumulative jobs passed. Accelerated Firefox reached valid first grip then pilot missed measured push-release window."
+      "note": "All33 noncumulative jobs passed. Accelerated Firefox reached valid first grip then pilot missed measured push-release window.",
+      "web_jobs_passed": 33,
+      "web_jobs_failed": 3
+    },
+    {
+      "commit": "b8f9eae20bf0f713706fdc558ed804354b5a6c0b",
+      "tree": "4d1cb1126aa77dce76c6a0db85cf2f011ead31cc",
+      "native_run": 49074017638,
+      "web_run": 49074017637,
+      "native_windows": "PASS",
+      "native_linux": "PASS",
+      "web_status": "IN_PROGRESS_WITH_RETAINED_FAILURES",
+      "esdf_scenarios_passed": 7,
+      "articulated_scenarios_passed": 8,
+      "retained_cumulative_failures": [
+        "Chromium fresh-tap host roundtrip admitted3\u20135 held ticks; exact application arithmetic passed",
+        "Standard push peak.068961 below extra.075 pilot trigger;70 native ticks met unchanged.06 requirement"
+      ]
     }
   ],
   "active_ci": [
     {
-      "run": 49074017638,
-      "source": "b8f9eae20bf0f713706fdc558ed804354b5a6c0b",
-      "scope": "current complete native and portable evaluator qualification"
+      "run": 49075330338,
+      "source": "baee3382f929674c3caca8f72ed55159746c8c50",
+      "scope": "current native and portable evaluators"
+    },
+    {
+      "run": 49075330337,
+      "source": "baee3382f929674c3caca8f72ed55159746c8c50",
+      "scope": "current complete browser qualification"
     },
     {
       "run": 49074017637,
       "source": "b8f9eae20bf0f713706fdc558ed804354b5a6c0b",
-      "scope": "current complete Web qualification"
-    },
-    {
-      "run": 49072586515,
-      "source": "c4dd7523826f7d860a3e4b47e492aa6002f0f574",
-      "scope": "retained preceding cumulative Firefox Standard and Chromium experiments"
+      "scope": "retained preceding Web campaign"
     }
   ],
-  "updated_utc": "2026-12-13T05:59:00Z",
+  "updated_utc": "2026-12-13T06:15:00Z",
   "web_export": {
-    "status": "CURRENT_EXPORT_COMPLETED_AUTHENTICATION_PENDING",
-    "preceding_source": "c4dd7523826f7d860a3e4b47e492aa6002f0f574",
-    "preceding_status": "AUTHENTICATED_BROWSER_QUALIFICATION_FAILED_PENDING_CORRECTION",
-    "artifact": 16658801525,
-    "manifest_sha256": "867c03fe0acf21e881955a3abab422e49d29237709b7bfe0f1df13cfc63768e3",
+    "status": "AUTHENTICATED_BROWSER_QUALIFICATION_PENDING",
+    "source": "baee3382f929674c3caca8f72ed55159746c8c50",
+    "artifact": 16660380184,
+    "artifact_sha256": "383951e753559f09906e49378146205be19b38c7df928dff221764dfcb75e704",
+    "manifest_sha256": "39fbfcd18ee5246f9475e44cd3e25508a1a8ed718675885bafe22cf25975a8cf",
     "payload_files_verified": 367,
-    "evidence": "../cumulative-flight-articulation-001/web-export-c4dd752.json"
+    "canonical_source_files_verified": 469,
+    "runtime": {
+      "godot": "4.7.2",
+      "rapier3d": "0.36.1"
+    }
   },
   "known_limits": [
     {
@@ -303,5 +351,32 @@
       "scope": "provisional arm ergonomics",
       "description": "U/I/O and bracket controls preserve flight and number-row allocation, but require reaching across keyboard"
     }
+  ],
+  "two_hour_assessment": {
+    "assessed_utc": "2026-12-13T06:09:04Z",
+    "elapsed_seconds": 7246,
+    "remaining_to_hard_stop_seconds": 3554,
+    "completed": [
+      "Genuine cumulative donor-history integration and Draft PR",
+      "Native Windows/Linux and extracted portable evaluator qualification on preceding candidates",
+      "All7 ESDF and all8 arm browser scenarios on cumulative source",
+      "Source/runtime authentication and source-conflict record",
+      "Measured correction of original throttle/stationkeeping/transit failures",
+      "Evidence-driven camera, throttle, push timing, coast observation, anchored aiming and HUD refinement"
+    ],
+    "remaining": [
+      "Complete applicable final-source continuous Firefox/Chromium/Standard operating loops",
+      "Resolve measured return-approach geometry and contact lifecycle failures",
+      "Inspect exact recordings and synchronized telemetry",
+      "Transfer qualified immutable Web payload; authenticate served files and both browsers; select and verify route",
+      "Deliver source-matched Windows evaluator and final continuation"
+    ],
+    "scope_decision": "Close existing integration and delivery only; no new programme; do not extend beyond07:08:18Z"
+  },
+  "next_executable_actions": [
+    "Review and publish measured moving-material-frame stage correction if required; retain overlapping campaigns",
+    "On first completed current cumulative artifact, independently inspect all native contact/release/coast/impulse gates and actual continuous video",
+    "After full applicable qualification, set both IO request and pending-version manifests to exact selected source/tree/run/digest, stage unchanged bytes, verify unselected route, then select and reverify",
+    "Stop by07:08:18Z; if admission remains incomplete preserve exact current source, failed predicates, artifacts and active runs without promoting export"
   ]
 }

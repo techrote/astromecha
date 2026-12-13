@@ -15,7 +15,7 @@ initial condition. It is not an in-flight braking command.
 | Input | Action |
 | --- | --- |
 | Shift | Toggle main-engine engagement. Repeated key events cannot retrigger it. |
-| E / D | Increase / decrease the retained throttle setpoint, including in standby. |
+| E / D | Increase / decrease the retained throttle setpoint. Each fresh press steps 2.5 percentage points; holding past 0.20 seconds then adjusts at 35 points/second. Works in standby and while engaged. |
 | S / F | Port / starboard manoeuvring thrust. |
 | Space / Z | Up / down manoeuvring thrust. |
 | A / G | Yaw. |
@@ -51,6 +51,10 @@ to the experimental flight layout.
 Begin in the ordinary field, or use **Powered approach** in the console for a
 repeatable starting position. Keep the arm stowed during travel. Adjust E/D in
 standby, engage with Shift, then disengage deliberately and watch inertial coast.
+The first 0.20 seconds of an E/D hold preserve its single fresh-press step; only
+time beyond that onset contributes continuous adjustment. This gives short taps
+a predictable fine step while retaining deliberate sustained adjustment. Engine
+engagement still ignores key-repeat events and requires a fresh Shift press.
 Start deceleration early: hold X, allow the actual hull to turn, then engage with
 Shift for the retrograde burn. Releasing thrust leaves a real spool tail. An
 inhibited or automatically cut engine requires a fresh deliberate engagement.

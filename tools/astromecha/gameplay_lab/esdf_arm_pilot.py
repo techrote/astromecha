@@ -163,7 +163,7 @@ class ESDFArmPilot(ArmPilot):
                 + " && astromechaState.propulsion_management.adjustment.held_axis === 0", 15)["propulsion_management"]
             admitted = after["adjustment"]
             delta = .025 * ((admitted["up_taps"] - previous["up_taps"]) - (admitted["down_taps"] - previous["down_taps"]))
-            delta += .35 * ((admitted["up_s"] - previous["up_s"]) - (admitted["down_s"] - previous["down_s"]))
+            delta += .35 * ((admitted["up_adjusting_s"] - previous["up_adjusting_s"]) - (admitted["down_adjusting_s"] - previous["down_adjusting_s"]))
             expected = max(0., min(1., float(before["setpoint"]) + delta))
             if abs(float(after["setpoint"]) - expected) > .00001:
                 raise AssertionError("ordinary throttle admission disagrees with tap and physical-time arithmetic")
@@ -244,7 +244,7 @@ class ESDFArmPilot(ArmPilot):
     def _clear_trim(self):
         self._trim_keys(set())
 
-    def _trim_pulse(self, wanted):
+    def _trim_pulse(self, wanted, dwell_ticks=0):
         """Release ordinary inputs before the next telemetry/logging roundtrip.
 
         The retained Standard trial held keys across several synchronous browser
@@ -256,6 +256,7 @@ class ESDFArmPilot(ArmPilot):
             return
         row = {"action": "bounded_transverse_pulse", "keys": sorted(wanted),
                "start": self.clock(), "start_tick": self.state()["physics_tick"],
+               "planned_additional_dwell_ticks": dwell_ticks,
                "policy": "ordinary keydown, observe command admission, keyup before logging, finite spool clearance"}
         self.result["actions"].append(row)
         predicates = []
@@ -268,6 +269,11 @@ class ESDFArmPilot(ArmPilot):
                 self.page.keyboard.down(key)
             self.page.wait_for_function("window.astromechaState && astromechaState.physics_tick > "
                 + str(row["start_tick"]) + " && " + " && ".join(predicates), timeout=2000)
+            if dwell_ticks:
+                admitted_tick = self.page.evaluate("astromechaState.physics_tick")
+                self.page.wait_for_function("astromechaState.physics_tick >= "
+                    + str(admitted_tick + dwell_ticks), timeout=3000)
+                row["admitted_tick"] = admitted_tick
         finally:
             for key in sorted(wanted):
                 self.page.keyboard.up(key)
@@ -275,6 +281,89 @@ class ESDFArmPilot(ArmPilot):
         row["end"] = self.clock()
         row["end_tick"] = self.state()["physics_tick"]
         self.ticks(9)
+
+    def _material_body(self, state, sample):
+        course = state["arm_course"]
+        observed = sample["arm_course"]
+        if (sample["generation"] != state["spawn_generation"]
+                or observed["target_body_id"] != course["target_body_id"]
+                or observed["target_generation"] != course["target_generation"]):
+            raise AssertionError("material frame observation identity changed")
+        for body in sample["mechanics"]["closed_system"]["bodies"]:
+            if body["id"] == course["target_body_id"]:
+                return body
+        raise AssertionError("current native material body is absent")
+
+    def _material_point_velocity(self, state, sample, point):
+        body = self._material_body(state, sample)
+        turn = cross(body["angular_velocity_rad_s"], sub(point, body["center_world_m"]))
+        return [body["linear_velocity_m_s"][i] + turn[i] for i in range(3)]
+
+    def _plane_motion(self, state, sample, shoulder, up):
+        """Differentiate the actual moving-plane shoulder error, including rotation."""
+        course = state["arm_course"]
+        normal, surface = course["normal_world"], course["surface_world_m"]
+        body = self._material_body(state, sample)
+        normal_rate = cross(body["angular_velocity_rad_s"], normal)
+        up_rate = cross(sample["angular_velocity"], up)
+        shoulder_turn = cross(sample["angular_velocity"], sub(shoulder, state["position"]))
+        shoulder_velocity = [state["velocity"][i] + shoulder_turn[i] for i in range(3)]
+        surface_velocity = self._material_point_velocity(state, sample, surface)
+        offset = [surface[i] + up[i] * 1.2 - shoulder[i] for i in range(3)]
+        error = tangent(offset, normal)
+        # For P=I-n*n^T, tangent(Pdot*offset)=-ndot*(n.dot(offset)).
+        # velocity is minus the tangent derivative of error, so positive
+        # velocity along error is progress towards the actual rotating plane.
+        relative = tangent([shoulder_velocity[i] - surface_velocity[i] - up_rate[i] * 1.2
+                            for i in range(3)], normal)
+        velocity = [relative[i] + normal_rate[i] * dot(normal, offset) for i in range(3)]
+        return error, velocity
+
+    def _arrest_outward_drift(self):
+        """Use deliberate inward main propulsion while the stowed assembly is clear."""
+        self.set_throttle(.025)
+        before, sample = self.state(), self.latest_sample()
+        normal = before["arm_course"]["normal_world"]
+        outward = dot(sub(before["velocity"], self._material_point_velocity(before, sample, before["position"])), normal)
+        record = {"before": before, "initial_outward_m_s": outward,
+                  "policy": "ordinary inward main burn arrests outward drift before transverse staging",
+                  "trace": []}
+        self.result.setdefault("esdf_staging_outward_arrests", []).append(record)
+        if outward <= .04:
+            record.update(after=before, burn_required=False)
+            return
+        self.check("outward arrest begins facing the clear material plane",
+                   -dot(before["hull_forward"], normal) > math.cos(math.radians(5)))
+        self.page.keyboard.press("ShiftLeft", delay=0)
+        try:
+            while True:
+                state, sample = self.state(), self.latest_sample()
+                course = state["arm_course"]
+                outward = dot(sub(state["velocity"], self._material_point_velocity(state, sample, state["position"])), course["normal_world"])
+                gap = dot(sub(state["position"], course["surface_world_m"]), course["normal_world"])
+                record["trace"].append({"tick": state["physics_tick"], "outward_m_s": outward, "gap_m": gap})
+                if (gap < 7 or state["arm_assembly"].get("native_contacts_observed") is not True
+                        or state["arm_assembly"].get("environment_contact_count") != 0):
+                    raise AssertionError("ordinary outward arrest lost physical standoff")
+                # At the planned .025 setpoint, whole-assembly acceleration is
+                # .10 m/s² and full spool-down contributes ~.018 m/s. Leave
+                # measured browser release time plus that physical tail before
+                # zero; inspect the actual residual after the burn below.
+                if outward <= .06:
+                    break
+                if state["physics_tick"] - before["physics_tick"] > 20 * 60:
+                    raise TimeoutError("ordinary main burn did not arrest outward separation")
+                self.ticks(3)
+        finally:
+            if self.engine().get("engaged"):
+                self.page.keyboard.press("ShiftLeft", delay=0)
+        self.cut_engine()
+        after, sample = self.state(), self.latest_sample()
+        final_outward = dot(sub(after["velocity"], self._material_point_velocity(after, sample, after["position"])), after["arm_course"]["normal_world"])
+        record.update(after=after, final_outward_m_s=final_outward, burn_required=True)
+        self.check("staging main burn leaves bounded near-zero material-plane separation speed",
+                   -.02 <= final_outward <= .06, {"initial_outward_m_s": record["initial_outward_m_s"],
+                                                  "final_outward_m_s": final_outward})
 
     def _flight_mode(self, requested):
         for _ in range(4):
@@ -379,6 +468,7 @@ class ESDFArmPilot(ArmPilot):
         # manoeuvre runs. Reassess the real normal before extending the arm.
         for stage_pass in range(3):
             self._normal_attitude()
+            self._arrest_outward_drift()
             self._flight_mode("precision")
             initial = self.state()
             arm = self.arm()["arm"]
@@ -402,8 +492,7 @@ class ESDFArmPilot(ArmPilot):
                 normal = course["normal_world"]
                 right, up = (rotate_vector(sample["hull_quaternion"], v) for v in ([1, 0, 0], [0, 1, 0]))
                 goal = [course["surface_world_m"][i] + tangent(up, normal)[i] * 1.2 for i in range(3)]
-                error = tangent(sub(goal, arm["shoulder_world_m"]), normal)
-                velocity = tangent(sub(state["velocity"], course["target_velocity_m_s"]), normal)
+                error, velocity = self._plane_motion(state, sample, arm["shoulder_world_m"], up)
                 remaining, speed = math.sqrt(dot(error, error)), math.sqrt(dot(velocity, velocity))
                 if remaining < .45 and speed < .035:
                     settled = state
@@ -411,15 +500,22 @@ class ESDFArmPilot(ArmPilot):
                 desired = [0., 0., 0.] if remaining < .30 else bounded(scaled(error, .16), .14)
                 correction = sub(desired, velocity)
                 wanted = set()
-                for basis, positive, negative in ((right, "KeyF", "KeyS"), (up, "Space", "KeyZ")):
+                pulse_seconds = []
+                for basis, positive, negative, acceleration in ((right, "KeyF", "KeyS", .096), (up, "Space", "KeyZ", .072)):
                     amount = dot(correction, basis)
                     if abs(amount) > .018:
                         wanted.add(positive if amount > 0 else negative)
+                        pulse_seconds.append(min(.6, max(0., (abs(amount) - .018) / acceleration - .20)))
                 if not trace or state["physics_tick"] - trace[-1]["tick"] >= 30:
                     trace.append({"tick": state["physics_tick"], "tangential_error_m": remaining,
                         "tangential_speed_m_s": speed, "keys": sorted(wanted),
                         "hull_normal_gap_m": dot(sub(state["position"], course["surface_world_m"]), normal)})
-                self._trim_pulse(wanted)
+                # The failed Chromium pilot spent ~1.5 s between admission-only
+                # pulses and achieved only .03--.05 m/s. A finite dwell supplies
+                # the planned velocity using existing Precision authority; the
+                # smallest demanded axis bounds a simultaneous pulse. Contact
+                # approach retains the original brief-pulse policy.
+                self._trim_pulse(wanted, int(60 * min(pulse_seconds)) if pulse_seconds else 0)
             stage_record["settled"] = settled is not None
             if settled is None:
                 raise TimeoutError("finite Precision trim did not position and arrest transverse reacquisition motion")

@@ -39,7 +39,7 @@ SUITES = [
 
 MINIMUM_ARM_CHECKS = {
     "camera-owned-assembly": 11,
-    "esdf-propulsion": 84,
+    "esdf-propulsion": 92,
     "esdf-startup": 14,
     "esdf-articulation": 35,
     "arms-articulation": 77,

@@ -273,7 +273,7 @@ func _draw_help(pad: float, s: float) -> void:
 		"FLIGHT REFERENCE / " + ("H" if OS.has_feature("web") else "F1"), "W / Shift  —  hold main engines", "Mouse wheel  —  zoom (optional throttle)", "X  —  cut main throttle immediately", "Z / S  —  fine forward / reverse", "A / D  —  lateral translation", "Space / " + ("V" if OS.has_feature("web") else "Ctrl") + "  —  vertical translation", "Mouse  —  aim only; C centres reticle", "Arrows  —  pitch / yaw; Q / E roll", "B  —  finite braking; turn early", "Tab or 1 / 2 / 3  —  flight mode", "RMB  —  orbit camera; view stays", "F  —  align hull (hold or chosen toggle)", "R  —  toggle full hull camera lock", "RMB + Q / E  —  camera-only roll", "LMB  —  fire; G switches tool", "T  —  select reference; Y relative assist", ("M console  —  translation / rotation damping" if OS.has_feature("web") else "F4 / F5  —  translation / rotation damping"), ("M" if OS.has_feature("web") else "Esc") + "  —  pause and tune / restart", ("J  —  diagnostics; P capture" if OS.has_feature("web") else "F3  —  diagnostics; F9 capture"), "", "CONTROLLER", "Left stick translate; right stick rotate", "RT main / LT brake; bumpers up / down", "A fire; B tool; X target; Y flight mode", "D-pad left / right roll; Start console"
 	]
 	if _esdf_hud():
-		rows = ["ESDF FLIGHT REFERENCE / " + ("H" if OS.has_feature("web") else "F1"), "Shift — toggle main engine", "E / D — increase / decrease retained setpoint",
+		rows = ["ESDF FLIGHT REFERENCE / " + ("H" if OS.has_feature("web") else "F1"), "Shift — toggle main engine", "E / D — tap 2.5%; hold >0.20s: 35%/s",
 			"X — hold to align retrograde; Shift to burn", "No reverse engine or universal brake",
 			"S / F — lateral thrust; Space / Z — vertical", "Ctrl descent native; optional in browser (avoid shortcuts)",
 			"A / G — yaw; W / R — roll; C / V — pitch", "Q — explicit hull alignment, hold or toggle",
@@ -380,7 +380,7 @@ func _build_menu() -> void:
 	_button(column, "SHOW / HIDE ENGINEERING DIAGNOSTICS  ·  F3", "diagnostics", true)
 	_button(column, "RESTORE CONTROL DEFAULTS", "defaults", true)
 	_label(column, "Manual release preserves momentum. Assistance and braking use finite physical thrusters.", 13, MUTED)
-	_label(column, "ESDF: Shift engages / disengages. E/D adjust setpoint in either state. X aligns retrograde; no automatic burn.", 13, MUTED)
+	_label(column, "ESDF: Shift engages / disengages. E/D tap steps 2.5 percentage points; hold past 0.20s to adjust at 35 points/s, in standby or engaged. X aligns retrograde; no automatic burn.", 13, MUTED)
 	_label(column, "Only the legacy layout has momentary W/Shift and universal B braking. ESDF cuts on pause/focus loss and requires deliberate re-engagement.", 13, MUTED)
 	_button(column, "RESUME FLIGHT", "resume", true)
 	_button(column, "QUIT TO DESKTOP", "quit", true)

@@ -310,7 +310,7 @@ class Pilot:
             self.action("up", key)
         released = self.wait("astromechaState.propulsion_management.adjustment.held_axis === 0", 8)["propulsion_management"]
         a = released["adjustment"]
-        expected_delta = .025 * ((a["up_taps"] - receipt["up_taps"]) - (a["down_taps"] - receipt["down_taps"])) + .35 * ((a["up_s"] - receipt["up_s"]) - (a["down_s"] - receipt["down_s"]))
+        expected_delta = .025 * ((a["up_taps"] - receipt["up_taps"]) - (a["down_taps"] - receipt["down_taps"])) + .35 * ((a["up_adjusting_s"] - receipt["up_adjusting_s"]) - (a["down_adjusting_s"] - receipt["down_adjusting_s"]))
         expected = max(0., min(1., before["setpoint"] + expected_delta))
         passed = abs(released["setpoint"] - expected) < .00001 and direction * (released["setpoint"] - before["setpoint"]) > .02
         self.result.setdefault("throttle_trials", []).append({"key": key, "requested_physical_ticks": ticks,

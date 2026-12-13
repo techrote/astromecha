@@ -56,15 +56,32 @@ func pure_tests() -> void:
 	var repeatable = MANAGEMENT.new()
 	repeatable.tap_adjust(1)
 	check("fresh E is exactly one tap step", is_equal_approx(repeatable.setpoint, 0.525))
-	for tick in range(30):
+	for tick in range(12):
 		repeatable.hold_adjust(1, 1.0 / 60.0)
-	check("held E uses physical time", absf(repeatable.setpoint - 0.7) < 0.000001)
+	check("short physical E hold remains exactly the fresh tap", absf(repeatable.setpoint - 0.525) < 0.000001)
+	check("raw held time remains distinct from adjusting time", absf(repeatable.observation().adjustment.up_s - 0.2) < 0.000001 and repeatable.observation().adjustment.up_adjusting_s < 0.000001)
+	for tick in range(18):
+		repeatable.hold_adjust(1, 1.0 / 60.0)
+	check("held E integrates physical time after intentional hold onset", absf(repeatable.setpoint - 0.63) < 0.000001)
 	repeatable.tap_adjust(-1)
 	for tick in range(30):
 		repeatable.hold_adjust(-1, 1.0 / 60.0)
 	check("equal held D returns retained setpoint", absf(repeatable.setpoint - 0.5) < 0.000001)
 	var receipt: Dictionary = repeatable.observation().adjustment
 	check("adjustment receipt counts admitted taps and physical ticks", receipt.sequence == 2 and receipt.up_ticks == 30 and receipt.down_ticks == 30 and receipt.up_taps == 1 and receipt.down_taps == 1)
+	check("adjustment receipt identifies explicit hold-onset semantics", receipt.schema == 2 and is_equal_approx(receipt.hold_onset_s, 0.2) and absf(receipt.down_adjusting_s - 0.3) < 0.000001)
+	repeatable.hold_adjust(0, 1.0 / 60.0)
+	repeatable.tap_adjust(1)
+	for tick in range(12):
+		repeatable.hold_adjust(1, 1.0 / 60.0)
+	check("release and fresh E reset intentional hold onset", absf(repeatable.setpoint - 0.525) < 0.000001)
+	for tick in range(12):
+		repeatable.hold_adjust(-1, 1.0 / 60.0)
+	check("held direction reversal resets onset before continuous adjustment", absf(repeatable.setpoint - 0.525) < 0.000001)
+	repeatable.tap_adjust(-1)
+	for tick in range(12):
+		repeatable.hold_adjust(-1, 1.0 / 60.0)
+	check("short physical D hold remains exactly the fresh tap", absf(repeatable.setpoint - 0.5) < 0.000001)
 	for profile_id in PROFILES.ids():
 		var model = SYSTEM.new()
 		check(profile_id + " configured", model.configure(profile_id))
@@ -149,7 +166,7 @@ func actual_application() -> void:
 	await ticks(4)
 	check("ordinary D reduces retained setpoint", absf(rig.engine_management.setpoint - original) < 0.03)
 	var adjust_after: Dictionary = rig.engine_management.observation().adjustment
-	var expected_adjustment: float = 0.025 * float((int(adjust_after.up_taps) - int(adjust_before.up_taps)) - (int(adjust_after.down_taps) - int(adjust_before.down_taps))) + 0.35 * ((float(adjust_after.up_s) - float(adjust_before.up_s)) - (float(adjust_after.down_s) - float(adjust_before.down_s)))
+	var expected_adjustment: float = 0.025 * float((int(adjust_after.up_taps) - int(adjust_before.up_taps)) - (int(adjust_after.down_taps) - int(adjust_before.down_taps))) + 0.35 * ((float(adjust_after.up_adjusting_s) - float(adjust_before.up_adjusting_s)) - (float(adjust_after.down_adjusting_s) - float(adjust_before.down_adjusting_s)))
 	check("ordinary throttle equals admitted input receipt", absf(rig.engine_management.setpoint - original - expected_adjustment) < 0.000001)
 	key(KEY_SHIFT, true)
 	key(KEY_SHIFT, true, true)
@@ -160,6 +177,16 @@ func actual_application() -> void:
 	check("fresh E adjusts while engaged", rig.engine_management.engaged and absf(rig.engine_management.setpoint - engaged_setpoint - 0.025) < 0.000001)
 	tap(KEY_D)
 	check("fresh D adjusts while engaged", rig.engine_management.engaged and absf(rig.engine_management.setpoint - engaged_setpoint) < 0.000001)
+	key(KEY_E, true)
+	await ticks(8)
+	key(KEY_E, false)
+	await ticks(2)
+	check("short admitted E hold while engaged remains one fresh step", rig.engine_management.engaged and absf(rig.engine_management.setpoint - engaged_setpoint - 0.025) < 0.000001)
+	key(KEY_D, true)
+	await ticks(8)
+	key(KEY_D, false)
+	await ticks(2)
+	check("short admitted D hold while engaged remains one fresh step", rig.engine_management.engaged and absf(rig.engine_management.setpoint - engaged_setpoint) < 0.000001)
 	key(KEY_SHIFT, false)
 	await ticks(100)
 	check("release keeps main engaged and finite spool delivers output", rig.engine_management.engaged and float(ship.propulsion.last_result.main_output) > 0.3 and ship.linear_velocity.length() > 1.0)
