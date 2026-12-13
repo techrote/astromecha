@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "source": {
+    "checkout_rechecked_after_copy": true,
+    "commit": "c4dd7523826f7d860a3e4b47e492aa6002f0f574",
+    "content_sha256": "cc24171625bc58d5ecef045cb11e5aba02e706535e145406f5fa8f469be4cd6f",
+    "dirty": false,
+    "file_count": 449,
+    "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "repository": "https://github.com/techrote/astromecha",
+    "status_porcelain": "",
+    "tree": "521b08ff5311058769091eb1e96c399a313dbf62"
+  },
+  "artifact_id": 16659032142,
+  "run_url": "https://github.com/techrote/astromecha/actions/runs/49072586515",
+  "artifact_url": "https://github.com/techrote/astromecha/actions/runs/49072586515/artifacts/16659032142",
+  "archive_sha256": "7d4c7e0452576237f2c2a29cbc41d2d435d5c74048021547ec6400760ba32bb1",
+  "original_status": "FAIL",
+  "original_error": "TimeoutError('arm observation predicate not reached within simulation budget')",
+  "diagnosis": {
+    "physical_push_existed": true,
+    "peak_outward_m_s": 0.08790031782296903,
+    "peak_tick": 8044,
+    "release_windows_by_outward_speed_m_s": {
+      "0.06": {
+        "first_tick": 7986,
+        "last_tick": 8088,
+        "native_tick_count": 103,
+        "contiguous": true
+      },
+      "0.07": {
+        "first_tick": 7997,
+        "last_tick": 8082,
+        "native_tick_count": 86,
+        "contiguous": true
+      },
+      "0.075": {
+        "first_tick": 8003,
+        "last_tick": 8077,
+        "native_tick_count": 75,
+        "contiguous": true
+      },
+      "0.08": {
+        "first_tick": 8011,
+        "last_tick": 8071,
+        "native_tick_count": 61,
+        "contiguous": true
+      },
+      "0.09": {
+        "first_tick": null,
+        "last_tick": null,
+        "native_tick_count": 0,
+        "contiguous": false
+      }
+    },
+    "grip_retained_through_push": true,
+    "pull_requested_ticks": 120,
+    "native_shrinking_reference_first_tick": 7586,
+    "native_shrinking_reference_last_tick": 7717,
+    "native_shrinking_reference_ticks": 132
+  },
+  "correction": {
+    "pilot_release_trigger_before_m_s": 0.09,
+    "pilot_release_trigger_after_m_s": 0.075,
+    "native_prerelease_qualification_minimum_m_s_unchanged": 0.06,
+    "push_simulation_budget_s_unchanged": 8,
+    "pull_intent_ticks_unchanged": 120,
+    "pull_input_change": "Ordinary key-up precedes diagnostic logging; no global Pilot or application change.",
+    "physical_force_grip_reach_limits_changed": false
+  },
+  "actions": [
+    {
+      "action": "down",
+      "args": [
+        "BracketLeft"
+      ],
+      "end": {
+        "browser_ms": 134722,
+        "host_monotonic_s": 210.1940516195,
+        "roundtrip_ms": 67.14670499999897
+      },
+      "start": {
+        "browser_ms": 134596,
+        "host_monotonic_s": 210.0921019285,
+        "roundtrip_ms": 13.18383300002779
+      },
+      "tick": 7583
+    },
+    {
+      "action": "up",
+      "args": [
+        "BracketLeft"
+      ],
+      "end": {
+        "browser_ms": 136896,
+        "host_monotonic_s": 212.3855910065,
+        "roundtrip_ms": 23.54695299999321
+      },
+      "start": {
+        "browser_ms": 136773,
+        "host_monotonic_s": 212.2701926575,
+        "roundtrip_ms": 12.118059000016501
+      },
+      "tick": 7708
+    },
+    {
+      "action": "physical_push_then_prompt_release",
+      "authority": "ordinary BracketRight down/up followed immediately by O; screenshots follow release",
+      "minimum_outward_m_s": 0.06,
+      "pilot_margin_m_s": 0.09,
+      "start": {
+        "browser_ms": 137548,
+        "host_monotonic_s": 213.043312326,
+        "roundtrip_ms": 19.11403799999789
+      },
+      "tick": 7748
+    },
+    {
+      "action": "press",
+      "args": [
+        "KeyM"
+      ],
+      "end": {
+        "browser_ms": 146406,
+        "host_monotonic_s": 221.89365770249998,
+        "roundtrip_ms": 26.048960999986548
+      },
+      "start": {
+        "browser_ms": 146195,
+        "host_monotonic_s": 221.6872925005,
+        "roundtrip_ms": 21.620205000004944
+      },
+      "tick": 8279
+    }
+  ]
+}

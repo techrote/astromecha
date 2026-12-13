@@ -1,0 +1,1921 @@
+{
+  "schema": 1,
+  "mission": "CUMULATIVE-FLIGHT-AND-ARTICULATION-INTEGRATION-001",
+  "scope": "Source suites and extracted portable release executables; browser and publication admission remain separate",
+  "status": "PASS_NATIVE_WINDOWS_AND_LINUX",
+  "disposition": "DRAFT_HOLD",
+  "workflow_run": 49072586523,
+  "url": "https://github.com/techrote/astromecha/actions/runs/49072586523",
+  "source": {
+    "commit": "c4dd7523826f7d860a3e4b47e492aa6002f0f574",
+    "tree": "521b08ff5311058769091eb1e96c399a313dbf62"
+  },
+  "platform_source_comparison": "native-c4dd-source-comparison.json",
+  "platforms": [
+    {
+      "platform": "linux",
+      "job": {
+        "id": 150949341350,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49072586523/job/150949341350"
+      },
+      "artifact": {
+        "id": 16658329832,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49072586523/artifacts/16658329832",
+        "sha256": "048ade722ecc77f7cb18ae3bf8717f171d3a71735459d870b2d010a700fae9b9",
+        "bytes": 83160037
+      },
+      "portable_archive": {
+        "bytes": 61778713,
+        "file": "ASTROMECHA-CUMULATIVE-001-c4dd7523826f-Linux.zip",
+        "sha256": "bcc133a5fccf5e2a1b648828f1691b35e0f1f1b5a6a9baea2a3bb9f9cc2f1fb3"
+      },
+      "source": {
+        "checkout_rechecked_after_copy": true,
+        "commit": "c4dd7523826f7d860a3e4b47e492aa6002f0f574",
+        "content_sha256": "cc24171625bc58d5ecef045cb11e5aba02e706535e145406f5fa8f469be4cd6f",
+        "dirty": false,
+        "file_count": 449,
+        "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+        "repository": "https://github.com/techrote/astromecha",
+        "status_porcelain": "",
+        "tree": "521b08ff5311058769091eb1e96c399a313dbf62"
+      },
+      "source_suites": [
+        {
+          "suite": "flight",
+          "pass": true,
+          "check_count": 170,
+          "failure_count": 0,
+          "elapsed_s": 2.4669860650000146,
+          "coverage_complete": true
+        },
+        {
+          "suite": "flight-collision",
+          "pass": true,
+          "check_count": 31,
+          "failure_count": 0,
+          "elapsed_s": 0.6082346270000016,
+          "coverage_complete": true
+        },
+        {
+          "suite": "asteroid",
+          "pass": true,
+          "check_count": 188,
+          "failure_count": 0,
+          "elapsed_s": 1.2023081769999635,
+          "coverage_complete": true
+        },
+        {
+          "suite": "asteroid-mounted",
+          "pass": true,
+          "check_count": 41,
+          "failure_count": 0,
+          "elapsed_s": 1.9182535850000022,
+          "coverage_complete": true
+        },
+        {
+          "suite": "asteroid-stress",
+          "pass": true,
+          "check_count": 9,
+          "failure_count": 0,
+          "elapsed_s": 1.566031014000032,
+          "coverage_complete": true
+        },
+        {
+          "suite": "presentation",
+          "pass": true,
+          "check_count": 62,
+          "failure_count": 0,
+          "elapsed_s": 1.734284677000005,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-control-002",
+          "pass": true,
+          "check_count": 34,
+          "failure_count": 0,
+          "elapsed_s": 3.705375246000017,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-lock-transition-002",
+          "pass": true,
+          "check_count": 12,
+          "failure_count": 0,
+          "elapsed_s": 0.16403493699999672,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-reset-path-002",
+          "pass": true,
+          "check_count": 15,
+          "failure_count": 0,
+          "elapsed_s": 0.16401538700000629,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-obstruction-recovery-002",
+          "pass": true,
+          "check_count": 15,
+          "failure_count": 0,
+          "elapsed_s": 0.1639433640000334,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-owned-assembly",
+          "pass": true,
+          "check_count": 11,
+          "failure_count": 0,
+          "elapsed_s": 0.2641318600000204,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-attitude-acquisition-002",
+          "pass": true,
+          "check_count": 35,
+          "failure_count": 0,
+          "elapsed_s": 0.2643300280000176,
+          "coverage_complete": true
+        },
+        {
+          "suite": "recoil-comparison",
+          "pass": true,
+          "check_count": 6,
+          "failure_count": 0,
+          "elapsed_s": 1.001604254999961,
+          "coverage_complete": true
+        },
+        {
+          "suite": "application",
+          "pass": true,
+          "check_count": 26,
+          "failure_count": 0,
+          "elapsed_s": 20.142459169000006,
+          "coverage_complete": true
+        },
+        {
+          "suite": "render-profile",
+          "pass": true,
+          "check_count": 39,
+          "failure_count": 0,
+          "elapsed_s": 1.2658322389999626,
+          "coverage_complete": true
+        },
+        {
+          "suite": "esdf-propulsion",
+          "pass": true,
+          "check_count": 84,
+          "failure_count": 0,
+          "elapsed_s": 3.805631539999979,
+          "coverage_complete": true
+        },
+        {
+          "suite": "esdf-startup",
+          "pass": true,
+          "check_count": 14,
+          "failure_count": 0,
+          "elapsed_s": 3.0360738169999877,
+          "coverage_complete": true
+        },
+        {
+          "suite": "esdf-articulation",
+          "pass": true,
+          "check_count": 35,
+          "failure_count": 0,
+          "elapsed_s": 14.93618483399996,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-articulation",
+          "pass": true,
+          "check_count": 77,
+          "failure_count": 0,
+          "elapsed_s": 1.202092824000033,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-actuator-wrench",
+          "pass": true,
+          "check_count": 20,
+          "failure_count": 0,
+          "elapsed_s": 0.2642827290000014,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-grip",
+          "pass": true,
+          "check_count": 285,
+          "failure_count": 0,
+          "elapsed_s": 0.33210129799999777,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-grip-assembly",
+          "pass": true,
+          "check_count": 50,
+          "failure_count": 0,
+          "elapsed_s": 1.6661009970000578,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-performance",
+          "pass": true,
+          "check_count": 146,
+          "failure_count": 0,
+          "elapsed_s": 3.505255469999952,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-reach-controller",
+          "pass": true,
+          "check_count": 10,
+          "failure_count": 0,
+          "elapsed_s": 0.1639982089999421,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-application",
+          "pass": true,
+          "check_count": 23,
+          "failure_count": 0,
+          "elapsed_s": 3.9699176579999857,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-recoil-lifecycle",
+          "pass": true,
+          "check_count": 66,
+          "failure_count": 0,
+          "elapsed_s": 3.805559191000043,
+          "coverage_complete": true
+        }
+      ],
+      "extracted_release_probes": [
+        {
+          "name": "extracted_result",
+          "check_count": 26,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": "4.7.2-stable (official)",
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": null,
+          "debug_feature": null
+        },
+        {
+          "name": "extracted_arm_application",
+          "check_count": 23,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": "4.7.2-stable (official)",
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": null,
+          "debug_feature": null
+        },
+        {
+          "name": "extracted_arm_recoil_lifecycle",
+          "check_count": 66,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": "4.7.2-stable (official)",
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": null,
+          "debug_feature": null
+        },
+        {
+          "name": "extracted_cumulative_application",
+          "check_count": 35,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": "4.7.2-stable (official)",
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": false,
+          "debug_feature": false
+        },
+        {
+          "name": "extracted_release_stress",
+          "check_count": 9,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": {
+            "build": "official",
+            "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+            "hex": 263938,
+            "major": 4,
+            "minor": 7,
+            "patch": 2,
+            "status": "stable",
+            "string": "4.7.2-stable (official)",
+            "timestamp": 0
+          },
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": false,
+          "debug_feature": false
+        }
+      ],
+      "extracted_cumulative_elapsed_s": 13.082244443000036,
+      "source_integrity": {
+        "source_bytes_unchanged": true,
+        "verified_files": 449
+      },
+      "extracted_from_zip": true,
+      "extracted_path_contains_spaces": true,
+      "qualified_payload_rechecked_before_repack": true,
+      "status": "PASS",
+      "source_suite_count": 26,
+      "source_check_count": 1504,
+      "release_check_count": 159,
+      "cumulative_checks": [
+        {
+          "case": "authenticated Rapier3D",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "ordinary ESDF starts Acro with installed physical arm",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "ordinary heavy assembly reserves link mass",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "unarmed flight rejects fresh arm reach and grip acquisition",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "focus recovery does not replay blocked arm commands",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "explicit transit initial condition creates one fresh generation",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "ESDF course preserves Acro and real stowed machinery",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "deliberate Shift main travel accelerates physical assembly",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "ideal ESDF braking advisory uses complete 14000 kg moving assembly rather than 12800 kg hull",
+          "measured": {
+            "actual_hull_mass_kg": 12800.0,
+            "expected_distance_m": 1.63819749476549,
+            "reported_distance_m": 1.63819752319267,
+            "reported_reference_mass_kg": 14000.0
+          },
+          "pass": true
+        },
+        {
+          "case": "disengaged engine retains genuine transit momentum",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "X physically turns articulated assembly to retrograde",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "retrograde main burn needs deliberate Shift",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "physical retrograde burn reduces assembly hull speed",
+          "measured": {
+            "after_m_s": 0.163171917200089,
+            "before_m_s": 0.834091126918793
+          },
+          "pass": true
+        },
+        {
+          "case": "low speed burn stays inhibited",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "explicit Q restores a contact operating direction",
+          "measured": [
+            0.0184006467461586,
+            -0.000223070164793171,
+            -0.999914288520813
+          ],
+          "pass": true
+        },
+        {
+          "case": "ordinary I admits material-relative physical reach",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "actual force-bearing native arm contact precedes grip",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "ordinary O acquires actual material-bearing grip",
+          "measured": {
+            "acquisition_count": 1,
+            "active": true,
+            "anchor_material_m": [
+              2.74940824508667,
+              1.87263369560242,
+              4.53223371505737
+            ],
+            "anchor_world_m": [
+              -2.97576475143433,
+              -0.216747403144836,
+              -0.00103139877319336
+            ],
+            "body_id": "arm_course_transit",
+            "body_instance_id": 79087800065,
+            "candidate": {
+              "available": true,
+              "body_id": "arm_course_transit",
+              "body_instance_id": 79087800065,
+              "cell_id": 12,
+              "distance_m": 0.293387085199356,
+              "end_effector_world_m": [
+                -2.85036110877991,
+                -0.158942550420761,
+                0.257900893688202
+              ],
+              "generation": 0,
+              "normal_alignment": 0.88232409954071,
+              "normal_world": [
+                8.04811643320136e-05,
+                -1.11907711470849e-05,
+                1.0
+              ],
+              "physics_tick": 8003,
+              "position_world_m": [
+                -2.9757866859436,
+                -0.216730684041977,
+                -0.000952214002609253
+              ],
+              "reach_m": 5.65879106521606,
+              "reason": "contact_available",
+              "relative_speed_m_s": 0.0746607482433319
+            },
+            "cell_id": 12,
+            "compression_limit_n": 26000.0,
+            "compression_n": 0.0,
+            "constraint_error_m": 0.286767870187759,
+            "constraint_kind": "bounded_compliant_point_grip",
+            "cooldown_s": 0.0,
+            "end_effector_world_m": [
+              -2.85381197929382,
+              -0.15946751832962,
+              0.249706953763962
+            ],
+            "engagement_fraction": 0.555555555555556,
+            "force_limit_n": 26000.0,
+            "generation": 0,
+            "last_event": {
+              "anchor_world_m": [
+                -2.97578716278076,
+                -0.216730713844299,
+                -0.000951766967773438
+              ],
+              "body_id": "arm_course_transit",
+              "body_instance_id": 79087800065,
+              "cell_id": 12,
+              "constraint_error_m": 0.293386906385422,
+              "end_effector_world_m": [
+                -2.85036110877991,
+                -0.158942550420761,
+                0.257900893688202
+              ],
+              "generation": 0,
+              "kind": "acquired",
+              "load_ratio": 0.0,
+              "physics_tick": 8003,
+              "reason": "grip_engaged",
+              "serial": 1
+            },
+            "last_reason": "grip_engaged",
+            "last_wrench": {
+              "clamp_power_w": 0.0,
+              "common_point_world_m": [
+                -2.91443824768066,
+                -0.18817549943924,
+                0.125397726893425
+              ],
+              "damping_force_n": [
+                591.989074707031,
+                256.683410644531,
+                1329.83813476562
+              ],
+              "delivered_force_n": [
+                -1383.96484375,
+                -665.944763183594,
+                -2730.08935546875
+              ],
+              "delivered_pair_work_j": 18.4358540852865,
+              "effective_stiffness_n_m": 16666.6666666667,
+              "elastic_energy_j": 685.298442840576,
+              "elastic_force_n": [
+                -1975.95373535156,
+                -922.628173828125,
+                -4059.92651367188
+              ],
+              "integration": "implicit_point_effective_mass",
+              "inverse_effective_mass_world_kg_inv": [
+                [
+                  0.0243431776762009,
+                  -0.00391520094126463,
+                  -0.00592669192701578
+                ],
+                [
+                  -0.00391520140692592,
+                  0.0309907700866461,
+                  -0.00275966757908463
+                ],
+                [
+                  -0.00592669239267707,
+                  -0.00275966757908463,
+                  0.0134126581251621
+                ]
+              ],
+              "latch_power_w": 8223.58131408691,
+              "pad_body_instance_id": 96485774031,
+              "pad_center_world_m": [
+                -2.72001004219055,
+                -0.0978934690356255,
+                0.536223471164703
+              ],
+              "pad_force_offset_world_m": [
+                -0.194428205490112,
+                -0.090282030403614,
+                -0.410825729370117
+              ],
+              "pad_point_world_m": [
+                -2.85310411453247,
+                -0.159605398774147,
+                0.251813024282455
+              ],
+              "pad_transmitted_torque_nm": [
+                -27.1092376708984,
+                37.761962890625,
+                4.53128051757812
+              ],
+              "pair_power_w": 286.971710205078,
+              "physics_tick": 8008,
+              "predicted_relative_velocity_m_s": [
+                -0.246662124991417,
+                -0.106951415538788,
+                -0.554099202156067
+              ],
+              "relative_midpoint_velocity_m_s": [
+                0.0017111417837441,
+                0.0211402773857117,
+                -0.11113853007555
+              ],
+              "requested_damping_power_w": -910.336181640625,
+              "requested_force_n": [
+                -1383.96484375,
+                -665.944763183594,
+                -2730.08935546875
+              ],
+              "saturated": false,
+              "target_body_instance_id": 79087800065,
+              "target_center_world_m": [
+                -4.65662002563477,
+                -1.35034239292145,
+                -5.01832056045532
+              ],
+              "target_force_offset_world_m": [
+                1.87235593795776,
+                1.25045800209045,
+                5.30659675598145
+              ],
+              "target_point_world_m": [
+                -2.97577238082886,
+                -0.216745615005493,
+                -0.00101757049560547
+              ],
+              "target_transmitted_torque_nm": [
+                -252.61279296875,
+                2362.4130859375,
+                -448.201293945312
+              ],
+              "world_angular_pair_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "world_linear_pair_residual_n": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "latch_power_limit_w": 9000.0,
+            "latch_work_j": 699.483392139276,
+            "load_ratio": 0.124100008877841,
+            "maximum_constraint_error_m": 0.75,
+            "mean_step_cost_us": 60.4,
+            "normal_world": [
+              8.69333744049072e-05,
+              -1.11013650894165e-05,
+              1.0
+            ],
+            "overload_time_s": 0.0,
+            "peak_force_n": 3132.44775390625,
+            "peak_load_ratio": 0.124100008877841,
+            "release_count": 0,
+            "released_elastic_energy_j": 0.0,
+            "rotational_lock": false,
+            "shear_limit_n": 15000.0,
+            "shear_n": 1535.65478515625,
+            "state": "gripped",
+            "tension_limit_n": 22000.0,
+            "tension_n": 2730.2001953125,
+            "torsional_capacity_nm": 0.0,
+            "total_clamp_work_j": 0.0,
+            "total_damping_work_j": -35.3290147145589,
+            "total_pair_work_j": 42.5715577443441
+          },
+          "pass": true
+        },
+        {
+          "case": "travel to contact does not reset the scene",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "first force-bearing contact remains in low-speed hull envelope",
+          "measured": 0.142397120594978,
+          "pass": true
+        },
+        {
+          "case": "native pre-contact material-point speed remains bounded",
+          "measured": 0.119352579116821,
+          "pass": true
+        },
+        {
+          "case": "real grip remains held unpowered for four seconds",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "engagement attempt is visibly inhibited by actual grip",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "grip does not invoke hidden translation or rotation assistance",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "finite physical arm pull moves actual hull",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "finite push establishes outward relative momentum before release",
+          "measured": 0.0612112432718277,
+          "pass": true
+        },
+        {
+          "case": "ordinary O releases without engine re-engagement",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "released assembly has continuously observed contact-free coast",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "complete assembly conserves released coast momentum",
+          "measured": 0.00476553244516253,
+          "pass": true
+        },
+        {
+          "case": "release never silently re-engages main engine",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "fresh physical contact reacquires the same material body after separated coast",
+          "measured": {
+            "acquisition_count": 2,
+            "active": true,
+            "anchor_material_m": [
+              2.69745302200317,
+              1.84073400497437,
+              4.54676103591919
+            ],
+            "anchor_world_m": [
+              -2.42641115188599,
+              0.115340709686279,
+              -0.52387809753418
+            ],
+            "body_id": "arm_course_transit",
+            "body_instance_id": 79087800065,
+            "candidate": {
+              "available": true,
+              "body_id": "arm_course_transit",
+              "body_instance_id": 79087800065,
+              "cell_id": 12,
+              "distance_m": 0.00182705570477992,
+              "end_effector_world_m": [
+                -2.42739224433899,
+                0.114782333374023,
+                -0.520930290222168
+              ],
+              "generation": 0,
+              "normal_alignment": 0.999994397163391,
+              "normal_world": [
+                0.101807735860348,
+                0.0689324140548706,
+                0.992412984371185
+              ],
+              "physics_tick": 11217,
+              "position_world_m": [
+                -2.42757225036621,
+                0.114655956625938,
+                -0.522744059562683
+              ],
+              "reach_m": 5.42075109481812,
+              "reason": "contact_available",
+              "relative_speed_m_s": 0.0954241380095482
+            },
+            "cell_id": 12,
+            "compression_limit_n": 26000.0,
+            "compression_n": 0.0,
+            "constraint_error_m": 0.000925454485695809,
+            "constraint_kind": "bounded_compliant_point_grip",
+            "cooldown_s": 0.0,
+            "end_effector_world_m": [
+              -2.427321434021,
+              0.115189999341965,
+              -0.523908257484436
+            ],
+            "engagement_fraction": 0.555555555555556,
+            "force_limit_n": 26000.0,
+            "generation": 0,
+            "last_event": {
+              "anchor_world_m": [
+                -2.42757225036621,
+                0.114656090736389,
+                -0.522743701934814
+              ],
+              "body_id": "arm_course_transit",
+              "body_instance_id": 79087800065,
+              "cell_id": 12,
+              "constraint_error_m": 0.00182669144123793,
+              "end_effector_world_m": [
+                -2.42739224433899,
+                0.114782333374023,
+                -0.520930290222168
+              ],
+              "generation": 0,
+              "kind": "acquired",
+              "load_ratio": 0.0,
+              "physics_tick": 11217,
+              "reason": "grip_engaged",
+              "serial": 3
+            },
+            "last_reason": "grip_engaged",
+            "last_wrench": {
+              "clamp_power_w": 0.0,
+              "common_point_world_m": [
+                -2.42706227302551,
+                0.115156278014183,
+                -0.523707389831543
+              ],
+              "damping_force_n": [
+                -6.82291269302368,
+                0.668109774589539,
+                -3.51275491714478
+              ],
+              "delivered_force_n": [
+                7.61439800262451,
+                3.09820628166199,
+                -3.20506191253662
+              ],
+              "delivered_pair_work_j": 7.6100471233076e-05,
+              "effective_stiffness_n_m": 16666.6666666667,
+              "elastic_energy_j": 0.00713721656590375,
+              "elastic_force_n": [
+                14.437310218811,
+                2.43009638786316,
+                0.307693421840668
+              ],
+              "integration": "implicit_point_effective_mass",
+              "inverse_effective_mass_world_kg_inv": [
+                [
+                  0.0175445172935724,
+                  0.00016072002472356,
+                  -0.000776252651121467
+                ],
+                [
+                  0.000160719995619729,
+                  0.0208120886236429,
+                  -0.000763658434152603
+                ],
+                [
+                  -0.000776252709329128,
+                  -0.000763658434152603,
+                  0.0101333232596517
+                ]
+              ],
+              "latch_power_w": 0.085646598790845,
+              "pad_body_instance_id": 96485774031,
+              "pad_center_world_m": [
+                -2.39487957954407,
+                0.137094616889954,
+                -0.206150278449059
+              ],
+              "pad_force_offset_world_m": [
+                -0.0321826934814453,
+                -0.0219383388757706,
+                -0.317557096481323
+              ],
+              "pad_point_world_m": [
+                -2.42751908302307,
+                0.115085698664188,
+                -0.523728787899017
+              ],
+              "pad_transmitted_torque_nm": [
+                1.05417108535767,
+                -2.52115368843079,
+                0.0673386231064796
+              ],
+              "pair_power_w": -0.00693538226187229,
+              "physics_tick": 11222,
+              "predicted_relative_velocity_m_s": [
+                0.00284288031980395,
+                -0.000278379069641232,
+                0.00146364793181419
+              ],
+              "relative_midpoint_velocity_m_s": [
+                0.000566599890589714,
+                -0.00141423754394054,
+                0.00214289128780365
+              ],
+              "requested_damping_power_w": -0.0247241482138634,
+              "requested_force_n": [
+                7.61439800262451,
+                3.09820628166199,
+                -3.20506191253662
+              ],
+              "saturated": false,
+              "target_body_instance_id": 79087800065,
+              "target_center_world_m": [
+                -4.56051063537598,
+                -1.31231284141541,
+                -5.26101207733154
+              ],
+              "target_force_offset_world_m": [
+                2.27983546257019,
+                1.52543485164642,
+                4.87958478927612
+              ],
+              "target_point_world_m": [
+                -2.42660546302795,
+                0.115226864814758,
+                -0.523685932159424
+              ],
+              "target_transmitted_torque_nm": [
+                19.2522735595703,
+                -42.9095573425293,
+                4.25945472717285
+              ],
+              "world_angular_pair_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "world_linear_pair_residual_n": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "latch_power_limit_w": 9000.0,
+            "latch_work_j": 1224.26219477101,
+            "load_ratio": 0.000569807370503743,
+            "maximum_constraint_error_m": 0.75,
+            "mean_step_cost_us": 50.4644444444445,
+            "normal_world": [
+              0.102009624242783,
+              0.0690667256712914,
+              0.992382943630219
+            ],
+            "overload_time_s": 0.0,
+            "peak_force_n": 5227.2080078125,
+            "peak_load_ratio": 0.206199263139205,
+            "release_count": 1,
+            "released_elastic_energy_j": 144.878723698717,
+            "rotational_lock": false,
+            "shear_limit_n": 15000.0,
+            "shear_n": 8.54711055755615,
+            "state": "gripped",
+            "tension_limit_n": 22000.0,
+            "tension_n": 2.19026613235474,
+            "torsional_capacity_nm": 0.0,
+            "total_clamp_work_j": 0.0,
+            "total_damping_work_j": -5261.33212944331,
+            "total_pair_work_j": 5728.71816266956
+          },
+          "pass": true
+        },
+        {
+          "case": "reacquisition preserves bounded native material-point closing speed",
+          "measured": 0.0984270870685577,
+          "pass": true
+        },
+        {
+          "case": "reacquisition preserves the low-speed hull envelope",
+          "measured": 0.144696488976479,
+          "pass": true
+        },
+        {
+          "case": "transit and reacquisition preserve the physical scene generation",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "fresh explicit O release remains available while flight input is unarmed",
+          "measured": null,
+          "pass": true
+        }
+      ],
+      "cumulative_simulation_ticks": 11225
+    },
+    {
+      "platform": "windows",
+      "job": {
+        "id": 150949341102,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49072586523/job/150949341102"
+      },
+      "artifact": {
+        "id": 16659445191,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49072586523/artifacts/16659445191",
+        "sha256": "7745691049c7c500dc8500b239f55640448498672b7dffeac6d6a301b2f557ee",
+        "bytes": 92941259
+      },
+      "portable_archive": {
+        "bytes": 71702083,
+        "file": "ASTROMECHA-CUMULATIVE-001-c4dd7523826f-Windows.zip",
+        "sha256": "1e41b8a44f1caf02be102f5528539cabf4eede8ea50e219739ed15fbfcc3ba58"
+      },
+      "source": {
+        "checkout_rechecked_after_copy": true,
+        "commit": "c4dd7523826f7d860a3e4b47e492aa6002f0f574",
+        "content_sha256": "7427a2c0f7d477a00b4d2d0281baec049515516771b3dfec3fc1289661dc700c",
+        "dirty": false,
+        "file_count": 449,
+        "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+        "repository": "https://github.com/techrote/astromecha",
+        "status_porcelain": "",
+        "tree": "521b08ff5311058769091eb1e96c399a313dbf62"
+      },
+      "source_suites": [
+        {
+          "suite": "flight",
+          "pass": true,
+          "check_count": 170,
+          "failure_count": 0,
+          "elapsed_s": 4.75,
+          "coverage_complete": true
+        },
+        {
+          "suite": "flight-collision",
+          "pass": true,
+          "check_count": 31,
+          "failure_count": 0,
+          "elapsed_s": 1.156000000000006,
+          "coverage_complete": true
+        },
+        {
+          "suite": "asteroid",
+          "pass": true,
+          "check_count": 188,
+          "failure_count": 0,
+          "elapsed_s": 2.0790000000000077,
+          "coverage_complete": true
+        },
+        {
+          "suite": "asteroid-mounted",
+          "pass": true,
+          "check_count": 41,
+          "failure_count": 0,
+          "elapsed_s": 3.109000000000009,
+          "coverage_complete": true
+        },
+        {
+          "suite": "asteroid-stress",
+          "pass": true,
+          "check_count": 9,
+          "failure_count": 0,
+          "elapsed_s": 2.625,
+          "coverage_complete": true
+        },
+        {
+          "suite": "presentation",
+          "pass": true,
+          "check_count": 62,
+          "failure_count": 0,
+          "elapsed_s": 2.921999999999997,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-control-002",
+          "pass": true,
+          "check_count": 34,
+          "failure_count": 0,
+          "elapsed_s": 5.796999999999997,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-lock-transition-002",
+          "pass": true,
+          "check_count": 12,
+          "failure_count": 0,
+          "elapsed_s": 0.3119999999999834,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-reset-path-002",
+          "pass": true,
+          "check_count": 15,
+          "failure_count": 0,
+          "elapsed_s": 0.29699999999999704,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-obstruction-recovery-002",
+          "pass": true,
+          "check_count": 15,
+          "failure_count": 0,
+          "elapsed_s": 0.29699999999999704,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-owned-assembly",
+          "pass": true,
+          "check_count": 11,
+          "failure_count": 0,
+          "elapsed_s": 0.38999999999998636,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-attitude-acquisition-002",
+          "pass": true,
+          "check_count": 35,
+          "failure_count": 0,
+          "elapsed_s": 0.39099999999999113,
+          "coverage_complete": true
+        },
+        {
+          "suite": "recoil-comparison",
+          "pass": true,
+          "check_count": 6,
+          "failure_count": 0,
+          "elapsed_s": 1.703000000000003,
+          "coverage_complete": true
+        },
+        {
+          "suite": "application",
+          "pass": true,
+          "check_count": 26,
+          "failure_count": 0,
+          "elapsed_s": 29.28200000000001,
+          "coverage_complete": true
+        },
+        {
+          "suite": "render-profile",
+          "pass": true,
+          "check_count": 39,
+          "failure_count": 0,
+          "elapsed_s": 2.2660000000000196,
+          "coverage_complete": true
+        },
+        {
+          "suite": "esdf-propulsion",
+          "pass": true,
+          "check_count": 84,
+          "failure_count": 0,
+          "elapsed_s": 5.890999999999991,
+          "coverage_complete": true
+        },
+        {
+          "suite": "esdf-startup",
+          "pass": true,
+          "check_count": 14,
+          "failure_count": 0,
+          "elapsed_s": 4.968000000000018,
+          "coverage_complete": true
+        },
+        {
+          "suite": "esdf-articulation",
+          "pass": true,
+          "check_count": 35,
+          "failure_count": 0,
+          "elapsed_s": 22.218999999999994,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-articulation",
+          "pass": true,
+          "check_count": 77,
+          "failure_count": 0,
+          "elapsed_s": 2.0780000000000314,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-actuator-wrench",
+          "pass": true,
+          "check_count": 20,
+          "failure_count": 0,
+          "elapsed_s": 0.4060000000000059,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-grip",
+          "pass": true,
+          "check_count": 285,
+          "failure_count": 0,
+          "elapsed_s": 0.7810000000000059,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-grip-assembly",
+          "pass": true,
+          "check_count": 50,
+          "failure_count": 0,
+          "elapsed_s": 2.906000000000006,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-performance",
+          "pass": true,
+          "check_count": 146,
+          "failure_count": 0,
+          "elapsed_s": 6.25,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-reach-controller",
+          "pass": true,
+          "check_count": 10,
+          "failure_count": 0,
+          "elapsed_s": 0.3129999999999882,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-application",
+          "pass": true,
+          "check_count": 23,
+          "failure_count": 0,
+          "elapsed_s": 6.9220000000000255,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-recoil-lifecycle",
+          "pass": true,
+          "check_count": 66,
+          "failure_count": 0,
+          "elapsed_s": 6.437999999999988,
+          "coverage_complete": true
+        }
+      ],
+      "extracted_release_probes": [
+        {
+          "name": "extracted_result",
+          "check_count": 26,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": "4.7.2-stable (official)",
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": null,
+          "debug_feature": null
+        },
+        {
+          "name": "extracted_arm_application",
+          "check_count": 23,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": "4.7.2-stable (official)",
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": null,
+          "debug_feature": null
+        },
+        {
+          "name": "extracted_arm_recoil_lifecycle",
+          "check_count": 66,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": "4.7.2-stable (official)",
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": null,
+          "debug_feature": null
+        },
+        {
+          "name": "extracted_cumulative_application",
+          "check_count": 35,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": "4.7.2-stable (official)",
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": false,
+          "debug_feature": false
+        },
+        {
+          "name": "extracted_release_stress",
+          "check_count": 9,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": {
+            "build": "official",
+            "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+            "hex": 263938,
+            "major": 4,
+            "minor": 7,
+            "patch": 2,
+            "status": "stable",
+            "string": "4.7.2-stable (official)",
+            "timestamp": 0
+          },
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": false,
+          "debug_feature": false
+        }
+      ],
+      "extracted_cumulative_elapsed_s": 19.218999999999994,
+      "source_integrity": {
+        "source_bytes_unchanged": true,
+        "verified_files": 449
+      },
+      "extracted_from_zip": true,
+      "extracted_path_contains_spaces": true,
+      "qualified_payload_rechecked_before_repack": true,
+      "status": "PASS",
+      "source_suite_count": 26,
+      "source_check_count": 1504,
+      "release_check_count": 159,
+      "cumulative_checks": [
+        {
+          "case": "authenticated Rapier3D",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "ordinary ESDF starts Acro with installed physical arm",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "ordinary heavy assembly reserves link mass",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "unarmed flight rejects fresh arm reach and grip acquisition",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "focus recovery does not replay blocked arm commands",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "explicit transit initial condition creates one fresh generation",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "ESDF course preserves Acro and real stowed machinery",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "deliberate Shift main travel accelerates physical assembly",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "ideal ESDF braking advisory uses complete 14000 kg moving assembly rather than 12800 kg hull",
+          "measured": {
+            "actual_hull_mass_kg": 12800.0,
+            "expected_distance_m": 1.63819749476549,
+            "reported_distance_m": 1.63819752319267,
+            "reported_reference_mass_kg": 14000.0
+          },
+          "pass": true
+        },
+        {
+          "case": "disengaged engine retains genuine transit momentum",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "X physically turns articulated assembly to retrograde",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "retrograde main burn needs deliberate Shift",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "physical retrograde burn reduces assembly hull speed",
+          "measured": {
+            "after_m_s": 0.163188070058823,
+            "before_m_s": 0.834091126918793
+          },
+          "pass": true
+        },
+        {
+          "case": "low speed burn stays inhibited",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "explicit Q restores a contact operating direction",
+          "measured": [
+            0.0183861870318651,
+            -0.00021476332040038,
+            -0.999923586845398
+          ],
+          "pass": true
+        },
+        {
+          "case": "ordinary I admits material-relative physical reach",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "actual force-bearing native arm contact precedes grip",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "ordinary O acquires actual material-bearing grip",
+          "measured": {
+            "acquisition_count": 1,
+            "active": true,
+            "anchor_material_m": [
+              2.75396084785461,
+              1.87374031543732,
+              4.53119277954102
+            ],
+            "anchor_world_m": [
+              -2.97114372253418,
+              -0.215570688247681,
+              -0.000999927520751953
+            ],
+            "body_id": "arm_course_transit",
+            "body_instance_id": 79020691201,
+            "candidate": {
+              "available": true,
+              "body_id": "arm_course_transit",
+              "body_instance_id": 79020691201,
+              "cell_id": 12,
+              "distance_m": 0.293393045663834,
+              "end_effector_world_m": [
+                -2.84563159942627,
+                -0.157985553145409,
+                0.257935523986816
+              ],
+              "generation": 0,
+              "normal_alignment": 0.882316112518311,
+              "normal_world": [
+                7.57426023483276e-05,
+                -1.20252370834351e-05,
+                1.0
+              ],
+              "physics_tick": 8001,
+              "position_world_m": [
+                -2.97116446495056,
+                -0.215554684400558,
+                -0.000921130180358887
+              ],
+              "reach_m": 5.65918922424316,
+              "reason": "contact_available",
+              "relative_speed_m_s": 0.0756000205874443
+            },
+            "cell_id": 12,
+            "compression_limit_n": 26000.0,
+            "compression_n": 0.0,
+            "constraint_error_m": 0.28658139705658,
+            "constraint_kind": "bounded_compliant_point_grip",
+            "cooldown_s": 0.0,
+            "end_effector_world_m": [
+              -2.84916806221008,
+              -0.158129766583443,
+              0.249672204256058
+            ],
+            "engagement_fraction": 0.555555555555556,
+            "force_limit_n": 26000.0,
+            "generation": 0,
+            "last_event": {
+              "anchor_world_m": [
+                -2.97116446495056,
+                -0.215554594993591,
+                -0.000920295715332031
+              ],
+              "body_id": "arm_course_transit",
+              "body_instance_id": 79020691201,
+              "cell_id": 12,
+              "constraint_error_m": 0.293392270803452,
+              "end_effector_world_m": [
+                -2.84563159942627,
+                -0.157985553145409,
+                0.257935523986816
+              ],
+              "generation": 0,
+              "kind": "acquired",
+              "load_ratio": 0.0,
+              "physics_tick": 8001,
+              "reason": "grip_engaged",
+              "serial": 1
+            },
+            "last_reason": "grip_engaged",
+            "last_wrench": {
+              "clamp_power_w": 0.0,
+              "common_point_world_m": [
+                -2.90991902351379,
+                -0.186953514814377,
+                0.125363543629646
+              ],
+              "damping_force_n": [
+                629.196838378906,
+                227.444381713867,
+                1321.57116699219
+              ],
+              "delivered_force_n": [
+                -1339.02526855469,
+                -700.073608398438,
+                -2737.1083984375
+              ],
+              "delivered_pair_work_j": 18.4696655273438,
+              "effective_stiffness_n_m": 16666.6666666667,
+              "elastic_energy_j": 684.407539665699,
+              "elastic_force_n": [
+                -1968.22204589844,
+                -927.517822265625,
+                -4058.67895507813
+              ],
+              "integration": "implicit_point_effective_mass",
+              "inverse_effective_mass_world_kg_inv": [
+                [
+                  0.0243146624416113,
+                  -0.00389956030994654,
+                  -0.00593417277559638
+                ],
+                [
+                  -0.00389956054277718,
+                  0.0310023222118616,
+                  -0.00274664047174156
+                ],
+                [
+                  -0.00593417230993509,
+                  -0.00274664047174156,
+                  0.01341662555933
+                ]
+              ],
+              "latch_power_w": 8212.89047598839,
+              "pad_body_instance_id": 96418665167,
+              "pad_center_world_m": [
+                -2.71516823768616,
+                -0.0970826596021652,
+                0.536023318767548
+              ],
+              "pad_force_offset_world_m": [
+                -0.194750785827637,
+                -0.0898708552122116,
+                -0.410659790039063
+              ],
+              "pad_point_world_m": [
+                -2.84868764877319,
+                -0.158338233828545,
+                0.251712709665298
+              ],
+              "pad_transmitted_torque_nm": [
+                -41.5058288574219,
+                16.829833984375,
+                16.0005416870117
+              ],
+              "pair_power_w": 291.773376464844,
+              "physics_tick": 8006,
+              "predicted_relative_velocity_m_s": [
+                -0.26216533780098,
+                -0.0947684943675995,
+                -0.550654649734497
+              ],
+              "relative_midpoint_velocity_m_s": [
+                -0.0357404090464115,
+                0.0546389371156693,
+                -0.103089585900307
+              ],
+              "requested_damping_power_w": -914.237487792969,
+              "requested_force_n": [
+                -1339.02526855469,
+                -700.073608398438,
+                -2737.1083984375
+              ],
+              "saturated": false,
+              "target_body_instance_id": 79020691201,
+              "target_center_world_m": [
+                -4.65662670135498,
+                -1.35033714771271,
+                -5.0182991027832
+              ],
+              "target_force_offset_world_m": [
+                1.87688088417053,
+                1.25167465209961,
+                5.30654191970825
+              ],
+              "target_point_world_m": [
+                -2.97115039825439,
+                -0.215568780899048,
+                -0.000985622406005859
+              ],
+              "target_transmitted_torque_nm": [
+                -416.63525390625,
+                2106.56591796875,
+                -334.97607421875
+              ],
+              "world_angular_pair_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "world_linear_pair_residual_n": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "latch_power_limit_w": 9000.0,
+            "latch_work_j": 699.241956075033,
+            "load_ratio": 0.124418545809659,
+            "maximum_constraint_error_m": 0.75,
+            "mean_step_cost_us": 75.8,
+            "normal_world": [
+              8.19712804513983e-05,
+              -1.18613224913133e-05,
+              1.0
+            ],
+            "overload_time_s": 0.0,
+            "peak_force_n": 3126.47631835938,
+            "peak_load_ratio": 0.124418545809659,
+            "release_count": 0,
+            "released_elastic_energy_j": 0.0,
+            "rotational_lock": false,
+            "shear_limit_n": 15000.0,
+            "shear_n": 1510.80993652344,
+            "state": "gripped",
+            "tension_limit_n": 22000.0,
+            "tension_n": 2737.2080078125,
+            "torsional_capacity_nm": 0.0,
+            "total_clamp_work_j": 0.0,
+            "total_damping_work_j": -35.6462112426758,
+            "total_pair_work_j": 42.7987201690674
+          },
+          "pass": true
+        },
+        {
+          "case": "travel to contact does not reset the scene",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "first force-bearing contact remains in low-speed hull envelope",
+          "measured": 0.142379924654961,
+          "pass": true
+        },
+        {
+          "case": "native pre-contact material-point speed remains bounded",
+          "measured": 0.116423614323139,
+          "pass": true
+        },
+        {
+          "case": "real grip remains held unpowered for four seconds",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "engagement attempt is visibly inhibited by actual grip",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "grip does not invoke hidden translation or rotation assistance",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "finite physical arm pull moves actual hull",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "finite push establishes outward relative momentum before release",
+          "measured": 0.0606858879327774,
+          "pass": true
+        },
+        {
+          "case": "ordinary O releases without engine re-engagement",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "released assembly has continuously observed contact-free coast",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "complete assembly conserves released coast momentum",
+          "measured": 0.00415756506845355,
+          "pass": true
+        },
+        {
+          "case": "release never silently re-engages main engine",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "fresh physical contact reacquires the same material body after separated coast",
+          "measured": {
+            "acquisition_count": 2,
+            "active": true,
+            "anchor_material_m": [
+              2.69648265838623,
+              1.84261441230774,
+              4.54669618606567
+            ],
+            "anchor_world_m": [
+              -2.42659664154053,
+              0.115039944648743,
+              -0.52337646484375
+            ],
+            "body_id": "arm_course_transit",
+            "body_instance_id": 79020691201,
+            "candidate": {
+              "available": true,
+              "body_id": "arm_course_transit",
+              "body_instance_id": 79020691201,
+              "cell_id": 12,
+              "distance_m": 0.000242323949350975,
+              "end_effector_world_m": [
+                -2.42774033546448,
+                0.114378027617931,
+                -0.52200049161911
+              ],
+              "generation": 0,
+              "normal_alignment": 1.0,
+              "normal_world": [
+                0.101970888674259,
+                0.0684847608208656,
+                0.992427229881287
+              ],
+              "physics_tick": 11214,
+              "position_world_m": [
+                -2.42776489257813,
+                0.114361435174942,
+                -0.522240996360779
+              ],
+              "reach_m": 5.41866254806519,
+              "reason": "contact_available",
+              "relative_speed_m_s": 0.0906465873122215
+            },
+            "cell_id": 12,
+            "compression_limit_n": 26000.0,
+            "compression_n": 0.0,
+            "constraint_error_m": 0.000151863525388762,
+            "constraint_kind": "bounded_compliant_point_grip",
+            "cooldown_s": 0.0,
+            "end_effector_world_m": [
+              -2.42663478851318,
+              0.115008562803268,
+              -0.523514330387115
+            ],
+            "engagement_fraction": 0.555555555555556,
+            "force_limit_n": 26000.0,
+            "generation": 0,
+            "last_event": {
+              "anchor_world_m": [
+                -2.42776465415955,
+                0.114361524581909,
+                -0.52224063873291
+              ],
+              "body_id": "arm_course_transit",
+              "body_instance_id": 79020691201,
+              "cell_id": 12,
+              "constraint_error_m": 0.000241938803810626,
+              "end_effector_world_m": [
+                -2.42774033546448,
+                0.114378027617931,
+                -0.52200049161911
+              ],
+              "generation": 0,
+              "kind": "acquired",
+              "load_ratio": 0.0,
+              "physics_tick": 11214,
+              "reason": "grip_engaged",
+              "serial": 3
+            },
+            "last_reason": "grip_engaged",
+            "last_wrench": {
+              "clamp_power_w": 0.0,
+              "common_point_world_m": [
+                -2.42680978775024,
+                0.114913858473301,
+                -0.523256778717041
+              ],
+              "damping_force_n": [
+                0.188866630196571,
+                0.491768151521683,
+                -2.69502663612366
+              ],
+              "delivered_force_n": [
+                0.826640844345093,
+                0.984544634819031,
+                -0.590976059436798
+              ],
+              "delivered_pair_work_j": -2.07337707252009e-05,
+              "effective_stiffness_n_m": 16666.6666666667,
+              "elastic_energy_j": 0.000192187762001102,
+              "elastic_force_n": [
+                0.637774229049683,
+                0.492776542901993,
+                2.10405039787292
+              ],
+              "integration": "implicit_point_effective_mass",
+              "inverse_effective_mass_world_kg_inv": [
+                [
+                  0.0175402127206326,
+                  0.000144138641189784,
+                  -0.000786030548624694
+                ],
+                [
+                  0.000144138641189784,
+                  0.0208152998238802,
+                  -0.00075948255835101
+                ],
+                [
+                  -0.000786030606832355,
+                  -0.00075948255835101,
+                  0.0101350070908666
+                ]
+              ],
+              "latch_power_w": 0.00230625314401323,
+              "pad_body_instance_id": 96418665167,
+              "pad_center_world_m": [
+                -2.39415144920349,
+                0.136762872338295,
+                -0.205744728446007
+              ],
+              "pad_force_offset_world_m": [
+                -0.0326583385467529,
+                -0.021849013864994,
+                -0.317512035369873
+              ],
+              "pad_point_world_m": [
+                -2.42682838439941,
+                0.114900782704353,
+                -0.523329257965088
+              ],
+              "pad_transmitted_torque_nm": [
+                0.325517028570175,
+                -0.28176873922348,
+                -0.0140923038125038
+              ],
+              "pair_power_w": -0.00155689171515405,
+              "physics_tick": 11219,
+              "predicted_relative_velocity_m_s": [
+                -7.86944292485714e-05,
+                -0.00020490339375101,
+                0.00112292775884271
+              ],
+              "relative_midpoint_velocity_m_s": [
+                -0.000330459326505661,
+                -0.000555929727852345,
+                0.00124604534357786
+              ],
+              "requested_damping_power_w": -0.00314194778911769,
+              "requested_force_n": [
+                0.826640844345093,
+                0.984544634819031,
+                -0.590976059436798
+              ],
+              "saturated": false,
+              "target_body_instance_id": 79020691201,
+              "target_center_world_m": [
+                -4.56055450439453,
+                -1.31234848499298,
+                -5.26076173782349
+              ],
+              "target_force_offset_world_m": [
+                2.28015661239624,
+                1.52516257762909,
+                4.8798041343689
+              ],
+              "target_point_world_m": [
+                -2.42679142951965,
+                0.114926934242249,
+                -0.523184299468994
+              ],
+              "target_transmitted_torque_nm": [
+                5.50776290893555,
+                -5.17720699310303,
+                -0.920933604240417
+              ],
+              "world_angular_pair_residual_nm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "world_linear_pair_residual_n": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "latch_power_limit_w": 9000.0,
+            "latch_work_j": 1223.85700089893,
+            "load_ratio": 8.97678693135579e-05,
+            "maximum_constraint_error_m": 0.75,
+            "mean_step_cost_us": 71.1044444444444,
+            "normal_world": [
+              0.102174200117588,
+              0.0686181113123894,
+              0.992397129535675
+            ],
+            "overload_time_s": 0.0,
+            "peak_force_n": 5225.0361328125,
+            "peak_load_ratio": 0.205485329367898,
+            "release_count": 1,
+            "released_elastic_energy_j": 123.661853325472,
+            "rotational_lock": false,
+            "shear_limit_n": 15000.0,
+            "shear_n": 1.34651803970337,
+            "state": "gripped",
+            "tension_limit_n": 22000.0,
+            "tension_n": 0.434516847133636,
+            "torsional_capacity_nm": 0.0,
+            "total_clamp_work_j": 0.0,
+            "total_damping_work_j": -5254.20874301237,
+            "total_pair_work_j": 5736.17911152617
+          },
+          "pass": true
+        },
+        {
+          "case": "reacquisition preserves bounded native material-point closing speed",
+          "measured": 0.0970288068056107,
+          "pass": true
+        },
+        {
+          "case": "reacquisition preserves the low-speed hull envelope",
+          "measured": 0.145033344626427,
+          "pass": true
+        },
+        {
+          "case": "transit and reacquisition preserve the physical scene generation",
+          "measured": null,
+          "pass": true
+        },
+        {
+          "case": "fresh explicit O release remains available while flight input is unarmed",
+          "measured": null,
+          "pass": true
+        }
+      ],
+      "cumulative_simulation_ticks": 11222
+    }
+  ],
+  "limits": [
+    "Hosted headless functional qualification does not establish owner-hardware rendering performance",
+    "Owner subjective acceptance not run",
+    "Separate exact-source Firefox/Chromium cumulative admission is required"
+  ]
+}

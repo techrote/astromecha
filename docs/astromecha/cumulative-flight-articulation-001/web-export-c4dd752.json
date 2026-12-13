@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "application": "c4dd7523826f7d860a3e4b47e492aa6002f0f574",
+  "tree": "521b08ff5311058769091eb1e96c399a313dbf62",
+  "workflow_run": 49072586515,
+  "artifact_id": 16658801525,
+  "artifact_bytes": 42072963,
+  "artifact_sha256": "24c3cb71bf8d45a9635031657d4fe40a39d38ecb91aae3490fa97e7415c4bfe3",
+  "manifest_sha256": "867c03fe0acf21e881955a3abab422e49d29237709b7bfe0f1df13cfc63768e3",
+  "source": {
+    "checkout_rechecked_after_copy": true,
+    "commit": "c4dd7523826f7d860a3e4b47e492aa6002f0f574",
+    "content_sha256": "cc24171625bc58d5ecef045cb11e5aba02e706535e145406f5fa8f469be4cd6f",
+    "dirty": false,
+    "file_count": 449,
+    "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "repository": "https://github.com/techrote/astromecha",
+    "status_porcelain": "",
+    "tree": "521b08ff5311058769091eb1e96c399a313dbf62"
+  },
+  "payload_file_count": 367,
+  "payload_bytes": 83108274,
+  "every_payload_file_sha256_verified": true,
+  "exact_payload_file_set_verified": true,
+  "engine": "4.7.2-stable",
+  "rapier": "0.36.1",
+  "main_scene": "res://scenes/astromecha/asteroid_run.tscn",
+  "threads": false,
+  "extensions": true,
+  "runtime_files": {
+    "index.html": {
+      "bytes": 13323,
+      "sha256": "3ce17802638be51603f83c2bf3fe834fe88eb3a206e6702efe39cce24aac056b"
+    },
+    "index.js": {
+      "bytes": 2859484,
+      "sha256": "631bbecee5e5136b5f29ed7dedb31a5d022d65da4b639b6e52a48d0c5e3d3154"
+    },
+    "index.wasm": {
+      "bytes": 1508095,
+      "sha256": "d37e06f7126849a81fa099f1cf89f0d8ccbb87502b8c857492490dff66fad95a"
+    },
+    "index.side.wasm": {
+      "bytes": 44078870,
+      "sha256": "e0c3b75ff009c54b83a02ae819e04dd1f533f457c54e516f440a564d8f308a07"
+    },
+    "index.pck": {
+      "bytes": 1553060,
+      "sha256": "b33e41a48d00d4df9dd0a0bcdfcfaa8e793d1012b86820bd71f8b9b9fe00db5c"
+    },
+    "godot_rapier.wasm": {
+      "bytes": 3658656,
+      "sha256": "eb68468161c03e87cb311f58f83cca47c4e758b7cf856faed925f609d5a7c633"
+    }
+  },
+  "archive_authentication": [
+    {
+      "name": "Godot_v4.7.2-stable_linux.x86_64.zip",
+      "bytes": 77860424,
+      "expected_sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4",
+      "actual_sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4"
+    },
+    {
+      "name": "godot-rapier-2d-single.zip",
+      "bytes": 111471098,
+      "expected_sha256": "2fbe3bf3a4a528c9b9b845a9511a1e51415030f06e335f93d1ae93ce5ae5d870",
+      "actual_sha256": "2fbe3bf3a4a528c9b9b845a9511a1e51415030f06e335f93d1ae93ce5ae5d870"
+    },
+    {
+      "name": "godot-rapier-3d-single.zip",
+      "bytes": 125956303,
+      "expected_sha256": "2bc5533491f6a229f8bfe3eb22b789e4574ef5f37cd324ea02ef118e965848f6",
+      "actual_sha256": "2bc5533491f6a229f8bfe3eb22b789e4574ef5f37cd324ea02ef118e965848f6"
+    },
+    {
+      "name": "Godot_v4.7.2-stable_export_templates.tpz",
+      "bytes": 1281349702,
+      "expected_sha256": "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011",
+      "actual_sha256": "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011"
+    }
+  ],
+  "status": "EXPORT_AUTHENTICATED_BROWSER_QUALIFICATION_PENDING",
+  "qualification_run": "https://github.com/techrote/astromecha/actions/runs/49072586515",
+  "staging_requirement": "Transfer exact qualified export; authenticate complete staged payload; verify actual served MANIFEST and executable/runtime files before selection."
+}

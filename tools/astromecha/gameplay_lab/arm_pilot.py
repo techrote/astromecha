@@ -472,7 +472,28 @@ class ArmPilot(Pilot):
 
     def pull_push_release(self):
         before = self.state()
-        self.hold("BracketLeft", 120)
+        # The retained c4dd run admitted 132 shrinking-reference ticks for a
+        # nominal 120-tick hold: generic action logging happened before key-up.
+        # Keep the same physical pull intent and release its ordinary key before
+        # any diagnostic RPC or screenshot can prolong that command.
+        pull_action = {"action": "bounded_mechanical_pull", "requested_ticks": 120,
+                       "start": self.clock(), "authority": "ordinary BracketLeft; key-up precedes diagnostic logging"}
+        pull_start = self.state()["physics_tick"]
+        pull_action["tick"] = pull_start
+        self.result["actions"].append(pull_action)
+        self.keys.add("BracketLeft")
+        self.page.keyboard.down("BracketLeft")
+        try:
+            remaining = min(40.0, self.deadline - time.monotonic())
+            if remaining <= 0:
+                raise TimeoutError("scenario wall budget exhausted during mechanical pull")
+            self.page.wait_for_function("window.astromechaState && astromechaState.physics_tick >= "
+                                        + str(pull_start + 120), timeout=remaining * 1000)
+        finally:
+            self.page.keyboard.up("BracketLeft")
+            self.keys.discard("BracketLeft")
+        pull_action["end"] = self.clock()
+        pull_action["end_tick"] = self.state()["physics_tick"]
         self.checkpoint("08-pulled")
         after = self.state()
         self.check("pull retained physical attachment", self.arm().get("grip", {}).get("active", False))
@@ -483,7 +504,7 @@ class ArmPilot(Pilot):
         push_before = self.state()
         push_start = push_before["physics_tick"]
         action = {"action": "physical_push_then_prompt_release", "start": self.clock(),
-                  "tick": push_start, "minimum_outward_m_s": .06, "pilot_margin_m_s": .09,
+                  "tick": push_start, "minimum_outward_m_s": .06, "pilot_margin_m_s": .075,
                   "authority": "ordinary BracketRight down/up followed immediately by O; screenshots follow release"}
         self.result["actions"].append(action)
         self.keys.add("BracketRight")
@@ -491,7 +512,7 @@ class ArmPilot(Pilot):
         pushed = None
         try:
             pushed = self.tick_until(lambda state, row: state["physics_tick"] - push_start >= 30 and
-                (not row.get("grip", {}).get("active", False) or self.outward_speed(state) >= .09), seconds=8)
+                (not row.get("grip", {}).get("active", False) or self.outward_speed(state) >= .075), seconds=8)
         finally:
             self.page.keyboard.up("BracketRight")
             self.keys.discard("BracketRight")
@@ -575,6 +596,101 @@ class ArmPilot(Pilot):
         self.release_and_coast("09")
         self.check("swing release is disengaged", not self.arm().get("grip", {}).get("active", True))
 
+    def orient_anchored_tool(self):
+        """Use finite manual torque to bring visible material into the tool arc.
+
+        The 66d Standard return grip left the starboard mount below the rock.
+        Its infinite-plane intersections were empty space and pointer movement
+        alone could not overcome the real 35-degree gimbal limit. Q and passive
+        damping are intentionally unavailable while gripped; opposite ordinary
+        attitude keys therefore arrest the measured angular rate explicitly.
+        """
+        original_mode = self.state().get("mode", "manual")
+        keys = ("KeyV", "KeyC", "KeyA", "KeyG", "KeyW", "KeyR")
+        record = {"start_tick": self.state()["physics_tick"], "trace": [],
+                  "authority": "ordinary finite ESDF manual attitude keys and independent mouse; no pose or velocity writes"}
+        self.result.setdefault("anchored_tool_attitude", []).append(record)
+        for _ in range(4):
+            if self.state().get("mode") == "precision":
+                break
+            self.action("press", "Tab")
+            self.ticks(6)
+        initial = self.arm().get("grip", {})
+        center = initial.get("last_wrench", {}).get("target_center_world_m")
+        if not center:
+            raise AssertionError("anchored tool steering requires the observed material body centre")
+        self.aim_world(center)
+        sample = self.latest_sample()
+        target_id = self.state()["arm_course"]["target_body_id"]
+        point = sample.get("camera_ray_target") if sample.get("view_hit_id") == target_id else center
+        offset = [point[i] - center[i] for i in range(3)]
+        record["material_point_offset_from_body_center_m"] = offset
+        start = self.state()["physics_tick"]
+        try:
+            while self.state()["physics_tick"] - start < 75 * 60:
+                state, selected, sample = self.state(), self.arm(), self.latest_sample()
+                grip = selected.get("grip", {})
+                if not grip.get("active"):
+                    raise AssertionError("finite anchored tool steering lost its physical grip")
+                center = grip.get("last_wrench", {}).get("target_center_world_m", center)
+                point = [center[i] + offset[i] for i in range(3)]
+                muzzle = sample["muzzle_origin"]
+                desired = [point[i] - muzzle[i] for i in range(3)]
+                length = math.sqrt(sum(v * v for v in desired))
+                desired = [v / max(length, 1e-9) for v in desired]
+                quaternion = sample["hull_quaternion"]
+                right, up, back = (rotate_vector(quaternion, v) for v in ([1, 0, 0], [0, 1, 0], [0, 0, 1]))
+                forward = [-v for v in back]
+                angle = math.acos(max(-1., min(1., sum(forward[i] * desired[i] for i in range(3)))))
+                if angle < math.radians(12) and state["angular_speed"] < .025:
+                    record.update(end_tick=state["physics_tick"], final_error_rad=angle, settled=True)
+                    break
+                axis = [forward[1] * desired[2] - forward[2] * desired[1],
+                        forward[2] * desired[0] - forward[0] * desired[2],
+                        forward[0] * desired[1] - forward[1] * desired[0]]
+                size = math.sqrt(sum(v * v for v in axis))
+                axis = [v * angle / max(size, 1e-9) for v in axis]
+                wanted = set()
+                for basis, positive, negative, roll in ((right, "KeyV", "KeyC", False),
+                        (up, "KeyA", "KeyG", False), (back, "KeyW", "KeyR", True)):
+                    error = sum(axis[i] * basis[i] for i in range(3))
+                    rate = sum(sample["angular_velocity"][i] * basis[i] for i in range(3))
+                    target_rate = 0.0 if roll else max(-.06, min(.06, error * .3))
+                    difference = target_rate - rate
+                    if abs(difference) > .01:
+                        wanted.add(positive if difference > 0 else negative)
+                for key in keys:
+                    if key not in wanted and key in self.keys:
+                        self.page.keyboard.up(key)
+                        self.keys.discard(key)
+                    elif key in wanted and key not in self.keys:
+                        self.page.keyboard.down(key)
+                        self.keys.add(key)
+                if not record["trace"] or state["physics_tick"] - record["trace"][-1]["tick"] >= 30:
+                    record["trace"].append({"tick": state["physics_tick"], "error_rad": angle,
+                        "angular_speed_rad_s": state["angular_speed"], "keys": sorted(wanted),
+                        "grip_load_ratio": grip.get("load_ratio"), "material_point_world_m": point})
+                self.ticks(3)
+            else:
+                raise TimeoutError("finite manual anchored attitude did not establish a stable tool working direction")
+        finally:
+            for key in keys:
+                if key in self.keys:
+                    self.page.keyboard.up(key)
+                    self.keys.discard(key)
+            for _ in range(4):
+                if self.state().get("mode") == original_mode:
+                    break
+                self.action("press", "Tab")
+                self.ticks(6)
+        self.aim_world(point)
+        observed = self.latest_sample()
+        return {"policy": "finite-manual-anchored-attitude", "requested_world_m": point,
+            "physics_tick": observed.get("tick"), "aim_limited": observed.get("aim_limited"),
+            "muzzle_hit_id": observed.get("physical_hit_id"), "camera_ray_target": observed.get("camera_ray_target"),
+            "muzzle_origin": observed.get("muzzle_origin"), "target_body_id": target_id,
+            "valid": not observed.get("aim_limited", True) and observed.get("physical_hit_id") == target_id}
+
     def anchored_recoil(self):
         # Recoil candidate 44086ac retained the port contact reticle. The actual
         # starboard tool correctly refused to fire outside its 35 degree arc.
@@ -619,6 +735,8 @@ class ArmPilot(Pilot):
             if valid:
                 break
         self.result["recoil_aim_trials"] = trials
+        if not any(trial["valid"] for trial in trials) and self.result.get("control_preset") == "esdf":
+            trials.append(self.orient_anchored_tool())
         self.check("ordinary re-aim found material within the unchanged tool arc", trials[-1]["valid"], trials)
         self.check("physical grip remains engaged before recoil", self.arm().get("grip", {}).get("active", False))
         before = self.state()
