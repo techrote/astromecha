@@ -2,6 +2,9 @@
 import json, math, statistics, sys
 from pathlib import Path
 
+MIXED_GAMEPLAY_SCENARIOS = frozenset(("esdf-compatibility", "esdf-combined",
+                                    "esdf-stationkeeping", "cumulative-combined"))
+
 def stats(values):
     v=sorted(x for x in values if math.isfinite(x))
     if not v: return {"n":0}
@@ -137,8 +140,8 @@ def main():
         ax[1].legend();ax[1].set_ylabel("Simulated seconds");ax[1].set_xlabel("Engine wall seconds")
         fig.savefig(p/"render-timing.png");plt.close(fig)
     mixed = len(sys.argv)==3 and sys.argv[2]=="--mixed-gameplay"
-    if mixed and r["scenario"] not in ("esdf-compatibility","esdf-combined","esdf-stationkeeping"):
-        raise SystemExit("Mixed clock gate is restricted to deliberate pause/focus ESDF scenarios")
+    if mixed and r["scenario"] not in MIXED_GAMEPLAY_SCENARIOS:
+        raise SystemExit("Mixed clock gate is restricted to explicit ESDF and cumulative gameplay scenarios")
     return 0 if (summary.get("mixed_gameplay_measurement_valid",False) if mixed else summary["measurement_valid"]) else 1
 
 if __name__=="__main__":
