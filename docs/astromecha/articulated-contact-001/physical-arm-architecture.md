@@ -37,7 +37,7 @@ These source findings establish API support, not native/Web equivalence by thems
 
 The residual hull uses its authored mass and inertia. Moving links change assembly COM, inertia, angular response and propulsion response. `assembly_snapshot()` measures the actual assembly COM, all three columns of the full world inertia tensor about that COM, linear momentum, angular momentum about the world origin, kinetic energy, and every body transform/velocity. Off-diagonal inertia and all parallel-axis terms are retained. The assembled inertia is not falsely reported as identical to the original arm-free placeholder.
 
-Each link uses the ship collision layer (1) and environment mask (2). Links retain asteroid/fragment collisions. Only sibling-link and parent-hull pairs have explicit collision exceptions. A second arm must add mutual exceptions deliberately if the selected visual/mechanical design permits interpenetrating machinery; environmental collision must remain enabled. Invalid hull removal retires the arm's constraints and physical bodies. Reset destroys the complete service before logical IDs are reused.
+Each link uses the ship collision layer (1) and environment mask (2). Links retain asteroid/fragment collisions. Sibling-link and parent-hull pairs also have explicit collision exceptions. The shared arm layer/mask already filters arm-to-arm collisions, including a second arm; it does not resolve crossing machinery. The bounded two-arm laboratory trajectory verifies positive physical-box clearance throughout its parallel motion. Broad sideways sweeps, crossing targets and opposing-mech arm collisions require a later collision-policy qualification. Invalid hull removal retires the arm's constraints and physical bodies. Reset destroys the complete service before logical IDs are reused.
 
 ## Interface
 
@@ -72,3 +72,9 @@ The retained limited-joint development run measured approximately 0.00241 Ns fre
 The single-arm unassisted 0.25 m/s contact produced no hull collision in the face fixture. It reduced forward hull speed from 0.25 to approximately 0.109 m/s, with peak hull acceleration about 0.146 m/s² and visible angular reaction. **It did not bring the freely rotating hull to a stationary dock by itself.** Explicit timely grip and/or ordinary attitude/thruster operation remain necessary.
 
 The 0.5, 1 and 2 m/s exploratory cases all eventually struck the hull after off-centre contact rotated or compressed the arm assembly. They preserve closed-system linear momentum and structural integrity within the numerical test bounds, but they are adverse landing results, not qualified safe approach speeds. The initial gameplay target should be at or below 0.25 m/s, and later owner testing may require a lower limit. Arms do not replace a proper retrograde burn.
+
+## Whole native pipeline cost and bounded two-arm extension
+
+The separate [native performance report](evidence/performance/native-performance.md) records actual authenticated Rapier `space_step` wall time, query synchronization, and controller cost for zero/one/two arms and one/two active grips. The clean benchmark source passed 146 checks, including an exact-step displacement witness, real native contact, fixed mass accounting and every-step geometric clearance between opposing arms. Its raw timing distributions and engine/native-library hashes remain in the adjacent machine-readable summary.
+
+Three 23-second two-grip runs retained both anchors on a movable 400 t body while applying the same bounded sinusoidal extension intent. They are a physical laboratory extension witness. Two-arm player presentation, crossing targets, broad sweeping motion and owner acceptance remain unqualified.

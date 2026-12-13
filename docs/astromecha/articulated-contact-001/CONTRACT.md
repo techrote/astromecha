@@ -29,9 +29,12 @@ Continuous arm/grip code may apply finite forces and torques, never prescribe
 body transform or linear/angular velocity. The native solver owns contact.
 
 Initial mechanism: one port arm with two rigid links and a physical contact pad.
-Coincident native pin constraints and finite equal/opposite torque servos are the
-first architecture to qualify. This does not assert that every joint type or
-motor API in the pinned backend is supported. Adverse probes are retained.
+Three native Generic6DOF constraints lock translation and impose bounded angular
+travel; finite equal/opposite torque servos supply actuation. Four extra solver
+iterations apply to the connected arm island. Native pin constraints were tried
+and superseded after source inspection showed their compliance parameters were
+stored but not consumed by the pinned Rapier implementation. Explicit damping
+and hard-stop adverse probes are retained alongside the corrected native result.
 
 The initial heavy assembly reserves 1,200 kg from the existing 14,000 kg budget:
 650 kg upper link, 450 kg forearm, 100 kg contact pad, 12,800 kg residual hull.

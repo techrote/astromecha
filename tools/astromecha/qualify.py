@@ -25,6 +25,8 @@ SUITES = [
     ("render-profile", "res://tests/astromecha/render_profile_test.gd", "ASTROMECHA_RENDER_PROFILE_RESULT "),
     ("arms-articulation", "res://tests/astromecha/arm_articulation_test.gd", "ARM_ARTICULATION_RESULT "),
     ("arms-grip", "res://tests/astromecha/arms/grip_test.gd", "ASTROMECHA_GRIP_RESULT "),
+    ("arms-grip-assembly", "res://tests/astromecha/arms/arm_grip_test.gd", "ASTROMECHA_ARM_GRIP_RESULT "),
+    ("arms-performance", "res://tests/astromecha/arms/performance_test.gd", "ARM_PERFORMANCE_RESULT "),
     ("arms-application", "res://tests/astromecha/arms/application_test.gd", "ASTROMECHA_ARM_APPLICATION_RESULT "),
 ]
 

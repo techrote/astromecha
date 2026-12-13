@@ -56,6 +56,12 @@ valid contact envelope, engaged grip, failed acquisition and high load. Diagnost
 render profiles that hide the normal HUD also hide arm instruments. World markers
 are visual observations and never collision or acquisition authority.
 
+Start contact approaches at approximately **0.2 m/s relative speed** after deliberate
+braking. Native exploration retained unsafe subsequent hull impacts at 0.5–2 m/s;
+0.25 m/s was the useful tested low-speed case, not a universal guarantee. The HUD
+shows a brake warning when a nearby pad candidate exceeds 0.25 m/s. A grip acquisition
+envelope is distinct from a qualified arm-only stopping envelope.
+
 ## Ordinary-input browser laboratory
 
 The existing `tools/astromecha/gameplay_lab/pilot.py` remains the execution path.

@@ -127,6 +127,12 @@ func anchor_world() -> Vector3:
 	var body: RigidBody3D = _body_from(_target_ref)
 	return _material_frame(body) * _anchor_in_material if body != null else Vector3.ZERO
 
+func contact_normal_world() -> Vector3:
+	var body: RigidBody3D = _body_from(_target_ref)
+	if not active or body == null:
+		return Vector3.ZERO
+	return (_material_frame(body).basis * _normal_in_material).normalized()
+
 static func _material_frame(body: RigidBody3D) -> Transform3D:
 	if body.has_method("hull_transform"):
 		return body.call("hull_transform")
@@ -523,6 +529,7 @@ func snapshot() -> Dictionary:
 		"last_reason": last_reason, "body_id": _target_stable_id, "body_instance_id": _target_instance_id,
 		"generation": _support_generation, "cell_id": _support_cell_id,
 		"anchor_world_m": anchor_world(), "anchor_material_m": _anchor_in_material,
+		"normal_world": contact_normal_world(),
 		"end_effector_world_m": end_effector_world(), "load_ratio": load_ratio,
 		"tension_n": tension_n, "compression_n": compression_n, "shear_n": shear_n,
 		"force_limit_n": force_limit_n, "tension_limit_n": tension_limit_n,

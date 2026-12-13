@@ -115,18 +115,23 @@ def native_grip(path, output):
             "scope": data.get("evidence_kind"), "metrics": data.get("metrics"), "failed_assertions": data.get("failed_assertions")}
 
 
-def browser(path, output):
+def browser(path, output, native=False):
     data = read(path)
     retained = {}
-    for batch in data.get("instrumented_batches") or []:
-        for row in batch.get("payload", {}).get("samples", []):
+    batches = [{"payload": {"samples": data.get("samples", [])}}] if native else data.get("instrumented_batches") or []
+    for batch in batches:
+        for original in batch.get("payload", {}).get("samples", []):
+            row = original.copy()
             if row.get("mechanics", {}).get("arms"):
+                if native:
+                    row["generation"] = row["mechanics"]["arms"][0]["arm"].get("generation", 0)
                 retained[(row.get("generation", 0), row["tick"])] = row
     rows = [retained[key] for key in sorted(retained)]
     if not rows:
         return {"identity": identity(path), "status": data.get("status"), "error": "No retained high-rate arm mechanics samples", "claims": []}
     # Each explicit reset defines a new system. Never compare P across resets.
-    generation = rows[-1].get("generation", 0)
+    generations = {row.get("generation", 0) for row in rows}
+    generation = max(generations, key=lambda value: sum(row.get("generation", 0) == value for row in rows)) if native else rows[-1].get("generation", 0)
     rows = [row for row in rows if row.get("generation", 0) == generation]
     origin_tick = rows[0]["tick"]
     t = [(row["tick"] - origin_tick) / 60.0 for row in rows]
@@ -168,8 +173,8 @@ def browser(path, output):
     for ax in axes.flat:
         ax.set_xlabel("Simulation time within selected generation (s)")
     style_axes(axes)
-    fig.suptitle("ASTROMECHA recorded browser gameplay — " + str(data.get("scenario", "unknown")), fontsize=14)
-    fig.savefig(output / "browser-contact-momentum.png", dpi=170)
+    fig.suptitle(("ASTROMECHA native ordinary-input integration — " if native else "ASTROMECHA recorded browser gameplay — ") + str(data.get("scenario", data.get("suite", "unknown"))), fontsize=14)
+    fig.savefig(output / ("native-application-contact-momentum.png" if native else "browser-contact-momentum.png"), dpi=170)
     plt.close(fig)
     events = {}
     for grip in grips:
@@ -189,7 +194,8 @@ def browser(path, output):
         "grip_running_mean_cost_us": scalar_stats([g.get("mean_step_cost_us") for g in grips]),
         "grip_events": list(events.values()), "body_ids_at_start": [b.get("id") for b in systems[0]["bodies"]],
         "ledger_scope": "Closed-system bodies and published external impulse integrals; native backend angular limitations remain independently reportable.",
-        "performance_scope": "Controller CPU observations and recorded browser only; no owner hardware or zero/one/two-arm comparative cost claim."}
+        "evidence_scope": data.get("evidence") if native else "Recorded actual browser ordinary input",
+        "performance_scope": "Controller CPU observations only; no owner hardware or zero/one/two-arm comparative cost claim."}
 
 
 def main():
@@ -197,6 +203,7 @@ def main():
     parser.add_argument("--articulation", type=Path)
     parser.add_argument("--grip", type=Path)
     parser.add_argument("--browser", type=Path)
+    parser.add_argument("--application", type=Path, help="Native integrated ordinary-input application report")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
@@ -207,6 +214,8 @@ def main():
         report["native_grip"] = native_grip(args.grip, args.output)
     if args.browser:
         report["browser"] = browser(args.browser, args.output)
+    if args.application:
+        report["native_application"] = browser(args.application, args.output, native=True)
     (args.output / "evidence-summary.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"output": str(args.output), "sections": list(report)}))
     return 0

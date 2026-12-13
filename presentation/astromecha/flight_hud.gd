@@ -66,7 +66,7 @@ func _draw() -> void:
 	var speed: float = float(state.get("speed_m_s", 0.0))
 	_panel(Rect2(pad, pad, 357.0 * s, 78.0 * s))
 	_text(Vector2(pad + 18.0 * s, pad + 30.0 * s), "A S T R O M E C H A", 22, INK)
-	_text(Vector2(pad + 18.0 * s, pad + 57.0 * s), "RIG 01  /  " + profile + "  /  003 EXPERIMENT", 12, MUTED)
+	_text(Vector2(pad + 18.0 * s, pad + 57.0 * s), "RIG 01  /  " + profile + "  /  ARMS 001", 12, MUTED)
 	var mode_width: float = 270.0 * s
 	_panel(Rect2(size.x * 0.5 - mode_width * 0.5, pad, mode_width, 55.0 * s))
 	_text_center(Vector2(size.x * 0.5, pad + 24.0 * s), mode, 18, CYAN if mode != "MANUAL" else AMBER)

@@ -172,12 +172,14 @@ func analytic_tests() -> void:
 
 func acquisition_lifecycle_tests() -> void:
 	var f: Dictionary = make_fixture(10000.0, {}, true)
+	f.body.can_sleep = true
 	await ticks(3)
 	var c: Dictionary = f.grip.refresh_candidate(Vector3(1000, 0, -1000))
 	check(bool(c.get("available", false)), "actual_pad_bounded_contact_available")
 	check(float(c.get("distance_m", INF)) < 0.16, "acquisition_measures_actual_pad_gap")
 	var acquired: Dictionary = f.grip.try_acquire()
 	check(bool(acquired.accepted), "explicit_grip_acquires_real_material")
+	check(not f.body.can_sleep, "manipulated_asteroid_remains_dynamic_momentum_carrier")
 	check(f.arm.gripped, "grip_notifies_actuator_contract")
 	check(not bool(f.grip.try_acquire().accepted), "duplicate_attachment_rejected")
 	var stable_anchor: Vector3 = f.grip.anchor_world()
@@ -189,6 +191,7 @@ func acquisition_lifecycle_tests() -> void:
 	var before_linear: Vector3 = f.pad.linear_velocity
 	var before_spin: Vector3 = f.pad.angular_velocity
 	f.grip.release("operator")
+	check(not f.body.can_sleep, "release_does_not_reenable_velocity_discarding_sleep")
 	check(f.pad.linear_velocity == before_linear and f.pad.angular_velocity == before_spin, "release_does_not_write_pad_velocity")
 	check(not f.grip.active and not f.arm.gripped, "release_clears_physical_authority")
 	check(f.grip.try_acquire().reason == "cooldown", "release_hysteresis_prevents_latch_chatter")
@@ -223,6 +226,27 @@ func acquisition_lifecycle_tests() -> void:
 	f.pad.linear_velocity = Vector3(2.0, 0, 0)
 	await ticks(2)
 	check(f.grip.try_acquire().reason == "excessive_relative_speed", "fast_contact_refused")
+	await dispose(f)
+
+	# Replay the observed heavy-body sleep loss with a small real drift. Once
+	# the latch opens and the pad is retired, no external force remains.
+	f = make_fixture()
+	f.body.can_sleep = true
+	f.body.linear_velocity = Vector3(0.01, 0.0, 0.0)
+	f.pad.linear_velocity = Vector3(0.01, 0.0, 0.0)
+	await ticks(3)
+	check(bool(f.grip.try_acquire().accepted), "slow_dynamic_sleep_regression_acquired")
+	await ticks(90)
+	f.grip.release("operator")
+	f.pad.queue_free()
+	await ticks(3)
+	var initial_coast: Vector3 = f.body.native_linear_velocity()
+	await ticks(180)
+	var final_coast: Vector3 = f.body.native_linear_velocity()
+	check(initial_coast.length() > 0.005, "sleep_regression_has_meaningful_initial_momentum")
+	check(final_coast.distance_to(initial_coast) < 0.000001, "released_target_keeps_low_speed_momentum_past_sleep_timeout")
+	metrics.released_target_low_speed_coast = {"initial_velocity_m_s": vector(initial_coast),
+		"final_velocity_m_s": vector(final_coast), "elapsed_s": 3.0, "can_sleep": f.body.can_sleep}
 	await dispose(f)
 
 func native_momentum_tests() -> void:
@@ -260,9 +284,11 @@ func native_momentum_tests() -> void:
 			if not f.grip.last_wrench.is_empty():
 				maximum_force = maxf(maximum_force, (f.grip.last_wrench.delivered_force_n as Vector3).length())
 			if tick % 12 == 0:
+				var actual_force: float = (f.grip.last_wrench.get("delivered_force_n", Vector3.ZERO) as Vector3).length()
 				samples.append({"case": "mass_ratio_%s" % ratio, "time_s": tick / 60.0,
 					"linear_error_ns": p_error, "angular_error_nms": l_error,
-					"constraint_error_m": f.grip.constraint_error_m, "force_n": maximum_force,
+					"constraint_error_m": f.grip.constraint_error_m, "delivered_force_n": actual_force,
+					"running_peak_force_n": maximum_force,
 					"pad_velocity_m_s": vector(f.pad.linear_velocity),
 					"target_velocity_m_s": vector(f.body.native_linear_velocity()),
 					"kinetic_energy_j": current.kinetic_j, "grip": f.grip.snapshot()})

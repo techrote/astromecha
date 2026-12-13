@@ -30,6 +30,55 @@ def vector_distance(a, b):
     return math.sqrt(sum((float(x) - float(y)) ** 2 for x, y in zip(a, b)))
 
 
+def rotate_vector(q, vector):
+    x, y, z, w = map(float, q)
+    tx = 2 * (y * vector[2] - z * vector[1])
+    ty = 2 * (z * vector[0] - x * vector[2])
+    tz = 2 * (x * vector[1] - y * vector[0])
+    return [vector[0] + w * tx + y * tz - z * ty,
+            vector[1] + w * ty + z * tx - x * tz,
+            vector[2] + w * tz + x * ty - y * tx]
+
+
+def qualify_first_contact(result):
+    """Retain the earliest native contact, including unsafe pilot arrivals.
+
+    A low speed observed after a collision is not proof of a gentle arrival.
+    The preceding exported physics sample bounds the approach independently of
+    the eventual successful grip. Native contact-point velocity remains a
+    distinct measurement; no hull-speed substitution is made for that field.
+    """
+    generation = result.get("course_initial_state", {}).get("spawn_generation")
+    previous = None
+    for batch in result.get("instrumented_batches", []):
+        for sample in batch.get("payload", {}).get("samples", []):
+            if sample.get("generation") != generation:
+                continue
+            arms = sample.get("mechanics", {}).get("arms", [])
+            contact = next((row.get("arm", {}) for row in arms
+                            if row.get("arm", {}).get("contact_count", 0) > 0), None)
+            if contact is None:
+                previous = sample
+                continue
+            current_speed = vector_distance(sample.get("velocity", [0, 0, 0]), [0, 0, 0])
+            preceding_speed = vector_distance((previous or sample).get("velocity", [0, 0, 0]), [0, 0, 0])
+            measurement = {"physics_tick": sample.get("tick"),
+                "previous_physics_tick": (previous or {}).get("tick"),
+                "hull_speed_at_first_report_m_s": current_speed,
+                "hull_speed_before_first_report_m_s": preceding_speed,
+                "contacts": contact.get("contacts", []),
+                "interpretation": "Hull approach speed is separate from each native contact-point relative velocity. The preceding sample is one exported step earlier, not a solver-internal pre-impact callback."}
+            result["first_contact_measurement"] = measurement
+            passed = max(current_speed, preceding_speed) <= .25
+            result.setdefault("checks", []).append({
+                "case": "earliest physical contact follows braking to at most 0.25 m/s hull speed",
+                "pass": passed, "measured": measurement})
+            if not passed:
+                result["status"] = "FAIL"
+                result.setdefault("error", "Unsafe ordinary-input arrival exceeded the exploratory 0.25 m/s hull-speed envelope")
+            return
+
+
 class ArmPilot(Pilot):
     def arm(self):
         state = self.state()
@@ -93,22 +142,44 @@ class ArmPilot(Pilot):
 
     def approach(self, transit=False):
         # Start with an actual main-engine burn, then actual retrograde RCS.
-        # Release timings are observation-limited and retained in the evidence.
-        requested_speed = 4.0 if transit else 0.85
-        self.action("down", "KeyW")
-        try:
-            self.wait("astromechaState.speed >= " + str(requested_speed) + " && astromechaState.main_throttle > .9", 60)
-        finally:
-            self.action("up", "KeyW")
-        self.action("press", "KeyX")
-        self.checkpoint("03-main-burn-complete")
+        # Candidate 44086ac exposed a real pilot error: waiting for full spool
+        # and taking a screenshot before braking produced 1.6--3.1 m/s contact.
+        # Close courses now use an ordinary short key pulse. The immediate key
+        # release/cut/brake sequence contains no telemetry or screenshot delay.
         if transit:
-            # At 4m/s, the retained industrial reverse authority is ~1m/s².
-            # A generous 15m gap accounts for spool and observation delay.
-            self.tick_until(lambda _s, row: self.pad_gap(row) < 15.0, seconds=40)
-        self.action("down", "KeyB")
+            self.action("down", "KeyW")
+            try:
+                self.wait("astromechaState.speed >= 3.0", 60)
+            finally:
+                self.page.keyboard.up("KeyW")
+                self.keys.discard("KeyW")
+                self.page.keyboard.press("KeyX")
+            self.checkpoint("03-main-burn-complete")
+            # Deliberately conservative reverse authority plus 5 m covers
+            # observation and engine spool delay. This is a pilot decision,
+            # not an automatic game flight controller.
+            self.tick_until(lambda state, row: self.pad_gap(row) <=
+                float(state["speed"]) ** 2 / (2 * .75) + 5.0, seconds=40)
+            self.action("down", "KeyB")
+        else:
+            row = {"action": "bounded_main_pulse_then_brake", "requested_wall_ms": 250,
+                "start": self.clock(), "tick": self.state()["physics_tick"],
+                "authority": "ordinary browser W down/up, X press, B down; actual events retained"}
+            self.result["actions"].append(row)
+            self.keys.add("KeyW")
+            try:
+                self.page.keyboard.down("KeyW")
+                self.page.wait_for_timeout(250)
+            finally:
+                self.page.keyboard.up("KeyW")
+                self.keys.discard("KeyW")
+                self.page.keyboard.press("KeyX")
+                self.page.keyboard.down("KeyB")
+                self.keys.add("KeyB")
+                row["end"] = self.clock()
+            self.checkpoint("03-main-burn-complete")
         try:
-            self.wait("astromechaState.speed <= .18 && astromechaState.brake", 90)
+            self.wait("astromechaState.speed <= .16 && astromechaState.brake", 90)
         finally:
             self.action("up", "KeyB")
         self.checkpoint("04-retrograde-braked")
@@ -117,7 +188,7 @@ class ArmPilot(Pilot):
         first_contact = None
         # Finite manoeuvring pulses retain approach through the actual engine
         # while allowing the arm's physical contact to absorb the remainder.
-        while self.state()["physics_tick"] - start < 60 * 45:
+        while self.state()["physics_tick"] - start < 60 * 90:
             state, row = self.state(), self.arm()
             arm, grip = row.get("arm", {}), row.get("grip", {})
             candidate = grip.get("candidate", {})
@@ -130,7 +201,7 @@ class ArmPilot(Pilot):
             if candidate.get("available") and (actual_contact or bounded_fragment_acquisition):
                 break
             if state["speed"] < 0.12 and not actual_contact:
-                self.hold("KeyZ", 6)
+                self.short_trim_pulse()
             elif state["speed"] > 0.25 and not actual_contact:
                 self.hold("KeyB", 6)
             else:
@@ -146,6 +217,19 @@ class ArmPilot(Pilot):
         self.wait("astromechaState.arms.arms[0].grip.active", 20)
         self.checkpoint("06-grip-engaged")
         self.check("main thrust disengaged while gripping", self.state().get("main_throttle", 1) == 0)
+
+    def short_trim_pulse(self):
+        row = {"action": "bounded_trim_pulse", "key": "KeyZ", "requested_wall_ms": 70,
+               "start": self.clock(), "tick": self.state()["physics_tick"]}
+        self.result["actions"].append(row)
+        self.keys.add("KeyZ")
+        try:
+            self.page.keyboard.down("KeyZ")
+            self.page.wait_for_timeout(70)
+        finally:
+            self.page.keyboard.up("KeyZ")
+            self.keys.discard("KeyZ")
+            row["end"] = self.clock()
 
     def pad_gap(self, row):
         pad = row.get("arm", {}).get("pad_world_m")
@@ -163,6 +247,17 @@ class ArmPilot(Pilot):
         self.check("main propulsion remained off", self.state().get("main_throttle", 1) == 0)
         self.result["anchored_hold"] = {"before": before, "after": self.state()}
         self.checkpoint("07-anchored-hold")
+
+    def inspect_arm_view(self):
+        # The first rear-view recording hid the links behind the hull. Orbit
+        # the existing independent camera with ordinary RMB strokes only.
+        before = self.state()
+        self.execute([["orbit", 155, -35, 3, 8]])
+        self.ticks(60)
+        self.result["oblique_visual_inspection"] = {"before": before, "after": self.state(),
+            "reason": "Expose physical port links, pad and material surface during pull/push/release"}
+        self.check("ordinary camera orbit retained physical grip", self.arm().get("grip", {}).get("active", False))
+        self.checkpoint("07b-oblique-arm-view")
 
     def pull_push_release(self):
         before = self.state()
@@ -219,6 +314,27 @@ class ArmPilot(Pilot):
         self.check("swing release is disengaged", not self.arm().get("grip", {}).get("active", True))
 
     def anchored_recoil(self):
+        # Recoil candidate 44086ac retained the port contact reticle. The actual
+        # starboard tool correctly refused to fire outside its 35 degree arc.
+        # Re-aim by ordinary mouse at observed hull-relative material patches;
+        # accept only the actual muzzle ray hitting the contacted body.
+        trials = []
+        for offset_x in (3.15, 2.0, 1.0, 0.0, -1.0):
+            sample = self.latest_sample()
+            offset = rotate_vector(sample["hull_quaternion"], [offset_x, -1.35, -20.0])
+            point = [sample["position"][i] + offset[i] for i in range(3)]
+            self.aim_world(point)
+            observed = self.latest_sample()
+            target_id = (self.state().get("arm_course") or {}).get("target_body_id")
+            valid = not observed.get("aim_limited", True) and observed.get("physical_hit_id") == target_id
+            trials.append({"requested_world_m": point, "physics_tick": observed.get("tick"),
+                "aim_limited": observed.get("aim_limited"), "muzzle_hit_id": observed.get("physical_hit_id"),
+                "target_body_id": target_id, "valid": valid})
+            if valid:
+                break
+        self.result["recoil_aim_trials"] = trials
+        self.check("ordinary re-aim found material within the unchanged tool arc", trials[-1]["valid"], trials)
+        self.check("physical grip remains engaged before recoil", self.arm().get("grip", {}).get("active", False))
         before = self.state()
         self.fire(60)
         self.ticks(90)
@@ -296,6 +412,8 @@ def main():
                 pilot.select_reach()
                 pilot.approach(transit=args.scenario == "transit")
                 pilot.hold_anchor()
+                if args.render_profile == "standard":
+                    pilot.inspect_arm_view()
                 if args.scenario == "swing":
                     pilot.swing_release()
                 elif args.scenario == "recoil":
@@ -320,6 +438,7 @@ def main():
                         pilot.action("press", "KeyM")
                         pilot.wait("astromechaState.menu && astromechaState.paused", 20)
                     capture_observation(page, result, args.output)
+                    qualify_first_contact(result)
                 except Exception as error:
                     result["observation_error"] = repr(error)
                     if result["status"] == "SCRIPT_COMPLETE":

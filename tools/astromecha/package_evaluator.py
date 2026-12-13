@@ -169,6 +169,10 @@ def main() -> int:
                     # The portable guide's local link follows the packaged name.
                     guide = source.read_text(encoding="utf-8").replace(
                         "(controls-and-first-flight.md)", "(CONTROLS.md)")
+                    guide = ("# Articulated Contact and Grapple Locomotion 001\n\n"
+                             "Experimental / Draft / HOLD. This separately identified evaluator adds the physical arm laboratory. "
+                             "Start with [arm controls and approach guidance](ARM-LAB-CONTROLS.md). "
+                             "Press Backslash for the contact course, then U for arm operation.\n\n" + guide)
                     (product / product_name).write_text(guide, encoding="utf-8")
                 else:
                     shutil.copy2(source, product / product_name)
@@ -263,7 +267,7 @@ def main() -> int:
             "bytes": (product / "EXPORT-QUALIFICATION.json").stat().st_size}}
         write_json(product / "MANIFEST.json", {"source": staged["source"], "files": payload, "self_excluded": True})
         label = "Windows" if target == "windows" else "Linux"
-        final = args.output / ("ASTROMECHA-001-" + staged["source"]["commit"][:12] + "-" + label + ".zip")
+        final = args.output / ("ASTROMECHA-ARMS-001-" + staged["source"]["commit"][:12] + "-" + label + ".zip")
         write_zip(product, final)
         with zipfile.ZipFile(final) as archive:
             if archive.testzip() is not None:

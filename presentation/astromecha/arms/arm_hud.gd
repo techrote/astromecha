@@ -75,11 +75,13 @@ func _draw() -> void:
 			note = "HIGH GRIP LOAD — reduce force or O release"
 	elif available:
 		note = "Pad in acquisition envelope · O to grip"
+	if not active and float(candidate.get("relative_speed_m_s", 0.0)) > 0.25:
+		note = "BRAKE: pad relative speed %.2f m/s; start at 0.2 m/s" % float(candidate.relative_speed_m_s)
 	_text(Vector2(x, y + 74.0 * s), note, 11, color if active or available else AMBER)
 	_text(Vector2(x, y + 103.0 * s), "I REACH / STOW   ·   O GRIP / RELEASE", 12, INK)
 	_text(Vector2(x, y + 125.0 * s), "[ PULL / RETRACT   ·   ] PUSH / EXTEND", 12, INK)
 	var select_hint: String = "N SELECT ARM   ·   " if int(state.get("count", 0)) > 1 else ""
-	_text(Vector2(x, y + 151.0 * s), select_hint + "\\ RESET COURSE   ·   LMB TOOL / RMB VIEW", 10, MUTED)
+	_text(Vector2(x, y + 151.0 * s), select_hint + "START AT 0.2 m/s CONTACT   ·   \\ RESET COURSE", 10, MUTED)
 	_draw_world_markers(arm, grip, candidate, color, s)
 
 func _draw_world_markers(arm: Dictionary, grip: Dictionary, candidate: Dictionary, color: Color, s: float) -> void:
@@ -94,7 +96,7 @@ func _draw_world_markers(arm: Dictionary, grip: Dictionary, candidate: Dictionar
 	if anchor is Vector3 and not camera.is_position_behind(anchor):
 		var point: Vector2 = camera.unproject_position(anchor)
 		draw_rect(Rect2(point - Vector2.ONE * 7.0 * s, Vector2.ONE * 14.0 * s), color, false, 1.5)
-		var normal: Variant = candidate.get("normal_world")
+		var normal: Variant = grip.get("normal_world") if bool(grip.get("active", false)) else candidate.get("normal_world")
 		if normal is Vector3 and not camera.is_position_behind(anchor + normal * 0.7):
 			draw_line(point, camera.unproject_position(anchor + normal * 0.7), color, 2.0, true)
 
