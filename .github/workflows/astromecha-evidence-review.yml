@@ -1,0 +1,116 @@
+name: ASTROMECHA bounded source-matched media review
+
+on:
+  push:
+    branches: ['evidence/cumulative-review-001']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: astromecha-media-review-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE_RUN: '49066198627'
+      SOURCE_SHA: 'cc54262181d563df19379a0f3b75a3ba65243166'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Await completed cumulative recordings from the frozen source
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import json,os,time,urllib.request
+          run=os.environ['SOURCE_RUN']
+          sha=os.environ['SOURCE_SHA']
+          base='https://api.github.com/repos/techrote/astromecha/actions/runs/'+run
+          def get(url):
+              request=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(request,timeout=30) as response:return json.load(response)
+          end=time.monotonic()+2100
+          while time.monotonic()<end:
+              source=get(base)
+              if source['head_sha']!=sha:raise SystemExit('Wrong requested source run')
+              jobs=get(base+'/jobs?per_page=100')['jobs']
+              wanted=[j for j in jobs if j['name'].startswith('cumulative-gameplay')]
+              print(json.dumps({'source':sha,'recording_jobs':[{'id':j['id'],'name':j['name'],'status':j['status'],'conclusion':j['conclusion']} for j in wanted]}),flush=True)
+              if len(wanted)==3 and all(j['status']=='completed' for j in wanted):break
+              if source['status']=='completed' and len(wanted)!=3:raise SystemExit('Frozen run did not produce three cumulative recording jobs')
+              time.sleep(20)
+          else:raise SystemExit('Timed out waiting for frozen cumulative evidence; original campaigns left untouched')
+      - name: Read original retained recording artifacts
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: techrote/astromecha
+          run-id: ${{ env.SOURCE_RUN }}
+          pattern: ASTROMECHA-CUMULATIVE-001-*
+          path: ${{ runner.temp }}/original-evidence
+      - name: Install image and video inspection tools
+        run: |
+          python -m pip install Pillow==11.3.0
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Emit bounded review images and exact source measurements
+        run: python tools/astromecha/gameplay_lab/review_media.py --input "$RUNNER_TEMP/original-evidence" --output "$RUNNER_TEMP/media-review" --source "$SOURCE_SHA" --source-run "$SOURCE_RUN" --max-jpeg-bytes 40000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-media-review-${{ env.SOURCE_SHA }}
+          path: |
+            ${{ runner.temp }}/media-review/
+            ${{ runner.temp }}/original-evidence/
+          if-no-files-found: warn
+          retention-days: 30
+
+  immediate-diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: predecessor-recoil, run: '49065501547', artifact: '16656051963', source: '9000b4032e74a783d0200323fe279711f50ac9bb'}
+          - {id: current-firefox-core, run: '49066198627', artifact: '16655548360', source: 'cc54262181d563df19379a0f3b75a3ba65243166'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: techrote/astromecha
+          run-id: ${{ matrix.run }}
+          artifact-ids: ${{ matrix.artifact }}
+          path: ${{ runner.temp }}/original-evidence
+      - name: Install read-only image and video inspection tools
+        run: |
+          python -m pip install Pillow==11.3.0
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Read exact adverse observation and representative original media
+        env:
+          SOURCE_SHA: ${{ matrix.source }}
+          SOURCE_RUN: ${{ matrix.run }}
+          ARTIFACT_ID: ${{ matrix.artifact }}
+        run: python tools/astromecha/gameplay_lab/review_media.py --input "$RUNNER_TEMP/original-evidence" --output "$RUNNER_TEMP/media-review" --source "$SOURCE_SHA" --source-run "$SOURCE_RUN" --artifact-id "$ARTIFACT_ID" --max-jpeg-bytes 40000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-media-diagnostic-${{ matrix.id }}-${{ matrix.source }}
+          path: |
+            ${{ runner.temp }}/media-review/
+            ${{ runner.temp }}/original-evidence/
+          if-no-files-found: warn
+          retention-days: 30
