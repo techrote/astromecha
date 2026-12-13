@@ -74,6 +74,14 @@ when the complete assembly has separated. Reacquire deliberately after physical
 transit, then independently aim and excavate with LMB. Removing supporting
 material may legitimately retire the grip.
 
+For the return approach, stow the arm and recover a clear working position first.
+Face approximately along the surface normal, then use S/F and Space/Z to bring
+the shoulder back beside the intended contact point and arrest sideways drift.
+Precision is available as an explicit pilot-selected mode for this manoeuvre.
+Keep the main engine in standby during this positioning phase. Once aligned,
+make the slow inward approach and reach again. A low hull speed does not imply
+a low pad speed while the arm is still moving, so allow the reach to settle.
+
 Orbit with RMB to inspect the port links and tool interaction. Radial camera
 following remains selectable. Release, clear the surface and resume inertial
 flight. The historical W/B layout can be selected in the console for comparison;

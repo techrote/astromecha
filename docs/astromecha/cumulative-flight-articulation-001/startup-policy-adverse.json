@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "status": "RETAINED_ADVERSE_DEFAULT_STARTUP_DIAGNOSTIC",
+  "qualification": "Diagnostic added observation script; not release or final-source qualification",
+  "application_base": {
+    "commit": "3aa80134a70aa065d6e7c5d31d6239f464999b2e",
+    "tree": "bf6878cd6f529dedbaa1d42937610694ffa0bc66"
+  },
+  "runtime": {
+    "godot": "4.7.2",
+    "rapier": "0.36.1"
+  },
+  "launch": {
+    "preset_override": null,
+    "physics_ticks_per_spawn": 20,
+    "input": "Persisted ESDF flags written through ConfigFile, then actual ordinary scene instantiated; no body state writes"
+  },
+  "source_log_sha256": "f81df772d264deabf4a7c0950a54a74af296e00dd739448498c83a5f7c52721f",
+  "observations": [
+    {
+      "backend": "RapierPhysicsServer3D",
+      "last_command": {
+        "brake": false,
+        "constrained_propulsion": true,
+        "generation": 1,
+        "main_throttle": 0.0,
+        "responsive_rotation": true,
+        "rotation": "(0.0, 0.0, 0.0)",
+        "rotation_assist": true,
+        "rotation_rate_override": false,
+        "sequence": 19,
+        "translation": "(0.0, 0.0, 0.0)",
+        "translation_assist": true
+      },
+      "mode": "acro",
+      "rotation_assist": true,
+      "saved_mode_flags": "assisted",
+      "translation_assist": true
+    },
+    {
+      "backend": "RapierPhysicsServer3D",
+      "last_command": {
+        "brake": false,
+        "constrained_propulsion": true,
+        "generation": 1,
+        "main_throttle": 0.0,
+        "responsive_rotation": true,
+        "rotation": "(0.0, 0.0, 0.0)",
+        "rotation_assist": false,
+        "rotation_rate_override": false,
+        "sequence": 19,
+        "translation": "(0.0, 0.0, 0.0)",
+        "translation_assist": false
+      },
+      "mode": "acro",
+      "rotation_assist": false,
+      "saved_mode_flags": "manual",
+      "translation_assist": false
+    }
+  ],
+  "expectation": {
+    "mode": "acro",
+    "translation_assist": false,
+    "rotation_assist": true
+  },
+  "correction_commit": "1c6bb150ac2fce05c4a05381f4921e5e4d21e2a2"
+}

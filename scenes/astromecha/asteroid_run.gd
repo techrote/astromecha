@@ -155,6 +155,10 @@ func _spawn_player(profile_id: String) -> void:
         if str(rig.settings.control_preset) == "legacy" and not arm_course.is_empty():
             rig._set_mode("manual")
         rig.notify("PHYSICAL PORT ARM — U arm controls, I reach, O grip/release, [ pull, ] push. Main propulsion stays under pilot authority.", 12.0)
+    var camera_owned_bodies: Array = []
+    for arm: Node3D in physical_arms:
+        camera_owned_bodies.append_array(arm.get_bodies())
+    rig.camera_controller.set_owned_assembly_bodies(camera_owned_bodies)
     arm_controls = ARM_CONTROLS.new()
     arm_controls.name = "ArmControls"
     add_child(arm_controls)

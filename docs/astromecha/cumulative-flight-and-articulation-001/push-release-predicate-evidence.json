@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "purpose": "Validate fixed-tick operator release correspondence and distinguish historical and stronger cumulative predicates",
+  "source": {
+    "checkout_rechecked_after_copy": true,
+    "commit": "84938c5e2ca44097db875e91146876d1a978cc52",
+    "content_sha256": "3c3dc92364f3c7ece79d8c86006c99818928303ad4b2d0a9459d68bee16f98b7",
+    "dirty": false,
+    "file_count": 407,
+    "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "repository": "https://github.com/techrote/astromecha",
+    "status_porcelain": "",
+    "tree": "bcda636bb171b9ecfa947b098c73b23d05c00b81"
+  },
+  "provenance": {
+    "run_url": "https://github.com/techrote/astromecha/actions/runs/49062009803",
+    "job_id": 150915781568,
+    "job_url": "https://github.com/techrote/astromecha/actions/runs/49062009803/job/150915781568",
+    "job_conclusion": "success",
+    "artifact_id": 16654781047,
+    "artifact_url": "https://github.com/techrote/astromecha/actions/runs/49062009803/artifacts/16654781047",
+    "artifact_name": "ASTROMECHA-ARMS-001-contact-chromium-84938c5e2ca44097db875e91146876d1a978cc52",
+    "github_artifact_digest": "sha256:f2670b891ac3b41c3c947ae69731d643f49593a95b2e552acdc9cedcee46f7ad",
+    "run_json_member": "evidence/run.json",
+    "run_json_sha256": "68e53ce1f8efa7db1b1af4cf0c77a6032cca568de82e5d2507f339e668ae5c8e",
+    "reviewed_at_utc": "2026-12-13T05:14:00Z"
+  },
+  "historical_qualification": {
+    "status": "PASS",
+    "recorded_run_status": "SCRIPT_COMPLETE",
+    "predicate": "Physical push established outward relative momentum >=0.06 m/s at an earlier observed instant; subsequent operator release and isolated assembly coast were separate predicates.",
+    "historical_status_unchanged": true
+  },
+  "new_cumulative_gate": {
+    "introduced_by_commit": "a758e43a89b338c9ee3beec2d67fb0b5d2d29d04",
+    "minimum_prerelease_outward_m_s": 0.06,
+    "historical_replay_pass": false,
+    "historical_prerelease_outward_m_s": 0.013722495705889086,
+    "interpretation": "The original campaign passed its original earlier-observation predicate. It does not meet the newly added adjacent-native-tick push-release timing predicate; this is not a retroactive change to the original result."
+  },
+  "ordering_check": {
+    "prior_tick": 3701,
+    "release_transition_sample_tick": 3702,
+    "event_physics_tick": 3702,
+    "matches_transition_tick": true,
+    "prior_grip_active": true,
+    "released_grip_active": false,
+    "event_kind": "released",
+    "event_reason": "operator",
+    "off_by_one_detected": false
+  },
+  "native_samples": [
+    {
+      "tick": 3701,
+      "generation": 2,
+      "phase": "post_command_physics_process",
+      "velocity_m_s": [
+        0.0142880165949464,
+        -0.038895308971405,
+        0.0108319921419024
+      ],
+      "target_velocity_m_s": [
+        -0.000428410683525726,
+        0.000408825697377324,
+        -0.00312178581953049
+      ],
+      "normal_world": [
+        0.000629574060440063,
+        0.00611314922571182,
+        0.999980270862579
+      ],
+      "grip_active": true,
+      "last_event": {
+        "anchor_world_m": [
+          -3.07362747192383,
+          -0.239468336105347,
+          -0.00173854827880859
+        ],
+        "body_id": "arm_course_landing",
+        "body_instance_id": 88332045546,
+        "cell_id": 12,
+        "constraint_error_m": 2.98990221381246e-06,
+        "end_effector_world_m": [
+          -3.07362771034241,
+          -0.239468365907669,
+          -0.00173556804656982
+        ],
+        "generation": 0,
+        "kind": "acquired",
+        "load_ratio": 0,
+        "physics_tick": 2597,
+        "reason": "grip_engaged",
+        "serial": 1
+      }
+    },
+    {
+      "tick": 3702,
+      "generation": 2,
+      "phase": "post_command_physics_process",
+      "velocity_m_s": [
+        0.0144816394895315,
+        -0.0373977832496166,
+        0.00825290475040674
+      ],
+      "target_velocity_m_s": [
+        -0.000427774561103433,
+        0.000378550263121724,
+        -0.00304359220899642
+      ],
+      "normal_world": [
+        0.000632107257843018,
+        0.00612004846334457,
+        0.99998015165329
+      ],
+      "grip_active": false,
+      "last_event": {
+        "anchor_world_m": [
+          -3.07790064811707,
+          -0.198667645454407,
+          -0.0349488258361816
+        ],
+        "body_id": "arm_course_landing",
+        "body_instance_id": 88332045546,
+        "cell_id": 12,
+        "constraint_error_m": 0.168146029114723,
+        "end_effector_world_m": [
+          -3.08123826980591,
+          -0.262653946876526,
+          0.120510816574097
+        ],
+        "generation": 0,
+        "kind": "released",
+        "load_ratio": 0.154083052201705,
+        "physics_tick": 3702,
+        "reason": "operator",
+        "serial": 2
+      }
+    }
+  ]
+}

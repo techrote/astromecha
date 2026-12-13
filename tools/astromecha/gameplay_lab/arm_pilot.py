@@ -115,6 +115,48 @@ def qualify_first_contact(result):
         result.setdefault("error", "Recorded arm contact never retained a force-bearing native impulse")
 
 
+def qualify_push_release(result):
+    """Check the actual fixed tick before the deliberate push-off release."""
+    push = result.get("push_observation")
+    if not push or "push_release_measurement" in result:
+        return
+    tick = push.get("release_event_tick")
+    generation = result.get("course_initial_state", {}).get("spawn_generation")
+    rows = {}
+    for batch in result.get("instrumented_batches", []):
+        for row in batch.get("payload", {}).get("samples", []):
+            if row.get("generation") == generation and tick is not None and tick - 1 <= row.get("tick", -1) <= tick:
+                rows[row["tick"]] = row
+    before, released = rows.get((tick or 0) - 1), rows.get(tick)
+    measurement = {"release_event_tick": tick, "generation": generation,
+        "minimum_outward_m_s": .06, "source": "native tick immediately before ordinary O release"}
+    passed = False
+    if before and released:
+        prior_arms = before.get("mechanics", {}).get("arms", [])
+        next_arms = released.get("mechanics", {}).get("arms", [])
+        if prior_arms and next_arms:
+            prior = prior_arms[0].get("grip", {})
+            after = next_arms[0].get("grip", {})
+            event = after.get("last_event", {})
+            course = before.get("arm_course", {})
+            normal = course.get("normal_world", [0, 0, 1])
+            velocity = before.get("velocity", [0, 0, 0])
+            target = course.get("target_velocity_m_s", [0, 0, 0])
+            outward = sum((float(velocity[i]) - float(target[i])) * float(normal[i]) for i in range(3))
+            passed = (prior.get("active") is True and after.get("active") is False
+                      and event.get("kind") == "released" and event.get("reason") == "operator"
+                      and event.get("physics_tick") == tick and outward >= .06)
+            measurement.update(outward_m_s=outward, before_grip_active=prior.get("active"),
+                               after_grip_active=after.get("active"), release_event=event)
+    result["push_release_measurement"] = measurement
+    result.setdefault("checks", []).append({
+        "case": "ordinary push release occurs with a valid grip and at least 0.06 m/s native outward motion",
+        "pass": passed, "measured": measurement})
+    if not passed:
+        result["status"] = "FAIL"
+        result.setdefault("error", "Push release lacked synchronized native outward-motion or deliberate-release evidence")
+
+
 def qualify_free_coast(result):
     """Qualify the complete released assembly in a contact-free native window.
 
@@ -122,6 +164,7 @@ def qualify_free_coast(result):
     Release, finite mechanical clearance, and the subsequent isolated coast are
     intentionally separate phases. Every retained fixed tick must be present.
     """
+    qualify_push_release(result)
     request = result.get("free_coast_observation")
     if not request:
         return
@@ -184,12 +227,15 @@ def qualify_free_coast(result):
 
 
 class ArmPilot(Pilot):
-    def arm(self):
-        state = self.state()
+    @staticmethod
+    def arm_from_state(state):
         collection = state.get("arms") or {}
         rows = collection.get("arms") or []
         selected = collection.get("selected_index", 0)
         return next((row for row in rows if row.get("index") == selected), {})
+
+    def arm(self):
+        return self.arm_from_state(self.state())
 
     def check(self, label, passed, measured=None):
         self.result.setdefault("checks", []).append({
@@ -202,9 +248,11 @@ class ArmPilot(Pilot):
     def tick_until(self, predicate, *, seconds=45, step=6):
         """Feedback uses the public read-only observation, never a game call."""
         start = self.state()["physics_tick"]
-        while self.state()["physics_tick"] - start < int(seconds * 60):
+        while True:
             current = self.state()
-            if predicate(current, self.arm()):
+            if current["physics_tick"] - start >= int(seconds * 60):
+                break
+            if predicate(current, self.arm_from_state(current)):
                 return current
             self.ticks(step)
         raise TimeoutError("arm observation predicate not reached within simulation budget")
@@ -375,23 +423,48 @@ class ArmPilot(Pilot):
             "hull_displacement_m": vector_distance(before["position"], after["position"])}
         # A fixed button duration is not proof of push-off: retained inward
         # momentum can still dominate. Observe actual relative outward motion.
-        push_start = self.state()["physics_tick"]
-        self.action("down", "BracketRight")
+        push_before = self.state()
+        push_start = push_before["physics_tick"]
+        action = {"action": "physical_push_then_prompt_release", "start": self.clock(),
+                  "tick": push_start, "minimum_outward_m_s": .06, "pilot_margin_m_s": .09,
+                  "authority": "ordinary BracketRight down/up followed immediately by O; screenshots follow release"}
+        self.result["actions"].append(action)
+        self.keys.add("BracketRight")
+        self.page.keyboard.down("BracketRight")
+        pushed = None
         try:
-            self.tick_until(lambda state, row: state["physics_tick"] - push_start >= 30 and
-                (not row.get("grip", {}).get("active", False) or self.outward_speed(state) >= .06), seconds=8)
+            pushed = self.tick_until(lambda state, row: state["physics_tick"] - push_start >= 30 and
+                (not row.get("grip", {}).get("active", False) or self.outward_speed(state) >= .09), seconds=8)
         finally:
-            self.action("up", "BracketRight")
-        self.checkpoint("09-pushed")
-        self.check("push retained physical attachment until deliberate release", self.arm().get("grip", {}).get("active", False))
-        self.check("physical push established outward relative momentum", self.outward_speed(self.state()) >= .06, self.outward_speed(self.state()))
-        self.release_and_coast("10")
+            self.page.keyboard.up("BracketRight")
+            self.keys.discard("BracketRight")
+        held = self.arm_from_state(pushed).get("grip", {}).get("active", False)
+        # Retained 8aadd Chromium footage had already achieved 0.1045 m/s, then
+        # spent ~116 physics ticks photographing/reading it before testing a
+        # different later instant. Release now, while the physical push exists.
+        if held and self.outward_speed(pushed) >= .06:
+            self.page.keyboard.press("KeyO")
+            at_release = self.wait("!astromechaState.arms.arms[0].grip.active", 15)
+        else:
+            at_release = self.state()
+        action["end"] = self.clock()
+        action["end_tick"] = at_release["physics_tick"]
+        event = self.arm_from_state(at_release).get("grip", {}).get("last_event", {})
+        self.result["push_observation"] = {"before": push_before, "pushed": pushed,
+            "at_release_observation": at_release, "release_event_tick": event.get("physics_tick")}
+        self.check("push retained physical attachment until deliberate release", held)
+        self.check("physical push established outward relative momentum", self.outward_speed(pushed) >= .06, self.outward_speed(pushed))
+        self.checkpoint("09-push-and-release")
+        self.release_and_coast("10", release_receipt={"before": pushed, "at_observation": at_release})
 
-    def release_and_coast(self, checkpoint_prefix):
-        before_release = self.state()
-        self.action("press", "KeyO")
-        self.wait("!astromechaState.arms.arms[0].grip.active", 15)
-        at_release = self.state()
+    def release_and_coast(self, checkpoint_prefix, release_receipt=None):
+        if release_receipt is None:
+            before_release = self.state()
+            self.action("press", "KeyO")
+            at_release = self.wait("!astromechaState.arms.arms[0].grip.active", 15)
+        else:
+            before_release = release_receipt["before"]
+            at_release = release_receipt["at_observation"]
         self.result["release_observation"] = {"before": before_release, "at_observation": at_release,
             "limitation": "Low-frequency browser snapshots do not resolve an instantaneous velocity jump. Native release continuity is qualified separately. Subsequent contact during mechanical clearance remains part of the recorded trajectory."}
         self.checkpoint(checkpoint_prefix + "a-physical-release")

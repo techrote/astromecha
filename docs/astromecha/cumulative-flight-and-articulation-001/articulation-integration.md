@@ -145,3 +145,22 @@ executing them later when a held key is released. Existing real grip, finite
 actuators and material-relative references continue to evolve physically. The
 shared native probe exercises synthetic focus loss, blocked fresh requests,
 clean rearming and explicit disarmed release in addition to the cumulative loop.
+
+## Prompt mechanical release and synchronized evidence
+
+The `8aadd15c976bac7cf299ba9993379666a88b33d7` historical Chromium contact case
+([run 49067947063, artifact 16657173314](https://github.com/techrote/astromecha/actions/runs/49067947063/artifacts/16657173314))
+passed controlled arrival, actual grip, hold and pull. Its push did establish
+0.108634 m/s outward material-relative hull motion at checkpoint tick 3838.
+However, photographing and repeatedly reading that state delayed the later check;
+the assertion sampled 0.021866 m/s, and the failed checkpoint at tick 3954 measured
+-0.024262 m/s. No release command had been sent. The original failure is retained.
+
+The corrected pilot samples a consistent observation, uses a 0.09 m/s planning
+margin for the unchanged 0.06 m/s minimum, releases the extension key and presses O
+before screenshots or diagnostic reads. Its eight-second push budget is unchanged.
+A source-matched native-tick check additionally requires an active grip and at least
+0.06 m/s outward motion immediately before the recorded ordinary operator release.
+That is an explicit stronger release-timing gate, not a retroactive upgrade of
+historical results. Missing adjacent native samples or a non-operator release fail
+this gate. Full-assembly separated-coast predicates remain unchanged.

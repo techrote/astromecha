@@ -1,0 +1,639 @@
+{
+  "schema": 1,
+  "mission": "CUMULATIVE-FLIGHT-AND-ARTICULATION-INTEGRATION-001",
+  "scope": "Source suites and extracted portable release executables; browser and publication admission remain separate",
+  "status": "PASS_NATIVE_WINDOWS_AND_LINUX",
+  "disposition": "DRAFT_HOLD",
+  "workflow_run": 49068102013,
+  "url": "https://github.com/techrote/astromecha/actions/runs/49068102013",
+  "source": {
+    "commit": "6399d636a0711d820731678c42fa88a110269588",
+    "tree": "6ff23ebaa672a5827292ba885f9f861a91c11818"
+  },
+  "platform_source_comparison": "native-6399-source-comparison.json",
+  "platforms": [
+    {
+      "platform": "linux",
+      "job": {
+        "id": 150935076761,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49068102013/job/150935076761"
+      },
+      "artifact": {
+        "id": 16656588226,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49068102013/artifacts/16656588226",
+        "sha256": "42c17218a255f756fd33dc19c07dbd1e145f8112722d07f49f685b8827533d55",
+        "bytes": 83274749
+      },
+      "portable_archive": {
+        "bytes": 61769403,
+        "file": "ASTROMECHA-CUMULATIVE-001-6399d636a071-Linux.zip",
+        "sha256": "003fb610fc17c014fe1cee2c8dcead6605fc68f74196f85fa44db763c3f6282f"
+      },
+      "source": {
+        "checkout_rechecked_after_copy": true,
+        "commit": "6399d636a0711d820731678c42fa88a110269588",
+        "content_sha256": "7a36d0d67f798a37b4936af42a85d41a8f17f58ec83cb7ed4b72e072b6251660",
+        "dirty": false,
+        "file_count": 426,
+        "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+        "repository": "https://github.com/techrote/astromecha",
+        "status_porcelain": "",
+        "tree": "6ff23ebaa672a5827292ba885f9f861a91c11818"
+      },
+      "source_suites": [
+        {
+          "suite": "flight",
+          "pass": true,
+          "check_count": 170,
+          "failure_count": 0,
+          "elapsed_s": 3.1364130910000085,
+          "coverage_complete": true
+        },
+        {
+          "suite": "flight-collision",
+          "pass": true,
+          "check_count": 31,
+          "failure_count": 0,
+          "elapsed_s": 0.7168596369999989,
+          "coverage_complete": true
+        },
+        {
+          "suite": "asteroid",
+          "pass": true,
+          "check_count": 188,
+          "failure_count": 0,
+          "elapsed_s": 1.402862705000004,
+          "coverage_complete": true
+        },
+        {
+          "suite": "asteroid-mounted",
+          "pass": true,
+          "check_count": 41,
+          "failure_count": 0,
+          "elapsed_s": 2.304371445000001,
+          "coverage_complete": true
+        },
+        {
+          "suite": "asteroid-stress",
+          "pass": true,
+          "check_count": 9,
+          "failure_count": 0,
+          "elapsed_s": 1.9669260280000032,
+          "coverage_complete": true
+        },
+        {
+          "suite": "presentation",
+          "pass": true,
+          "check_count": 62,
+          "failure_count": 0,
+          "elapsed_s": 2.1194364440000015,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-control-002",
+          "pass": true,
+          "check_count": 34,
+          "failure_count": 0,
+          "elapsed_s": 4.270301945999989,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-lock-transition-002",
+          "pass": true,
+          "check_count": 12,
+          "failure_count": 0,
+          "elapsed_s": 0.2642649960000085,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-reset-path-002",
+          "pass": true,
+          "check_count": 15,
+          "failure_count": 0,
+          "elapsed_s": 0.26421396199999947,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-obstruction-recovery-002",
+          "pass": true,
+          "check_count": 15,
+          "failure_count": 0,
+          "elapsed_s": 0.26427592799998934,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-attitude-acquisition-002",
+          "pass": true,
+          "check_count": 35,
+          "failure_count": 0,
+          "elapsed_s": 0.2642564610000022,
+          "coverage_complete": true
+        },
+        {
+          "suite": "recoil-comparison",
+          "pass": true,
+          "check_count": 6,
+          "failure_count": 0,
+          "elapsed_s": 1.2021976580000029,
+          "coverage_complete": true
+        },
+        {
+          "suite": "application",
+          "pass": true,
+          "check_count": 26,
+          "failure_count": 0,
+          "elapsed_s": 22.035511363999987,
+          "coverage_complete": true
+        },
+        {
+          "suite": "render-profile",
+          "pass": true,
+          "check_count": 39,
+          "failure_count": 0,
+          "elapsed_s": 1.5664787879999835,
+          "coverage_complete": true
+        },
+        {
+          "suite": "esdf-propulsion",
+          "pass": true,
+          "check_count": 84,
+          "failure_count": 0,
+          "elapsed_s": 4.371451882999992,
+          "coverage_complete": true
+        },
+        {
+          "suite": "esdf-startup",
+          "pass": true,
+          "check_count": 14,
+          "failure_count": 0,
+          "elapsed_s": 3.6067760829999997,
+          "coverage_complete": true
+        },
+        {
+          "suite": "esdf-articulation",
+          "pass": true,
+          "check_count": 34,
+          "failure_count": 0,
+          "elapsed_s": 18.291950233999984,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-articulation",
+          "pass": true,
+          "check_count": 77,
+          "failure_count": 0,
+          "elapsed_s": 1.4661669019999977,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-actuator-wrench",
+          "pass": true,
+          "check_count": 20,
+          "failure_count": 0,
+          "elapsed_s": 0.2641973210000117,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-grip",
+          "pass": true,
+          "check_count": 285,
+          "failure_count": 0,
+          "elapsed_s": 0.4646010419999982,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-grip-assembly",
+          "pass": true,
+          "check_count": 50,
+          "failure_count": 0,
+          "elapsed_s": 2.034903053999983,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-performance",
+          "pass": true,
+          "check_count": 146,
+          "failure_count": 0,
+          "elapsed_s": 4.4383141550000005,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-reach-controller",
+          "pass": true,
+          "check_count": 10,
+          "failure_count": 0,
+          "elapsed_s": 0.26423193700000525,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-application",
+          "pass": true,
+          "check_count": 23,
+          "failure_count": 0,
+          "elapsed_s": 4.723466075000005,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-recoil-lifecycle",
+          "pass": true,
+          "check_count": 66,
+          "failure_count": 0,
+          "elapsed_s": 4.471091746000013,
+          "coverage_complete": true
+        }
+      ],
+      "extracted_release_probes": [
+        {
+          "name": "extracted_result",
+          "check_count": 26,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": "4.7.2-stable (official)",
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": null,
+          "debug_feature": null
+        },
+        {
+          "name": "extracted_arm_application",
+          "check_count": 23,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": "4.7.2-stable (official)",
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": null,
+          "debug_feature": null
+        },
+        {
+          "name": "extracted_arm_recoil_lifecycle",
+          "check_count": 66,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": "4.7.2-stable (official)",
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": null,
+          "debug_feature": null
+        },
+        {
+          "name": "extracted_cumulative_application",
+          "check_count": 34,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": "4.7.2-stable (official)",
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": false,
+          "debug_feature": false
+        },
+        {
+          "name": "extracted_release_stress",
+          "check_count": 9,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": {
+            "build": "official",
+            "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+            "hex": 263938,
+            "major": 4,
+            "minor": 7,
+            "patch": 2,
+            "status": "stable",
+            "string": "4.7.2-stable (official)",
+            "timestamp": 0
+          },
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": false,
+          "debug_feature": false
+        }
+      ],
+      "source_integrity": {
+        "source_bytes_unchanged": true,
+        "verified_files": 426
+      },
+      "extracted_from_zip": true,
+      "extracted_path_contains_spaces": true,
+      "qualified_payload_rechecked_before_repack": true,
+      "status": "PASS",
+      "source_suite_count": 25,
+      "source_check_count": 1492,
+      "release_check_count": 158
+    },
+    {
+      "platform": "windows",
+      "job": {
+        "id": 150935076976,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49068102013/job/150935076976"
+      },
+      "artifact": {
+        "id": 16657076948,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49068102013/artifacts/16657076948",
+        "sha256": "0ba9c0398bbab95cf1f0004acb706d087f7342556f351db0267d871b086d0b19",
+        "bytes": 93055948
+      },
+      "portable_archive": {
+        "bytes": 71693698,
+        "file": "ASTROMECHA-CUMULATIVE-001-6399d636a071-Windows.zip",
+        "sha256": "cf8009893bf02cb027f8a40df4f90e5d71feb4cc9ab2ce0d8305822d18e2dafe"
+      },
+      "source": {
+        "checkout_rechecked_after_copy": true,
+        "commit": "6399d636a0711d820731678c42fa88a110269588",
+        "content_sha256": "9e4ab1ff71f5ffe92e8a780e0ad5bfcf7fbbf6d518dbb7a516129992e89f559c",
+        "dirty": false,
+        "file_count": 426,
+        "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+        "repository": "https://github.com/techrote/astromecha",
+        "status_porcelain": "",
+        "tree": "6ff23ebaa672a5827292ba885f9f861a91c11818"
+      },
+      "source_suites": [
+        {
+          "suite": "flight",
+          "pass": true,
+          "check_count": 170,
+          "failure_count": 0,
+          "elapsed_s": 3.8119999999999834,
+          "coverage_complete": true
+        },
+        {
+          "suite": "flight-collision",
+          "pass": true,
+          "check_count": 31,
+          "failure_count": 0,
+          "elapsed_s": 0.8440000000000225,
+          "coverage_complete": true
+        },
+        {
+          "suite": "asteroid",
+          "pass": true,
+          "check_count": 188,
+          "failure_count": 0,
+          "elapsed_s": 1.593999999999994,
+          "coverage_complete": true
+        },
+        {
+          "suite": "asteroid-mounted",
+          "pass": true,
+          "check_count": 41,
+          "failure_count": 0,
+          "elapsed_s": 2.4369999999999834,
+          "coverage_complete": true
+        },
+        {
+          "suite": "asteroid-stress",
+          "pass": true,
+          "check_count": 9,
+          "failure_count": 0,
+          "elapsed_s": 2.1410000000000196,
+          "coverage_complete": true
+        },
+        {
+          "suite": "presentation",
+          "pass": true,
+          "check_count": 62,
+          "failure_count": 0,
+          "elapsed_s": 2.25,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-control-002",
+          "pass": true,
+          "check_count": 34,
+          "failure_count": 0,
+          "elapsed_s": 4.546999999999997,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-lock-transition-002",
+          "pass": true,
+          "check_count": 12,
+          "failure_count": 0,
+          "elapsed_s": 0.2820000000000107,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-reset-path-002",
+          "pass": true,
+          "check_count": 15,
+          "failure_count": 0,
+          "elapsed_s": 0.29599999999999227,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-obstruction-recovery-002",
+          "pass": true,
+          "check_count": 15,
+          "failure_count": 0,
+          "elapsed_s": 0.2820000000000107,
+          "coverage_complete": true
+        },
+        {
+          "suite": "camera-attitude-acquisition-002",
+          "pass": true,
+          "check_count": 35,
+          "failure_count": 0,
+          "elapsed_s": 0.38999999999998636,
+          "coverage_complete": true
+        },
+        {
+          "suite": "recoil-comparison",
+          "pass": true,
+          "check_count": 6,
+          "failure_count": 0,
+          "elapsed_s": 1.296999999999997,
+          "coverage_complete": true
+        },
+        {
+          "suite": "application",
+          "pass": true,
+          "check_count": 26,
+          "failure_count": 0,
+          "elapsed_s": 22.186999999999983,
+          "coverage_complete": true
+        },
+        {
+          "suite": "render-profile",
+          "pass": true,
+          "check_count": 39,
+          "failure_count": 0,
+          "elapsed_s": 1.7809999999999775,
+          "coverage_complete": true
+        },
+        {
+          "suite": "esdf-propulsion",
+          "pass": true,
+          "check_count": 84,
+          "failure_count": 0,
+          "elapsed_s": 4.563000000000017,
+          "coverage_complete": true
+        },
+        {
+          "suite": "esdf-startup",
+          "pass": true,
+          "check_count": 14,
+          "failure_count": 0,
+          "elapsed_s": 3.906000000000006,
+          "coverage_complete": true
+        },
+        {
+          "suite": "esdf-articulation",
+          "pass": true,
+          "check_count": 34,
+          "failure_count": 0,
+          "elapsed_s": 17.46799999999999,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-articulation",
+          "pass": true,
+          "check_count": 77,
+          "failure_count": 0,
+          "elapsed_s": 1.6880000000000166,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-actuator-wrench",
+          "pass": true,
+          "check_count": 20,
+          "failure_count": 0,
+          "elapsed_s": 0.2810000000000059,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-grip",
+          "pass": true,
+          "check_count": 285,
+          "failure_count": 0,
+          "elapsed_s": 0.5619999999999834,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-grip-assembly",
+          "pass": true,
+          "check_count": 50,
+          "failure_count": 0,
+          "elapsed_s": 2.328000000000003,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-performance",
+          "pass": true,
+          "check_count": 146,
+          "failure_count": 0,
+          "elapsed_s": 5.109000000000009,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-reach-controller",
+          "pass": true,
+          "check_count": 10,
+          "failure_count": 0,
+          "elapsed_s": 0.2810000000000059,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-application",
+          "pass": true,
+          "check_count": 23,
+          "failure_count": 0,
+          "elapsed_s": 5.0160000000000196,
+          "coverage_complete": true
+        },
+        {
+          "suite": "arms-recoil-lifecycle",
+          "pass": true,
+          "check_count": 66,
+          "failure_count": 0,
+          "elapsed_s": 4.765000000000015,
+          "coverage_complete": true
+        }
+      ],
+      "extracted_release_probes": [
+        {
+          "name": "extracted_result",
+          "check_count": 26,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": "4.7.2-stable (official)",
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": null,
+          "debug_feature": null
+        },
+        {
+          "name": "extracted_arm_application",
+          "check_count": 23,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": "4.7.2-stable (official)",
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": null,
+          "debug_feature": null
+        },
+        {
+          "name": "extracted_arm_recoil_lifecycle",
+          "check_count": 66,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": "4.7.2-stable (official)",
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": null,
+          "debug_feature": null
+        },
+        {
+          "name": "extracted_cumulative_application",
+          "check_count": 34,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": "4.7.2-stable (official)",
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": false,
+          "debug_feature": false
+        },
+        {
+          "name": "extracted_release_stress",
+          "check_count": 9,
+          "failure_count": 0,
+          "backend": "RapierPhysicsServer3D",
+          "engine": {
+            "build": "official",
+            "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+            "hex": 263938,
+            "major": 4,
+            "minor": 7,
+            "patch": 2,
+            "status": "stable",
+            "string": "4.7.2-stable (official)",
+            "timestamp": 0
+          },
+          "rapier": "0.36.1",
+          "is_exported": true,
+          "editor_feature": false,
+          "debug_feature": false
+        }
+      ],
+      "source_integrity": {
+        "source_bytes_unchanged": true,
+        "verified_files": 426
+      },
+      "extracted_from_zip": true,
+      "extracted_path_contains_spaces": true,
+      "qualified_payload_rechecked_before_repack": true,
+      "status": "PASS",
+      "source_suite_count": 25,
+      "source_check_count": 1492,
+      "release_check_count": 158
+    }
+  ],
+  "limits": [
+    "Hosted headless functional qualification does not establish owner-hardware rendering performance",
+    "Owner subjective acceptance not run",
+    "Separate exact-source Firefox/Chromium cumulative admission is required"
+  ]
+}

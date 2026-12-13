@@ -28,6 +28,14 @@ def bounded(a, maximum):
     return scaled(a, min(1.0, maximum / max(size, 1e-12)))
 
 
+def cross(a, b):
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+
+def tangent(a, normal):
+    return sub(a, scaled(normal, dot(a, normal)))
+
+
 def qualify_reacquisition(result):
     """Admit the second encounter from retained native fixed-tick evidence."""
     preparation = result.get("esdf_reacquisition_preparation", {})
@@ -228,6 +236,161 @@ class ESDFArmPilot(ArmPilot):
         row["end_tick"] = self.state()["physics_tick"]
         self.ticks(9)
 
+    def _flight_mode(self, requested):
+        for _ in range(4):
+            if self.state().get("mode") == requested:
+                return
+            self.action("press", "Tab")
+            self.ticks(6)
+        raise AssertionError("ordinary Tab did not select " + requested)
+
+    def _normal_attitude(self):
+        """Finite ordinary attitude inputs face the material plane, not its oblique LOS.
+
+        Q's deliberate line-of-sight alignment remains part of the initial
+        approach. After a swing below the work face, that LOS can be steeply
+        oblique. Read-only geometry guides normal A/G and C/V pilot inputs here.
+        """
+        self._flight_mode("acro")
+        start = self.state()["physics_tick"]
+        keys = ("KeyA", "KeyG", "KeyC", "KeyV")
+        trace = []
+        record = {"start_tick": start, "trace": trace, "completed": False}
+        self.result.setdefault("esdf_normal_attitudes", []).append(record)
+        try:
+            while self.state()["physics_tick"] - start < 75 * 60:
+                state, sample = self.state(), self.latest_sample()
+                normal = state["arm_course"]["normal_world"]
+                quaternion = sample["hull_quaternion"]
+                right, up, forward = (rotate_vector(quaternion, v) for v in ([1, 0, 0], [0, 1, 0], [0, 0, -1]))
+                desired = scaled(normal, -1)
+                angle = math.acos(max(-1., min(1., dot(forward, desired))))
+                if angle < math.radians(2.5) and state["angular_speed"] < .035:
+                    record.update(end_tick=state["physics_tick"], error_rad=angle, completed=True)
+                    return
+                axis = cross(forward, desired)
+                size = math.sqrt(dot(axis, axis))
+                axis = scaled(axis, angle / size) if size > 1e-7 else scaled(up, angle)
+                angular = sample["angular_velocity"]
+                wanted = set()
+                for basis, positive, negative in ((right, "KeyV", "KeyC"), (up, "KeyA", "KeyG")):
+                    error, rate = dot(axis, basis), dot(angular, basis)
+                    # Responsive industrial pitch/yaw authority is at least
+                    # .22 rad/s². Include publication/input latency in release.
+                    stop = rate * rate / (2 * .22) + abs(rate) * .35 + .012
+                    if abs(error) > .018 and not (error * rate > 0 and abs(error) <= stop):
+                        wanted.add(positive if error > 0 else negative)
+                for key in keys:
+                    if key not in wanted and key in self.keys:
+                        self.page.keyboard.up(key)
+                        self.keys.discard(key)
+                    elif key in wanted and key not in self.keys:
+                        self.action("down", key)
+                if not trace or state["physics_tick"] - trace[-1]["tick"] >= 30:
+                    trace.append({"tick": state["physics_tick"], "error_rad": angle,
+                        "angular_speed_rad_s": state["angular_speed"], "keys": sorted(wanted)})
+                self.ticks(3)
+        finally:
+            for key in keys:
+                if key in self.keys:
+                    self.page.keyboard.up(key)
+                    self.keys.discard(key)
+        raise TimeoutError("ordinary finite attitude inputs did not acquire the work-face normal")
+
+    def _staged_reacquisition(self):
+        """Recover clear, near-normal working geometry before spending axial distance."""
+        self.cut_engine()
+        self._flight_mode("acro")
+        if self.arm().get("arm", {}).get("state") != "stowed":
+            self.action("press", "KeyI")
+            self.wait("astromechaState.arms.arms[0].arm.state === 'stowed'", 15)
+        self.ticks(60)
+        state = self.state()
+        course = state["arm_course"]
+        normal = course["normal_world"]
+        hull_gap = dot(sub(state["position"], course["surface_world_m"]), normal)
+        outward = dot(sub(state["velocity"], course["target_velocity_m_s"]), normal)
+        # A stowed industrial arm plus shoulder sweeps less than six metres
+        # from the hull origin. Preserve a real clear envelope before slewing.
+        clearance = 7.0
+        coast_budget = min(180., max(15., max(0., clearance - hull_gap) / max(.02, outward) + 20.))
+        coast_start = state["physics_tick"]
+        clear = False
+        radius = math.inf
+        while True:
+            arm = self.arm()["arm"]
+            assembly = state.get("arm_assembly", {})
+            radius = vector_distance(arm["pad_world_m"], state["position"])
+            clear = assembly.get("native_contacts_observed") is True and assembly.get("environment_contact_count") == 0
+            if hull_gap >= clearance and clear and radius < 6.0 and float(arm.get("constraint_error_m", math.inf)) < .15 and state["angular_speed"] < .05:
+                break
+            if state["physics_tick"] - coast_start > coast_budget * 60:
+                raise TimeoutError("deliberate outward coast did not establish stowed attitude clearance")
+            self.ticks(12)
+            state = self.state()
+            course = state["arm_course"]
+            hull_gap = dot(sub(state["position"], course["surface_world_m"]), course["normal_world"])
+        self.result["esdf_staging_clearance"] = {"start_tick": coast_start,
+            "end_tick": state["physics_tick"], "hull_normal_gap_m": hull_gap,
+            "native_contact_free": clear, "measured_pad_radius_m": radius,
+            "native_constraint_error_m": arm["constraint_error_m"],
+            "simulation_budget_s": coast_budget, "main_engaged": self.engine().get("engaged")}
+        # A slowly moving target can rotate its plane while the transverse
+        # manoeuvre runs. Reassess the real normal before extending the arm.
+        for stage_pass in range(3):
+            self._normal_attitude()
+            self._flight_mode("precision")
+            initial = self.state()
+            arm = self.arm()["arm"]
+            normal = initial["arm_course"]["normal_world"]
+            up = rotate_vector(self.latest_sample()["hull_quaternion"], [0, 1, 0])
+            goal = [initial["arm_course"]["surface_world_m"][i] + tangent(up, normal)[i] * 1.2 for i in range(3)]
+            distance = math.sqrt(dot(tangent(sub(goal, arm["shoulder_world_m"]), normal), tangent(sub(goal, arm["shoulder_world_m"]), normal)))
+            # Deliberately selected Precision uses existing finite .24 authority.
+            # Budget actual transverse travel and acceleration, separately from
+            # the later axial approach. No grip distance/speed bound changes.
+            budget = min(240., max(45., distance / .065 + 35.))
+            trace = []
+            stage_record = {"pass": stage_pass, "start_tick": initial["physics_tick"],
+                "initial_tangential_error_m": distance, "simulation_budget_s": budget,
+                "trace": trace, "settled": False}
+            self.result.setdefault("esdf_transverse_staging", []).append(stage_record)
+            settled = None
+            while self.state()["physics_tick"] - initial["physics_tick"] < budget * 60:
+                state, sample, selected = self.state(), self.latest_sample(), self.arm()
+                course, arm = state["arm_course"], selected["arm"]
+                normal = course["normal_world"]
+                right, up = (rotate_vector(sample["hull_quaternion"], v) for v in ([1, 0, 0], [0, 1, 0]))
+                goal = [course["surface_world_m"][i] + tangent(up, normal)[i] * 1.2 for i in range(3)]
+                error = tangent(sub(goal, arm["shoulder_world_m"]), normal)
+                velocity = tangent(sub(state["velocity"], course["target_velocity_m_s"]), normal)
+                remaining, speed = math.sqrt(dot(error, error)), math.sqrt(dot(velocity, velocity))
+                if remaining < .45 and speed < .035:
+                    settled = state
+                    break
+                desired = [0., 0., 0.] if remaining < .30 else bounded(scaled(error, .16), .14)
+                correction = sub(desired, velocity)
+                wanted = set()
+                for basis, positive, negative in ((right, "KeyF", "KeyS"), (up, "Space", "KeyZ")):
+                    amount = dot(correction, basis)
+                    if abs(amount) > .018:
+                        wanted.add(positive if amount > 0 else negative)
+                if not trace or state["physics_tick"] - trace[-1]["tick"] >= 30:
+                    trace.append({"tick": state["physics_tick"], "tangential_error_m": remaining,
+                        "tangential_speed_m_s": speed, "keys": sorted(wanted),
+                        "hull_normal_gap_m": dot(sub(state["position"], course["surface_world_m"]), normal)})
+                self._trim_pulse(wanted)
+            stage_record["settled"] = settled is not None
+            if settled is None:
+                raise TimeoutError("finite Precision trim did not position and arrest transverse reacquisition motion")
+            alignment = -dot(settled["hull_forward"], settled["arm_course"]["normal_world"])
+            if alignment > math.cos(math.radians(5)):
+                self.check("reacquisition is staged with arrested transverse motion and near-normal attitude", True,
+                    {"tangential_error_m": remaining, "tangential_speed_m_s": speed, "normal_alignment": alignment})
+                self.checkpoint("esdf-staged-reacquisition")
+                return
+        raise TimeoutError("moving work plane did not remain aligned during finite transverse staging")
+
     def _contact_approach(self, *, reacquisition=False):
         initial = self.state()
         initial_arm = self.arm().get("arm", {})
@@ -237,7 +400,8 @@ class ESDFArmPilot(ArmPilot):
         gap = max(0.0, dot(sub(pad, initial_course["surface_world_m"]), normal))
         # The flight budget follows the deliberately chosen low contact speed.
         # It is a new ESDF trajectory, not an extension of the failed W/B pilot.
-        budget_s = min(220.0, max(60.0, gap / .10 + 40.0))
+        tangent_distance = math.sqrt(dot(tangent(sub(initial_course["surface_world_m"], initial_arm["shoulder_world_m"]), normal), tangent(sub(initial_course["surface_world_m"], initial_arm["shoulder_world_m"]), normal)))
+        budget_s = min(240.0, max(60.0, gap / .10 + (tangent_distance / .04 if reacquisition else 0.) + 40.0))
         start_tick = initial["physics_tick"]
         first_contact = None
         trace = []
@@ -286,15 +450,20 @@ class ESDFArmPilot(ArmPilot):
                 target_velocity = course.get("target_velocity_m_s", [0, 0, 0])
                 surface = course["surface_world_m"]
                 shoulder = arm.get("shoulder_world_m", state["position"])
-                error = sub(surface, shoulder)
-                tangent_error = sub(error, scaled(normal, dot(error, normal)))
-                tangent_request = bounded(scaled(tangent_error, .05), .04)
-                desired = [target_velocity[i] + tangent_request[i] - normal[i] * .12 for i in range(3)]
                 sample = self.latest_sample()
                 quaternion = sample["hull_quaternion"]
                 right = rotate_vector(quaternion, [1, 0, 0])
                 up = rotate_vector(quaternion, [0, 1, 0])
-                correction = sub(desired, state["velocity"])
+                # The stowed port machinery's working shoulder is 1.2 m above
+                # its pad in the local operating plane. Preserve that geometry
+                # after mechanical transit rather than reaching obliquely up
+                # from several metres below the material.
+                goal = [surface[i] + tangent(up, normal)[i] * 1.2 for i in range(3)] if reacquisition else surface
+                tangent_error = tangent(sub(goal, shoulder), normal)
+                tangent_request = bounded(scaled(tangent_error, .05), .04)
+                # Axial desired velocity cannot be supplied by ESDF RCS. Its
+                # projection used to cancel necessary upward trim when tilted.
+                correction = sub(tangent_request, tangent(sub(state["velocity"], target_velocity), normal))
                 dx, dy = dot(correction, right), dot(correction, up)
                 wanted = set()
                 if abs(dx) > .028:
@@ -351,14 +520,8 @@ class ESDFArmPilot(ArmPilot):
             self.action("press", "Tab")
             self.ticks(6)
         self.check("ordinary Tab selects finite Acro authority for the new approach", self.state().get("mode") == "acro")
-        self.ticks(90)
-        self.face_operating_surface()
+        self._staged_reacquisition()
         self.set_throttle(.025)
-        # Pull/push leaves the old reach toggle active even after its material
-        # reference is cleared. I stows it through finite actuators before a
-        # fresh aim/reach request; no link or hull transform is assigned.
-        self.action("press", "KeyI")
-        self.ticks(60)
         self._select_reach_now()
         self._contact_approach(reacquisition=True)
         self.check("grip count proves a second physical acquisition", self.arm().get("grip", {}).get("acquisition_count", 0) >= 2)

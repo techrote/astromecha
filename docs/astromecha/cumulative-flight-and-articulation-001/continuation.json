@@ -12,33 +12,147 @@
   "initial_published_preflight": {
     "commit": "9000b4032e74a783d0200323fe279711f50ac9bb",
     "tree": "a88e567e241fa42d5f603bff7612013bd825d560",
-    "parents": ["36c45cf8c5096419a847e8ad2a7cd6909b676226", "84938c5e2ca44097db875e91146876d1a978cc52"],
+    "parents": [
+      "36c45cf8c5096419a847e8ad2a7cd6909b676226",
+      "84938c5e2ca44097db875e91146876d1a978cc52"
+    ],
     "native_run": 49065501580,
     "native_windows": "PASS",
     "native_linux": "PASS",
     "web_run": 49065501547,
     "web_status": "IN_PROGRESS_WITH_RETAINED_FAILURES"
   },
-  "qualification_status": "CORRECTIVE_INTEGRATION_IN_PROGRESS",
+  "qualification_status": "NATIVE_PASS_BROWSER_IN_PROGRESS",
   "retained_failures": [
-    {"programme": "esdf", "case": "D reduces setpoint", "run": 49059383641, "artifact": 16652749781},
-    {"programme": "esdf", "case": "stationkeeping separation reversal", "run": 49059383641, "artifact": 16652749932},
-    {"programme": "articulation", "case": "transit bounded physical pad contact", "run": 49062009803, "artifact": 16654297954},
-    {"programme": "cumulative-preflight", "case": "console select_target scroll visibility", "run": 49065501547, "job": 150927011281, "artifact": 16655767652}
+    {
+      "programme": "esdf",
+      "case": "D reduces setpoint",
+      "run": 49059383641,
+      "artifact": 16652749781
+    },
+    {
+      "programme": "esdf",
+      "case": "stationkeeping separation reversal",
+      "run": 49059383641,
+      "artifact": 16652749932
+    },
+    {
+      "programme": "articulation",
+      "case": "transit bounded physical pad contact",
+      "run": 49062009803,
+      "artifact": 16654297954
+    },
+    {
+      "programme": "cumulative-preflight",
+      "case": "console select_target scroll visibility",
+      "run": 49065501547,
+      "job": 150927011281,
+      "artifact": 16655767652
+    },
+    {
+      "programme": "cumulative-preflight",
+      "case": "near-surface tool aim outside retained arc",
+      "run": 49065501547,
+      "artifact": 16656051963
+    },
+    {
+      "programme": "cumulative-candidate-cc542",
+      "case": "ordinary Firefox console resume",
+      "run": 49066198627,
+      "artifact": 16655548360
+    },
+    {
+      "programme": "cumulative-candidate-cc542",
+      "case": "Standard continuous approach/push sequence",
+      "run": 49066198627,
+      "artifact": 16656347599
+    },
+    {
+      "programme": "cumulative-candidate-cc542",
+      "case": "accelerated continuous approaches and reacquisition",
+      "run": 49066198627,
+      "jobs": [
+        150929195868,
+        150929195888
+      ]
+    },
+    {
+      "programme": "cumulative-candidate-8a",
+      "case": "Windows extracted cumulative timeout without localized predicate",
+      "run": 49067947069,
+      "artifact": 16657112064,
+      "cause": "UNPROVEN",
+      "evidence": "../cumulative-flight-articulation-001/native-8a-release-timeout.json"
+    }
   ],
   "outstanding": [
-    "Publish and qualify integrated corrective source with ordinary articulated default and grip-aware ESDF authority",
-    "Resolve actual browser input/scroll/approach failures without weakening predicates",
-    "Complete continuous same-generation recorded cumulative sequence and inspect footage",
-    "Authenticate portable Windows and Web payloads against selected source",
-    "Publish immutable IO payload, verify actual live browsers, then select and verify the selected route"
+    "Complete current-source Firefox/Chromium and Standard recorded cumulative operating sequences",
+    "Complete current-source applicable Web regression campaign and inspect continuous footage",
+    "Authenticate final Web export and stage its unchanged immutable IO payload",
+    "Verify actual served runtime/files in both browsers, then select and reverify the public route"
   ],
   "publication": {
-    "status": "NOT_STARTED",
+    "status": "PREPARED_NOT_PUBLISHED",
     "prior_io_selection": "a00f12ead806594a924a041309519d0175f00865",
     "prior_immutable_route": "https://techrote.github.io/astromecha/builds/a00f12ead806594a924a041309519d0175f00865/",
     "live_selection_verified": false,
     "owner_hardware_performance": "NOT_RUN",
-    "subjective_owner_acceptance": "NOT_RUN"
-  }
+    "subjective_owner_acceptance": "NOT_RUN",
+    "hosting_branch": "platform/astromecha-cumulative-evaluation-001",
+    "hosting_preparation_commit": "09c45e1a31802038a36d21cb898e287ccd3cec90",
+    "retained_integrated_route": "https://techrote.github.io/astromecha/builds/2b698b85bc4d63eb1a9f31c830ed7fe1a656a4b5/"
+  },
+  "latest_application": {
+    "commit": "6399d636a0711d820731678c42fa88a110269588",
+    "tree": "6ff23ebaa672a5827292ba885f9f861a91c11818",
+    "native_run": 49068102013,
+    "web_run": 49068102572
+  },
+  "native_qualification": {
+    "status": "PASS",
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "source_suite_count_per_platform": 25,
+    "source_assertions_per_platform": 1492,
+    "extracted_release_assertions_per_platform": 158,
+    "cumulative_release_checks_per_platform": 34,
+    "evidence": "../cumulative-flight-articulation-001/native-6399.json",
+    "source_normalization": "../cumulative-flight-articulation-001/native-6399-source-comparison.json"
+  },
+  "candidate_history": [
+    {
+      "commit": "cc54262181d563df19379a0f3b75a3ba65243166",
+      "tree": "9dd7858c58123fb112e94ba03d1be6cc9818e46c",
+      "native_run": 49066198578,
+      "native_status": "FAIL_EXTRACTED_HISTORICAL_ARM_PRESET",
+      "web_run": 49066198627,
+      "web_jobs_passed": 32,
+      "web_jobs_failed": 4,
+      "esdf_scenarios_passed": 7,
+      "articulated_scenarios_passed": 8
+    },
+    {
+      "commit": "8aadd15c976bac7cf299ba9993379666a88b33d7",
+      "tree": "012e2fa48ad25679bda66734047a698fc2ea7938",
+      "native_run": 49067947069,
+      "native_linux": "PASS",
+      "native_windows": "FAIL_EXTRACTED_CUMULATIVE_TIMEOUT",
+      "web_run": 49067947063,
+      "web_status": "IN_PROGRESS"
+    }
+  ],
+  "active_ci": [
+    {
+      "run": 49067947063,
+      "source": "8aadd15c976bac7cf299ba9993379666a88b33d7",
+      "scope": "preceding corrective Web campaign"
+    },
+    {
+      "run": 49068102572,
+      "source": "6399d636a0711d820731678c42fa88a110269588",
+      "scope": "current complete Web qualification"
+    }
+  ]
 }
