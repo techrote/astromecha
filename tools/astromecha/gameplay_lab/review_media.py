@@ -62,6 +62,8 @@ def compact_run(run):
         grip = arm_rows[0].get("grip", {}) if arm_rows else {}
         checkpoints.append({"name": c.get("name"), "physics_tick": state.get("physics_tick"),
             "speed_m_s": state.get("speed"), "position_m": state.get("position"),
+            "velocity_m_s": state.get("velocity"), "angular_speed": state.get("angular_speed"),
+            "hull_forward": state.get("hull_forward"),
             "shots": state.get("shots"), "detached_cells": state.get("field", {}).get("detached_cells"),
             "grip_active": grip.get("active"), "grip_acquisitions": grip.get("acquisition_count"),
             "grip_release_reason": grip.get("release_reason"),
@@ -82,7 +84,13 @@ def compact_run(run):
         "checks": [{"case": c.get("case"), "pass": c.get("pass")} for c in run.get("checks", [])],
         "phases": [{"name": p.get("name"), "tick": p.get("tick"), "generation": p.get("generation")}
                    for p in run.get("cumulative_phases", [])],
-        "checkpoints": checkpoints, "recoil_aim_trials": run.get("recoil_aim_trials"), "recoil_aim_samples": aim_samples,
+        "checkpoints": checkpoints,
+        "mechanical_checkpoints": [{"name": c.get("name"), "clock": c.get("clock"),
+            "state": {k: c.get("state", {}).get(k) for k in ("physics_tick", "position", "velocity", "angular_speed", "hull_forward", "arm_course", "arms", "arm_assembly")},
+            "mechanics": c.get("instrumented", {}).get("mechanics"),
+            "hull_quaternion": c.get("instrumented", {}).get("hull_quaternion")}
+            for c in run.get("checkpoints", []) if c.get("name") in ("07-anchored-hold", "08-pulled", "09-pushed", "failure", "esdf-grip-engaged", "esdf-reacquired")],
+        "pull_observation": run.get("pull_observation"), "recoil_aim_trials": run.get("recoil_aim_trials"), "recoil_aim_samples": aim_samples,
         "native_first_contact": run.get("first_contact_measurement"),
         "native_first_force_contact": run.get("first_force_bearing_contact_measurement"),
         "coast_measurements": run.get("cumulative_coast_measurements"),

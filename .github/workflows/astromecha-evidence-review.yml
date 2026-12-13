@@ -81,6 +81,7 @@ jobs:
       matrix:
         include:
           - {id: predecessor-recoil, run: '49065501547', artifact: '16656051963', source: '9000b4032e74a783d0200323fe279711f50ac9bb'}
+          - {id: current-cumulative-standard, run: '49066198627', artifact: '16656347599', source: 'cc54262181d563df19379a0f3b75a3ba65243166'}
           - {id: current-firefox-core, run: '49066198627', artifact: '16655548360', source: 'cc54262181d563df19379a0f3b75a3ba65243166'}
     steps:
       - uses: actions/checkout@v4
