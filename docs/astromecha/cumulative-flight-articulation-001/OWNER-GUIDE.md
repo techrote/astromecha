@@ -10,6 +10,12 @@ The console also exposes an explicit arm-free field comparison and the historica
 integrated flight layout. Each field/course selection visibly resets the physical
 initial condition. It is not an in-flight braking command.
 
+## Opening the evaluator
+
+On Windows, extract the complete portable ZIP and run **000PLAY.bat**. Keep the accompanying executable, libraries and resources together. The Web link is selected only after the qualification and live-verification gates pass.
+
+Fresh settings default to ESDF / Acro. If an existing installation retains an explicitly selected comparison preset or flight mode, choose **ESDF propulsion management** and **Acro rate / inertial translation** in the flight console.
+
 ## Flight and mechanical controls
 
 | Input | Action |
@@ -95,8 +101,12 @@ verify the tool is ready before firing. Restoring Manual before release permits
 an unpowered whole-assembly coast.
 
 For the return approach, stow the arm and recover a clear working position first.
-Face approximately along the surface normal, then use S/F and Space/Z to bring
-the shoulder back beside the intended contact point and arrest sideways drift.
+Face approximately along the surface normal. If separation is still increasing,
+use a deliberate low inward main burn to arrest that outward motion while clear
+of the surface, then cut the engine and allow its spool to decay. Use S/F and
+Space/Z to bring the shoulder back beside the intended contact point and arrest
+sideways drift. A rotating asteroid changes the local surface motion even when
+its centre moves slowly; follow the actual contact region as you position.
 Precision is available as an explicit pilot-selected mode for this manoeuvre.
 Keep the main engine in standby during this positioning phase. Once aligned,
 make the slow inward approach and reach again. A low hull speed does not imply

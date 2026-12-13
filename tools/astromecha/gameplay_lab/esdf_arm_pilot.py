@@ -7,6 +7,7 @@ called. The retained 84938c5 failed transit remains an independent adverse case.
 from __future__ import annotations
 
 import math
+import time
 
 from arm_pilot import ArmPilot, rotate_vector, vector_distance
 
@@ -102,23 +103,55 @@ class ESDFArmPilot(ArmPilot):
 
     def _select_reach_now(self):
         state = self.state()
-        surface = state.get("arm_course", {}).get("surface_world_m")
-        if not surface:
+        if not state.get("arm_course", {}).get("surface_world_m"):
             raise RuntimeError("contact course must expose its physical material surface")
         if not state.get("arms", {}).get("operation_mode"):
             self.action("press", "KeyU")
             self.wait("astromechaState.arms.operation_mode", 15)
-        self.aim_world(surface)
-        self.action("press", "KeyI")
-        self.ticks(12)
-        # The same documented I input toggles stow/reach. A previous release can
-        # leave reach toggled on while explicit retraction ended its reference.
-        if not self.arm().get("reach_reference", {}).get("tracking", False):
-            self.action("press", "KeyI")
-            self.ticks(12)
-        self.wait("astromechaState.arms.arms[0].reach_reference.tracking", 15)
-        self.result.setdefault("esdf_reach_requests", []).append(self.state())
-        self.checkpoint("esdf-reaching-" + str(len(self.result["esdf_reach_requests"])))
+        # Retained f396 Standard refused both I requests with no_surface: the
+        # second press repeated a missed camera ray after the moving-plane
+        # manoeuvre. Re-aim at the current material and observe the real ray
+        # before every fresh request. No attachment or reach setter is called.
+        previous_deadline = self.deadline
+        self.deadline = min(previous_deadline, time.monotonic() + 15)
+        trials = self.result.setdefault("esdf_reach_admissions", [])
+        attempt = 0
+        try:
+            while not self.arm().get("reach_reference", {}).get("tracking", False):
+                if time.monotonic() >= self.deadline:
+                    raise TimeoutError("ordinary re-aim did not establish a material reach within 15 seconds")
+                state = self.state()
+                course = state.get("arm_course", {})
+                surface = course.get("surface_world_m")
+                target_id = course.get("target_body_id")
+                if not surface or not target_id:
+                    raise RuntimeError("current physical material target is unavailable")
+                # A small inward aim depth on later attempts keeps a boundary
+                # point on the moving material's visible solid side. The real
+                # camera ray still has to hit the actual target body.
+                normal = course.get("normal_world", [0, 0, 0])
+                point = [float(surface[i]) - float(normal[i]) * (.10 if attempt else 0.0)
+                         for i in range(3)]
+                self.aim_world(point)
+                observed = self.latest_sample() or {}
+                trial = {"attempt": attempt, "requested_world_m": point,
+                         "physics_tick": observed.get("tick"), "target_body_id": target_id,
+                         "view_hit_id": observed.get("view_hit_id"),
+                         "camera_ray_target": observed.get("camera_ray_target")}
+                trials.append(trial)
+                attempt += 1
+                if observed.get("view_hit_id") != target_id:
+                    continue
+                # I remains the public reach/stow toggle. Observe the actual
+                # result before issuing another fresh, independently aimed I.
+                self.action("press", "KeyI")
+                self.ticks(12)
+                after = self.state()
+                trial["after"] = after.get("arms", {})
+            self.result.setdefault("esdf_reach_requests", []).append(self.state())
+            self.checkpoint("esdf-reaching-" + str(len(self.result["esdf_reach_requests"])))
+        finally:
+            self.deadline = previous_deadline
 
     def set_throttle(self, requested):
         requested = max(.025, min(1.0, float(requested)))
@@ -336,6 +369,7 @@ class ESDFArmPilot(ArmPilot):
                    -dot(before["hull_forward"], normal) > math.cos(math.radians(5)))
         self.page.keyboard.press("ShiftLeft", delay=0)
         try:
+            self.wait("astromechaState.propulsion_management.engaged", 15)
             while True:
                 state, sample = self.state(), self.latest_sample()
                 course = state["arm_course"]
@@ -355,9 +389,19 @@ class ESDFArmPilot(ArmPilot):
                     raise TimeoutError("ordinary main burn did not arrest outward separation")
                 self.ticks(3)
         finally:
-            if self.engine().get("engaged"):
+            cut_before = self.state()
+            if cut_before["propulsion_management"].get("engaged"):
                 self.page.keyboard.press("ShiftLeft", delay=0)
-        self.cut_engine()
+                # A raw cut followed by cut_engine() could read the previous
+                # published engaged state and issue a second Shift, restoring
+                # propulsion. Admit this one ordinary cut before reading the
+                # physical spool tail; never issue a second toggle here.
+                cut_after = self.wait("!astromechaState.propulsion_management.engaged && astromechaState.physics_tick > "
+                                      + str(cut_before["physics_tick"]), 15)
+                record["main_cut_receipt"] = {"before_tick": cut_before["physics_tick"],
+                    "after_tick": cut_after["physics_tick"],
+                    "after": cut_after["propulsion_management"], "ordinary_shift_presses": 1}
+        self.wait("astromechaState.propulsion_management.actual_output < .005", 20)
         after, sample = self.state(), self.latest_sample()
         final_outward = dot(sub(after["velocity"], self._material_point_velocity(after, sample, after["position"])), after["arm_course"]["normal_world"])
         record.update(after=after, final_outward_m_s=final_outward, burn_required=True)
@@ -380,7 +424,7 @@ class ESDFArmPilot(ArmPilot):
         approach. After a swing below the work face, that LOS can be steeply
         oblique. Read-only geometry guides normal A/G and C/V pilot inputs here.
         """
-        self._flight_mode("acro")
+        self._flight_mode("precision")
         start = self.state()["physics_tick"]
         keys = ("KeyA", "KeyG", "KeyC", "KeyV")
         trace = []
@@ -389,36 +433,52 @@ class ESDFArmPilot(ArmPilot):
         try:
             while self.state()["physics_tick"] - start < 75 * 60:
                 state, sample = self.state(), self.latest_sample()
-                normal = state["arm_course"]["normal_world"]
+                normal = sample["arm_course"]["normal_world"]
                 quaternion = sample["hull_quaternion"]
                 right, up, forward = (rotate_vector(quaternion, v) for v in ([1, 0, 0], [0, 1, 0], [0, 0, -1]))
                 desired = scaled(normal, -1)
                 angle = math.acos(max(-1., min(1., dot(forward, desired))))
-                if angle < math.radians(2.5) and state["angular_speed"] < .035:
+                angular = sample["angular_velocity"]
+                angular_speed = math.sqrt(dot(angular, angular))
+                if angle < math.radians(2.5) and angular_speed < .035:
                     record.update(end_tick=state["physics_tick"], error_rad=angle, completed=True)
                     return
                 axis = cross(forward, desired)
                 size = math.sqrt(dot(axis, axis))
                 axis = scaled(axis, angle / size) if size > 1e-7 else scaled(up, angle)
-                angular = sample["angular_velocity"]
                 wanted = set()
-                for basis, positive, negative in ((right, "KeyV", "KeyC"), (up, "KeyA", "KeyG")):
+                candidates = []
+                acceleration = .22 * .24
+                for command_axis, basis, positive, negative in ((0, right, "KeyV", "KeyC"), (1, up, "KeyA", "KeyG")):
                     error, rate = dot(axis, basis), dot(angular, basis)
-                    # Responsive industrial pitch/yaw authority is at least
-                    # .22 rad/s². Include publication/input latency in release.
-                    stop = rate * rate / (2 * .22) + abs(rate) * .35 + .012
+                    # Actual Precision keeps its existing .24 finite authority.
+                    # The failed Chromium Acro pilot held commands across long
+                    # reads and crossed <.5 degree at .23 rad/s. Release every
+                    # pulse before telemetry, then let selected-mode damping act.
+                    stop = rate * rate / (2 * acceleration) + abs(rate) * .35 + .012
                     if abs(error) > .018 and not (error * rate > 0 and abs(error) <= stop):
-                        wanted.add(positive if error > 0 else negative)
-                for key in keys:
-                    if key not in wanted and key in self.keys:
+                        candidates.append((abs(error), command_axis, positive if error > 0 else negative, 1 if error > 0 else -1))
+                dwell = 0
+                if candidates:
+                    magnitude, command_axis, key, sign = max(candidates)
+                    wanted.add(key)
+                    dwell = int(60 * min(.8, max(0., .45 * math.sqrt(magnitude / acceleration) - .12)))
+                    try:
+                        self.keys.add(key)
+                        self.page.keyboard.down(key)
+                        self.page.wait_for_function("astromechaState.requested_rotation[" + str(command_axis)
+                            + "] * " + str(sign) + " > .5", timeout=2000)
+                        admitted = self.page.evaluate("astromechaState.physics_tick")
+                        if dwell:
+                            self.page.wait_for_function("astromechaState.physics_tick >= " + str(admitted + dwell), timeout=3000)
+                    finally:
                         self.page.keyboard.up(key)
                         self.keys.discard(key)
-                    elif key in wanted and key not in self.keys:
-                        self.action("down", key)
                 if not trace or state["physics_tick"] - trace[-1]["tick"] >= 30:
                     trace.append({"tick": state["physics_tick"], "error_rad": angle,
-                        "angular_speed_rad_s": state["angular_speed"], "keys": sorted(wanted)})
-                self.ticks(3)
+                        "angular_speed_rad_s": angular_speed, "keys": sorted(wanted),
+                        "mode": "precision", "additional_dwell_ticks": dwell})
+                self.ticks(9)
         finally:
             for key in keys:
                 if key in self.keys:

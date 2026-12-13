@@ -1,0 +1,735 @@
+{
+  "schema": 1,
+  "mission": "CUMULATIVE-FLIGHT-AND-ARTICULATION-INTEGRATION-001",
+  "status": "PASS_SEVEN_STANDALONE_ESDF_BROWSER_SCENARIOS",
+  "disposition": "DRAFT_HOLD",
+  "source": {
+    "commit": "f396a3e10cb2918039cc95e67dd8db8dfaa44ffd",
+    "tree": "8310c83ac71f6fd4a052d585419db4a0554dc1d6"
+  },
+  "workflow_run": 49076563140,
+  "url": "https://github.com/techrote/astromecha/actions/runs/49076563140",
+  "scope": "Standalone ESDF regression and approach controls, including documented physical hold onset and exact adjusting-time arithmetic. All original directional E/D and flight predicates remain enabled. Cumulative arm operating-loop admission remains separate.",
+  "scenarios": [
+    {
+      "browser": "firefox",
+      "scenario": "esdf-retrograde-medium",
+      "render_profile": "laboratory",
+      "job_id": 150962154122,
+      "job_url": "https://github.com/techrote/astromecha/actions/runs/49076563140/job/150962154122",
+      "artifact": {
+        "id": 16660123897,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49076563140/artifacts/16660123897",
+        "sha256": "b1a937bd589efb5880db04cb55123b736ebc2cf34d600d3bb8306a9a15c4c553",
+        "bytes": 37634068
+      },
+      "checks": [
+        {
+          "case": "physical coast retains velocity after spool tail",
+          "pass": true
+        },
+        {
+          "case": "measured retrograde acquisition angle",
+          "pass": true
+        },
+        {
+          "case": "main retrograde burn materially reduces velocity",
+          "pass": true
+        },
+        {
+          "case": "no net longitudinal RCS target",
+          "pass": true
+        },
+        {
+          "case": "admitted throttle trial 0 follows tap and physical-time semantics",
+          "pass": true
+        },
+        {
+          "case": "admitted throttle trial 1 follows tap and physical-time semantics",
+          "pass": true
+        },
+        {
+          "case": "complete ordinary-input scenario",
+          "pass": true
+        },
+        {
+          "case": "high-rate propulsion telemetry present",
+          "pass": true
+        }
+      ],
+      "measurements": {
+        "coast": {
+          "simulation_s": 2.533333333333333,
+          "displacement_m": 16.544133590963167,
+          "initial_speed_m_s": 6.58543872833252,
+          "final_speed_m_s": 6.53708791732788,
+          "velocity_change_m_s": 0.08379244629333679,
+          "initial_angular_speed": 0.0241038743406534,
+          "final_angular_speed": 0.0124167706817389
+        },
+        "reorientation": {
+          "simulation_s": 6.716666666666667,
+          "displacement_m": 44.22910701214994,
+          "initial_speed_m_s": 6.59412336349487,
+          "final_speed_m_s": 6.51909923553467,
+          "velocity_change_m_s": 0.07797528050977609,
+          "initial_angular_speed": 0.0668349117040634,
+          "final_angular_speed": 0.17535674571991
+        },
+        "deliberate_burn_including_tail": {
+          "simulation_s": 6.266666666666667,
+          "displacement_m": 16.84072955667597,
+          "initial_speed_m_s": 6.51909923553467,
+          "final_speed_m_s": 0.262868940830231,
+          "velocity_change_m_s": 6.298839883478698,
+          "initial_angular_speed": 0.17535674571991,
+          "final_angular_speed": 0.0111861564218998,
+          "average_net_deceleration_m_s2": 0.9983346214953892
+        },
+        "spool_down_tail": {
+          "simulation_s": 2.3833333333333333,
+          "displacement_m": 0.5537801766886968,
+          "initial_speed_m_s": 0.421960443258286,
+          "final_speed_m_s": 0.262868940830231,
+          "velocity_change_m_s": 0.1826983374194104,
+          "initial_angular_speed": 0.100988157093525,
+          "final_angular_speed": 0.0111861564218998
+        },
+        "retro_ready_angle_deg": 1.2146862848020596,
+        "cutoff_reason": "LOW SPEED CUTOFF — RE-ENGAGE",
+        "highrate_physics_rows": 1984,
+        "axial_rcs_command_abs_max_n": 0.00018310546875,
+        "axial_rcs_actual_abs_max_n": 114.145538330078,
+        "physical_simulation_s_observed": 33.066666666666734
+      },
+      "clock_start": {
+        "browser_ms": 10501,
+        "host_monotonic_s": 957.4515938795,
+        "roundtrip_ms": 26.06968500003859
+      },
+      "clock_end": {
+        "browser_ms": 40150,
+        "host_monotonic_s": 987.10236865,
+        "roundtrip_ms": 20.691489999990154
+      },
+      "render_measurement": {
+        "mixed_gameplay_measurement_valid": true,
+        "mixed_gameplay_wall_s": 28.572,
+        "mixed_gameplay_sampled_simulation_s": 28.533333333333392,
+        "physical_sample_count": 1712,
+        "paused_draws": 0,
+        "strict_measurement_valid": true,
+        "engine_drops": 0,
+        "browser_drops": 0,
+        "renderer": "llvmpipe, or similar"
+      },
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "scenario": "esdf-compatibility",
+      "render_profile": "standard",
+      "job_id": 150962154164,
+      "job_url": "https://github.com/techrote/astromecha/actions/runs/49076563140/job/150962154164",
+      "artifact": {
+        "id": 16659949693,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49076563140/artifacts/16659949693",
+        "sha256": "223cf0c27a1fd31fd237323f5d59774cddeac11ab484d41d040f5abfe58636c6",
+        "bytes": 52997818
+      },
+      "checks": [
+        {
+          "case": "no net longitudinal RCS target",
+          "pass": true
+        },
+        {
+          "case": "admitted throttle trial 0 follows tap and physical-time semantics",
+          "pass": true
+        },
+        {
+          "case": "admitted throttle trial 1 follows tap and physical-time semantics",
+          "pass": true
+        },
+        {
+          "case": "complete ordinary-input scenario",
+          "pass": true
+        },
+        {
+          "case": "high-rate propulsion telemetry present",
+          "pass": true
+        }
+      ],
+      "measurements": {
+        "highrate_physics_rows": 2752,
+        "axial_rcs_command_abs_max_n": 0.000244140625,
+        "axial_rcs_actual_abs_max_n": 69.3302612304688,
+        "physical_simulation_s_observed": 45.86666666666676
+      },
+      "clock_start": {
+        "browser_ms": 11707,
+        "host_monotonic_s": 1156.3224809115,
+        "roundtrip_ms": 141.50660299992524
+      },
+      "clock_end": {
+        "browser_ms": 55549.19999999995,
+        "host_monotonic_s": 1200.18023223,
+        "roundtrip_ms": 108.26429200005805
+      },
+      "render_measurement": {
+        "mixed_gameplay_measurement_valid": true,
+        "mixed_gameplay_wall_s": 40.4558,
+        "mixed_gameplay_sampled_simulation_s": 34.950000000000074,
+        "physical_sample_count": 2097,
+        "paused_draws": 39,
+        "strict_measurement_valid": false,
+        "engine_drops": 0,
+        "browser_drops": 0,
+        "renderer": "WebKit WebGL"
+      },
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "scenario": "esdf-stationkeeping",
+      "render_profile": "laboratory",
+      "job_id": 150962154205,
+      "job_url": "https://github.com/techrote/astromecha/actions/runs/49076563140/job/150962154205",
+      "artifact": {
+        "id": 16660577440,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49076563140/artifacts/16660577440",
+        "sha256": "a9cdcff2d8fcf28e3021debc760c6a3afdabbba876d7a694c3a2a919eb1a9dd3",
+        "bytes": 61925867
+      },
+      "checks": [
+        {
+          "case": "lateral away thrust increases separation",
+          "pass": true
+        },
+        {
+          "case": "lateral toward thrust reduces separation",
+          "pass": true
+        },
+        {
+          "case": "drive-by retains tangential speed",
+          "pass": true
+        },
+        {
+          "case": "inward thrust reverses outward radial motion",
+          "pass": true
+        },
+        {
+          "case": "planned transverse attitude is within five degrees",
+          "pass": true
+        },
+        {
+          "case": "subsequent inward approach is controlled by opposite lateral thrust",
+          "pass": true
+        },
+        {
+          "case": "no net longitudinal RCS target",
+          "pass": true
+        },
+        {
+          "case": "complete ordinary-input scenario",
+          "pass": true
+        },
+        {
+          "case": "high-rate propulsion telemetry present",
+          "pass": true
+        }
+      ],
+      "measurements": {
+        "sideways_port": {
+          "simulation_s": 8.95,
+          "displacement_m": 24.51019443904566,
+          "initial_speed_m_s": 0.0198366772383451,
+          "final_speed_m_s": 3.53076195716858,
+          "velocity_change_m_s": 3.535842742072434,
+          "initial_angular_speed": 0.00787181407213211,
+          "final_angular_speed": 0.00564950425177813
+        },
+        "sideways_starboard": {
+          "simulation_s": 12.766666666666667,
+          "displacement_m": 48.14967312939567,
+          "initial_speed_m_s": 3.53076195716858,
+          "final_speed_m_s": 5.09504890441895,
+          "velocity_change_m_s": 4.456969764054806,
+          "initial_angular_speed": 0.00564950425177813,
+          "final_angular_speed": 0.00261206668801606
+        },
+        "sideways-start_geometry": {
+          "target_center_range_m": 184.60348520555468,
+          "hull_target_angle_deg": 93.54482897411779,
+          "aimed_range_m": 184.603485107422,
+          "closing_speed_m_s": -0.0165110994130373
+        },
+        "sideways-port_geometry": {
+          "target_center_range_m": 191.06354991320939,
+          "hull_target_angle_deg": 103.5873275257586,
+          "aimed_range_m": 191.063552856445,
+          "closing_speed_m_s": -1.5919303894043
+        },
+        "sideways-starboard_geometry": {
+          "target_center_range_m": 189.70626533739778,
+          "hull_target_angle_deg": 121.19191779387985,
+          "aimed_range_m": 189.706268310547,
+          "closing_speed_m_s": 1.52996671199799
+        },
+        "station_separation_m": [
+          185.132949829102,
+          191.063552856445,
+          189.706268310547
+        ],
+        "station_tangential_speed_m_s": [
+          3.43882417678833,
+          3.17794752120972,
+          4.88009405136108
+        ],
+        "highrate_physics_rows": 3328,
+        "axial_rcs_command_abs_max_n": 0.00018310546875,
+        "axial_rcs_actual_abs_max_n": 113.972473144531,
+        "physical_simulation_s_observed": 55.46666666666678
+      },
+      "clock_start": {
+        "browser_ms": 11970,
+        "host_monotonic_s": 101.084793443,
+        "roundtrip_ms": 37.68663799999672
+      },
+      "clock_end": {
+        "browser_ms": 66865,
+        "host_monotonic_s": 155.97850311,
+        "roundtrip_ms": 42.32560200000535
+      },
+      "render_measurement": {
+        "mixed_gameplay_measurement_valid": true,
+        "mixed_gameplay_wall_s": 53.738,
+        "mixed_gameplay_sampled_simulation_s": 50.68333333333344,
+        "physical_sample_count": 3041,
+        "paused_draws": 63,
+        "strict_measurement_valid": false,
+        "engine_drops": 0,
+        "browser_drops": 0,
+        "renderer": "llvmpipe, or similar"
+      },
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "scenario": "esdf-modes",
+      "render_profile": "laboratory",
+      "job_id": 150962154221,
+      "job_url": "https://github.com/techrote/astromecha/actions/runs/49076563140/job/150962154221",
+      "artifact": {
+        "id": 16659599780,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49076563140/artifacts/16659599780",
+        "sha256": "fe0db5ec713f4278681c87fdf520bcdcba2b784b0ab06341a9b1e2711a55bea3",
+        "bytes": 30676435
+      },
+      "checks": [
+        {
+          "case": "no net longitudinal RCS target",
+          "pass": true
+        },
+        {
+          "case": "admitted throttle trial 0 follows tap and physical-time semantics",
+          "pass": true
+        },
+        {
+          "case": "admitted throttle trial 1 follows tap and physical-time semantics",
+          "pass": true
+        },
+        {
+          "case": "complete ordinary-input scenario",
+          "pass": true
+        },
+        {
+          "case": "high-rate propulsion telemetry present",
+          "pass": true
+        }
+      ],
+      "measurements": {
+        "manual_release": {
+          "simulation_s": 2,
+          "displacement_m": 0.3512829259733694,
+          "initial_speed_m_s": 0.155283361673355,
+          "final_speed_m_s": 0.225083664059639,
+          "velocity_change_m_s": 0.27001874721417385,
+          "initial_angular_speed": 0.816812813282013,
+          "final_angular_speed": 0.752450346946716
+        },
+        "acro_release": {
+          "simulation_s": 3.7,
+          "displacement_m": 0.11823215679470009,
+          "initial_speed_m_s": 0.103569999337196,
+          "final_speed_m_s": 0.0735733434557915,
+          "velocity_change_m_s": 0.1536019612014201,
+          "initial_angular_speed": 0.778104305267334,
+          "final_angular_speed": 0.0051191714592278
+        },
+        "highrate_physics_rows": 1653,
+        "axial_rcs_command_abs_max_n": 0.0003662109375,
+        "axial_rcs_actual_abs_max_n": 89.6911926269531,
+        "physical_simulation_s_observed": 27.550000000000058
+      },
+      "clock_start": {
+        "browser_ms": 12189,
+        "host_monotonic_s": 788.8573015685,
+        "roundtrip_ms": 66.06234700007008
+      },
+      "clock_end": {
+        "browser_ms": 36258,
+        "host_monotonic_s": 812.9437873135,
+        "roundtrip_ms": 29.253578999941965
+      },
+      "render_measurement": {
+        "mixed_gameplay_measurement_valid": true,
+        "mixed_gameplay_wall_s": 22.888,
+        "mixed_gameplay_sampled_simulation_s": 22.800000000000047,
+        "physical_sample_count": 1368,
+        "paused_draws": 0,
+        "strict_measurement_valid": true,
+        "engine_drops": 0,
+        "browser_drops": 0,
+        "renderer": "llvmpipe, or similar"
+      },
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "scenario": "esdf-compatibility",
+      "render_profile": "laboratory",
+      "job_id": 150962154246,
+      "job_url": "https://github.com/techrote/astromecha/actions/runs/49076563140/job/150962154246",
+      "artifact": {
+        "id": 16660068999,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49076563140/artifacts/16660068999",
+        "sha256": "e0e665a25ebd3c2496d0b48e3749b55ec55b0620ac0b7dc12ed6e3dad9478a52",
+        "bytes": 24769389
+      },
+      "checks": [
+        {
+          "case": "no net longitudinal RCS target",
+          "pass": true
+        },
+        {
+          "case": "admitted throttle trial 0 follows tap and physical-time semantics",
+          "pass": true
+        },
+        {
+          "case": "admitted throttle trial 1 follows tap and physical-time semantics",
+          "pass": true
+        },
+        {
+          "case": "complete ordinary-input scenario",
+          "pass": true
+        },
+        {
+          "case": "high-rate propulsion telemetry present",
+          "pass": true
+        }
+      ],
+      "measurements": {
+        "highrate_physics_rows": 1302,
+        "axial_rcs_command_abs_max_n": 0.000244140625,
+        "axial_rcs_actual_abs_max_n": 89.308837890625,
+        "physical_simulation_s_observed": 21.700000000000045
+      },
+      "clock_start": {
+        "browser_ms": 9662,
+        "host_monotonic_s": 395.5428559685,
+        "roundtrip_ms": 23.32265299997971
+      },
+      "clock_end": {
+        "browser_ms": 30358,
+        "host_monotonic_s": 416.23823170599997,
+        "roundtrip_ms": 25.429954000003363
+      },
+      "render_measurement": {
+        "mixed_gameplay_measurement_valid": true,
+        "mixed_gameplay_wall_s": 19.627,
+        "mixed_gameplay_sampled_simulation_s": 17.38333333333337,
+        "physical_sample_count": 1043,
+        "paused_draws": 50,
+        "strict_measurement_valid": false,
+        "engine_drops": 0,
+        "browser_drops": 0,
+        "renderer": "llvmpipe, or similar"
+      },
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "scenario": "esdf-combined",
+      "render_profile": "laboratory",
+      "job_id": 150962154269,
+      "job_url": "https://github.com/techrote/astromecha/actions/runs/49076563140/job/150962154269",
+      "artifact": {
+        "id": 16660820771,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49076563140/artifacts/16660820771",
+        "sha256": "9a21b690940149434a4698288ac5ebb73fd3cc50385bf6764b377925451f5022",
+        "bytes": 123984529
+      },
+      "checks": [
+        {
+          "case": "physical coast retains velocity after spool tail",
+          "pass": true
+        },
+        {
+          "case": "measured retrograde acquisition angle",
+          "pass": true
+        },
+        {
+          "case": "main retrograde burn materially reduces velocity",
+          "pass": true
+        },
+        {
+          "case": "no net longitudinal RCS target",
+          "pass": true
+        },
+        {
+          "case": "physical excavation changed represented material",
+          "pass": true
+        },
+        {
+          "case": "admitted throttle trial 0 follows tap and physical-time semantics",
+          "pass": true
+        },
+        {
+          "case": "admitted throttle trial 1 follows tap and physical-time semantics",
+          "pass": true
+        },
+        {
+          "case": "complete ordinary-input scenario",
+          "pass": true
+        },
+        {
+          "case": "high-rate propulsion telemetry present",
+          "pass": true
+        }
+      ],
+      "measurements": {
+        "coast": {
+          "simulation_s": 2.5,
+          "displacement_m": 13.174034318928765,
+          "initial_speed_m_s": 5.30684423446655,
+          "final_speed_m_s": 5.28974294662476,
+          "velocity_change_m_s": 0.05734813263550282,
+          "initial_angular_speed": 0.0241813808679581,
+          "final_angular_speed": 0.0136399995535612
+        },
+        "reorientation": {
+          "simulation_s": 7.416666666666667,
+          "displacement_m": 39.634765978154604,
+          "initial_speed_m_s": 5.32378721237183,
+          "final_speed_m_s": 5.25305414199829,
+          "velocity_change_m_s": 0.09047014211204531,
+          "initial_angular_speed": 0.0802717506885529,
+          "final_angular_speed": 0.140020951628685
+        },
+        "deliberate_burn_including_tail": {
+          "simulation_s": 5.966666666666667,
+          "displacement_m": 12.946995300302762,
+          "initial_speed_m_s": 5.25305414199829,
+          "final_speed_m_s": 0.209716856479645,
+          "velocity_change_m_s": 5.082696214542304,
+          "initial_angular_speed": 0.140020951628685,
+          "final_angular_speed": 0.00835966691374779,
+          "average_net_deceleration_m_s2": 0.8452520590254713
+        },
+        "spool_down_tail": {
+          "simulation_s": 2.4833333333333334,
+          "displacement_m": 0.5294243871221712,
+          "initial_speed_m_s": 0.487819939851761,
+          "final_speed_m_s": 0.209716856479645,
+          "velocity_change_m_s": 0.3127828271413045,
+          "initial_angular_speed": 0.0829484686255455,
+          "final_angular_speed": 0.00835966691374779
+        },
+        "sideways_port": {
+          "simulation_s": 5.683333333333334,
+          "displacement_m": 4.836411184744009,
+          "initial_speed_m_s": 0.170205727219582,
+          "final_speed_m_s": 1.2561092376709,
+          "velocity_change_m_s": 1.1104298596956195,
+          "initial_angular_speed": 0.0337665528059006,
+          "final_angular_speed": 0.00642719632014632
+        },
+        "sideways_starboard": {
+          "simulation_s": 5.25,
+          "displacement_m": 3.1841811282183636,
+          "initial_speed_m_s": 1.2561092376709,
+          "final_speed_m_s": 0.14833664894104,
+          "velocity_change_m_s": 1.1238553530722963,
+          "initial_angular_speed": 0.00642719632014632,
+          "final_angular_speed": 0.000760997412726283
+        },
+        "retro_ready_angle_deg": 2.928797282375926,
+        "cutoff_reason": "LOW SPEED CUTOFF — RE-ENGAGE",
+        "sideways-start_geometry": {
+          "target_center_range_m": 104.56102286198191,
+          "hull_target_angle_deg": 95.23968337431063,
+          "aimed_range_m": 104.561027526855,
+          "closing_speed_m_s": 0.118405096232891
+        },
+        "sideways-port_geometry": {
+          "target_center_range_m": 99.92106668823645,
+          "hull_target_angle_deg": 95.9818500857846,
+          "aimed_range_m": 99.9210662841797,
+          "closing_speed_m_s": 1.21676135063171
+        },
+        "sideways-starboard_geometry": {
+          "target_center_range_m": 96.91911503492318,
+          "hull_target_angle_deg": 95.1579426539146,
+          "aimed_range_m": 96.9191207885742,
+          "closing_speed_m_s": 0.104865290224552
+        },
+        "highrate_physics_rows": 6226,
+        "axial_rcs_command_abs_max_n": 0.000244140625,
+        "axial_rcs_actual_abs_max_n": 69.5538330078125,
+        "physical_simulation_s_observed": 103.76666666666688,
+        "detached_cells_delta": 3
+      },
+      "clock_start": {
+        "browser_ms": 13002,
+        "host_monotonic_s": 154.0004289125,
+        "roundtrip_ms": 30.49541900000463
+      },
+      "clock_end": {
+        "browser_ms": 118461,
+        "host_monotonic_s": 259.4545633315,
+        "roundtrip_ms": 42.34842099998559
+      },
+      "render_measurement": {
+        "mixed_gameplay_measurement_valid": true,
+        "mixed_gameplay_wall_s": 104.079,
+        "mixed_gameplay_sampled_simulation_s": 98.43333333333354,
+        "physical_sample_count": 5906,
+        "paused_draws": 119,
+        "strict_measurement_valid": false,
+        "engine_drops": 0,
+        "browser_drops": 0,
+        "renderer": "llvmpipe, or similar"
+      },
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "scenario": "esdf-retrograde-low",
+      "render_profile": "laboratory",
+      "job_id": 150962154298,
+      "job_url": "https://github.com/techrote/astromecha/actions/runs/49076563140/job/150962154298",
+      "artifact": {
+        "id": 16659614749,
+        "url": "https://github.com/techrote/astromecha/actions/runs/49076563140/artifacts/16659614749",
+        "sha256": "f99ac8a834deeffdfdded40d8627e60ac4b4612025bf8572ed983db7712aaa45",
+        "bytes": 29635227
+      },
+      "checks": [
+        {
+          "case": "physical coast retains velocity after spool tail",
+          "pass": true
+        },
+        {
+          "case": "measured retrograde acquisition angle",
+          "pass": true
+        },
+        {
+          "case": "main retrograde burn materially reduces velocity",
+          "pass": true
+        },
+        {
+          "case": "no net longitudinal RCS target",
+          "pass": true
+        },
+        {
+          "case": "admitted throttle trial 0 follows tap and physical-time semantics",
+          "pass": true
+        },
+        {
+          "case": "admitted throttle trial 1 follows tap and physical-time semantics",
+          "pass": true
+        },
+        {
+          "case": "complete ordinary-input scenario",
+          "pass": true
+        },
+        {
+          "case": "high-rate propulsion telemetry present",
+          "pass": true
+        }
+      ],
+      "measurements": {
+        "coast": {
+          "simulation_s": 2.3333333333333335,
+          "displacement_m": 8.747729017670524,
+          "initial_speed_m_s": 3.75262832641602,
+          "final_speed_m_s": 3.76783323287964,
+          "velocity_change_m_s": 0.019884891897304684,
+          "initial_angular_speed": 0.0207893792539835,
+          "final_angular_speed": 0.0122172459959984
+        },
+        "reorientation": {
+          "simulation_s": 7.7,
+          "displacement_m": 29.302944938667775,
+          "initial_speed_m_s": 3.77347922325134,
+          "final_speed_m_s": 3.7154848575592,
+          "velocity_change_m_s": 0.07752735118305495,
+          "initial_angular_speed": 0.0104368925094604,
+          "final_angular_speed": 0.141632482409477
+        },
+        "deliberate_burn_including_tail": {
+          "simulation_s": 5.083333333333333,
+          "displacement_m": 7.122534723656433,
+          "initial_speed_m_s": 3.7154848575592,
+          "final_speed_m_s": 0.217935845255852,
+          "velocity_change_m_s": 3.5330009190920513,
+          "initial_angular_speed": 0.141632482409477,
+          "final_angular_speed": 0.00945989415049553,
+          "average_net_deceleration_m_s2": 0.688042428649839
+        },
+        "spool_down_tail": {
+          "simulation_s": 2.3333333333333335,
+          "displacement_m": 0.5190362744125628,
+          "initial_speed_m_s": 0.294439822435379,
+          "final_speed_m_s": 0.217935845255852,
+          "velocity_change_m_s": 0.11820599193993228,
+          "initial_angular_speed": 0.0427810363471508,
+          "final_angular_speed": 0.00945989415049553
+        },
+        "retro_ready_angle_deg": 2.946978819059678,
+        "cutoff_reason": "LOW SPEED CUTOFF — RE-ENGAGE",
+        "highrate_physics_rows": 1539,
+        "axial_rcs_command_abs_max_n": 0.000213623046875,
+        "axial_rcs_actual_abs_max_n": 47.5590362548828,
+        "physical_simulation_s_observed": 25.650000000000052
+      },
+      "clock_start": {
+        "browser_ms": 7676,
+        "host_monotonic_s": 1331.499885351,
+        "roundtrip_ms": 12.995792000083384
+      },
+      "clock_end": {
+        "browser_ms": 30818,
+        "host_monotonic_s": 1354.6415821515,
+        "roundtrip_ms": 15.754117000142287
+      },
+      "render_measurement": {
+        "mixed_gameplay_measurement_valid": true,
+        "mixed_gameplay_wall_s": 22.466,
+        "mixed_gameplay_sampled_simulation_s": 22.416666666666714,
+        "physical_sample_count": 1345,
+        "paused_draws": 0,
+        "strict_measurement_valid": true,
+        "engine_drops": 0,
+        "browser_drops": 0,
+        "renderer": "llvmpipe, or similar"
+      },
+      "pass": true
+    }
+  ],
+  "historical_evidence": "propulsion-browser-cc5426.json retains the original donor failures and first corrective qualification; no adverse evidence is removed.",
+  "limits": [
+    "Mixed gameplay recordings include deliberate console/focus pauses and are not continuous-render throughput benchmarks.",
+    "Hosted software-rendered Firefox/Chromium results do not establish owner-hardware performance or subjective owner acceptance."
+  ]
+}

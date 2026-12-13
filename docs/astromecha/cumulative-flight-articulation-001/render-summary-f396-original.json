@@ -1,0 +1,256 @@
+{
+  "source": {
+    "checkout_rechecked_after_copy": true,
+    "commit": "f396a3e10cb2918039cc95e67dd8db8dfaa44ffd",
+    "content_sha256": "b548919e916f065b69d60808cbd5bf7f174cac6cd57f4b9a88dc48e97e08db11",
+    "dirty": false,
+    "file_count": 472,
+    "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "repository": "https://github.com/techrote/astromecha",
+    "status_porcelain": "",
+    "tree": "8310c83ac71f6fd4a052d585419db4a0554dc1d6"
+  },
+  "status": "SCRIPT_COMPLETE",
+  "scenario": "cumulative-combined",
+  "environment": {
+    "browser": "firefox",
+    "browser_version": "162.0",
+    "cpu_count": 4,
+    "headless": false,
+    "laboratory_commit": "f396a3e10cb2918039cc95e67dd8db8dfaa44ffd",
+    "laboratory_tree": "8310c83ac71f6fd4a052d585419db4a0554dc1d6",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "playwright": "1.66.0",
+    "render_profile": "laboratory-batched",
+    "render_scale": "0.25"
+  },
+  "recording": "true",
+  "requested": {
+    "measure": "1",
+    "render": "laboratory-batched",
+    "scale": "0.25",
+    "telemetry": "high"
+  },
+  "observed": {
+    "adapter": {
+      "api": "OpenGL ES 3.0 (WebGL 2.0)",
+      "driver": "opengl3",
+      "method": "gl_compatibility",
+      "name": "llvmpipe, or similar",
+      "vendor": "Mozilla"
+    },
+    "audio_synthesis": true,
+    "batching": {
+      "batches": 6,
+      "placeholder": true,
+      "requested": true,
+      "sources": 90,
+      "triangles": 4252
+    },
+    "diagnostic_only": false,
+    "draw_calls": 18,
+    "hud_visible": true,
+    "measuring": true,
+    "objects": 18,
+    "physics_hz": 60,
+    "primitives": 4948,
+    "profile": "laboratory-batched",
+    "projection_check": {
+      "max_ray_direction_delta": 0,
+      "max_ray_origin_error_m": 0,
+      "same_viewport": true
+    },
+    "requested_scale": 0.25,
+    "rim": false,
+    "scale_readback": 0.25,
+    "scaling_mode": 0,
+    "shadows": false,
+    "telemetry_stride": 1,
+    "vertex_lighting": false,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "world_visible": true
+  },
+  "webgl": null,
+  "engine_drops": 0,
+  "browser_drops": 0,
+  "error": null,
+  "limitations": [
+    "Draw-completion signal measures engine submission/completion cadence, not unique displayed frames or GPU execution time.",
+    "Physics tick delta assumes the measured segment is unpaused; any paused draw invalidates it.",
+    "Browser anchor state is the most recent observer sample and may be stale.",
+    "Actual internal 3D framebuffer dimensions are not independently read back; viewport scale setting and WebGL output are separate.",
+    "Matched ordinary inputs are not deterministic physics-tick replay."
+  ],
+  "frame_count": 12194,
+  "mixed_gameplay_measurement_valid": true,
+  "mixed_gameplay_physical_sample_count": 18129,
+  "mixed_gameplay_sampled_simulation_s": 302.1500000000006,
+  "mixed_gameplay_wall_s": 302.288,
+  "mixed_gameplay_note": "Mixed wall time includes deliberate pauses; sample clock counts recorded physical steps, not global tick delta. Not a throughput-comparable benchmark.",
+  "measurement_valid": true,
+  "projection_ok": true,
+  "paused_draws": 0,
+  "single_generation": true,
+  "frame_interval_ms": {
+    "n": 12193,
+    "median": 22.0,
+    "p90": 38.0,
+    "p95": 44.0,
+    "p99": 58.0,
+    "max": 229.0
+  },
+  "cpu_draw_callback_ms": {
+    "n": 12194,
+    "median": 12.0,
+    "p90": 15.0,
+    "p95": 16.0,
+    "p99": 23.0,
+    "max": 207.0
+  },
+  "stalls_over_100ms": 15,
+  "elapsed_draw_wall_s": 302.288,
+  "simulated_seconds": 302.1166666666667,
+  "physics_ticks_per_wall_s": 59.9659926957074,
+  "real_time_ratio": 0.9994332115951234,
+  "engine_draws_per_wall_s": 40.33570634626581,
+  "browser_window_elapsed_s": 302.232,
+  "browser_window_real_time_ratio": 0.9996735399737067,
+  "browser_raf_ms": {
+    "n": 12189,
+    "median": 17.19999999999709,
+    "p90": 34.360000000015134,
+    "p95": 50.33999999999651,
+    "p99": 51.45999999999185,
+    "max": 220.3399999999674
+  },
+  "draw_calls": {
+    "n": 1428,
+    "median": 25.0,
+    "p90": 32,
+    "p95": 34,
+    "p99": 36,
+    "max": 42
+  },
+  "objects": {
+    "n": 1428,
+    "median": 25.0,
+    "p90": 32,
+    "p95": 34,
+    "p99": 36,
+    "max": 42
+  },
+  "primitives": {
+    "n": 1428,
+    "median": 5368.0,
+    "p90": 6124,
+    "p95": 6292,
+    "p99": 6460,
+    "max": 6964
+  },
+  "physical_observations": {
+    "initial": {
+      "speed": 2.06937418312236e-08,
+      "position": [
+        -2.27536522956484e-09,
+        1.96924485607042e-08,
+        45
+      ],
+      "aim_cursor": [
+        0,
+        0
+      ],
+      "camera_forward": [
+        0,
+        0,
+        -1
+      ],
+      "hull_forward": [
+        6.23627940399274e-08,
+        -1.5061129232663e-08,
+        -1
+      ],
+      "shots": 0,
+      "field": {
+        "active_bodies": 23,
+        "asteroid_count": 26,
+        "asteroids": 26,
+        "collision_shapes": 514,
+        "density": "standard",
+        "detached_cells": 0,
+        "detached_mass_kg": 0,
+        "fracture_release_j": 0,
+        "fragment_count": 0,
+        "fragment_limit": 96,
+        "fragments": 0,
+        "generation_ms": 1279,
+        "hit_count": 0,
+        "initial_mass_kg": 646293429.6875,
+        "last_destruction_ms": 0,
+        "mass_error_kg": 0,
+        "material_cell_limit": 1024,
+        "material_cells": 514,
+        "maximum_destruction_ms": 0,
+        "represented_mass_kg": 646293429.6875,
+        "rigid_bodies": 26,
+        "seed": 1701,
+        "sleeping_bodies": 3,
+        "split_angular_relative_error": 0,
+        "split_linear_relative_error": 0
+      }
+    },
+    "final": {
+      "speed": 0.359030187129974,
+      "position": [
+        -1.27452409267426,
+        2.38765978813171,
+        0.886283099651337
+      ],
+      "aim_cursor": [
+        0,
+        0
+      ],
+      "camera_forward": [
+        0.27372744679451,
+        0.0445339754223824,
+        -0.96077573299408
+      ],
+      "hull_forward": [
+        0.341646522283554,
+        -0.573384165763855,
+        -0.744706809520721
+      ],
+      "shots": 1,
+      "field": {
+        "active_bodies": 4,
+        "asteroid_count": 1,
+        "asteroids": 1,
+        "collision_shapes": 32,
+        "density": "arm_transit",
+        "detached_cells": 3,
+        "detached_mass_kg": 70524.5263671875,
+        "fracture_release_j": 319999.983436335,
+        "fragment_count": 3,
+        "fragment_limit": 96,
+        "fragments": 3,
+        "generation_ms": 74,
+        "hit_count": 1,
+        "initial_mass_kg": 700858.5625,
+        "last_destruction_ms": 6,
+        "mass_error_kg": 0.0263671875,
+        "material_cell_limit": 1024,
+        "material_cells": 32,
+        "maximum_destruction_ms": 6,
+        "represented_mass_kg": 700858.588867188,
+        "rigid_bodies": 4,
+        "seed": 120131,
+        "sleeping_bodies": 0,
+        "split_angular_relative_error": 5.03069266529457e-09,
+        "split_linear_relative_error": 6.9974503934434e-10
+      }
+    },
+    "peak_observed_speed": 1.00321090221405
+  }
+}

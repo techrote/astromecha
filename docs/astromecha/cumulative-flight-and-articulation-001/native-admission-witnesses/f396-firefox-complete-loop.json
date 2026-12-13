@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "scope": "One actual continuous accelerated Firefox ordinary-input gameplay recording, independently checked against every retained native sample in the applicable physical intervals",
+  "provenance": {
+    "source": {
+      "checkout_rechecked_after_copy": true,
+      "commit": "f396a3e10cb2918039cc95e67dd8db8dfaa44ffd",
+      "content_sha256": "b548919e916f065b69d60808cbd5bf7f174cac6cd57f4b9a88dc48e97e08db11",
+      "dirty": false,
+      "file_count": 472,
+      "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+      "repository": "https://github.com/techrote/astromecha",
+      "status_porcelain": "",
+      "tree": "8310c83ac71f6fd4a052d585419db4a0554dc1d6"
+    },
+    "run": "49076563140",
+    "artifact": "16661220006",
+    "archive_sha256": "2517a776147f0496c9598edd07b5db71b4bf79a0bac90ff173ce5fcb685c091f",
+    "archive_bytes": 149758352,
+    "run_member": "evidence/run.json",
+    "run_member_bytes": 644022596
+  },
+  "recorded_gameplay_status": "SCRIPT_COMPLETE",
+  "recorded_gameplay_error": null,
+  "workflow_job": 150962153887,
+  "workflow_job_status": "FAIL",
+  "workflow_job_failure": "Subsequent mixed-clock classification rejected cumulative-combined; classification corrected in successor59e52, no rewrite of this job result",
+  "whole_source_qualification": "NOT_PASSED: this evidence does not replace genuine adverse Standard and other campaign rows",
+  "continuous_simulation_s": 301.9166666666667,
+  "scene_generation": 2,
+  "physical_phases": [
+    "ESDF travel, coast, physical retrograde braking and trim",
+    "bounded physical contact and explicit grip",
+    "unpowered mechanically constrained hold",
+    "physical pull, push, release and isolated transit",
+    "valid physical contact reacquisition",
+    "independent aiming and anchored material excavation",
+    "independent spherical camera and elastic following",
+    "released return to independent inertial flight"
+  ],
+  "free_flight": {
+    "start_tick": 861,
+    "end_tick": 3044,
+    "native_ticks_retained": 2184,
+    "complete": true,
+    "missing_native_observations": 0,
+    "environment_contact_ticks": 0,
+    "first_environment_contact": null,
+    "pass_gate": true
+  },
+  "first_contact": {
+    "tick": 7572,
+    "hull_speed_m_s": 0.15525597632623406,
+    "preceding_hull_speed_m_s": 0.15525978810254684,
+    "maximum_antecedent_normal_closing_m_s": 0.153176918625832
+  },
+  "push_release": {
+    "release_event_tick": 8665,
+    "adjacent_samples_retained": true,
+    "outward_m_s": 0.07520037763851194,
+    "pass_gate": true
+  },
+  "coasts": {
+    "first": {
+      "start_tick": 8858,
+      "end_tick": 9038,
+      "retained_samples": 181,
+      "native_samples_at_admission": 181,
+      "complete": true,
+      "all_native_observed_clear": true,
+      "all_original_body_ids": true,
+      "all_original_mass": true,
+      "all_arms_healthy": true,
+      "maximum_linear_momentum_ns_change": 0.005293194536599065,
+      "maximum_external_linear_impulse_ns_change": 0.0,
+      "maximum_external_angular_impulse_world_nms_change": 0.0,
+      "pass_gate": true
+    },
+    "latest": {
+      "start_tick": 18753,
+      "end_tick": 18933,
+      "retained_samples": 181,
+      "native_samples_at_admission": 181,
+      "complete": true,
+      "all_native_observed_clear": true,
+      "all_original_body_ids": true,
+      "all_original_mass": true,
+      "all_arms_healthy": true,
+      "maximum_linear_momentum_ns_change": 0.022051521332035393,
+      "maximum_external_linear_impulse_ns_change": 0.0,
+      "maximum_external_angular_impulse_world_nms_change": 0.0,
+      "pass_gate": true
+    }
+  },
+  "reacquisition": {
+    "start_tick": 9076,
+    "end_tick": 17488,
+    "retained_unique_native_ticks": 8413,
+    "complete": true
+  },
+  "first_reacquisition_force": {
+    "tick": 17362,
+    "hull_speed_m_s": 0.16630931459596904,
+    "preceding_hull_speed_m_s": 0.1666071163954762,
+    "maximum_antecedent_normal_closing_m_s": 0.155838221311569,
+    "native_antecedents_complete": true,
+    "speed_bounds_pass": true
+  },
+  "mechanical_operations": {
+    "anchored_excavation": {
+      "start_tick": 18118,
+      "end_tick": 18333,
+      "retained_samples": 216,
+      "complete": true,
+      "all_grips_active": true,
+      "all_arms_enabled": true,
+      "maximum_delivered_grip_force_n": 1844.5399966411521,
+      "delivered_grip_force_within_limit": true,
+      "first": {
+        "tick": 18118,
+        "grip_active": true,
+        "grip_event": {
+          "anchor_world_m": [
+            -3.11887884140015,
+            1.11619007587433,
+            -1.27853918075562
+          ],
+          "body_id": "arm_course_transit",
+          "body_instance_id": 95881793235,
+          "cell_id": 12,
+          "constraint_error_m": 3.95223287341651e-05,
+          "end_effector_world_m": [
+            -3.1188805103302,
+            1.1161824464798,
+            -1.27857792377472
+          ],
+          "generation": 0,
+          "kind": "acquired",
+          "load_ratio": 0,
+          "physics_tick": 17460,
+          "reason": "grip_engaged",
+          "serial": 3
+        },
+        "grip_force_n": 191.83633891642287,
+        "grip_force_limit_n": 26000,
+        "arm_enabled": true,
+        "actuator_work_j": 11059.16689322,
+        "tool_shooter_impulse_ns": [
+          0,
+          0,
+          0
+        ],
+        "tool_material_impulse_ns": [
+          0,
+          0,
+          0
+        ],
+        "closed_mass_kg": 714858.5625
+      },
+      "last": {
+        "tick": 18333,
+        "grip_active": true,
+        "grip_event": {
+          "anchor_world_m": [
+            -3.11996650695801,
+            1.1907205581665,
+            -1.4041805267334
+          ],
+          "body_id": "arm_course_transit",
+          "body_instance_id": 95881793235,
+          "cell_id": 12,
+          "constraint_error_m": 0.00971194636076689,
+          "end_effector_world_m": [
+            -3.1192991733551,
+            1.19380593299866,
+            -1.39497113227844
+          ],
+          "generation": 1,
+          "kind": "support_revalidated",
+          "load_ratio": 0.00900277363170277,
+          "physics_tick": 18132,
+          "reason": "unrelated_geometry_change",
+          "serial": 4
+        },
+        "grip_force_n": 1795.5820463232783,
+        "grip_force_limit_n": 26000,
+        "arm_enabled": true,
+        "actuator_work_j": 11184.5718897003,
+        "tool_shooter_impulse_ns": [
+          752.629272460938,
+          159.24235534668,
+          920.972900390625
+        ],
+        "tool_material_impulse_ns": [
+          -752.629272460938,
+          -159.24235534668,
+          -920.972900390625
+        ],
+        "closed_mass_kg": 714858.588867188
+      },
+      "tool_shooter_impulse_ns_delta": [
+        752.629272460938,
+        159.24235534668,
+        920.972900390625
+      ],
+      "tool_material_impulse_ns_delta": [
+        -752.629272460938,
+        -159.24235534668,
+        -920.972900390625
+      ]
+    }
+  },
+  "anchored_excavation": {
+    "shots_before": 0,
+    "shots_after": 1,
+    "material_before": {
+      "active_bodies": 1,
+      "asteroid_count": 1,
+      "asteroids": 1,
+      "collision_shapes": 32,
+      "density": "arm_transit",
+      "detached_cells": 0,
+      "detached_mass_kg": 0,
+      "fracture_release_j": 0,
+      "fragment_count": 0,
+      "fragment_limit": 96,
+      "fragments": 0,
+      "generation_ms": 74,
+      "hit_count": 0,
+      "initial_mass_kg": 700858.5625,
+      "last_destruction_ms": 0,
+      "mass_error_kg": 0,
+      "material_cell_limit": 1024,
+      "material_cells": 32,
+      "maximum_destruction_ms": 0,
+      "represented_mass_kg": 700858.5625,
+      "rigid_bodies": 1,
+      "seed": 120131,
+      "sleeping_bodies": 0,
+      "split_angular_relative_error": 0,
+      "split_linear_relative_error": 0
+    },
+    "material_after": {
+      "active_bodies": 4,
+      "asteroid_count": 1,
+      "asteroids": 1,
+      "collision_shapes": 32,
+      "density": "arm_transit",
+      "detached_cells": 3,
+      "detached_mass_kg": 70524.5263671875,
+      "fracture_release_j": 319999.983436335,
+      "fragment_count": 3,
+      "fragment_limit": 96,
+      "fragments": 3,
+      "generation_ms": 74,
+      "hit_count": 1,
+      "initial_mass_kg": 700858.5625,
+      "last_destruction_ms": 6,
+      "mass_error_kg": 0.0263671875,
+      "material_cell_limit": 1024,
+      "material_cells": 32,
+      "maximum_destruction_ms": 6,
+      "represented_mass_kg": 700858.588867188,
+      "rigid_bodies": 4,
+      "seed": 120131,
+      "sleeping_bodies": 0,
+      "split_angular_relative_error": 5.03069266529457e-09,
+      "split_linear_relative_error": 6.9974503934434e-10
+    },
+    "grip_retained": true
+  },
+  "evidence": {
+    "full_report": "f396-firefox-complete-independent-native-review.json.gz",
+    "original_report_sha256": "ca77926ba8364089628bbfb2af2a83bc26613e14a52a965d30d9bee32f3af0fc",
+    "gzip_sha256": "dd47107d6a993fe9e8e9dae520aa8052a1917cb69faa7ecd1f70dd612f729230"
+  },
+  "limitations": [
+    "Software-rendered hosted browser is not owner hardware performance or owner acceptance.",
+    "Native contact antecedent reconstructs material-point velocity one preceding fixed tick, not exact time of impact.",
+    "Successful physical sequence cannot promote a source whose complete applicable campaign remains unqualified."
+  ]
+}
