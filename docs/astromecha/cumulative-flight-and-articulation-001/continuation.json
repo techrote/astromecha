@@ -24,7 +24,7 @@
     "web_jobs_passed": 28,
     "web_jobs_failed": 4
   },
-  "qualification_status": "FINAL_NATIVE_PASS_WEB_32_PASS_0_FAIL_4_ACTIVE_HOLD",
+  "qualification_status": "FINAL_NATIVE_PASS_WEB_34_PASS_0_FAIL_2_ACTIVE_HOLD",
   "retained_failures": [
     {
       "programme": "esdf",
@@ -224,7 +224,7 @@
     "Verify actual served files/runtime and both browsers before selecting and re-verifying the cumulative route"
   ],
   "publication": {
-    "status": "NOT_PUBLISHED_PENDING_FOUR_FINAL_WEB_JOBS_AND_LIVE_VERIFICATION",
+    "status": "NOT_PUBLISHED_PENDING_STANDARD_CHROMIUM_AND_FINAL_REVIEW_LIVE_VERIFICATION",
     "prior_io_selection": "a00f12ead806594a924a041309519d0175f00865",
     "prior_immutable_route": "https://techrote.github.io/astromecha/builds/a00f12ead806594a924a041309519d0175f00865/",
     "live_selection_verified": false,
@@ -390,7 +390,7 @@
       "scope": "final complete Web export and actual browser qualification"
     }
   ],
-  "updated_utc": "2026-12-13T07:05:17Z",
+  "updated_utc": "2026-12-13T07:06:50Z",
   "web_export": {
     "status": "AUTHENTICATED_FINAL_BROWSER_QUALIFICATION_PENDING",
     "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
@@ -533,16 +533,14 @@
   "web_qualification": {
     "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
     "run": 49079139050,
-    "snapshot_utc": "2026-12-13T07:05:17Z",
+    "snapshot_utc": "2026-12-13T07:06:50Z",
     "total_jobs": 36,
-    "passed": 32,
+    "passed": 34,
     "failed": 0,
-    "active": 4,
+    "active": 2,
     "remaining_job_ids": [
       150970185242,
-      150970185243,
-      150970185258,
-      150970185274
+      150970185258
     ],
     "register": "qualification-register.json",
     "status": "IN_PROGRESS_NOT_ADMITTED"
@@ -561,5 +559,23 @@
     "no_extension_authorised": true,
     "existing_ci_left_running": true,
     "further_agent_session_requires_owner_authorisation": true
+  },
+  "final_cumulative_firefox": {
+    "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "run": 49079139050,
+    "job": 150970185243,
+    "status": "PASS",
+    "artifact": 16661950606,
+    "artifact_bytes": 138964883,
+    "api_sha256": "d9ad2cb3286f58420b8d52aa02b9eedb7e30d700faa196c740c56d9ca5cb1337",
+    "independent_archive_native_and_visual_review": "PENDING_AFTER_HARD_STOP",
+    "physical_sample_seconds": 283.2,
+    "draw_wall_seconds": 283.264,
+    "browser_window_seconds": 283.422,
+    "shot_count": 1,
+    "detached_cells": 3,
+    "final_contact_free_coast_tick": 17653,
+    "completed_tick": 17679,
+    "both_clock_gates_passed": true
   }
 }
