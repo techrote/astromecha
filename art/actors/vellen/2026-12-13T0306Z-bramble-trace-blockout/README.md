@@ -1,0 +1,4 @@
+# V-63 Bramble · silhouette-driven grey blockout
+A fresh shape study based on approved side, rear and front outlines. Independent component volumes, no same-scene painted textures, no copied reference pixels, and no old art meshes. The source illustration, crops and approved outline masks are private and are not in this branch. The model-only four-view plate shows the actual Blender mesh in a neutral studio.
+
+From the measured rendered alpha, outline IoU against the same private traces is 89.75% side, 81.00% rear and 91.34% front. The prior rejected revision scored 80.41%, 74.51% and 80.38% under this test. Internal geometry is not measured by those values, and the rear contour remains the largest mismatch. The massing has been staged; hard-surface plate fitting, articulated joints and detach physics are not complete. Do not treat this file as a gameplay asset or as an accepted full model.

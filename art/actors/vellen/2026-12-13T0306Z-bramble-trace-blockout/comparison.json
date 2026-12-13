@@ -1,0 +1,17 @@
+{
+  "side": {
+    "intersection_over_union": 0.8975,
+    "coverage": 0.9066,
+    "extra_pixels": 1110
+  },
+  "rear": {
+    "intersection_over_union": 0.81,
+    "coverage": 0.9024,
+    "extra_pixels": 11028
+  },
+  "front": {
+    "intersection_over_union": 0.9134,
+    "coverage": 0.9614,
+    "extra_pixels": 5094
+  }
+}
