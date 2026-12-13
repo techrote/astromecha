@@ -1,0 +1,7 @@
+# Covenant · removable survey cassette, first seated study
+
+A narrow basalt ceramic carrier with a jade axial cap, off-white field plate and three amber indicator cuts. Seat it on the existing wrist anchor, not on a changed jaw. [Exact actor donor](https://github.com/techrote/astromecha/commit/64ce18de18483c09045c46331b014b70c8ecd2f2), GLB blob `d6980a49f53b1d4aeca32dc2403432607fc4b8cf`. [Asymmetric clearance study](https://github.com/techrote/astromecha/commit/74b25edae0845d57737bf054c30f3bcfd1710e3e) supplies a conservative size target, not a qualification of this prop.
+
+[Full editable actor and seated preview](covenant-survey-wrist.blend) · [Optional payload-only GLB](survey-cassette.glb) · [Isolated](inspection.png) and [seated](mounted.png) studio views · [pair](review.jpg). Blender Z-up authoring metres; the payload root is `COV_SURVEY_MOUNT_METRIC`. The GLB is exported at neutral root origin with unmodified stock unit conversion. Reimport confirms one root and ten independently modeled pieces. Local bound half-extents 13.0 × 27.9 × 16.0 mm fall inside the previously sampled compact proxy. The Blend source reopens at 297 objects, 18 actor clips, and the mount parent exactly at the pinned anchor. The authored donor and game are unchanged.
+
+A visual option so far. No full insertion sweep on the new shell, jaw contact force, animated swap or game import acceptance. Next align a cotter/retainer in the same envelope and inspect whether the cassette reads in gameplay camera framing at all. [Builder](build.py) · [Bound and seat witness](proof.json).
