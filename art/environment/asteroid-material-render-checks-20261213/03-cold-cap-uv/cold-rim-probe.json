@@ -1,0 +1,260 @@
+{
+  "mesh_faces": 54,
+  "cap_edge_count": 16,
+  "boundary_vertices": 16,
+  "touched_faces": 26,
+  "baseline": {
+    "cap edge / authored": {
+      "n": 240,
+      "mean": 23.8054,
+      "p95": 69.7627
+    },
+    "cap edge / phase-only": {
+      "n": 240,
+      "mean": 17.5806,
+      "p95": 58.1579
+    },
+    "other edge / authored": {
+      "n": 975,
+      "mean": 3.1703,
+      "p95": 19.1568
+    },
+    "other edge / phase-only": {
+      "n": 975,
+      "mean": 3.1703,
+      "p95": 19.1568
+    }
+  },
+  "anchored_rim_uv": {
+    "cap edge / authored": {
+      "n": 240,
+      "mean": 9.8538,
+      "p95": 14.4873
+    },
+    "cap edge / phase-only": {
+      "n": 240,
+      "mean": 0.0,
+      "p95": 0.0
+    },
+    "other edge / authored": {
+      "n": 975,
+      "mean": 3.2438,
+      "p95": 19.5687
+    },
+    "other edge / phase-only": {
+      "n": 975,
+      "mean": 3.2438,
+      "p95": 19.5687
+    }
+  },
+  "distortion_relative_to_base": [
+    {
+      "face": 0,
+      "axis": 0,
+      "area_ratio": 1.30666,
+      "dominant_texel_scale_ratio": 1.25677,
+      "minor_texel_scale_ratio": 1.0397,
+      "mirrored": false
+    },
+    {
+      "face": 2,
+      "axis": 2,
+      "area_ratio": 0.13497,
+      "dominant_texel_scale_ratio": 1.01702,
+      "minor_texel_scale_ratio": 0.13271,
+      "mirrored": false
+    },
+    {
+      "face": 11,
+      "axis": 0,
+      "area_ratio": 0.3076,
+      "dominant_texel_scale_ratio": 1.0316,
+      "minor_texel_scale_ratio": 0.29817,
+      "mirrored": true
+    },
+    {
+      "face": 17,
+      "axis": 2,
+      "area_ratio": 56.55228,
+      "dominant_texel_scale_ratio": 44.98766,
+      "minor_texel_scale_ratio": 1.25706,
+      "mirrored": false
+    },
+    {
+      "face": 18,
+      "axis": 2,
+      "area_ratio": 11.39893,
+      "dominant_texel_scale_ratio": 9.49821,
+      "minor_texel_scale_ratio": 1.20011,
+      "mirrored": true
+    },
+    {
+      "face": 19,
+      "axis": 2,
+      "area_ratio": 11.41603,
+      "dominant_texel_scale_ratio": 9.49431,
+      "minor_texel_scale_ratio": 1.20241,
+      "mirrored": true
+    },
+    {
+      "face": 20,
+      "axis": 0,
+      "area_ratio": 1.51732,
+      "dominant_texel_scale_ratio": 1.56186,
+      "minor_texel_scale_ratio": 0.97148,
+      "mirrored": false
+    },
+    {
+      "face": 21,
+      "axis": 0,
+      "area_ratio": 1.21272,
+      "dominant_texel_scale_ratio": 1.20947,
+      "minor_texel_scale_ratio": 1.00268,
+      "mirrored": false
+    },
+    {
+      "face": 22,
+      "axis": 2,
+      "area_ratio": 2.32354,
+      "dominant_texel_scale_ratio": 2.1935,
+      "minor_texel_scale_ratio": 1.05928,
+      "mirrored": true
+    },
+    {
+      "face": 23,
+      "axis": 2,
+      "area_ratio": 0.26575,
+      "dominant_texel_scale_ratio": 1.89492,
+      "minor_texel_scale_ratio": 0.14024,
+      "mirrored": false
+    },
+    {
+      "face": 24,
+      "axis": 2,
+      "area_ratio": 1.32373,
+      "dominant_texel_scale_ratio": 1.40493,
+      "minor_texel_scale_ratio": 0.9422,
+      "mirrored": false
+    },
+    {
+      "face": 25,
+      "axis": 2,
+      "area_ratio": 17.58865,
+      "dominant_texel_scale_ratio": 24.88577,
+      "minor_texel_scale_ratio": 0.70678,
+      "mirrored": false
+    },
+    {
+      "face": 26,
+      "axis": 0,
+      "area_ratio": 0.60454,
+      "dominant_texel_scale_ratio": 0.99515,
+      "minor_texel_scale_ratio": 0.60748,
+      "mirrored": true
+    },
+    {
+      "face": 27,
+      "axis": 0,
+      "area_ratio": 0.64284,
+      "dominant_texel_scale_ratio": 1.01799,
+      "minor_texel_scale_ratio": 0.63148,
+      "mirrored": true
+    },
+    {
+      "face": 28,
+      "axis": 2,
+      "area_ratio": 0.56089,
+      "dominant_texel_scale_ratio": 1.0248,
+      "minor_texel_scale_ratio": 0.54732,
+      "mirrored": true
+    },
+    {
+      "face": 29,
+      "axis": 2,
+      "area_ratio": 0.07537,
+      "dominant_texel_scale_ratio": 1.0053,
+      "minor_texel_scale_ratio": 0.07497,
+      "mirrored": true
+    },
+    {
+      "face": 30,
+      "axis": 2,
+      "area_ratio": 0.43623,
+      "dominant_texel_scale_ratio": 1.00001,
+      "minor_texel_scale_ratio": 0.43623,
+      "mirrored": true
+    },
+    {
+      "face": 31,
+      "axis": 2,
+      "area_ratio": 1.15714,
+      "dominant_texel_scale_ratio": 2.33513,
+      "minor_texel_scale_ratio": 0.49553,
+      "mirrored": true
+    },
+    {
+      "face": 32,
+      "axis": 2,
+      "area_ratio": 1.41696,
+      "dominant_texel_scale_ratio": 1.59305,
+      "minor_texel_scale_ratio": 0.88946,
+      "mirrored": false
+    },
+    {
+      "face": 33,
+      "axis": 2,
+      "area_ratio": 27.9541,
+      "dominant_texel_scale_ratio": 36.40573,
+      "minor_texel_scale_ratio": 0.76785,
+      "mirrored": false
+    },
+    {
+      "face": 34,
+      "axis": 0,
+      "area_ratio": 0.40745,
+      "dominant_texel_scale_ratio": 1.11794,
+      "minor_texel_scale_ratio": 0.36447,
+      "mirrored": true
+    },
+    {
+      "face": 35,
+      "axis": 0,
+      "area_ratio": 0.40231,
+      "dominant_texel_scale_ratio": 1.33883,
+      "minor_texel_scale_ratio": 0.30049,
+      "mirrored": true
+    },
+    {
+      "face": 36,
+      "axis": 2,
+      "area_ratio": 0.33821,
+      "dominant_texel_scale_ratio": 1.66545,
+      "minor_texel_scale_ratio": 0.20307,
+      "mirrored": false
+    },
+    {
+      "face": 37,
+      "axis": 2,
+      "area_ratio": 11.65252,
+      "dominant_texel_scale_ratio": 10.72686,
+      "minor_texel_scale_ratio": 1.08629,
+      "mirrored": true
+    },
+    {
+      "face": 38,
+      "axis": 2,
+      "area_ratio": 1.42689,
+      "dominant_texel_scale_ratio": 1.61593,
+      "minor_texel_scale_ratio": 0.88301,
+      "mirrored": true
+    },
+    {
+      "face": 39,
+      "axis": 2,
+      "area_ratio": 2.9462,
+      "dominant_texel_scale_ratio": 4.4846,
+      "minor_texel_scale_ratio": 0.65696,
+      "mirrored": false
+    }
+  ]
+}
