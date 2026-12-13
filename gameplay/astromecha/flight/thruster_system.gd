@@ -3,7 +3,7 @@ extends RefCounted
 ## This model never integrates a body pose or assigns a velocity.
 
 const PROFILES = preload("res://gameplay/astromecha/flight/handling_profiles.gd")
-const MODES: Array[String] = ["manual", "assisted", "precision"]
+const MODES: Array[String] = ["manual", "assisted", "precision", "acro"]
 const ARM_SCALE_M: float = 2.2
 
 var profile: Dictionary = {}
@@ -93,10 +93,14 @@ func _translation_request(local_velocity: Vector3, authority: float, main_demand
 	var positive: Vector3 = profile.positive_force_n
 	var negative: Vector3 = profile.negative_force_n
 	var force := Vector3.ZERO
-	var brake: bool = bool(command.brake)
+	var brake: bool = bool(command.brake) and not bool(command.get("constrained_propulsion", false))
+	var constrained: bool = bool(command.get("constrained_propulsion", false))
 	var damp: bool = mode != "manual" and bool(command.translation_assist)
 	var gain: float = float(profile.brake_gain_s) if brake else float(profile.translation_gain_s) * float(tuning.assist_strength)
 	for axis in range(3):
+		# ESDF has no dedicated axial RCS translation or axial damping.
+		if constrained and axis == 2:
+			continue
 		var pilot: float = translation[axis]
 		if brake:
 			force[axis] = -local_velocity[axis] * float(profile.mass_kg) * gain
@@ -122,8 +126,8 @@ func _rotation_request(local_angular_velocity: Vector3, authority: float) -> Vec
 		torque_limit = (profile.inertia_kg_m2 as Vector3) * (profile.brake_angular_acceleration_rad_s2 as Vector3) * 0.55
 		rotation_gain = maxf(rotation_gain, 2.8)
 		rates = (rates * 2.5).clamp(Vector3.ZERO, Vector3.ONE * 0.65)
-	var assisted: bool = mode != "manual" and bool(command.rotation_assist)
-	var brake: bool = bool(command.brake)
+	var assisted: bool = (mode != "manual" and bool(command.rotation_assist)) or bool(command.get("rotation_rate_override", false))
+	var brake: bool = bool(command.brake) and not bool(command.get("constrained_propulsion", false))
 	if not assisted and not brake:
 		return rotation * torque_limit * authority
 	var rate_scale: float = float(profile.precision_rate_scale) if mode == "precision" else 1.0
@@ -176,10 +180,30 @@ func _allocate_rcs(requested_force: Vector3, requested_torque: Vector3) -> Packe
 			residual_torque -= torque * change
 	return fractions
 
+func _balance_longitudinal(fractions: PackedFloat64Array) -> PackedFloat64Array:
+	# Project longitudinal RCS commands onto zero net axial force. Preserve the
+	# nozzle geometry for pitch/yaw couples; saturation and damage can reduce
+	# attainable torque rather than purchasing it with dedicated reverse thrust.
+	var positive: float = 0.0
+	var negative: float = 0.0
+	for index in range(2, thrusters.size()):
+		var column_force: Vector3 = _columns[index].force
+		var contribution: float = column_force.z * fractions[index]
+		positive += maxf(0.0, contribution)
+		negative += maxf(0.0, -contribution)
+	var common: float = minf(positive, negative)
+	for index in range(2, thrusters.size()):
+		var column_force: Vector3 = _columns[index].force
+		if column_force.z > 0.0:
+			fractions[index] *= common / positive if positive > 0.0 else 0.0
+		elif column_force.z < 0.0:
+			fractions[index] *= common / negative if negative > 0.0 else 0.0
+	return fractions
+
 func step(delta: float, local_velocity: Vector3, local_angular_velocity: Vector3) -> Dictionary:
 	if profile.is_empty() or delta <= 0.0 or not is_finite(delta) or not local_velocity.is_finite() or not local_angular_velocity.is_finite():
 		return {"valid": false, "actuations": [], "force_n": Vector3.ZERO, "torque_nm": Vector3.ZERO}
-	var brake: bool = bool(command.brake)
+	var brake: bool = bool(command.brake) and not bool(command.get("constrained_propulsion", false))
 	var authority: float = float(tuning.precision_scale) if mode == "precision" and not brake else 1.0
 	var main_demand: float = 0.0 if brake else clampf(float(command.main_throttle), 0.0, 1.0)
 	var requested_rcs_force: Vector3 = _translation_request(local_velocity, authority, main_demand)
@@ -191,10 +215,16 @@ func step(delta: float, local_velocity: Vector3, local_angular_velocity: Vector3
 		main_force += (column.force as Vector3) * main_demand
 		main_torque += (column.torque as Vector3) * (main_demand * ARM_SCALE_M)
 	var fractions: PackedFloat64Array = _allocate_rcs(requested_rcs_force, requested_torque - main_torque)
+	if bool(command.get("constrained_propulsion", false)):
+		fractions = _balance_longitudinal(fractions)
+	var commanded_rcs_force := Vector3.ZERO
+	for index in range(2, thrusters.size()):
+		commanded_rcs_force += (_columns[index].force as Vector3) * fractions[index]
 	fractions[0] = main_demand
 	fractions[1] = main_demand
 	var actual_force := Vector3.ZERO
 	var actual_torque := Vector3.ZERO
+	var delivered_rcs_force := Vector3.ZERO
 	var actuations: Array[Dictionary] = []
 	var reports: Array[Dictionary] = []
 	for index in range(thrusters.size()):
@@ -211,6 +241,8 @@ func step(delta: float, local_velocity: Vector3, local_angular_velocity: Vector3
 		var force: Vector3 = (_columns[index].force as Vector3) * mean_output
 		var torque: Vector3 = (nozzle.position_m as Vector3).cross(force)
 		actual_force += force
+		if index >= 2:
+			delivered_rcs_force += force
 		actual_torque += torque
 		if force.length_squared() > 0.000000001:
 			actuations.append({"id": nozzle.id, "position_m": nozzle.position_m, "force_n": force})
@@ -224,7 +256,8 @@ func step(delta: float, local_velocity: Vector3, local_angular_velocity: Vector3
 		"valid": true, "actuations": actuations, "thrusters": reports,
 		"requested_force_n": requested_rcs_force + main_force, "requested_torque_nm": requested_torque,
 		"force_n": actual_force, "torque_nm": actual_torque,
-		"requested_rcs_force_n": requested_rcs_force,
+		"requested_rcs_force_n": requested_rcs_force, "commanded_rcs_force_n": commanded_rcs_force,
+		"delivered_rcs_force_n": delivered_rcs_force,
 		"residual_force_n": requested_rcs_force + main_force - actual_force,
 		"residual_torque_nm": requested_torque - actual_torque,
 		"main_demand": main_demand, "main_output": (float(reports[0].output) + float(reports[1].output)) * 0.5,

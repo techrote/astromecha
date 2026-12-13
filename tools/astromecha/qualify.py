@@ -23,6 +23,7 @@ SUITES = [
     ("recoil-comparison", "res://tests/astromecha/presentation_recoil_comparison.gd", "ASTROMECHA_RECOIL_RESULT "),
     ("application", "res://tests/astromecha/application_route.gd", "ASTROMECHA_APPLICATION_RESULT "),
     ("render-profile", "res://tests/astromecha/render_profile_test.gd", "ASTROMECHA_RENDER_PROFILE_RESULT "),
+    ("esdf-propulsion", "res://tests/astromecha/esdf_propulsion_test.gd", "ASTROMECHA_ESDF_RESULT "),
 ]
 
 
@@ -35,7 +36,7 @@ def run(stage: Path, output: Path) -> dict:
     for name, script, marker in SUITES:
         log = output / (name + ".log")
         row = run_logged([staged["engine"], "--headless", "--path", str(stage),
-                          "--fixed-fps", "60", "--script", script], log,
+                          "--fixed-fps", "60", "--script", script, "--", "--esdf-controls" if name == "esdf-propulsion" else "--legacy-controls"], log,
                          timeout=900 if name == "application" else 300, abort_on_script_error=True)
         text = log.read_text(encoding="utf-8", errors="replace")
         found = [line.split(marker, 1)[1] for line in text.splitlines() if marker in line]

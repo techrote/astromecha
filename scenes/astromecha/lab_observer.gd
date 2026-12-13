@@ -196,6 +196,9 @@ func _physics_process(delta: float) -> void:
         "requested_translation": serial(_rig.last_command.get("translation", Vector3.ZERO)),
         "requested_throttle": float(_rig.last_command.get("main_throttle", 0.0)),
         "main_output": float(last.get("main_output", 0.0)),
+        "propulsion_management": serial(_rig.get_propulsion_observation()),
+        "commanded_rcs_force": serial(last.get("commanded_rcs_force_n", Vector3.ZERO)),
+        "delivered_rcs_force": serial(last.get("delivered_rcs_force_n", Vector3.ZERO)),
         "requested_force": serial(last.get("requested_force_n", Vector3.ZERO)),
         "delivered_force": serial(last.get("force_n", Vector3.ZERO)),
         "requested_rcs_force": serial(last.get("requested_rcs_force_n", Vector3.ZERO)),
@@ -211,6 +214,9 @@ func _physics_process(delta: float) -> void:
         "render_fps_monitor": Engine.get_frames_per_second(),
         "render_frames": Engine.get_process_frames(),
         "physics_process_monitor_s": Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)})
+    if is_instance_valid(_rig.selected_target):
+        state["selected_target_position"] = serial(_rig.selected_target.global_position)
+        state["selected_target_velocity"] = serial(_rig.selected_target.linear_velocity)
     state.merge(_camera_state(camera))
     state.merge(_aim_state(camera))
     state["observer_sample_us"] = Time.get_ticks_usec() - begin

@@ -49,6 +49,27 @@ def summarize(r):
     single_generation=len({x[4] for x in rows})==1
     valid=(r["status"]=="SCRIPT_COMPLETE" and hz==60 and duration>0 and ticks>0 and no_pause
            and monotonic and single_generation and drops==0 and r.get("render_browser_drops")==0 and projection_ok)
+    # Mixed gameplay intentionally includes console/focus pauses. Keep the
+    # strict unpaused performance contract intact and report a separate clock.
+    physical_rows = [sample for batch in r.get("instrumented_batches", [])
+                     for sample in batch.get("payload", batch).get("samples", [])
+                     if begin["tick"] <= sample["tick"] <= end["tick"]]
+    physical_ticks = [sample["tick"] for sample in physical_rows]
+    fixed_physics = bool(physical_rows) and all(
+        abs(float(sample["physics_delta_s"])-1/60) < 1e-6 for sample in physical_rows)
+    ordered_physics = all(b>a for a,b in zip(physical_ticks, physical_ticks[1:]))
+    mixed_valid = (r["status"]=="SCRIPT_COMPLETE" and hz==60 and duration>0 and ticks>0
+                   and monotonic and single_generation and drops==0
+                   and r.get("render_browser_drops")==0 and projection_ok
+                   and fixed_physics and ordered_physics
+                   and r.get("instrumented_browser_drops")==0
+                   and all(batch.get("payload",batch).get("dropped_total",0)==0
+                           for batch in r.get("instrumented_batches", [])))
+    result.update(mixed_gameplay_measurement_valid=bool(mixed_valid),
+                  mixed_gameplay_physical_sample_count=len(physical_rows),
+                  mixed_gameplay_sampled_simulation_s=sum(float(sample["physics_delta_s"]) for sample in physical_rows),
+                  mixed_gameplay_wall_s=duration,
+                  mixed_gameplay_note="Mixed wall time includes deliberate pauses; sample clock counts recorded physical steps, not global tick delta. Not a throughput-comparable benchmark.")
     result.update(measurement_valid=bool(valid),projection_ok=bool(projection_ok),paused_draws=sum(bool(x[3]) for x in rows),
                   single_generation=single_generation,frame_interval_ms=stats(intervals),
                   cpu_draw_callback_ms=stats([x[2]/1000 for x in rows if x[2]>=0]),
@@ -115,7 +136,10 @@ def main():
         ax[1].plot(t,sim,label="Physics clock");ax[1].plot(t,t,label="Real time",linestyle="--")
         ax[1].legend();ax[1].set_ylabel("Simulated seconds");ax[1].set_xlabel("Engine wall seconds")
         fig.savefig(p/"render-timing.png");plt.close(fig)
-    return 0 if summary["measurement_valid"] else 1
+    mixed = len(sys.argv)==3 and sys.argv[2]=="--mixed-gameplay"
+    if mixed and r["scenario"] not in ("esdf-compatibility","esdf-combined","esdf-stationkeeping"):
+        raise SystemExit("Mixed clock gate is restricted to deliberate pause/focus ESDF scenarios")
+    return 0 if (summary.get("mixed_gameplay_measurement_valid",False) if mixed else summary["measurement_valid"]) else 1
 
 if __name__=="__main__":
     raise SystemExit(main())

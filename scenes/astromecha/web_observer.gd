@@ -60,6 +60,22 @@ func _process(delta: float) -> void:
         state["settings_observation"] = laboratory.serial(rig.hud.get_settings_observation())
         state["menu_controls"] = state["settings_observation"]
     state["settings"] = laboratory.serial(rig.get_effective_settings())
+    state["propulsion_management"] = laboratory.serial(rig.get_propulsion_observation())
+    state["requested_translation"] = laboratory.serial(rig.last_command.get("translation", Vector3.ZERO))
+    state["requested_rotation"] = laboratory.serial(rig.last_command.get("rotation", Vector3.ZERO))
+    var status: Dictionary = rig.get_status()
+    state["target_range_m"] = status.get("target_distance_m", null)
+    state["target_closing_speed_m_s"] = status.get("closing_speed_m_s", null)
+    if is_instance_valid(rig.selected_target):
+        var target_offset: Vector3 = rig.selected_target.global_position - ship.global_position
+        var relative_velocity: Vector3 = ship.linear_velocity - rig.selected_target.linear_velocity
+        var radial: Vector3 = target_offset.normalized()
+        state["selected_target_position"] = laboratory.serial(rig.selected_target.global_position)
+        state["target_center_range_m"] = target_offset.length()
+        state["target_hull_angle_deg"] = rad_to_deg((-ship.global_basis.z).angle_to(radial))
+        state["target_local_offset"] = laboratory.serial(ship.global_basis.orthonormalized().transposed() * target_offset)
+        state["target_relative_radial_speed_m_s"] = relative_velocity.dot(radial)
+        state["target_relative_tangential_speed_m_s"] = (relative_velocity - radial * relative_velocity.dot(radial)).length()
     var controller: Variant = rig.get("camera_controller") if "camera_controller" in rig else null
     if is_instance_valid(controller) and controller.has_method("get_observation"):
         state["camera"] = laboratory.serial(controller.get_observation())
