@@ -1,0 +1,11 @@
+# MYR-9 Hiveframe — clean-sheet visual brief
+
+Prep for one scratch-built hero. The owner's private concept was inspected directly. This brief includes no source pixels, badges, file IDs or old model donors. No approved new hero was present at the checked branch head.
+
+- **Read the dense machine under the biotech.** Nadir bloom is not the hero silhouette: the side view is a long slab-sided armoured body on a wide single ventral bell. From the front, a small steep dark cockpit lies between heavy protective ivory cheek pieces, asymmetric bent tool arms, and a shallow roof dish on a narrow stalk. The dish is clearly above the cab without looming over it like a flower head.
+- **Keep violet structural and sparse.** Put the clearest purple into underside feed lines, small translucent rear lattice masses and the inset glazing. Blank metal gaps and a dark structural core should separate these pieces. Amber remains tiny and warm at collars and throat; ivory/green contrast must carry most of the broadside view. Material suggestion is translucent glow backed by dark material, not an all-surface bright emission.
+- **Main cast masses:** one central bell housing, taller cropped dark mechanism around the canopy, broad wedge cheek armour with overlapping green/ivory facets, visible exposed gold guard and joint details behind the wedge. Aim the longer port tool low and forward, with the shorter opposite jaw hanging outboard; articulation and routing can be inferred, but no walking legs or humanoid pelvis.
+- **Review cameras:** front, side and rear orthographic at the same model scale, plus a low three-quarter view with visible bell and arm gaps. Compare both thumbnail colour and black silhouette against the private concept. Assess the body/bell/dish ratio, tool asymmetry and the ivory/teal vs violet hierarchy before polishing deployment. Avoid adding a speculative fleet or a second hero.
+- **Interpretation:** the full-scale dish mechanism and unseen lattice underside are not depicted consistently; design their load paths explicitly. Use hardware detail to tell the story, not literal lettering, imagery or insignia copied from the dossier.
+
+No source model, branch main, gallery or game changed by this packet.
