@@ -124,25 +124,55 @@ class ESDFArmPilot(ArmPilot):
         requested = max(.025, min(1.0, float(requested)))
         start = self.engine()
         if start.get("engaged"):
-            self.action("press", "ShiftLeft")
-            self.wait("!astromechaState.propulsion_management.engaged", 15)
-        # Hold adjustment is observed, not a fixed wall-duration guess. Stop
-        # well before zero; a subsequent fresh E can restore one finite step.
-        value = float(self.engine().get("setpoint", .5))
-        if abs(value - requested) > .018:
-            key = "KeyE" if value < requested else "KeyD"
-            self.action("down", key)
+            self.cut_engine()
+        lower, upper = max(.015, requested - .015), min(1.0, requested + .015)
+        record = {"requested": requested, "accepted_window": [lower, upper],
+            "before": start, "ordinary_input_receipts": []}
+        self.result.setdefault("esdf_throttle_selections", []).append(record)
+
+        def released_adjustment(key, zero=False):
+            before = self.engine()
+            previous = before["adjustment"]
+            count = "up_taps" if key == "KeyE" else "down_taps"
+            row = {"action": "ordinary_throttle_adjustment", "key": key,
+                "start": self.clock(), "start_tick": self.state()["physics_tick"],
+                "policy": "ordinary key-up precedes all logging and observer reads"}
+            self.result["actions"].append(row)
+            self.keys.add(key)
             try:
-                comparison = ">=" if key == "KeyE" else "<="
-                self.wait("astromechaState.propulsion_management.setpoint " + comparison + " " + str(requested), 30)
+                self.page.keyboard.down(key)
+                if zero:
+                    # Clamp in standby, then make fresh finite E/D taps. A
+                    # late release at zero cannot create a weak unintended
+                    # setpoint such as the retained .008333 failed trial.
+                    self.page.wait_for_function("astromechaState.propulsion_management.setpoint <= 0.000001", timeout=15000)
             finally:
-                self.action("up", key)
-        self.ticks(6)
-        if float(self.engine().get("setpoint", 0)) < .008:
-            self.action("press", "KeyE")
-            self.ticks(6)
-        self.check("ordinary adjustment retains a finite low throttle", .008 <= float(self.engine().get("setpoint", 0)) <= requested + .09,
-                   {"requested": requested, "before": start, "after": self.engine()})
+                self.page.keyboard.up(key)
+                self.keys.discard(key)
+            after = self.wait("astromechaState.propulsion_management.adjustment." + count + " > " + str(previous[count])
+                + " && astromechaState.propulsion_management.adjustment.held_axis === 0", 15)["propulsion_management"]
+            admitted = after["adjustment"]
+            delta = .025 * ((admitted["up_taps"] - previous["up_taps"]) - (admitted["down_taps"] - previous["down_taps"]))
+            delta += .35 * ((admitted["up_s"] - previous["up_s"]) - (admitted["down_s"] - previous["down_s"]))
+            expected = max(0., min(1., float(before["setpoint"]) + delta))
+            if abs(float(after["setpoint"]) - expected) > .00001:
+                raise AssertionError("ordinary throttle admission disagrees with tap and physical-time arithmetic")
+            row.update(end=self.clock(), end_tick=self.state()["physics_tick"])
+            record["ordinary_input_receipts"].append({"key": key, "before": before,
+                "after": after, "expected_setpoint": expected})
+            return float(after["setpoint"])
+
+        value = float(self.engine().get("setpoint", .5))
+        if not lower <= value <= upper:
+            value = released_adjustment("KeyD", zero=True)
+            for _ in range(12):
+                if lower <= value <= upper:
+                    break
+                value = released_adjustment("KeyE" if value < lower else "KeyD")
+        after = self.engine()
+        record["after"] = after
+        self.check("ordinary adjustment admits the planned low-throttle window", lower <= float(after["setpoint"]) <= upper,
+                   record)
 
     def cut_engine(self):
         if self.engine().get("engaged"):
@@ -497,6 +527,15 @@ class ESDFArmPilot(ArmPilot):
             self.checkpoint("esdf-main-travel")
             self.ticks(60)
             self.retrograde_brake()
+            state = self.state()
+            course = state["arm_course"]
+            gap = dot(sub(state["position"], course["surface_world_m"]), course["normal_world"])
+            assembly = state.get("arm_assembly", {})
+            self.check("retrograde arrival preserves physical standoff before the operating slew",
+                gap >= 7.0 and assembly.get("native_contacts_observed") is True
+                and assembly.get("environment_contact_count") == 0,
+                {"hull_normal_gap_m": gap, "assembly": assembly,
+                 "actual_retained_throttle": self.engine().get("setpoint")})
             self.face_operating_surface()
             self._arrival_ready = True
             self._select_reach_now()

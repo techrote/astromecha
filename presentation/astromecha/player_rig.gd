@@ -1177,7 +1177,12 @@ func get_propulsion_observation() -> Dictionary:
 	result["delivered_main_force_n"] = delivered_main
 	result["available_main_force_n"] = main_capacity
 	result["actual_output"] = delivered_main / maxf(1.0, float(ship.propulsion.profile.main_force_n))
-	var deceleration: float = main_capacity / ship.mass * float(engine_management.setpoint)
+	# Ideal free-flight braking moves the complete physical assembly. The
+	# separate low-speed spool cutoff intentionally retains its conservative
+	# hull-mass estimate above.
+	var braking_mass: float = maxf(ship.mass, ship.assembly_nominal_mass_kg)
+	result["braking_reference_mass_kg"] = braking_mass
+	var deceleration: float = main_capacity / braking_mass * float(engine_management.setpoint)
 	var angle: float = (-ship.global_basis.z).angle_to(-ship.linear_velocity.normalized()) if speed > 0.001 else 0.0
 	var profile: Dictionary = ship.propulsion.profile
 	var rates: Vector3 = profile.assisted_rate_rad_s

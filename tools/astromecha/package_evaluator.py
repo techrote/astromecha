@@ -89,7 +89,7 @@ def validate_arms_recoil(result: dict) -> bool:
 def validate_cumulative_smoke(result: dict) -> bool:
     checks = result.get("checks", []) if isinstance(result, dict) else []
     return bool(result and result.get("failures") == 0
-                and isinstance(checks, list) and len(checks) >= 34
+                and isinstance(checks, list) and len(checks) >= 35
                 and all(isinstance(row, dict) and row.get("pass") is True for row in checks)
                 and result.get("backend") == "RapierPhysicsServer3D"
                 and result.get("rapier_version") == "0.36.1"

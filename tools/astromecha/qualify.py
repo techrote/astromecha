@@ -41,7 +41,7 @@ MINIMUM_ARM_CHECKS = {
     "camera-owned-assembly": 11,
     "esdf-propulsion": 84,
     "esdf-startup": 14,
-    "esdf-articulation": 34,
+    "esdf-articulation": 35,
     "arms-articulation": 77,
     "arms-actuator-wrench": 20,
     "arms-grip": 285,

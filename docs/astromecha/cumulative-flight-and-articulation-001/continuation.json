@@ -83,6 +83,38 @@
       "artifact": 16657112064,
       "cause": "UNPROVEN",
       "evidence": "../cumulative-flight-articulation-001/native-8a-release-timeout.json"
+    },
+    {
+      "programme": "cumulative-candidate-8a",
+      "case": "second-contact geometry in all three continuous browser sessions",
+      "run": 49067947063,
+      "artifacts": [
+        16657072648,
+        16656869597,
+        16657359414
+      ],
+      "correction": "66d846 staged physical clearance, attitude and transverse positioning; browser renewal pending"
+    },
+    {
+      "programme": "cumulative-candidate-8a",
+      "case": "delayed ordinary release after a measured successful push",
+      "run": 49067947063,
+      "job": 150935040163,
+      "artifact": 16657173314,
+      "correction": "prompt ordinary release plus stronger adjacent-native-tick witness"
+    },
+    {
+      "programme": "cumulative-candidate-6399",
+      "case": "repeated second-contact timeout in Firefox accelerated",
+      "run": 49068102572,
+      "artifact": 16658295989
+    },
+    {
+      "programme": "cumulative-candidate-8a",
+      "case": "own physical arm obstructed chase-camera query after release",
+      "run": 49067947063,
+      "artifact": 16656869597,
+      "correction": "66d846 explicit own-assembly presentation exclusions; native11 checks passed; actual browser footage renewal pending"
     }
   ],
   "outstanding": [
@@ -99,14 +131,19 @@
     "owner_hardware_performance": "NOT_RUN",
     "subjective_owner_acceptance": "NOT_RUN",
     "hosting_branch": "platform/astromecha-cumulative-evaluation-001",
-    "hosting_preparation_commit": "09c45e1a31802038a36d21cb898e287ccd3cec90",
-    "retained_integrated_route": "https://techrote.github.io/astromecha/builds/2b698b85bc4d63eb1a9f31c830ed7fe1a656a4b5/"
+    "hosting_preparation_commit": "568caf1b83ee42946ae957b1c1025447ef23bac5",
+    "retained_integrated_route": "https://techrote.github.io/astromecha/builds/2b698b85bc4d63eb1a9f31c830ed7fe1a656a4b5/",
+    "expected_defaults": {
+      "control_preset": "esdf",
+      "flight_mode": "acro",
+      "ordinary_arm_count": 1
+    }
   },
   "latest_application": {
-    "commit": "6399d636a0711d820731678c42fa88a110269588",
-    "tree": "6ff23ebaa672a5827292ba885f9f861a91c11818",
-    "native_run": 49068102013,
-    "web_run": 49068102572
+    "commit": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+    "tree": "70ee3df14a852c760a7836a8d82d4140be400ff3",
+    "native_run": 49070744408,
+    "web_run": 49070744243
   },
   "native_qualification": {
     "status": "PASS",
@@ -114,12 +151,12 @@
       "Windows",
       "Linux"
     ],
-    "source_suite_count_per_platform": 25,
-    "source_assertions_per_platform": 1492,
+    "source_suite_count_per_platform": 26,
+    "source_assertions_per_platform": 1503,
     "extracted_release_assertions_per_platform": 158,
     "cumulative_release_checks_per_platform": 34,
-    "evidence": "../cumulative-flight-articulation-001/native-6399.json",
-    "source_normalization": "../cumulative-flight-articulation-001/native-6399-source-comparison.json"
+    "evidence": "../cumulative-flight-articulation-001/native-66d.json",
+    "source_normalization": "../cumulative-flight-articulation-001/native-66d-source-comparison.json"
   },
   "candidate_history": [
     {
@@ -140,19 +177,50 @@
       "native_linux": "PASS",
       "native_windows": "FAIL_EXTRACTED_CUMULATIVE_TIMEOUT",
       "web_run": 49067947063,
-      "web_status": "IN_PROGRESS"
+      "web_status": "COMPLETED_FAILURE",
+      "web_jobs_passed": 32,
+      "web_jobs_failed": 4
+    },
+    {
+      "commit": "6399d636a0711d820731678c42fa88a110269588",
+      "tree": "6ff23ebaa672a5827292ba885f9f861a91c11818",
+      "native_run": 49068102013,
+      "web_run": 49068102572,
+      "native_windows": "PASS",
+      "native_linux": "PASS",
+      "web_status": "IN_PROGRESS_WITH_RETAINED_CUMULATIVE_FAILURES"
     }
   ],
   "active_ci": [
     {
-      "run": 49067947063,
-      "source": "8aadd15c976bac7cf299ba9993379666a88b33d7",
-      "scope": "preceding corrective Web campaign"
+      "run": 49070744243,
+      "source": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+      "scope": "current complete Web qualification"
     },
     {
       "run": 49068102572,
       "source": "6399d636a0711d820731678c42fa88a110269588",
-      "scope": "current complete Web qualification"
+      "scope": "retained preceding Web campaign"
+    }
+  ],
+  "updated_utc": "2026-12-13T05:27:00Z",
+  "web_export": {
+    "status": "AUTHENTICATED_BROWSER_QUALIFICATION_PENDING",
+    "artifact": 16657603319,
+    "manifest_sha256": "071391e2a7ec23d9caf729ae86d0046ce1375b3f0655f495246264a9a264e70e",
+    "payload_files_verified": 367,
+    "evidence": "../cumulative-flight-articulation-001/web-export-66d846.json"
+  },
+  "known_limits": [
+    {
+      "source": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+      "scope": "ideal burn-distance display only",
+      "description": "Residual hull mass makes one-arm ideal burn component8.57% below whole-assembly ideal; actual mass/forces unchanged, spool cutoff conservative",
+      "evidence": "../cumulative-flight-articulation-001/ADVISORY-LIMITS.md"
+    },
+    {
+      "scope": "provisional arm ergonomics",
+      "description": "U/I/O and bracket controls preserve flight and number-row allocation, but require reaching across keyboard"
     }
   ]
 }

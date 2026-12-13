@@ -105,6 +105,14 @@ func _exercise() -> void:
         if app.ship.linear_velocity.length() >= 0.8:
             break
     check("deliberate Shift main travel accelerates physical assembly", app.ship.linear_velocity.length() >= 0.8 and app.rig.engine_management.engaged)
+    var braking_advisory: Dictionary = app.rig.get_propulsion_observation()
+    var ideal_assembly_distance: float = app.ship.linear_velocity.length_squared() * 14000.0 / (2.0 * float(braking_advisory.available_main_force_n) * float(braking_advisory.setpoint))
+    check("ideal ESDF braking advisory uses complete 14000 kg moving assembly rather than 12800 kg hull",
+        absf(float(braking_advisory.get("braking_reference_mass_kg", 0.0)) - 14000.0) < 0.01
+        and absf(app.ship.mass - 12800.0) < 0.01
+        and absf(float(braking_advisory.ideal_burn_distance_m) - ideal_assembly_distance) <= maxf(0.00001, ideal_assembly_distance * 0.00001),
+        {"reported_distance_m":braking_advisory.ideal_burn_distance_m,"expected_distance_m":ideal_assembly_distance,
+         "reported_reference_mass_kg":braking_advisory.get("braking_reference_mass_kg", 0.0),"actual_hull_mass_kg":app.ship.mass})
     tap(KEY_SHIFT)
     await ticks(30)
     var burn_speed: float = app.ship.linear_velocity.length()

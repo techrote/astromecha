@@ -157,6 +157,63 @@ def qualify_push_release(result):
         result.setdefault("error", "Push release lacked synchronized native outward-motion or deliberate-release evidence")
 
 
+def qualify_free_flight_approach(result):
+    """Require actual free flight until the completed pre-reach operating slew.
+
+    The retained 66d846 run hit the asteroid with the hull during a weak
+    retrograde burn. Its subsequent speed reduction cannot qualify propulsion
+    braking. Observe the complete assembly at every fixed tick; arm-only
+    contact receipts cannot detect that earlier hull collision.
+    """
+    if "free_flight_approach_measurement" in result:
+        return
+    start = result.get("continuous_start_tick")
+    attitudes = result.get("esdf_operating_attitudes") or []
+    end = attitudes[0].get("physics_tick") if attitudes else None
+    generation = result.get("continuous_generation")
+    rows = {}
+    if isinstance(start, int) and isinstance(end, int) and end >= start:
+        for batch in result.get("instrumented_batches", []):
+            for row in batch.get("payload", {}).get("samples", []):
+                if row.get("generation") == generation and start <= row.get("tick", -1) <= end:
+                    rows[row["tick"]] = row
+    complete = isinstance(start, int) and isinstance(end, int) and end >= start and len(rows) == end - start + 1
+    missing_native = []
+    contact_rows = []
+    for tick in sorted(rows):
+        row = rows[tick]
+        assembly = row.get("mechanics", {}).get("assembly", {})
+        if assembly.get("native_contacts_observed") is not True or not isinstance(assembly.get("environment_contact_count"), int):
+            missing_native.append(tick)
+        elif assembly["environment_contact_count"] != 0:
+            contact_rows.append(row)
+    first = contact_rows[0] if contact_rows else None
+    measurement = {"start_tick": start, "end_tick": end, "generation": generation,
+        "retained_ticks": len(rows), "expected_ticks": end - start + 1 if isinstance(start, int) and isinstance(end, int) else None,
+        "all_native_ticks_retained": complete, "missing_native_contact_observations": len(missing_native),
+        "environment_contact_ticks": len(contact_rows),
+        "scope": "Continuous main travel, inertial coast, retrograde slew/burn and completed operating slew; explicit earlier course initialization excluded; hull and every mechanical link included",
+        "first_environment_contact": None}
+    if first:
+        assembly = first["mechanics"]["assembly"]
+        measurement["first_environment_contact"] = {
+            "physics_tick": first["tick"], "position_m": first.get("position"),
+            "velocity_m_s": first.get("velocity"), "hull_speed_m_s": vector_distance(first.get("velocity", [0, 0, 0]), [0, 0, 0]),
+            "environment_contact_count": assembly.get("environment_contact_count"),
+            "assembly_linear_momentum_ns": assembly.get("linear_momentum_ns"),
+            "thruster_external_linear_impulse_ns": assembly.get("external_linear_impulse_ns"),
+            "arm_contact_count": sum(int(a.get("arm", {}).get("contact_count", 0)) for a in first.get("mechanics", {}).get("arms", [])),
+            "propulsion_management": first.get("propulsion_management", {})}
+    passed = complete and bool(rows) and not missing_native and not contact_rows
+    result["free_flight_approach_measurement"] = measurement
+    result.setdefault("checks", []).append({
+        "case": "main travel, retrograde braking and pre-reach slew remain continuously native contact-free",
+        "pass": passed, "measured": measurement})
+    if not passed:
+        result["status"] = "FAIL"
+        result.setdefault("error", "Free-flight approach has native environment contact or incomplete fixed-tick contact evidence")
+
+
 def qualify_free_coast(result):
     """Qualify the complete released assembly in a contact-free native window.
 

@@ -55,6 +55,12 @@ Start deceleration early: hold X, allow the actual hull to turn, then engage wit
 Shift for the retrograde burn. Releasing thrust leaves a real spool tail. An
 inhibited or automatically cut engine requires a fresh deliberate engagement.
 
+The HUD's **IDEAL BURN** component includes the complete configured assembly mass,
+including the physical arm. Allow additional distance for turning and spool
+response, and check the actual retained setpoint before engaging. The earlier
+`66d846a` application's hull-only advisory and its correction are retained in the
+[source-specific advisory record](ADVISORY-LIMITS.md).
+
 Use Q and independent aim to restore a mechanical working attitude. Trim with
 S/F and Space/Z while watching target-relative motion; a low forward speed alone
 does not establish a safe approach if the craft is drifting sideways. The arm's
