@@ -738,7 +738,9 @@ func _toggle_reference() -> void:
 	notify("Target-relative damping " + ("enabled" if reference_assist else "disabled"))
 
 func _cycle_mode() -> void:
-	var modes: Array[String] = ["manual", "assisted", "precision", "acro"] if _is_esdf() else ["manual", "assisted", "precision"]
+	var modes: Array[String] = ["manual", "assisted", "precision"]
+	if _is_esdf():
+		modes.append("acro")
 	_set_mode(modes[(modes.find(mode) + 1) % modes.size()])
 
 func _set_mode(next_mode: String) -> void:
@@ -1138,8 +1140,20 @@ func get_propulsion_observation() -> Dictionary:
 	if bool(settings.responsive_rotation):
 		rates = (rates * 2.5).clamp(Vector3.ZERO, Vector3.ONE * 0.65)
 	var rate_scale: float = float(profile.precision_rate_scale) if mode == "precision" else 1.0
-	var turn_rate: float = maxf(0.001, maxf(rates.x, rates.y) * rate_scale)
+	# The first Rapier trial took 8.08 s to reverse at 4.19 m/s.
+	# Include finite acceleration/deceleration in the advisory rather than
+	# implying that the rate limit is attained instantaneously.
+	var angular_accel: Vector3 = profile.angular_acceleration_rad_s2
+	if bool(settings.responsive_rotation):
+		angular_accel = (profile.brake_angular_acceleration_rad_s2 as Vector3) * 0.55
+	var authority: float = float(settings.precision_scale) if mode == "precision" else 1.0
+	var turn_rate: float = maxf(0.001, minf(rates.x, rates.y) * rate_scale)
+	var turn_accel: float = maxf(0.001, minf(angular_accel.x, angular_accel.y) * authority)
+	var slew_angle: float = maxf(0.0, angle - deg_to_rad(3.0))
+	var slew_time: float = 2.0 * sqrt(slew_angle / turn_accel) if slew_angle <= turn_rate * turn_rate / turn_accel else slew_angle / turn_rate + turn_rate / turn_accel
 	result["ideal_burn_distance_m"] = speed * speed / (2.0 * deceleration) if deceleration > 0.00001 else -1.0
-	result["reorientation_floor_m"] = speed * angle / turn_rate
+	result["reorientation_floor_m"] = speed * angle / maxf(0.001, maxf(rates.x, rates.y) * rate_scale)
+	result["reorientation_estimate_m"] = speed * slew_time
+	result["reorientation_estimate_s"] = slew_time
 	result["spool_allowance_m"] = speed * float(profile.main_spool_up_s)
 	return result

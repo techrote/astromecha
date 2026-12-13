@@ -544,7 +544,7 @@ func _draw_esdf_engine(pad: float, y: float, s: float) -> void:
 		label_text = inhibition
 	_text(Vector2(pad + 18.0 * s, y + 120.0 * s), label_text, 11, CYAN if bool(retro.get("ready", false)) else AMBER)
 	var distance: float = float(p.get("ideal_burn_distance_m", -1.0))
-	var turn: float = float(p.get("reorientation_floor_m", 0.0))
+	var turn: float = float(p.get("reorientation_estimate_m", p.get("reorientation_floor_m", 0.0)))
 	var spool: float = float(p.get("spool_allowance_m", 0.0))
 	var ideal: String = "%.0f m" % distance if distance >= 0.0 else "NO SETPOINT"
 	_text(Vector2(pad + 18.0 * s, y + 138.0 * s), "IDEAL BURN %s · TURN ~%.0f · SPOOL ~%.0f m" % [ideal, turn, spool], 10, MUTED)

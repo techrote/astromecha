@@ -9,14 +9,21 @@
         "Default ESDF Acro standby"
       ],
       [
-        "hold",
-        "KeyX",
+        "down",
+        "KeyX"
+      ],
+      [
+        "ticks",
         30
       ],
       [
         "check",
         "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.retrograde.blocked",
         "Low-speed X never auto-engages"
+      ],
+      [
+        "up",
+        "KeyX"
       ],
       [
         "hold",
@@ -151,14 +158,21 @@
         "Default ESDF Acro standby"
       ],
       [
-        "hold",
-        "KeyX",
+        "down",
+        "KeyX"
+      ],
+      [
+        "ticks",
         30
       ],
       [
         "check",
         "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.retrograde.blocked",
         "Low-speed X never auto-engages"
+      ],
+      [
+        "up",
+        "KeyX"
       ],
       [
         "hold",
@@ -303,14 +317,21 @@
         "Default ESDF Acro standby"
       ],
       [
-        "hold",
-        "KeyX",
+        "down",
+        "KeyX"
+      ],
+      [
+        "ticks",
         30
       ],
       [
         "check",
         "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.retrograde.blocked",
         "Low-speed X never auto-engages"
+      ],
+      [
+        "up",
+        "KeyX"
       ],
       [
         "hold",
@@ -464,14 +485,21 @@
         "Default ESDF Acro standby"
       ],
       [
-        "hold",
-        "KeyX",
+        "down",
+        "KeyX"
+      ],
+      [
+        "ticks",
         30
       ],
       [
         "check",
         "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.retrograde.blocked",
         "Low-speed X never auto-engages"
+      ],
+      [
+        "up",
+        "KeyX"
       ],
       [
         "hold",
@@ -643,14 +671,21 @@
         "Default ESDF Acro standby"
       ],
       [
-        "hold",
-        "KeyX",
+        "down",
+        "KeyX"
+      ],
+      [
+        "ticks",
         30
       ],
       [
         "check",
         "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.retrograde.blocked",
         "Low-speed X never auto-engages"
+      ],
+      [
+        "up",
+        "KeyX"
       ],
       [
         "hold",

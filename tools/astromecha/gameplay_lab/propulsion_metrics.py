@@ -66,7 +66,7 @@ def analyse(run):
                     "hull_target_angle_deg": math.degrees(math.acos(max(-1.,min(1.,cosine)))),
                     "aimed_range_m": row.get("target_range_m"), "closing_speed_m_s": row.get("target_closing_speed_m_s")}
     batches = run.get("instrumented_batches") or []
-    rows = [r for batch in batches for r in batch.get("samples", [])]
+    rows = [r for batch in batches for r in batch.get("payload", batch).get("samples", [])]
     rows = [r for r in rows if r.get("propulsion_management", {}).get("preset") == "esdf"]
     m["highrate_physics_rows"] = len(rows)
     if rows:

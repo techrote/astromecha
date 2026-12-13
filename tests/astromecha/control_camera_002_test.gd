@@ -180,6 +180,11 @@ func manual_alignment_regression() -> void:
 	world.add_child(rig)
 	rig.setup(ship, field)
 	rig.settings = rig.DEFAULTS.duplicate(true)
+	# This retained F-key trial explicitly exercises the historical preset.
+	rig.settings.control_preset = "legacy"
+	rig.settings.translation_frame = "camera"
+	rig.settings.translation_assist = true
+	rig.settings.rotation_assist = true
 	rig._apply_tuning()
 	rig._set_mode("manual")
 	for tick in range(6):
