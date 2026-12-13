@@ -1,0 +1,591 @@
+{
+  "trials": [
+    {
+      "axis": 0,
+      "factor": 0.9,
+      "anchor": 0.7712173461914062,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 0,
+      "factor": 0.9,
+      "anchor": 0.8871362805366516,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 0,
+      "factor": 0.9,
+      "anchor": 1.003055214881897,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 0,
+      "factor": 0.7,
+      "anchor": 0.7712173461914062,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 0,
+      "factor": 0.7,
+      "anchor": 0.8871362805366516,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 0,
+      "factor": 0.7,
+      "anchor": 1.003055214881897,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 0,
+      "factor": 0.5,
+      "anchor": 0.7712173461914062,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 0,
+      "factor": 0.5,
+      "anchor": 0.8871362805366516,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 0,
+      "factor": 0.5,
+      "anchor": 1.003055214881897,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 0,
+      "factor": 0.33,
+      "anchor": 0.7712173461914062,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 0,
+      "factor": 0.33,
+      "anchor": 0.8871362805366516,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 0,
+      "factor": 0.33,
+      "anchor": 1.003055214881897,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 2,
+      "factor": 0.9,
+      "anchor": 0.8982361555099487,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 2,
+      "factor": 0.9,
+      "anchor": 1.0171360969543457,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 2,
+      "factor": 0.9,
+      "anchor": 1.1360361576080322,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 2,
+      "factor": 0.7,
+      "anchor": 0.8982361555099487,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 2,
+      "factor": 0.7,
+      "anchor": 1.0171360969543457,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 2,
+      "factor": 0.7,
+      "anchor": 1.1360361576080322,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 2,
+      "factor": 0.5,
+      "anchor": 0.8982361555099487,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 2,
+      "factor": 0.5,
+      "anchor": 1.0171360969543457,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 2,
+      "factor": 0.5,
+      "anchor": 1.1360361576080322,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 2,
+      "factor": 0.33,
+      "anchor": 0.8982361555099487,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 2,
+      "factor": 0.33,
+      "anchor": 1.0171360969543457,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ],
+        "Independent carrier strut": [
+          241,
+          0,
+          240
+        ]
+      },
+      "nonmate": 323
+    },
+    {
+      "axis": 2,
+      "factor": 0.33,
+      "anchor": 1.1360361576080322,
+      "contacts": {
+        "Closed ivory ring segment": [
+          121,
+          0,
+          120
+        ],
+        "Front pale marbled rim rail": [
+          202,
+          0,
+          201
+        ]
+      },
+      "nonmate": 323
+    }
+  ],
+  "base": {
+    "Closed ivory ring segment": [
+      121,
+      0,
+      120
+    ],
+    "Front pale marbled rim rail": [
+      202,
+      0,
+      201
+    ],
+    "Independent carrier strut": [
+      241,
+      0,
+      240
+    ]
+  },
+  "best": {
+    "axis": 0,
+    "factor": 0.9,
+    "anchor": 0.7712173461914062,
+    "contacts": {
+      "Closed ivory ring segment": [
+        121,
+        0,
+        120
+      ],
+      "Front pale marbled rim rail": [
+        202,
+        0,
+        201
+      ],
+      "Independent carrier strut": [
+        241,
+        0,
+        240
+      ]
+    },
+    "nonmate": 323
+  },
+  "path_clean": 0,
+  "bounds": [
+    [
+      0.7712173461914062,
+      1.003055214881897
+    ],
+    [
+      -1.8300000429153442,
+      -1.6799999475479126
+    ],
+    [
+      0.8982361555099487,
+      1.1360361576080322
+    ]
+  ]
+}

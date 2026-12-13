@@ -1,0 +1,7 @@
+# Pathfinder seated keeper · thickness screen, HOLD
+
+[Pinned editable donor](https://github.com/techrote/astromecha/commit/ff56e4930e9b2ff111d536191b31ad08ec304349), Blender blob `bde51f6ebc2d29483fb5c109a1f2acba5626eb9f`. Follow up the [pivot screen](https://github.com/techrote/astromecha/commit/eced4e3cbbb9808dfacf036ffb9ace1513de48d4) by testing a geometry-side change before altering the known-good actor: narrow the evaluated keeper in either transverse axis, at 90%, 70%, 50% and 33%, held at the low, central or high transverse plane. Keep the seated arc, original endpoints and straight authored release stroke. Preserve candidate surfaces in memory only; no mesh, clip or export changes.
+
+In **all 24 variants** on 241 poses, ivory segment contact remained **121/241** and the rim rail **202/241**. Four variants even lost the existing carrier contact. This rules out uniform transverse thinning as useful for this specimen. Do not narrow the painted keeper or promote the donor on this evidence. Next sketch a two-part capture/release or coordinated retracting rail from the actual seating plane; author a new variant only after proving the slot changes the longitudinal obstruction. This is discrete triangle overlap, not dynamics, simultaneous-actuator acceptance or continuous clearance.
+
+[Screen](screen.py) (use exact artifact as `donor.blend`) · [24 results and original bounds](results.json).
