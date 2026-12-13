@@ -101,6 +101,25 @@ static func serial(value: Variant) -> Variant:
         return copy
     return value
 
+static func serial_mechanics(value: Variant) -> Variant:
+    # An inertia tensor is a general matrix, never a rotation quaternion. Keep
+    # mechanics matrices as explicit column vectors; do not reuse camera serial.
+    if value is Basis:
+        return [serial(value.x), serial(value.y), serial(value.z)]
+    if value is Transform3D:
+        return {"origin_m": serial(value.origin), "basis_columns": serial_mechanics(value.basis)}
+    if value is Dictionary:
+        var copy: Dictionary = {}
+        for key: Variant in value:
+            copy[str(key)] = serial_mechanics(value[key])
+        return copy
+    if value is Array:
+        var copy: Array = []
+        for item: Variant in value:
+            copy.append(serial_mechanics(item))
+        return copy
+    return serial(value)
+
 func _base() -> Dictionary:
     return {"tick": Engine.get_physics_frames(), "engine_us": Time.get_ticks_usec(),
         "simulation_s": session_simulation_s, "craft_simulation_s": float(_ship.control_elapsed_s),
@@ -213,6 +232,9 @@ func _physics_process(delta: float) -> void:
         "physics_process_monitor_s": Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)})
     state.merge(_camera_state(camera))
     state.merge(_aim_state(camera))
+    if not app.physical_arms.is_empty():
+        state["mechanics"] = serial_mechanics(app.get_arm_physics_observation())
+        state["arm_course"] = serial_mechanics(app.get_arm_course_observation())
     state["observer_sample_us"] = Time.get_ticks_usec() - begin
     samples.append(state)
 

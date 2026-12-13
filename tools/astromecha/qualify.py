@@ -23,7 +23,26 @@ SUITES = [
     ("recoil-comparison", "res://tests/astromecha/presentation_recoil_comparison.gd", "ASTROMECHA_RECOIL_RESULT "),
     ("application", "res://tests/astromecha/application_route.gd", "ASTROMECHA_APPLICATION_RESULT "),
     ("render-profile", "res://tests/astromecha/render_profile_test.gd", "ASTROMECHA_RENDER_PROFILE_RESULT "),
+    ("arms-articulation", "res://tests/astromecha/arm_articulation_test.gd", "ARM_ARTICULATION_RESULT "),
+    ("arms-actuator-wrench", "res://tests/astromecha/arms/actuator_wrench_test.gd", "ARM_ACTUATOR_WRENCH_RESULT "),
+    ("arms-grip", "res://tests/astromecha/arms/grip_test.gd", "ASTROMECHA_GRIP_RESULT "),
+    ("arms-grip-assembly", "res://tests/astromecha/arms/arm_grip_test.gd", "ASTROMECHA_ARM_GRIP_RESULT "),
+    ("arms-performance", "res://tests/astromecha/arms/performance_test.gd", "ARM_PERFORMANCE_RESULT "),
+    ("arms-reach-controller", "res://tests/astromecha/arms/arm_reach_controller_test.gd", "ASTROMECHA_ARM_REACH_CONTROLLER_RESULT "),
+    ("arms-application", "res://tests/astromecha/arms/application_test.gd", "ASTROMECHA_ARM_APPLICATION_RESULT "),
+    ("arms-recoil-lifecycle", "res://tests/astromecha/arms/recoil_test.gd", "ASTROMECHA_ARM_RECOIL_RESULT "),
 ]
+
+MINIMUM_ARM_CHECKS = {
+    "arms-articulation": 77,
+    "arms-actuator-wrench": 20,
+    "arms-grip": 285,
+    "arms-grip-assembly": 50,
+    "arms-performance": 146,
+    "arms-reach-controller": 10,
+    "arms-application": 23,
+    "arms-recoil-lifecycle": 66,
+}
 
 
 def run(stage: Path, output: Path) -> dict:
@@ -34,8 +53,9 @@ def run(stage: Path, output: Path) -> dict:
               "owner_hardware_performance": "NOT_RUN"}
     for name, script, marker in SUITES:
         log = output / (name + ".log")
+        evidence_flags = ["--", "--report=" + str((output / (name + "-trace.json")).resolve())] if name.startswith("arms-") else []
         row = run_logged([staged["engine"], "--headless", "--path", str(stage),
-                          "--fixed-fps", "60", "--script", script], log,
+                          "--fixed-fps", "60", "--script", script, *evidence_flags], log,
                          timeout=900 if name == "application" else 300, abort_on_script_error=True)
         text = log.read_text(encoding="utf-8", errors="replace")
         found = [line.split(marker, 1)[1] for line in text.splitlines() if marker in line]
@@ -48,8 +68,10 @@ def run(stage: Path, output: Path) -> dict:
         backend = result.get("backend_3d", result.get("backend")) if result else None
         row["check_count"] = check_count
         row["failure_count"] = failure_count
+        row["minimum_check_count"] = MINIMUM_ARM_CHECKS.get(name, 1)
+        row["coverage_complete"] = check_count >= row["minimum_check_count"]
         row["pass"] = bool(row["returncode"] == 0 and not row["script_errors"] and result
-                           and failure_count == 0 and check_count > 0
+                           and failure_count == 0 and row["coverage_complete"]
                            and backend == "RapierPhysicsServer3D")
         if not row["pass"]:
             report["status"] = "FAIL"

@@ -66,7 +66,7 @@ func _draw() -> void:
 	var speed: float = float(state.get("speed_m_s", 0.0))
 	_panel(Rect2(pad, pad, 357.0 * s, 78.0 * s))
 	_text(Vector2(pad + 18.0 * s, pad + 30.0 * s), "A S T R O M E C H A", 22, INK)
-	_text(Vector2(pad + 18.0 * s, pad + 57.0 * s), "RIG 01  /  " + profile + "  /  003 EXPERIMENT", 12, MUTED)
+	_text(Vector2(pad + 18.0 * s, pad + 57.0 * s), "RIG 01  /  " + profile + "  /  ARMS 001", 12, MUTED)
 	var mode_width: float = 270.0 * s
 	_panel(Rect2(size.x * 0.5 - mode_width * 0.5, pad, mode_width, 55.0 * s))
 	_text_center(Vector2(size.x * 0.5, pad + 24.0 * s), mode, 18, CYAN if mode != "MANUAL" else AMBER)
@@ -337,6 +337,15 @@ func _build_menu() -> void:
 	column.add_child(fields)
 	for density in ["sparse", "standard", "dense"]:
 		_button(fields, density.to_upper() + " FIELD", "density", density)
+	_heading(column, "EXPERIMENTAL PHYSICAL ARM LABORATORY")
+	_label(column, "Each course is an explicit reset with a new initial position and velocity. Fly and brake normally, then U arms · I reach · O grip · [ pull · ] push.", 13, MUTED)
+	for course: String in ["landing", "transit", "moving", "fragment"]:
+		var label: String = {"landing": "COMPLIANT CONTACT  ·  massive asteroid", "transit": "POWERED APPROACH  ·  main burn, brake and contact", "moving": "DYNAMIC ANCHOR  ·  moving / rotating asteroid", "fragment": "FRAGMENT HANDLING  ·  freely moving small body"}[course]
+		var button: Button = _button(column, label, "arm_laboratory", course)
+		button.set_meta("observation_action", "arm_laboratory")
+		button.set_meta("observation_value", course)
+		_settings_widgets["arm_lab_" + course] = button
+	_label(column, "Backslash repeats the selected arm course. O releases a held grip even with arm controls idle. Mouse aiming, LMB tool, RMB view, and flight controls remain available.", 13, MUTED)
 	_button(column, "START / STOP PERFORMANCE CAPTURE  ·  F9", "capture", true)
 	_button(column, "DOWNLOAD CAPTURES: BROWSER TOOLBAR" if OS.has_feature("web") else "OPEN CAPTURES FOLDER", "open_captures", true)
 	_button(column, "SHOW / HIDE ENGINEERING DIAGNOSTICS  ·  F3", "diagnostics", true)
@@ -371,6 +380,10 @@ func get_settings_observation() -> Dictionary:
 			row.min = control.min_value
 			row.max = control.max_value
 			row.step = control.step
+		elif control is BaseButton and control.has_meta("observation_action"):
+			row.type = "action"
+			row.action = str(control.get_meta("observation_action"))
+			row.value = control.get_meta("observation_value")
 		elif control is BaseButton:
 			row.type = "toggle"
 			row.value = control.button_pressed

@@ -13,6 +13,8 @@ const MODES: Dictionary = {
 var mode: String = "impact"
 var cooldown_s: float = 0.0
 var shots_fired: int = 0
+var cumulative_shooter_recoil_ns := Vector3.ZERO
+var cumulative_shooter_world_angular_impulse_nms := Vector3.ZERO
 var total_detached_mass_kg: float = 0.0
 var total_reworked_mass_kg: float = 0.0
 var total_detached_count: int = 0
@@ -153,6 +155,8 @@ func _fire() -> void:
 	# Position is the world-space offset from the body origin, as required by
 	# RigidBody3D.apply_impulse. Recoil torque is consequently real and finite.
 	ship.apply_impulse(-impulse, origin - ship.global_position)
+	cumulative_shooter_recoil_ns -= impulse
+	cumulative_shooter_world_angular_impulse_nms += origin.cross(-impulse)
 	var receipt: Dictionary = {"hit": false, "detached_count": 0, "detached_mass_kg": 0.0,
 		"reason": "miss", "impulse_world_ns": impulse, "impact_position": aim_point_world}
 	if not current_hit.is_empty():

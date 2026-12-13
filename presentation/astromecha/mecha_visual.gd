@@ -17,6 +17,7 @@ var _batch_dirty: bool = false
 var _batch_sources: Array[MeshInstance3D] = []
 var _batch_nodes: Array[MeshInstance3D] = []
 var _batch_triangles: int = 0
+var _physical_arm_sides: Array[String] = []
 
 func _ready() -> void:
 	if not _built:
@@ -155,6 +156,36 @@ func _try_external_asset() -> bool:
 
 func get_hardpoint(point_name: String) -> Node3D:
 	return hardpoints.get(point_name) as Node3D
+
+func set_physical_arm_count(count: int) -> void:
+	# Hide only the owned rigid placeholder appendages. External assets retain
+	# their published hardpoints and can implement this visual hook themselves.
+	# Rebuild batches so a profile switch cannot resurrect obsolete rigid arms.
+	_clear_render_batches()
+	_physical_arm_sides.clear()
+	if count > 0:
+		_physical_arm_sides.append("Port")
+	if count > 1:
+		_physical_arm_sides.append("Starboard")
+	for child: Node in get_children():
+		if child is MeshInstance3D and _is_replaced_arm_mesh(child):
+			(child as MeshInstance3D).visible = false
+	if _batch_enabled:
+		_rebuild_render_batches()
+
+func _is_replaced_arm_mesh(part: Node) -> bool:
+	if not _placeholder:
+		return false
+	var part_name: String = str(part.name)
+	for side: String in _physical_arm_sides:
+		for suffix: String in ["ArmBearing", "UpperArm", "ArmArmour", "Elbow"]:
+			if part_name.begins_with(side + suffix):
+				return true
+	if "Port" in _physical_arm_sides:
+		for prefix: String in ["ManipulatorForearm", "ClampRail", "ClampTip"]:
+			if part_name.begins_with(prefix):
+				return true
+	return false
 
 func set_tool_direction(local_direction: Vector3) -> void:
 	if is_instance_valid(tool_pivot) and local_direction.length_squared() > 0.5:
@@ -342,7 +373,7 @@ func render_batch_receipt() -> Dictionary:
 func _clear_render_batches() -> void:
 	for original: MeshInstance3D in _batch_sources:
 		if is_instance_valid(original):
-			original.visible = true
+			original.visible = not _is_replaced_arm_mesh(original)
 	for merged: MeshInstance3D in _batch_nodes:
 		if is_instance_valid(merged):
 			remove_child(merged)

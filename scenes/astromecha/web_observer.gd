@@ -60,6 +60,11 @@ func _process(delta: float) -> void:
         state["settings_observation"] = laboratory.serial(rig.hud.get_settings_observation())
         state["menu_controls"] = state["settings_observation"]
     state["settings"] = laboratory.serial(rig.get_effective_settings())
+    if is_instance_valid(app.arm_controls):
+        state["arms"] = laboratory.serial_mechanics(app.arm_controls.snapshot())
+        state["arm_course"] = laboratory.serial_mechanics(app.get_arm_course_observation())
+        if not app.physical_arms.is_empty():
+            state["arm_assembly"] = laboratory.serial_mechanics(app.get_arm_assembly_observation())
     var controller: Variant = rig.get("camera_controller") if "camera_controller" in rig else null
     if is_instance_valid(controller) and controller.has_method("get_observation"):
         state["camera"] = laboratory.serial(controller.get_observation())
