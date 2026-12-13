@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "source": {
+    "checkout_rechecked_after_copy": true,
+    "commit": "3e625efe094f8d36f22e76d9d0a6fb257a88dd32",
+    "content_sha256": "ae9b4ff85374a66855a2c93a2681701fbcb80ca3381ddfb0e8c83d6a2b8a78ce",
+    "dirty": false,
+    "file_count": 389,
+    "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "repository": "https://github.com/techrote/astromecha",
+    "status_porcelain": "",
+    "tree": "ac7f29cce76f23846b8c285fa4226b6f90904054"
+  },
+  "raw_report_sha256": "fba0833709271dc918a191fe6b53ccf9021a7a9ec132b6e7491f42b404b8a64d",
+  "compressed_path": "docs/astromecha/articulated-contact-001/evidence/adverse-integrated-recoil-incomplete-coverage.json.gz",
+  "compressed_sha256": "3195f68ad9295809e398355b8c8e5ebd1a204ed92bcb7d4d885a11fd6889dc3c",
+  "observed_checks": 19,
+  "observed_shots": 1,
+  "original_harness_status": "PASS_EXECUTED_ASSERTIONS_ONLY",
+  "admission": "INCOMPLETE_COVERAGE_REJECTED",
+  "cause": "Assisted reach changed the contact point. The first legitimate mounted chip shot removed its supporting material; safe release ended the shot loop before the supporting-material fixture.",
+  "runtime_lifecycle": "Correct safe release; no claim that eight shots or the separate fixture executed.",
+  "correction": "Aim actual mounted rays at exposed material outside the current supporting-cell damage envelope. Require eight shots and the separate support-removal fixture explicitly; require per-suite minimum coverage and 66 extracted recoil assertions.",
+  "physical_predicates_relaxed": false
+}

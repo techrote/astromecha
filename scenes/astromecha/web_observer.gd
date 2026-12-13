@@ -76,6 +76,11 @@ func _process(delta: float) -> void:
         state["target_local_offset"] = laboratory.serial(ship.global_basis.orthonormalized().transposed() * target_offset)
         state["target_relative_radial_speed_m_s"] = relative_velocity.dot(radial)
         state["target_relative_tangential_speed_m_s"] = (relative_velocity - radial * relative_velocity.dot(radial)).length()
+    if is_instance_valid(app.arm_controls):
+        state["arms"] = laboratory.serial_mechanics(app.arm_controls.snapshot())
+        state["arm_course"] = laboratory.serial_mechanics(app.get_arm_course_observation())
+        if not app.physical_arms.is_empty():
+            state["arm_assembly"] = laboratory.serial_mechanics(app.get_arm_assembly_observation())
     var controller: Variant = rig.get("camera_controller") if "camera_controller" in rig else null
     if is_instance_valid(controller) and controller.has_method("get_observation"):
         state["camera"] = laboratory.serial(controller.get_observation())

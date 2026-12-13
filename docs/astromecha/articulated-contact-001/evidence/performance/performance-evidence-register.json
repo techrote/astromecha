@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "mission": "ARTICULATED-CONTACT-AND-GRAPPLE-LOCOMOTION-001",
+  "final_summary": "arm-native-performance-summary.json",
+  "final_report": "arm-native-performance-787f491.json.gz",
+  "preceding_runs": [
+    {
+      "file": "preliminary-harness-acquisition-gate.json.gz",
+      "sha256": "e7013d6827e6c36edd6c6d1dd50c7fd9b12d52bfe2b3b5de2eb004bdeef100d8",
+      "raw_sha256": "031c54116da46e0742c0453ce2dbaf0a2c8a924ca2660b9a7f243ae71122ac73",
+      "scope": "DEVELOPMENT_HARNESS_ERROR_INITIAL_GAP_MISCLASSIFIED_AS_SETTLED_ERROR",
+      "source": {
+        "checkout_rechecked_after_copy": true,
+        "commit": "4ab0a987047b097a7e88f55a09668a184ee877e7",
+        "content_sha256": "15e05edbfa2f28990755d311f9bc70b4d6230cc2fbc41aeb18c97b48def703a8",
+        "dirty": true,
+        "disposition": "DRAFT_HOLD",
+        "engine": "4.7.2-stable",
+        "file_count": 368.0,
+        "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+        "main_scene": "res://scenes/astromecha/asteroid_run.tscn",
+        "owner_acceptance": "NOT_RUN",
+        "rapier": "0.36.1",
+        "repository": "https://github.com/techrote/astromecha",
+        "status_porcelain": "?? tests/astromecha/arms/performance_test.gd",
+        "tree": "a09624e7d88af8c3cec511db56849362d28ef64e"
+      },
+      "checks": 46,
+      "failures": 2,
+      "failed_checks": [
+        "1_arm_gripped_repeat_0_grip_error_below_150mm",
+        "2_arm_gripped_repeat_0_grip_error_below_150mm"
+      ]
+    },
+    {
+      "file": "native-performance-2e6fb28-before-clearance.json.gz",
+      "sha256": "27fec5c9a7aa1fdf40a5026e06683c12ed329532d5061ae7871f798e36bf373c",
+      "raw_sha256": "743d6bf9ac058d605864fd8f5ad961c131ad54fc14fc392b1be520608206dace",
+      "scope": "CLEAN_NATIVE_PERFORMANCE_BEFORE_ADDITIONAL_CLEARANCE_OBSERVATIONS",
+      "source": {
+        "checkout_rechecked_after_copy": true,
+        "commit": "2e6fb282628bfe1b30fedb1599f95c9f06152341",
+        "content_sha256": "65f8bb2fbbec90ffa9de93a40b5c57d4b3216d5db269880387c0d9e2387fc5d0",
+        "dirty": false,
+        "disposition": "DRAFT_HOLD",
+        "engine": "4.7.2-stable",
+        "file_count": 368.0,
+        "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+        "main_scene": "res://scenes/astromecha/asteroid_run.tscn",
+        "owner_acceptance": "NOT_RUN",
+        "rapier": "0.36.1",
+        "repository": "https://github.com/techrote/astromecha",
+        "status_porcelain": "",
+        "tree": "2d4c0b6717baac13b0cd23344b452aef2545ddff"
+      },
+      "checks": 134,
+      "failures": 0,
+      "failed_checks": []
+    }
+  ],
+  "correction": "Initial acquisition gaps were incorrectly compared to a settled-error bound. The replay separately records initial capture and measured phase errors; no runtime force, grip, or mechanical limit changed.",
+  "scope": "Hosted Linux headless native pipeline measurement and bounded parallel two-arm brace; player presentation and rendering performance remain separate."
+}

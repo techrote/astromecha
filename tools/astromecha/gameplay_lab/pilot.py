@@ -312,7 +312,18 @@ class Pilot:
         interaction={"key":key,"requested":value,"observed_control":item,"applied_screen_rect":[x,y,w,h],"canvas_mapping":canvas,"clock":self.clock(),"attempts":[]}
         self.result.setdefault("setting_interactions",[]).append(interaction)
         kind=item["type"]
-        if kind in ("option","OptionButton"):
+        if kind == "action":
+            # An observed visible button can explicitly reset a course. This
+            # retains the real UI path; it does not call any in-game setter.
+            generation=self.state().get("spawn_generation")
+            self.action("click",x+w/2,y+h/2)
+            self.wait("!astromechaState.menu && !astromechaState.paused",20)
+            if item.get("action")=="arm_laboratory":
+                self.wait("astromechaState.spawn_generation > "+str(generation)+" && astromechaState.arms && astromechaState.arms.course === "+json.dumps(item["value"]),30)
+            interaction["completed_state"]=self.state()
+            self.rearm()
+            return
+        elif kind in ("option","OptionButton"):
             options=item["options"]
             values=[o.get("value",o.get("id")) if isinstance(o,dict) else o for o in options]
             index=values.index(value)

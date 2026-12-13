@@ -66,7 +66,7 @@ func _draw() -> void:
 	var speed: float = float(state.get("speed_m_s", 0.0))
 	_panel(Rect2(pad, pad, 357.0 * s, 78.0 * s))
 	_text(Vector2(pad + 18.0 * s, pad + 30.0 * s), "A S T R O M E C H A", 22, INK)
-	_text(Vector2(pad + 18.0 * s, pad + 57.0 * s), "RIG 01  /  " + profile + "  /  003 EXPERIMENT", 12, MUTED)
+	_text(Vector2(pad + 18.0 * s, pad + 57.0 * s), "RIG 01  /  " + profile + "  /  CUMULATIVE 001", 12, MUTED)
 	var mode_width: float = 270.0 * s
 	_panel(Rect2(size.x * 0.5 - mode_width * 0.5, pad, mode_width, 55.0 * s))
 	_text_center(Vector2(size.x * 0.5, pad + 24.0 * s), mode, 18, CYAN if mode != "MANUAL" else AMBER)
@@ -88,7 +88,7 @@ func _draw() -> void:
 	if help_visible:
 		_draw_help(pad, s)
 	else:
-		_text_center(Vector2(size.x * 0.5, size.y - 35.0 * s), ("SHIFT ENGINE · E/D THROTTLE · X RETROGRADE · Q ALIGN · S/F TRIM · LMB FIRE · " if _esdf_hud() else "W / SHIFT MAIN   ·   B BRAKE   ·   F ALIGN HULL   ·   LMB FIRE   ·   G TOOL   ·   T TARGET   ·   ") + ("H" if OS.has_feature("web") else "F1") + " CONTROLS", 13, MUTED)
+		_text_center(Vector2(size.x * 0.5, size.y - 35.0 * s), ("SHIFT ENGINE · E/D THROTTLE · X RETROGRADE · U ARMS · I REACH · O GRIP · " if _esdf_hud() else "W / SHIFT MAIN   ·   B BRAKE   ·   F ALIGN HULL   ·   LMB FIRE   ·   G TOOL   ·   T TARGET   ·   ") + ("H" if OS.has_feature("web") else "F1") + " CONTROLS", 13, MUTED)
 	if bool(state.get("capturing", false)):
 		_text(Vector2(pad + 4.0 * s, pad + 100.0 * s), "● PERFORMANCE CAPTURE  /  " + ("P" if OS.has_feature("web") else "F9") + " STOP", 13, AMBER)
 	if _notice_time > 0.0:
@@ -260,18 +260,7 @@ func _draw_diagnostics(pad: float, s: float, tele: Dictionary) -> void:
 	rows.append("Frame %.2f ms  |  physics %.2f ms" % [float(state.get("frame_ms", 0.0)), float(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)) * 1000.0])
 	rows.append("Strike %.2f ms  |  worst %.2f ms" % [float(world.get("last_destruction_ms", 0.0)), float(world.get("maximum_destruction_ms", 0.0))])
 	rows.append(("P" if OS.has_feature("web") else "F9") + " records a sustained performance capture")
-	if _esdf_hud():
-		rows = ["ESDF FLIGHT REFERENCE / H", "Shift — toggle main engine", "E / D — increase / decrease retained setpoint",
-			"X — hold to align retrograde; Shift to burn", "No reverse engine or universal brake",
-			"S / F — lateral thrust; Space / Z — vertical", "Ctrl descent native; optional in browser (avoid shortcuts)",
-			"A / G — yaw; W / R — roll; C / V — pitch", "Q — explicit hull alignment, hold or toggle",
-			"Mouse — independent aim; LMB — fire", "RMB — spherical orbit; RMB + W/R — camera roll",
-			"T — full attitude camera lock", "Wheel — camera rest distance",
-			"Tab — flight mode (Acro, Manual, Assisted, Precision)",
-			"Acro arrests spin but coasts in translation", "M / Esc — flight console; cuts main engine",
-			"Console — references, tool, assistance, rendering",
-			"J — diagnostics; P — capture; Backspace — centre aim",
-			"Legacy preset retains original controller controls"]
+
 	for index in range(rows.size()):
 		_text(rect.position + Vector2(14.0 * s, (23.0 + index * 22.0) * s), rows[index], 12, CYAN if index == 0 else INK)
 
@@ -282,6 +271,22 @@ func _draw_help(pad: float, s: float) -> void:
 	var rows: Array[String] = [
 		"FLIGHT REFERENCE / " + ("H" if OS.has_feature("web") else "F1"), "W / Shift  —  hold main engines", "Mouse wheel  —  zoom (optional throttle)", "X  —  cut main throttle immediately", "Z / S  —  fine forward / reverse", "A / D  —  lateral translation", "Space / " + ("V" if OS.has_feature("web") else "Ctrl") + "  —  vertical translation", "Mouse  —  aim only; C centres reticle", "Arrows  —  pitch / yaw; Q / E roll", "B  —  finite braking; turn early", "Tab or 1 / 2 / 3  —  flight mode", "RMB  —  orbit camera; view stays", "F  —  align hull (hold or chosen toggle)", "R  —  toggle full hull camera lock", "RMB + Q / E  —  camera-only roll", "LMB  —  fire; G switches tool", "T  —  select reference; Y relative assist", ("M console  —  translation / rotation damping" if OS.has_feature("web") else "F4 / F5  —  translation / rotation damping"), ("M" if OS.has_feature("web") else "Esc") + "  —  pause and tune / restart", ("J  —  diagnostics; P capture" if OS.has_feature("web") else "F3  —  diagnostics; F9 capture"), "", "CONTROLLER", "Left stick translate; right stick rotate", "RT main / LT brake; bumpers up / down", "A fire; B tool; X target; Y flight mode", "D-pad left / right roll; Start console"
 	]
+	if _esdf_hud():
+		rows = ["ESDF FLIGHT REFERENCE / " + ("H" if OS.has_feature("web") else "F1"), "Shift — toggle main engine", "E / D — increase / decrease retained setpoint",
+			"X — hold to align retrograde; Shift to burn", "No reverse engine or universal brake",
+			"S / F — lateral thrust; Space / Z — vertical", "Ctrl descent native; optional in browser (avoid shortcuts)",
+			"A / G — yaw; W / R — roll; C / V — pitch", "Q — explicit hull alignment, hold or toggle",
+			"Mouse — independent aim; LMB — fire", "RMB — spherical orbit; RMB + W/R — camera roll",
+			"T — full attitude camera lock", "Wheel — camera rest distance",
+			"Tab — flight mode (Acro, Manual, Assisted, Precision)",
+			"Acro arrests spin but coasts in translation", "M / Esc — flight console; cuts main engine",
+			"Console — references, tool, assistance, rendering",
+			"J — diagnostics; P — capture; Backspace — centre aim",
+			"U — arm mode; I — reach / stow",
+			"O — grip / release; [ / ] — pull / push",
+			"N — select arm; Backslash — reset arm course",
+			"Console — arm courses and historical flight preset",
+			"Grips use finite force; cut propulsion before contact"]
 	for index in range(rows.size()):
 		_text(rect.position + Vector2(18.0 * s, (28.0 + index * 22.0) * s), rows[index], 12 if index > 0 else 16, CYAN if index == 0 or rows[index] == "CONTROLLER" else INK)
 
@@ -360,6 +365,15 @@ func _build_menu() -> void:
 	column.add_child(fields)
 	for density in ["sparse", "standard", "dense"]:
 		_button(fields, density.to_upper() + " FIELD", "density", density)
+	_heading(column, "EXPERIMENTAL PHYSICAL ARM LABORATORY")
+	_label(column, "Each course explicitly resets the physical initial condition. ESDF approach: Shift main engine, X retrograde alignment, Shift braking burn; arrive slowly. U arms · I reach · O grip · [ pull · ] push.", 13, MUTED)
+	for course: String in ["landing", "transit", "moving", "fragment"]:
+		var label: String = {"landing": "COMPLIANT CONTACT  ·  massive asteroid", "transit": "POWERED APPROACH  ·  main burn, brake and contact", "moving": "DYNAMIC ANCHOR  ·  moving / rotating asteroid", "fragment": "FRAGMENT HANDLING  ·  freely moving small body"}[course]
+		var button: Button = _button(column, label, "arm_laboratory", course)
+		button.set_meta("observation_action", "arm_laboratory")
+		button.set_meta("observation_value", course)
+		_settings_widgets["arm_lab_" + course] = button
+	_label(column, "Backslash repeats the selected arm course. O releases a held grip even with arm controls idle. Mouse aiming, LMB tool, RMB view, and flight controls remain available.", 13, MUTED)
 	_button(column, "START / STOP PERFORMANCE CAPTURE  ·  F9", "capture", true)
 	_button(column, "DOWNLOAD CAPTURES: BROWSER TOOLBAR" if OS.has_feature("web") else "OPEN CAPTURES FOLDER", "open_captures", true)
 	_button(column, "SHOW / HIDE ENGINEERING DIAGNOSTICS  ·  F3", "diagnostics", true)
@@ -394,6 +408,10 @@ func get_settings_observation() -> Dictionary:
 			row.min = control.min_value
 			row.max = control.max_value
 			row.step = control.step
+		elif control is BaseButton and control.has_meta("observation_action"):
+			row.type = "action"
+			row.action = str(control.get_meta("observation_action"))
+			row.value = control.get_meta("observation_value")
 		elif control is BaseButton:
 			row.type = "toggle" if control.toggle_mode else "action"
 			row.value = control.button_pressed

@@ -2,7 +2,7 @@ name: ASTROMECHA Web export and actual browser qualification
 
 on:
   push:
-    branches: ["platform/web-evaluation-foundation-001", "integration/camera-and-rendering-003", "renaissance/esdf-propulsion-inertial-controls-001"]
+    branches: ["platform/web-evaluation-foundation-001", "integration/camera-and-rendering-003", "renaissance/esdf-propulsion-inertial-controls-001", "renaissance/articulated-contact-grapple-locomotion-001", "integration/cumulative-flight-and-articulation-001"]
     paths-ignore: ["docs/**", "README.md"]
   pull_request:
     branches: ["renaissance/inertial-mecha-flight-001"]
@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: astromecha-web-${{ github.ref }}-${{ github.ref == 'refs/heads/renaissance/esdf-propulsion-inertial-controls-001' && github.sha || 'branch' }}
+  group: astromecha-web-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
@@ -93,9 +93,60 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+  articulated-gameplay:
+    if: github.ref == 'refs/heads/renaissance/articulated-contact-grapple-locomotion-001' || github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001'
+    needs: export
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: contact-firefox, browser: firefox, scenario: contact, profile: laboratory-batched, scale: '0.25'}
+          - {id: contact-chromium, browser: chromium, scenario: contact, profile: laboratory-batched, scale: '0.25'}
+          - {id: contact-standard, browser: firefox, scenario: contact, profile: standard, scale: '1'}
+          - {id: transit, browser: firefox, scenario: transit, profile: laboratory-batched, scale: '0.25'}
+          - {id: moving, browser: firefox, scenario: moving, profile: laboratory-batched, scale: '0.25'}
+          - {id: fragment, browser: firefox, scenario: fragment, profile: laboratory-batched, scale: '0.25'}
+          - {id: swing, browser: firefox, scenario: swing, profile: laboratory-batched, scale: '0.25'}
+          - {id: recoil, browser: firefox, scenario: recoil, profile: laboratory-batched, scale: '0.25'}
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      BROWSER: ${{ matrix.browser }}
+      SCENARIO: ${{ matrix.scenario }}
+      PROFILE: ${{ matrix.profile }}
+      SCALE: ${{ matrix.scale }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.sha }}
+          path: ${{ runner.temp }}/specimen
+      - name: Provision pinned real browser and recording
+        run: |
+          python -m pip install playwright==1.66.0 matplotlib==3.10.8 opencv-python-headless==4.11.0.86
+          python -m playwright install --with-deps "$BROWSER"
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
+      - name: Record ordinary arm input against exact source export
+        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/arm_pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --scenario "$SCENARIO" --control-preset legacy --render-profile "$PROFILE" --render-scale "$SCALE" --max-wall 1200 --output "$RUNNER_TEMP/arms/evidence" --video "$RUNNER_TEMP/arms/video"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-ARMS-001-${{ matrix.id }}-${{ github.sha }}
+          path: ${{ runner.temp }}/arms/
+          if-no-files-found: warn
+          retention-days: 30
+
   integration-canary:
-    if: github.ref == 'refs/heads/integration/camera-and-rendering-003'
-    needs: [export, browser]
+    if: github.ref == 'refs/heads/integration/camera-and-rendering-003' || github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001'
+    needs: export
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -124,7 +175,7 @@ jobs:
           sudo apt-get install -y ffmpeg
           python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
       - name: Qualify ordinary visible controls before broader gameplay
-        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/characterisation-002.json --binding-profile candidate --instrumentation true --sync-marker true --record true --scenario integrated_settings_canary --max-wall 900 --output "$RUNNER_TEMP/canary/evidence" --video "$RUNNER_TEMP/canary/video"
+        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/characterisation-002.json --binding-profile candidate --control-preset legacy --instrumentation true --sync-marker true --record true --scenario integrated_settings_canary --max-wall 900 --output "$RUNNER_TEMP/canary/evidence" --video "$RUNNER_TEMP/canary/video"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -133,8 +184,8 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
   integration-gameplay:
-    if: github.ref == 'refs/heads/integration/camera-and-rendering-003'
-    needs: [export, integration-canary]
+    if: github.ref == 'refs/heads/integration/camera-and-rendering-003' || github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001'
+    needs: export
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
@@ -174,7 +225,7 @@ jobs:
           sudo apt-get install -y ffmpeg
           python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
       - name: Replay ordinary input on exact integrated source
-        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/characterisation-002.json --binding-profile candidate --instrumentation true --sync-marker true --record true --scenario "$SCENARIO" --render-profile "$PROFILE" --max-wall 1500 --output "$RUNNER_TEMP/gameplay/evidence" --video "$RUNNER_TEMP/gameplay/video"
+        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/characterisation-002.json --binding-profile candidate --control-preset legacy --instrumentation true --sync-marker true --record true --scenario "$SCENARIO" --render-profile "$PROFILE" --max-wall 1500 --output "$RUNNER_TEMP/gameplay/evidence" --video "$RUNNER_TEMP/gameplay/video"
       - name: Analyse preserved camera and input streams
         if: always()
         run: |
@@ -189,8 +240,8 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
   integration-performance:
-    if: github.ref == 'refs/heads/integration/camera-and-rendering-003'
-    needs: [export, integration-canary]
+    if: github.ref == 'refs/heads/integration/camera-and-rendering-003' || github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001'
+    needs: export
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     strategy:
@@ -232,7 +283,7 @@ jobs:
           failed=0
           for profile in standard "$CANDIDATE"; do
             mkdir -p "$base/$profile/evidence" "$base/$profile/video"
-            xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/characterisation-002.json --binding-profile candidate --instrumentation true --sync-marker true --record true --scenario "$SCENARIO" --render-profile "$profile" --render-telemetry normal --max-wall 1350 --output "$base/$profile/evidence" --video "$base/$profile/video" || failed=1
+            xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/characterisation-002.json --binding-profile candidate --control-preset legacy --instrumentation true --sync-marker true --record true --scenario "$SCENARIO" --render-profile "$profile" --render-telemetry normal --max-wall 1350 --output "$base/$profile/evidence" --video "$base/$profile/video" || failed=1
             python tools/astromecha/gameplay_lab/render_metrics.py "$base/$profile/evidence" || failed=1
           done
           python tools/astromecha/gameplay_lab/render_metrics.py "$base/standard/evidence" "$base/$CANDIDATE/evidence" "$base" || failed=1
@@ -246,7 +297,7 @@ jobs:
           retention-days: 30
 
   esdf-gameplay:
-    if: github.ref == 'refs/heads/renaissance/esdf-propulsion-inertial-controls-001'
+    if: github.ref == 'refs/heads/renaissance/esdf-propulsion-inertial-controls-001' || github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001'
     needs: export
     runs-on: ubuntu-24.04
     timeout-minutes: 45
