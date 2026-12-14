@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "status": "CORRECTIVE_INPUT_SEMANTICS_PENDING_EXACT_BROWSER_QUALIFICATION",
+  "retained_failure": {
+    "commit": "baee3382f929674c3caca8f72ed55159746c8c50",
+    "tree": "c9f060315ab4062591e85c19522de01e10c4a7fc",
+    "job_id": 150958132488,
+    "job_url": "https://github.com/techrote/astromecha/actions/runs/49075330337/job/150958132488",
+    "browser": "Chromium",
+    "receipt": {
+      "requested": 0.05,
+      "accepted_window": [
+        0.035,
+        0.065
+      ],
+      "before_setpoint": 0.5,
+      "after_setpoint": 0.00583333333333326,
+      "receipts": [
+        {
+          "key": "KeyD",
+          "before": 0.5,
+          "after": 0,
+          "expected": 0.0,
+          "admitted_ticks": 89
+        },
+        {
+          "key": "KeyE",
+          "before": 0,
+          "after": 0.0658333333333333,
+          "expected": 0.06583333333333345,
+          "admitted_ticks": 7
+        },
+        {
+          "key": "KeyD",
+          "before": 0.0658333333333333,
+          "after": 0,
+          "expected": 0.0,
+          "admitted_ticks": 7
+        },
+        {
+          "key": "KeyE",
+          "before": 0,
+          "after": 0.0658333333333333,
+          "expected": 0.0658333333333331,
+          "admitted_ticks": 7
+        },
+        {
+          "key": "KeyD",
+          "before": 0.0658333333333333,
+          "after": 0.00583333333333331,
+          "expected": 0.00583333333333335,
+          "admitted_ticks": 6
+        },
+        {
+          "key": "KeyE",
+          "before": 0.00583333333333331,
+          "after": 0.0658333333333333,
+          "expected": 0.0658333333333333,
+          "admitted_ticks": 6
+        },
+        {
+          "key": "KeyD",
+          "before": 0.0658333333333333,
+          "after": 0.0058333333333333,
+          "expected": 0.005833333333333267,
+          "admitted_ticks": 6
+        },
+        {
+          "key": "KeyE",
+          "before": 0.0058333333333333,
+          "after": 0.0716666666666666,
+          "expected": 0.07166666666666677,
+          "admitted_ticks": 7
+        },
+        {
+          "key": "KeyD",
+          "before": 0.0716666666666666,
+          "after": 0.0116666666666666,
+          "expected": 0.011666666666666652,
+          "admitted_ticks": 6
+        },
+        {
+          "key": "KeyE",
+          "before": 0.0116666666666666,
+          "after": 0.0774999999999999,
+          "expected": 0.07750000000000004,
+          "admitted_ticks": 7
+        },
+        {
+          "key": "KeyD",
+          "before": 0.0774999999999999,
+          "after": 0.0174999999999999,
+          "expected": 0.01749999999999987,
+          "admitted_ticks": 6
+        },
+        {
+          "key": "KeyE",
+          "before": 0.0174999999999999,
+          "after": 0.0774999999999999,
+          "expected": 0.07749999999999989,
+          "admitted_ticks": 6
+        },
+        {
+          "key": "KeyD",
+          "before": 0.0774999999999999,
+          "after": 0.00583333333333326,
+          "expected": 0.0058333333333343285,
+          "admitted_ticks": 8
+        }
+      ]
+    },
+    "workflow_run": 49075330337
+  },
+  "diagnosis": "Even one ordinary browser press API admitted 6\u20138 held physical ticks. Existing arithmetic was correct, but immediate continuous adjustment made short taps too coarse for the unchanged low-throttle operating windows.",
+  "input_contract": {
+    "fresh_press_step": 0.025,
+    "physical_hold_onset_s": 0.2,
+    "continuous_rate_per_s_after_onset": 0.35,
+    "hold_release": "Resets onset; a fresh press always starts a new onset interval.",
+    "direction_reversal": "Resets onset before continuous adjustment in the new direction.",
+    "engine_authority": "Both standby and engaged adjustment retain the same tap and hold semantics. Shift engagement and repeat safety are unchanged."
+  },
+  "observation": {
+    "schema": 2,
+    "up_s_down_s": "Unchanged raw admitted physical hold seconds.",
+    "up_adjusting_s_down_adjusting_s": "New admitted continuous-adjustment seconds after hold onset.",
+    "setpoint_equation": "clamp(before + .025*(delta_up_taps-delta_down_taps) + .35*(delta_up_adjusting_s-delta_down_adjusting_s),0,1)"
+  },
+  "unchanged": [
+    "Original directional E/D browser predicates",
+    "Strict .025 requested window [.015,.04]",
+    "Strict .05 requested window [.035,.065]",
+    "Finite propulsion and spool dynamics",
+    "Grip inhibition and explicit main re-engagement",
+    "Native material-point and hull contact speed gates"
+  ],
+  "native_tests": {
+    "minimum_checks": 92,
+    "new_checks": 8,
+    "coverage": [
+      "up to12physical ticks remain a discrete fresh step",
+      "raw held time and continuous adjusting time remain separately accounted",
+      "continuous adjustment beyond onset",
+      "release and fresh-press reset",
+      "direction-reversal reset",
+      "real engaged8tick E and D holds",
+      "existing standby24tick directional adjustment",
+      "unchanged Shift repeat and release safety"
+    ],
+    "status": "PASS92/92 local development overlay; exact exported Windows/Linux campaign remains required",
+    "development_evidence": {
+      "base": {
+        "repository": "https://github.com/techrote/astromecha",
+        "commit": "3567b8a57407e543b54cf71dbe16825a587d9767",
+        "tree": "72c285bc35adc7c271e5802d40829836d4f2da05",
+        "dirty": false,
+        "status_porcelain": "",
+        "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+        "content_sha256": "43f8b863631717a0ddd24e243257b01ff2c5931e479b7d2f2c7bf3867d58b2ae",
+        "file_count": 471,
+        "checkout_rechecked_after_copy": true
+      },
+      "overlay": [
+        {
+          "path": "gameplay/astromecha/flight/propulsion_management.gd",
+          "sha256": "3f21fcaec52734caf60b5dd00172f2a722de3d57f3014284c296def069435e49"
+        },
+        {
+          "path": "tests/astromecha/esdf_propulsion_test.gd",
+          "sha256": "86b0f0f6e3ccc7163acde921adec2e0d036c5760cd3fc4bfc4373bfe919fd9e8"
+        }
+      ],
+      "checks": 92,
+      "failures": 0,
+      "backend": "RapierPhysicsServer3D",
+      "invocation": "--headless --path b-hold-onset-stage --script res://tests/astromecha/esdf_propulsion_test.gd -- --esdf-controls",
+      "correct_log_sha256": "966d5afeba8a35bd47c6833013385ca8f15185d19df197d20f0318118cef3abd",
+      "earlier_invocation_error": {
+        "reason": "Omitted qualifier-required --esdf-controls; persisted Legacy preset invalidated actual application predicates; log retained",
+        "path": "b-hold-onset-native.log"
+      },
+      "scope": "Functional development evidence using authenticated runtime; not final exact-source export admission. A subsequent comment-only change to propulsion_management is intentionally distinguished."
+    }
+  },
+  "moving_plane_followup": "Outward main cutoff now leaves a measured physical tail reserve at .06m/s rather than .08; actual final rotating-plane separation velocity is recorded and must lie in [-.02,.06]m/s before staging."
+}

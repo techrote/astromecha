@@ -1,0 +1,1150 @@
+{
+  "esdf-compatibility": {
+    "target_s": 45,
+    "description": "Actual browser-safe chord, engine toggle/echo, pause and tab focus recovery",
+    "actions": [
+      [
+        "check",
+        "astromechaState.propulsion_management.preset === 'esdf' && astromechaState.mode === 'acro' && !astromechaState.propulsion_management.engaged",
+        "Default ESDF Acro standby"
+      ],
+      [
+        "down",
+        "KeyX"
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "check",
+        "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.retrograde.blocked",
+        "Low-speed X never auto-engages"
+      ],
+      [
+        "up",
+        "KeyX"
+      ],
+      [
+        "hold",
+        "KeyE",
+        30
+      ],
+      [
+        "check",
+        "astromechaState.propulsion_management.setpoint > .6 && !astromechaState.propulsion_management.engaged",
+        "E adjusts in standby"
+      ],
+      [
+        "hold",
+        "KeyD",
+        30
+      ],
+      [
+        "check",
+        "astromechaState.propulsion_management.setpoint < .6 && astromechaState.propulsion_management.setpoint > .35",
+        "D reduces setpoint"
+      ],
+      [
+        "down",
+        "KeyZ"
+      ],
+      [
+        "down",
+        "KeyS"
+      ],
+      [
+        "down",
+        "KeyA"
+      ],
+      [
+        "down",
+        "KeyW"
+      ],
+      [
+        "move",
+        25,
+        -10
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "check",
+        "astromechaState.requested_translation[0] < -.9 && astromechaState.requested_translation[1] < -.9 && Math.abs(astromechaState.requested_translation[2]) < .001 && astromechaState.requested_rotation[1] > .9 && astromechaState.requested_rotation[2] > .9",
+        "Browser-safe simultaneous Z/S/A/W plus mouse input"
+      ],
+      [
+        "checkpoint",
+        "chord"
+      ],
+      [
+        "up",
+        "KeyW"
+      ],
+      [
+        "up",
+        "KeyA"
+      ],
+      [
+        "up",
+        "KeyS"
+      ],
+      [
+        "up",
+        "KeyZ"
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "press",
+        "Shift"
+      ],
+      [
+        "wait",
+        "astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.actual_output > .15",
+        180
+      ],
+      [
+        "pause_resume"
+      ],
+      [
+        "check",
+        "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.effective === 0 && astromechaState.propulsion_management.setpoint > .35",
+        "Pause/resume retains setpoint but not engagement"
+      ],
+      [
+        "press",
+        "Shift"
+      ],
+      [
+        "wait",
+        "astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.actual_output > .15",
+        180
+      ],
+      [
+        "focus_cycle"
+      ],
+      [
+        "check",
+        "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.effective === 0",
+        "Actual tab focus cycle disarms retained propulsion"
+      ],
+      [
+        "ticks",
+        90
+      ],
+      [
+        "press",
+        "KeyB"
+      ],
+      [
+        "check",
+        "!astromechaState.brake",
+        "B does not invoke universal braking"
+      ]
+    ]
+  },
+  "esdf-retrograde-low": {
+    "target_s": 50,
+    "description": "Low-speed opposite-attitude brake with measured coast and spool tail",
+    "actions": [
+      [
+        "check",
+        "astromechaState.propulsion_management.preset === 'esdf' && astromechaState.mode === 'acro' && !astromechaState.propulsion_management.engaged",
+        "Default ESDF Acro standby"
+      ],
+      [
+        "down",
+        "KeyX"
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "check",
+        "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.retrograde.blocked",
+        "Low-speed X never auto-engages"
+      ],
+      [
+        "up",
+        "KeyX"
+      ],
+      [
+        "hold",
+        "KeyE",
+        30
+      ],
+      [
+        "check",
+        "astromechaState.propulsion_management.setpoint > .6 && !astromechaState.propulsion_management.engaged",
+        "E adjusts in standby"
+      ],
+      [
+        "hold",
+        "KeyD",
+        30
+      ],
+      [
+        "check",
+        "astromechaState.propulsion_management.setpoint < .6 && astromechaState.propulsion_management.setpoint > .35",
+        "D reduces setpoint"
+      ],
+      [
+        "down",
+        "Shift"
+      ],
+      [
+        "down",
+        "Shift"
+      ],
+      [
+        "up",
+        "Shift"
+      ],
+      [
+        "wait",
+        "astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.actual_output > .25 && astromechaState.speed >= 2.5",
+        240
+      ],
+      [
+        "checkpoint",
+        "main-burn"
+      ],
+      [
+        "press",
+        "Shift"
+      ],
+      [
+        "wait",
+        "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.actual_output < .01",
+        180
+      ],
+      [
+        "checkpoint",
+        "coast-start"
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "checkpoint",
+        "coast-end"
+      ],
+      [
+        "down",
+        "KeyX"
+      ],
+      [
+        "ticks",
+        10
+      ],
+      [
+        "check",
+        "astromechaState.propulsion_management.retrograde.held && !astromechaState.propulsion_management.engaged",
+        "X requests attitude only"
+      ],
+      [
+        "checkpoint",
+        "retro-turn-start"
+      ],
+      [
+        "wait",
+        "astromechaState.propulsion_management.retrograde.ready && !astromechaState.propulsion_management.engaged",
+        300
+      ],
+      [
+        "checkpoint",
+        "retro-ready"
+      ],
+      [
+        "press",
+        "Shift"
+      ],
+      [
+        "wait",
+        "astromechaState.propulsion_management.retrograde_burn && astromechaState.propulsion_management.actual_output > .2",
+        180
+      ],
+      [
+        "checkpoint",
+        "retro-burn"
+      ],
+      [
+        "wait",
+        "!astromechaState.propulsion_management.engaged",
+        300
+      ],
+      [
+        "checkpoint",
+        "retro-cutoff"
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "checkpoint",
+        "retro-tail"
+      ],
+      [
+        "check",
+        "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.effective === 0",
+        "No silent re-engagement"
+      ],
+      [
+        "up",
+        "KeyX"
+      ],
+      [
+        "ticks",
+        15
+      ]
+    ]
+  },
+  "esdf-retrograde-medium": {
+    "target_s": 65,
+    "description": "Higher-speed retrograde turn from a physically yawed initial attitude",
+    "actions": [
+      [
+        "check",
+        "astromechaState.propulsion_management.preset === 'esdf' && astromechaState.mode === 'acro' && !astromechaState.propulsion_management.engaged",
+        "Default ESDF Acro standby"
+      ],
+      [
+        "down",
+        "KeyX"
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "check",
+        "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.retrograde.blocked",
+        "Low-speed X never auto-engages"
+      ],
+      [
+        "up",
+        "KeyX"
+      ],
+      [
+        "hold",
+        "KeyE",
+        30
+      ],
+      [
+        "check",
+        "astromechaState.propulsion_management.setpoint > .6 && !astromechaState.propulsion_management.engaged",
+        "E adjusts in standby"
+      ],
+      [
+        "hold",
+        "KeyD",
+        30
+      ],
+      [
+        "check",
+        "astromechaState.propulsion_management.setpoint < .6 && astromechaState.propulsion_management.setpoint > .35",
+        "D reduces setpoint"
+      ],
+      [
+        "down",
+        "Shift"
+      ],
+      [
+        "down",
+        "Shift"
+      ],
+      [
+        "up",
+        "Shift"
+      ],
+      [
+        "wait",
+        "astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.actual_output > .25 && astromechaState.speed >= 5",
+        240
+      ],
+      [
+        "checkpoint",
+        "main-burn"
+      ],
+      [
+        "press",
+        "Shift"
+      ],
+      [
+        "wait",
+        "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.actual_output < .01",
+        180
+      ],
+      [
+        "checkpoint",
+        "coast-start"
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "checkpoint",
+        "coast-end"
+      ],
+      [
+        "hold",
+        "KeyA",
+        90
+      ],
+      [
+        "ticks",
+        90
+      ],
+      [
+        "down",
+        "KeyX"
+      ],
+      [
+        "ticks",
+        10
+      ],
+      [
+        "check",
+        "astromechaState.propulsion_management.retrograde.held && !astromechaState.propulsion_management.engaged",
+        "X requests attitude only"
+      ],
+      [
+        "checkpoint",
+        "retro-turn-start"
+      ],
+      [
+        "wait",
+        "astromechaState.propulsion_management.retrograde.ready && !astromechaState.propulsion_management.engaged",
+        300
+      ],
+      [
+        "checkpoint",
+        "retro-ready"
+      ],
+      [
+        "press",
+        "Shift"
+      ],
+      [
+        "wait",
+        "astromechaState.propulsion_management.retrograde_burn && astromechaState.propulsion_management.actual_output > .2",
+        180
+      ],
+      [
+        "checkpoint",
+        "retro-burn"
+      ],
+      [
+        "wait",
+        "!astromechaState.propulsion_management.engaged",
+        300
+      ],
+      [
+        "checkpoint",
+        "retro-cutoff"
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "checkpoint",
+        "retro-tail"
+      ],
+      [
+        "check",
+        "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.effective === 0",
+        "No silent re-engagement"
+      ],
+      [
+        "up",
+        "KeyX"
+      ],
+      [
+        "ticks",
+        15
+      ]
+    ]
+  },
+  "esdf-modes": {
+    "target_s": 45,
+    "description": "Ordinary Tab mode changes, simultaneous angular commands, physical angular release",
+    "actions": [
+      [
+        "check",
+        "astromechaState.propulsion_management.preset === 'esdf' && astromechaState.mode === 'acro' && !astromechaState.propulsion_management.engaged",
+        "Default ESDF Acro standby"
+      ],
+      [
+        "down",
+        "KeyX"
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "check",
+        "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.retrograde.blocked",
+        "Low-speed X never auto-engages"
+      ],
+      [
+        "up",
+        "KeyX"
+      ],
+      [
+        "hold",
+        "KeyE",
+        30
+      ],
+      [
+        "check",
+        "astromechaState.propulsion_management.setpoint > .6 && !astromechaState.propulsion_management.engaged",
+        "E adjusts in standby"
+      ],
+      [
+        "hold",
+        "KeyD",
+        30
+      ],
+      [
+        "check",
+        "astromechaState.propulsion_management.setpoint < .6 && astromechaState.propulsion_management.setpoint > .35",
+        "D reduces setpoint"
+      ],
+      [
+        "press",
+        "Tab"
+      ],
+      [
+        "wait",
+        "astromechaState.mode === 'manual'",
+        180
+      ],
+      [
+        "down",
+        "KeyA"
+      ],
+      [
+        "down",
+        "KeyV"
+      ],
+      [
+        "down",
+        "KeyW"
+      ],
+      [
+        "ticks",
+        90
+      ],
+      [
+        "up",
+        "KeyA"
+      ],
+      [
+        "up",
+        "KeyV"
+      ],
+      [
+        "up",
+        "KeyW"
+      ],
+      [
+        "checkpoint",
+        "manual-release"
+      ],
+      [
+        "ticks",
+        90
+      ],
+      [
+        "checkpoint",
+        "manual-coast"
+      ],
+      [
+        "press",
+        "Tab"
+      ],
+      [
+        "wait",
+        "astromechaState.mode === 'assisted'",
+        180
+      ],
+      [
+        "ticks",
+        180
+      ],
+      [
+        "checkpoint",
+        "assisted-release"
+      ],
+      [
+        "press",
+        "Tab"
+      ],
+      [
+        "wait",
+        "astromechaState.mode === 'precision'",
+        180
+      ],
+      [
+        "hold",
+        "KeyA",
+        60
+      ],
+      [
+        "checkpoint",
+        "precision-turn"
+      ],
+      [
+        "press",
+        "Tab"
+      ],
+      [
+        "wait",
+        "astromechaState.mode === 'acro'",
+        180
+      ],
+      [
+        "down",
+        "KeyG"
+      ],
+      [
+        "down",
+        "KeyC"
+      ],
+      [
+        "down",
+        "KeyR"
+      ],
+      [
+        "ticks",
+        90
+      ],
+      [
+        "up",
+        "KeyG"
+      ],
+      [
+        "up",
+        "KeyC"
+      ],
+      [
+        "up",
+        "KeyR"
+      ],
+      [
+        "checkpoint",
+        "acro-release"
+      ],
+      [
+        "ticks",
+        180
+      ],
+      [
+        "checkpoint",
+        "acro-settled"
+      ],
+      [
+        "check",
+        "astromechaState.angular_speed < .15",
+        "Acro release arrests angular motion"
+      ]
+    ]
+  },
+  "esdf-combined": {
+    "target_s": 125,
+    "description": "Recorded ordinary-input excavation, main travel, coast, retrograde, lateral/vertical approach, independent orbit and elastic follow",
+    "actions": [
+      [
+        "check",
+        "astromechaState.propulsion_management.preset === 'esdf' && astromechaState.mode === 'acro' && !astromechaState.propulsion_management.engaged",
+        "Default ESDF Acro standby"
+      ],
+      [
+        "down",
+        "KeyX"
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "check",
+        "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.retrograde.blocked",
+        "Low-speed X never auto-engages"
+      ],
+      [
+        "up",
+        "KeyX"
+      ],
+      [
+        "hold",
+        "KeyE",
+        30
+      ],
+      [
+        "check",
+        "astromechaState.propulsion_management.setpoint > .6 && !astromechaState.propulsion_management.engaged",
+        "E adjusts in standby"
+      ],
+      [
+        "hold",
+        "KeyD",
+        30
+      ],
+      [
+        "check",
+        "astromechaState.propulsion_management.setpoint < .6 && astromechaState.propulsion_management.setpoint > .35",
+        "D reduces setpoint"
+      ],
+      [
+        "setting",
+        "camera_follow",
+        "radial"
+      ],
+      [
+        "press",
+        "Backspace"
+      ],
+      [
+        "setting",
+        "select_target",
+        true
+      ],
+      [
+        "fire",
+        240
+      ],
+      [
+        "checkpoint",
+        "first-excavation"
+      ],
+      [
+        "down",
+        "Shift"
+      ],
+      [
+        "down",
+        "Shift"
+      ],
+      [
+        "up",
+        "Shift"
+      ],
+      [
+        "wait",
+        "astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.actual_output > .25 && astromechaState.speed >= 3.5",
+        240
+      ],
+      [
+        "checkpoint",
+        "main-burn"
+      ],
+      [
+        "press",
+        "Shift"
+      ],
+      [
+        "wait",
+        "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.actual_output < .01",
+        180
+      ],
+      [
+        "checkpoint",
+        "coast-start"
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "checkpoint",
+        "coast-end"
+      ],
+      [
+        "down",
+        "KeyX"
+      ],
+      [
+        "ticks",
+        10
+      ],
+      [
+        "check",
+        "astromechaState.propulsion_management.retrograde.held && !astromechaState.propulsion_management.engaged",
+        "X requests attitude only"
+      ],
+      [
+        "checkpoint",
+        "retro-turn-start"
+      ],
+      [
+        "wait",
+        "astromechaState.propulsion_management.retrograde.ready && !astromechaState.propulsion_management.engaged",
+        300
+      ],
+      [
+        "checkpoint",
+        "retro-ready"
+      ],
+      [
+        "press",
+        "Shift"
+      ],
+      [
+        "wait",
+        "astromechaState.propulsion_management.retrograde_burn && astromechaState.propulsion_management.actual_output > .2",
+        180
+      ],
+      [
+        "checkpoint",
+        "retro-burn"
+      ],
+      [
+        "wait",
+        "!astromechaState.propulsion_management.engaged",
+        300
+      ],
+      [
+        "checkpoint",
+        "retro-cutoff"
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "checkpoint",
+        "retro-tail"
+      ],
+      [
+        "check",
+        "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.effective === 0",
+        "No silent re-engagement"
+      ],
+      [
+        "up",
+        "KeyX"
+      ],
+      [
+        "ticks",
+        15
+      ],
+      [
+        "hold",
+        "KeyA",
+        180
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "checkpoint",
+        "sideways-start"
+      ],
+      [
+        "hold",
+        "KeyS",
+        150
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "checkpoint",
+        "sideways-port"
+      ],
+      [
+        "hold",
+        "KeyF",
+        150
+      ],
+      [
+        "ticks",
+        90
+      ],
+      [
+        "checkpoint",
+        "sideways-starboard"
+      ],
+      [
+        "down",
+        "KeyZ"
+      ],
+      [
+        "down",
+        "KeyS"
+      ],
+      [
+        "down",
+        "KeyA"
+      ],
+      [
+        "down",
+        "KeyW"
+      ],
+      [
+        "move",
+        25,
+        -10
+      ],
+      [
+        "ticks",
+        30
+      ],
+      [
+        "check",
+        "astromechaState.requested_translation[0] < -.9 && astromechaState.requested_translation[1] < -.9 && Math.abs(astromechaState.requested_translation[2]) < .001 && astromechaState.requested_rotation[1] > .9 && astromechaState.requested_rotation[2] > .9",
+        "Browser-safe simultaneous Z/S/A/W plus mouse input"
+      ],
+      [
+        "checkpoint",
+        "chord"
+      ],
+      [
+        "up",
+        "KeyW"
+      ],
+      [
+        "up",
+        "KeyA"
+      ],
+      [
+        "up",
+        "KeyS"
+      ],
+      [
+        "up",
+        "KeyZ"
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "orbit",
+        240,
+        240,
+        12,
+        4
+      ],
+      [
+        "mouse_down",
+        "right"
+      ],
+      [
+        "hold",
+        "KeyW",
+        60
+      ],
+      [
+        "hold",
+        "KeyR",
+        60
+      ],
+      [
+        "mouse_up",
+        "right"
+      ],
+      [
+        "ticks",
+        90
+      ],
+      [
+        "checkpoint",
+        "orbit-roll"
+      ],
+      [
+        "press",
+        "KeyT"
+      ],
+      [
+        "ticks",
+        90
+      ],
+      [
+        "check",
+        "astromechaState.camera.lock_requested",
+        "T requests hull attitude lock"
+      ],
+      [
+        "move",
+        25,
+        -10
+      ],
+      [
+        "hold",
+        "KeyQ",
+        180
+      ],
+      [
+        "checkpoint",
+        "target-alignment"
+      ],
+      [
+        "fire",
+        240
+      ],
+      [
+        "press",
+        "KeyT"
+      ],
+      [
+        "ticks",
+        90
+      ],
+      [
+        "checkpoint",
+        "combined-excavation"
+      ],
+      [
+        "check",
+        "astromechaState.shots > 0",
+        "Ordinary LMB fires physical mounted tool"
+      ]
+    ]
+  },
+  "esdf-stationkeeping": {
+    "target_s": 45,
+    "description": "Actual transverse attitude with finite yaw stopping lead; tangential main burn, deliberate outward translation, feedback inward lateral reversal/range recovery and opposite lateral arrest using ordinary inputs only. Original failed trajectory retained in docs.",
+    "actions": [
+      [
+        "check",
+        "astromechaState.propulsion_management.preset === 'esdf' && astromechaState.mode === 'acro'",
+        "ESDF Acro initial mode"
+      ],
+      [
+        "setting",
+        "select_target",
+        true
+      ],
+      [
+        "aim_selected"
+      ],
+      [
+        "down",
+        "KeyQ"
+      ],
+      [
+        "wait",
+        "astromechaState.target_hull_angle_deg < 8 && astromechaState.angular_speed < .18",
+        90
+      ],
+      [
+        "up",
+        "KeyQ"
+      ],
+      [
+        "ticks",
+        60
+      ],
+      [
+        "checkpoint",
+        "station-aligned"
+      ],
+      [
+        "transverse_attitude"
+      ],
+      [
+        "check",
+        "astromechaState.target_hull_angle_deg > 65 && astromechaState.target_hull_angle_deg < 125",
+        "Actual hull transverse to selected asteroid"
+      ],
+      [
+        "checkpoint",
+        "sideways-start"
+      ],
+      [
+        "press",
+        "Shift"
+      ],
+      [
+        "ticks",
+        100
+      ],
+      [
+        "press",
+        "Shift"
+      ],
+      [
+        "wait",
+        "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.actual_output < .01",
+        90
+      ],
+      [
+        "checkpoint",
+        "station-tangential-coast"
+      ],
+      [
+        "lateral_relative",
+        "away",
+        120
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "checkpoint",
+        "sideways-port"
+      ],
+      [
+        "lateral_recover"
+      ],
+      [
+        "checkpoint",
+        "sideways-starboard"
+      ],
+      [
+        "lateral_arrest"
+      ],
+      [
+        "checkpoint",
+        "station-inward-controlled"
+      ],
+      [
+        "check",
+        "astromechaState.target_relative_tangential_speed_m_s > .5 && !astromechaState.propulsion_management.engaged",
+        "Tangential momentum persists through lateral corrections"
+      ],
+      [
+        "press",
+        "Tab"
+      ],
+      [
+        "wait",
+        "astromechaState.mode === 'manual'",
+        30
+      ],
+      [
+        "press",
+        "Tab"
+      ],
+      [
+        "wait",
+        "astromechaState.mode === 'assisted'",
+        30
+      ],
+      [
+        "ticks",
+        180
+      ],
+      [
+        "checkpoint",
+        "station-assisted"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,896 @@
+{
+  "recording_source": {
+    "source": {
+      "checkout_rechecked_after_copy": true,
+      "commit": "f396a3e10cb2918039cc95e67dd8db8dfaa44ffd",
+      "content_sha256": "b548919e916f065b69d60808cbd5bf7f174cac6cd57f4b9a88dc48e97e08db11",
+      "dirty": false,
+      "file_count": 472,
+      "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+      "repository": "https://github.com/techrote/astromecha",
+      "status_porcelain": "",
+      "tree": "8310c83ac71f6fd4a052d585419db4a0554dc1d6"
+    },
+    "source_run": "49076563140",
+    "artifact_id": "16661220006",
+    "archive_sha256": "2517a776147f0496c9598edd07b5db71b4bf79a0bac90ff173ce5fcb685c091f",
+    "archive_bytes": 149758352,
+    "run_member": "evidence/run.json",
+    "run_member_bytes": 644022596,
+    "qualification_status": "SCRIPT_COMPLETE"
+  },
+  "qualification_scope": "One complete source-matched Firefox accelerated cumulative physical loop; original CI job remains failed because its postcapture mixed-clock allowlist omitted cumulative-combined. This is not complete cross-browser qualification or publication admission.",
+  "workflow_url": "https://github.com/techrote/astromecha/actions/runs/49076563140",
+  "job_url": "https://github.com/techrote/astromecha/actions/runs/49076563140/job/150962153887",
+  "artifact_url": "https://github.com/techrote/astromecha/actions/runs/49076563140/artifacts/16661220006",
+  "status": "SCRIPT_COMPLETE",
+  "error": null,
+  "checks": [
+    {
+      "case": "unmodified launch defaults to ESDF Acro standby",
+      "pass": true
+    },
+    {
+      "case": "explicit course reset created a physical arm",
+      "pass": true
+    },
+    {
+      "case": "course starts in acro flight",
+      "pass": true
+    },
+    {
+      "case": "cumulative ordinary-input pilot selects ESDF",
+      "pass": true
+    },
+    {
+      "case": "ordinary adjustment admits the planned low-throttle window",
+      "pass": true
+    },
+    {
+      "case": "real retrograde main burn reduces travel speed",
+      "pass": true
+    },
+    {
+      "case": "retrograde arrival preserves physical standoff before the operating slew",
+      "pass": true
+    },
+    {
+      "case": "ordinary adjustment admits the planned low-throttle window",
+      "pass": true
+    },
+    {
+      "case": "ESDF contact established a real bounded grip",
+      "pass": true
+    },
+    {
+      "case": "main engine remains disengaged at grip",
+      "pass": true
+    },
+    {
+      "case": "ESDF approach arrived with deliberate main-engine standby",
+      "pass": true
+    },
+    {
+      "case": "visible grip interlock refuses main engagement without cancelling mechanics",
+      "pass": true
+    },
+    {
+      "case": "sustained physical grip with propulsion off",
+      "pass": true
+    },
+    {
+      "case": "main propulsion remained off",
+      "pass": true
+    },
+    {
+      "case": "ordinary camera orbit retained physical grip",
+      "pass": true
+    },
+    {
+      "case": "pull retained physical attachment",
+      "pass": true
+    },
+    {
+      "case": "push retained physical attachment until deliberate release",
+      "pass": true
+    },
+    {
+      "case": "physical push established outward relative momentum",
+      "pass": true
+    },
+    {
+      "case": "release remained released",
+      "pass": true
+    },
+    {
+      "case": "released coast used no main thrust",
+      "pass": true
+    },
+    {
+      "case": "reacquisition begins physically released",
+      "pass": true
+    },
+    {
+      "case": "reacquisition preserves the current scene generation",
+      "pass": true
+    },
+    {
+      "case": "ordinary Tab selects finite Acro authority for the new approach",
+      "pass": true
+    },
+    {
+      "case": "ordinary adjustment admits the planned low-throttle window",
+      "pass": true
+    },
+    {
+      "case": "outward arrest begins facing the clear material plane",
+      "pass": true
+    },
+    {
+      "case": "staging main burn leaves bounded near-zero material-plane separation speed",
+      "pass": true
+    },
+    {
+      "case": "reacquisition is staged with arrested transverse motion and near-normal attitude",
+      "pass": true
+    },
+    {
+      "case": "ordinary adjustment admits the planned low-throttle window",
+      "pass": true
+    },
+    {
+      "case": "ESDF contact established a real bounded grip",
+      "pass": true
+    },
+    {
+      "case": "main engine remains disengaged at grip",
+      "pass": true
+    },
+    {
+      "case": "grip count proves a second physical acquisition",
+      "pass": true
+    },
+    {
+      "case": "same continuous course reacquired a physical grip",
+      "pass": true
+    },
+    {
+      "case": "sustained physical grip with propulsion off",
+      "pass": true
+    },
+    {
+      "case": "main propulsion remained off",
+      "pass": true
+    },
+    {
+      "case": "ordinary re-aim found material within the unchanged tool arc",
+      "pass": true
+    },
+    {
+      "case": "physical grip remains engaged before recoil",
+      "pass": true
+    },
+    {
+      "case": "ordinary weapon fired while anchored",
+      "pass": true
+    },
+    {
+      "case": "anchored ordinary tool use detached actual material",
+      "pass": true
+    },
+    {
+      "case": "release remained released",
+      "pass": true
+    },
+    {
+      "case": "released coast used no main thrust",
+      "pass": true
+    },
+    {
+      "case": "continuous cumulative session never reset its physical generation",
+      "pass": true
+    },
+    {
+      "case": "final independent flight retains physical assembly with propulsion off",
+      "pass": true
+    },
+    {
+      "case": "main travel, retrograde braking and pre-reach slew remain continuously native contact-free",
+      "pass": true
+    },
+    {
+      "case": "first native contact manifold follows braking to at most 0.25 m/s hull speed",
+      "pass": true
+    },
+    {
+      "case": "first native contact manifold has native antecedent normal closing speed at most 0.25 m/s plus 0.001 tolerance",
+      "pass": true
+    },
+    {
+      "case": "first force-bearing physical contact follows braking to at most 0.25 m/s hull speed",
+      "pass": true
+    },
+    {
+      "case": "first force-bearing physical contact has native antecedent normal closing speed at most 0.25 m/s plus 0.001 tolerance",
+      "pass": true
+    },
+    {
+      "case": "force-bearing physical contact preceded grip acquisition",
+      "pass": true
+    },
+    {
+      "case": "fresh force-bearing reacquisition preserves the 0.25 m/s hull and native material-point approach envelope",
+      "pass": true
+    },
+    {
+      "case": "ordinary push release occurs with a valid grip and at least 0.06 m/s native outward motion",
+      "pass": true
+    },
+    {
+      "case": "released coast retains every native fixed tick for at least three seconds",
+      "pass": true
+    },
+    {
+      "case": "released assembly stays continuously contact-free with every native body observed",
+      "pass": true
+    },
+    {
+      "case": "released coast retains the complete original assembly with enabled physical arms",
+      "pass": true
+    },
+    {
+      "case": "contact-free coast applies no external translation or attitude impulse",
+      "pass": true
+    },
+    {
+      "case": "contact-free complete-assembly momentum changes by at most 0.5 N s",
+      "pass": true
+    },
+    {
+      "case": "released coast retains every native fixed tick for at least three seconds",
+      "pass": true
+    },
+    {
+      "case": "released assembly stays continuously contact-free with every native body observed",
+      "pass": true
+    },
+    {
+      "case": "released coast retains the complete original assembly with enabled physical arms",
+      "pass": true
+    },
+    {
+      "case": "contact-free coast applies no external translation or attitude impulse",
+      "pass": true
+    },
+    {
+      "case": "contact-free complete-assembly momentum changes by at most 0.5 N s",
+      "pass": true
+    },
+    {
+      "case": "continuous combined session records all eight physical phases",
+      "pass": true
+    },
+    {
+      "case": "every cumulative phase belongs to the same physical generation",
+      "pass": true
+    },
+    {
+      "case": "ESDF combined session never invokes historical universal B braking",
+      "pass": true
+    },
+    {
+      "case": "continuous gameplay captures synchronized high-rate physical evidence",
+      "pass": true
+    }
+  ],
+  "phases": [
+    {
+      "name": "ESDF travel, coast, physical retrograde braking and trim",
+      "tick": 861,
+      "generation": 2
+    },
+    {
+      "name": "bounded physical contact and explicit grip",
+      "tick": 7664,
+      "generation": 2
+    },
+    {
+      "name": "unpowered mechanically constrained hold",
+      "tick": 8005,
+      "generation": 2
+    },
+    {
+      "name": "physical pull, push, release and isolated transit",
+      "tick": 9076,
+      "generation": 2
+    },
+    {
+      "name": "valid physical contact reacquisition",
+      "tick": 17527,
+      "generation": 2
+    },
+    {
+      "name": "independent aiming and anchored material excavation",
+      "tick": 18333,
+      "generation": 2
+    },
+    {
+      "name": "independent spherical camera and elastic following",
+      "tick": 18542,
+      "generation": 2
+    },
+    {
+      "name": "released return to independent inertial flight",
+      "tick": 18962,
+      "generation": 2
+    }
+  ],
+  "clocks": {
+    "continuous_generation": 2,
+    "start_tick": 861,
+    "end_tick": 18976,
+    "simulation_seconds": 301.9166666666667,
+    "browser_window_start": {
+      "engine_us": 20141000,
+      "ms": 22734,
+      "tick": 861
+    },
+    "browser_window_end": {
+      "engine_us": 322449000,
+      "ms": 324966,
+      "tick": 18989
+    },
+    "browser_window_seconds": 302.232,
+    "session_wall_seconds": 314.4588165635,
+    "clock_start": {
+      "browser_ms": 10868,
+      "host_monotonic_s": 96.102229752,
+      "roundtrip_ms": 52.57722199999648
+    },
+    "clock_end": {
+      "browser_ms": 325333,
+      "host_monotonic_s": 410.5610463155,
+      "roundtrip_ms": 59.33193900000333
+    },
+    "notes": [
+      "The end browser window is observed at tick18989, thirteen ticks after the continuous physical end marker18976.",
+      "The full458.28s video includes paused capture after gameplay. Its total duration is not a continuous-render performance result.",
+      "Software-rendered hosted CI is not owner-hardware performance evidence."
+    ]
+  },
+  "independent_native_review": {
+    "source_generation": 2,
+    "native_samples_scanned": 18342,
+    "free_flight_approach": {
+      "start_tick": 861,
+      "end_tick": 3044,
+      "native_ticks_retained": 2184,
+      "complete": true,
+      "missing_native_observations": 0,
+      "environment_contact_ticks": 0,
+      "first_environment_contact": null,
+      "pass_gate": true
+    },
+    "push_release": {
+      "release_event_tick": 8665,
+      "adjacent_samples_retained": true,
+      "outward_m_s": 0.07520037763851194,
+      "pass_gate": true
+    },
+    "mechanical_operations": {
+      "anchored_excavation": {
+        "start_tick": 18118,
+        "end_tick": 18333,
+        "retained_samples": 216,
+        "complete": true,
+        "all_grips_active": true,
+        "all_arms_enabled": true,
+        "maximum_delivered_grip_force_n": 1844.5399966411521,
+        "delivered_grip_force_within_limit": true,
+        "first": {
+          "tick": 18118,
+          "grip_active": true,
+          "grip_event": {
+            "anchor_world_m": [
+              -3.11887884140015,
+              1.11619007587433,
+              -1.27853918075562
+            ],
+            "body_id": "arm_course_transit",
+            "body_instance_id": 95881793235,
+            "cell_id": 12,
+            "constraint_error_m": 3.95223287341651e-05,
+            "end_effector_world_m": [
+              -3.1188805103302,
+              1.1161824464798,
+              -1.27857792377472
+            ],
+            "generation": 0,
+            "kind": "acquired",
+            "load_ratio": 0,
+            "physics_tick": 17460,
+            "reason": "grip_engaged",
+            "serial": 3
+          },
+          "grip_force_n": 191.83633891642287,
+          "grip_force_limit_n": 26000,
+          "arm_enabled": true,
+          "actuator_work_j": 11059.16689322,
+          "tool_shooter_impulse_ns": [
+            0,
+            0,
+            0
+          ],
+          "tool_material_impulse_ns": [
+            0,
+            0,
+            0
+          ],
+          "closed_mass_kg": 714858.5625
+        },
+        "last": {
+          "tick": 18333,
+          "grip_active": true,
+          "grip_event": {
+            "anchor_world_m": [
+              -3.11996650695801,
+              1.1907205581665,
+              -1.4041805267334
+            ],
+            "body_id": "arm_course_transit",
+            "body_instance_id": 95881793235,
+            "cell_id": 12,
+            "constraint_error_m": 0.00971194636076689,
+            "end_effector_world_m": [
+              -3.1192991733551,
+              1.19380593299866,
+              -1.39497113227844
+            ],
+            "generation": 1,
+            "kind": "support_revalidated",
+            "load_ratio": 0.00900277363170277,
+            "physics_tick": 18132,
+            "reason": "unrelated_geometry_change",
+            "serial": 4
+          },
+          "grip_force_n": 1795.5820463232783,
+          "grip_force_limit_n": 26000,
+          "arm_enabled": true,
+          "actuator_work_j": 11184.5718897003,
+          "tool_shooter_impulse_ns": [
+            752.629272460938,
+            159.24235534668,
+            920.972900390625
+          ],
+          "tool_material_impulse_ns": [
+            -752.629272460938,
+            -159.24235534668,
+            -920.972900390625
+          ],
+          "closed_mass_kg": 714858.588867188
+        },
+        "tool_shooter_impulse_ns_delta": [
+          752.629272460938,
+          159.24235534668,
+          920.972900390625
+        ],
+        "tool_material_impulse_ns_delta": [
+          -752.629272460938,
+          -159.24235534668,
+          -920.972900390625
+        ]
+      }
+    },
+    "coasts": {
+      "first": {
+        "start_tick": 8858,
+        "end_tick": 9038,
+        "retained_samples": 181,
+        "native_samples_at_admission": 181,
+        "complete": true,
+        "all_native_observed_clear": true,
+        "all_original_body_ids": true,
+        "all_original_mass": true,
+        "all_arms_healthy": true,
+        "maximum_linear_momentum_ns_change": 0.005293194536599065,
+        "maximum_external_linear_impulse_ns_change": 0.0,
+        "maximum_external_angular_impulse_world_nms_change": 0.0,
+        "pass_gate": true
+      },
+      "latest": {
+        "start_tick": 18753,
+        "end_tick": 18933,
+        "retained_samples": 181,
+        "native_samples_at_admission": 181,
+        "complete": true,
+        "all_native_observed_clear": true,
+        "all_original_body_ids": true,
+        "all_original_mass": true,
+        "all_arms_healthy": true,
+        "maximum_linear_momentum_ns_change": 0.022051521332035393,
+        "maximum_external_linear_impulse_ns_change": 0.0,
+        "maximum_external_angular_impulse_world_nms_change": 0.0,
+        "pass_gate": true
+      }
+    },
+    "reacquisition": {
+      "start_tick": 9076,
+      "end_tick": 17488,
+      "retained_unique_native_ticks": 8413,
+      "complete": true,
+      "first_force_contact": {
+        "tick": 17362,
+        "hull_speed_m_s": 0.16630931459596904,
+        "preceding_hull_speed_m_s": 0.1666071163954762,
+        "maximum_antecedent_normal_closing_m_s": 0.155838221311569,
+        "native_antecedents_complete": true,
+        "speed_bounds_pass": true,
+        "native_sample": {
+          "tick": 17362,
+          "generation": 2,
+          "velocity_m_s": [
+            -0.0051370239816606,
+            -0.0130889313295484,
+            -0.165713846683502
+          ],
+          "target_velocity_m_s": [
+            -0.000785223848652095,
+            0.00226365169510245,
+            -0.00582344783470035
+          ],
+          "normal_world": [
+            0.0415066778659821,
+            0.190093815326691,
+            0.980886995792389
+          ],
+          "grip": {
+            "active": false,
+            "last_event": {
+              "anchor_world_m": [
+                -3.07718801498413,
+                -0.247241497039795,
+                -0.0322718620300293
+              ],
+              "body_id": "arm_course_transit",
+              "body_instance_id": 95881793235,
+              "cell_id": 12,
+              "constraint_error_m": 0.034027598798275,
+              "end_effector_world_m": [
+                -3.08678340911865,
+                -0.214594960212708,
+                -0.0323692262172699
+              ],
+              "generation": 0,
+              "kind": "released",
+              "load_ratio": 0.03545380859375,
+              "physics_tick": 8665,
+              "reason": "operator",
+              "serial": 2
+            },
+            "acquisition_count": 1
+          },
+          "contact_count": 1
+        }
+      }
+    }
+  },
+  "independent_native_report_sha256": "ca77926ba8364089628bbfb2af2a83bc26613e14a52a965d30d9bee32f3af0fc",
+  "video": {
+    "sheet": {
+      "video": {
+        "name": "gameplay.webm",
+        "bytes": 45193527,
+        "sha256": "0c58d654f8f9ad907f5d5d77764ad1fee3a5038d4889ec6775281f6db908a68e"
+      },
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "vp9",
+            "width": 1280,
+            "height": 720,
+            "r_frame_rate": "25/1"
+          }
+        ],
+        "format": {
+          "duration": "458.280000"
+        }
+      },
+      "frames": [
+        {
+          "requested_seek_s": 14.879,
+          "checkpoint": "setting-camera_follow-radial",
+          "frame_png_sha256": "8634d9a9dc0aed0df3eb361a7d317289b5ba80c30523118936e531692c100d77"
+        },
+        {
+          "requested_seek_s": 45.532,
+          "checkpoint": "esdf-retrograde-cutoff",
+          "frame_png_sha256": "055f103091366de56c3a42211f1fe40db97a4faf4386d5036aeb560b8b61ad33"
+        },
+        {
+          "requested_seek_s": 135.915,
+          "checkpoint": "esdf-grip-engaged",
+          "frame_png_sha256": "23f6ca147b0fc362554dfa84d2945b53f0de16d2c00d1c851eed923d7210d5e9"
+        },
+        {
+          "requested_seek_s": 149.095,
+          "checkpoint": "08-pulled",
+          "frame_png_sha256": "f302f0a58e972755c4516b4c6d8d53b19a228b3485e4c65d695cc7e8d7c02816"
+        },
+        {
+          "requested_seek_s": 155.888,
+          "checkpoint": "10b-actuated-clearance",
+          "frame_png_sha256": "6308b066d434fdf6732b30d38a74ce2d5c624423bcc4557bf87f62609dac150f"
+        },
+        {
+          "requested_seek_s": 300.001,
+          "checkpoint": "esdf-reacquired",
+          "frame_png_sha256": "0d136e47dea70ffa6e6e99e8c2437feafcf47665ccbd82e7ca48340b4e33e72b"
+        },
+        {
+          "requested_seek_s": 317.408,
+          "checkpoint": "17-independent-camera-after-excavation",
+          "frame_png_sha256": "b5cb40cb224f955cd6508a68a2150f7c4881bcc0dd77d24221ef482678635e85"
+        },
+        {
+          "requested_seek_s": 325.084,
+          "checkpoint": "19-cumulative-complete",
+          "frame_png_sha256": "88b1d84b637f2a4f899d2ed01ca784c9a6f76b1550051dcb462fe406adcf568a"
+        }
+      ],
+      "sheet": {
+        "image_name": "source-continuous-video-contact-sheet.jpg",
+        "mime": "image/jpeg",
+        "width": 1280,
+        "height": 408,
+        "jpeg_quality": 82,
+        "bytes": 56694,
+        "sha256": "f05bee5c4b22f5600d201cdafe71e2c98f9553ae56b7f442f1b5958203a6ebc8",
+        "source": {
+          "checkout_rechecked_after_copy": true,
+          "commit": "f396a3e10cb2918039cc95e67dd8db8dfaa44ffd",
+          "content_sha256": "b548919e916f065b69d60808cbd5bf7f174cac6cd57f4b9a88dc48e97e08db11",
+          "dirty": false,
+          "file_count": 472,
+          "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+          "repository": "https://github.com/techrote/astromecha",
+          "status_porcelain": "",
+          "tree": "8310c83ac71f6fd4a052d585419db4a0554dc1d6"
+        },
+        "source_run": "49076563140",
+        "artifact_id": "16661220006",
+        "archive_sha256": "2517a776147f0496c9598edd07b5db71b4bf79a0bac90ff173ce5fcb685c091f",
+        "archive_bytes": 149758352,
+        "run_member": "evidence/run.json",
+        "run_member_bytes": 644022596,
+        "qualification_status": "SCRIPT_COMPLETE",
+        "derivation": "Eight representative frames decoded from unchanged continuous original video",
+        "video": {
+          "name": "gameplay.webm",
+          "bytes": 45193527,
+          "sha256": "0c58d654f8f9ad907f5d5d77764ad1fee3a5038d4889ec6775281f6db908a68e"
+        },
+        "frame_requests": [
+          {
+            "requested_seek_s": 14.879,
+            "checkpoint": "setting-camera_follow-radial",
+            "frame_png_sha256": "8634d9a9dc0aed0df3eb361a7d317289b5ba80c30523118936e531692c100d77"
+          },
+          {
+            "requested_seek_s": 45.532,
+            "checkpoint": "esdf-retrograde-cutoff",
+            "frame_png_sha256": "055f103091366de56c3a42211f1fe40db97a4faf4386d5036aeb560b8b61ad33"
+          },
+          {
+            "requested_seek_s": 135.915,
+            "checkpoint": "esdf-grip-engaged",
+            "frame_png_sha256": "23f6ca147b0fc362554dfa84d2945b53f0de16d2c00d1c851eed923d7210d5e9"
+          },
+          {
+            "requested_seek_s": 149.095,
+            "checkpoint": "08-pulled",
+            "frame_png_sha256": "f302f0a58e972755c4516b4c6d8d53b19a228b3485e4c65d695cc7e8d7c02816"
+          },
+          {
+            "requested_seek_s": 155.888,
+            "checkpoint": "10b-actuated-clearance",
+            "frame_png_sha256": "6308b066d434fdf6732b30d38a74ce2d5c624423bcc4557bf87f62609dac150f"
+          },
+          {
+            "requested_seek_s": 300.001,
+            "checkpoint": "esdf-reacquired",
+            "frame_png_sha256": "0d136e47dea70ffa6e6e99e8c2437feafcf47665ccbd82e7ca48340b4e33e72b"
+          },
+          {
+            "requested_seek_s": 317.408,
+            "checkpoint": "17-independent-camera-after-excavation",
+            "frame_png_sha256": "b5cb40cb224f955cd6508a68a2150f7c4881bcc0dd77d24221ef482678635e85"
+          },
+          {
+            "requested_seek_s": 325.084,
+            "checkpoint": "19-cumulative-complete",
+            "frame_png_sha256": "88b1d84b637f2a4f899d2ed01ca784c9a6f76b1550051dcb462fe406adcf568a"
+          }
+        ],
+        "timing_note": "Representative positions estimated from retained browser navigation clocks; video/page start offset is not independently measured. No subframe synchronization claim."
+      }
+    },
+    "clips": [
+      {
+        "video_name": "source-contact-hold.webm",
+        "mime": "video/webm",
+        "bytes": 70760,
+        "sha256": "ded9680c230289a50a04b2dcbb3acdcc1f1dd18000a7d8b3c484413324260d10",
+        "source": {
+          "checkout_rechecked_after_copy": true,
+          "commit": "f396a3e10cb2918039cc95e67dd8db8dfaa44ffd",
+          "content_sha256": "b548919e916f065b69d60808cbd5bf7f174cac6cd57f4b9a88dc48e97e08db11",
+          "dirty": false,
+          "file_count": 472,
+          "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+          "repository": "https://github.com/techrote/astromecha",
+          "status_porcelain": "",
+          "tree": "8310c83ac71f6fd4a052d585419db4a0554dc1d6"
+        },
+        "source_run": "49076563140",
+        "artifact_id": "16661220006",
+        "archive_sha256": "2517a776147f0496c9598edd07b5db71b4bf79a0bac90ff173ce5fcb685c091f",
+        "archive_bytes": 149758352,
+        "run_member": "evidence/run.json",
+        "run_member_bytes": 644022596,
+        "qualification_status": "SCRIPT_COMPLETE",
+        "original_video": {
+          "name": "gameplay.webm",
+          "bytes": 45193527,
+          "sha256": "0c58d654f8f9ad907f5d5d77764ad1fee3a5038d4889ec6775281f6db908a68e"
+        },
+        "derivation": "Continuous eight-second excerpt, 320x180 at 12fps, audio omitted; original retained unchanged",
+        "requested_source_interval_s": [
+          133.865,
+          141.865
+        ],
+        "anchor": {
+          "name": "esdf-grip-engaged",
+          "clock": {
+            "browser_ms": 135865,
+            "host_monotonic_s": 221.115002426,
+            "roundtrip_ms": 8.546537999990278
+          },
+          "physics_tick": 7638
+        },
+        "timing_note": "Video/page start offset is not independently measured; source interval is estimated from browser navigation time. No subframe synchronization claim."
+      },
+      {
+        "video_name": "source-push-release.webm",
+        "mime": "video/webm",
+        "bytes": 70373,
+        "sha256": "2fdb5736078091ee72921ce09177e9468738dc316c137fb05bf4e01cba7fdae0",
+        "source": {
+          "checkout_rechecked_after_copy": true,
+          "commit": "f396a3e10cb2918039cc95e67dd8db8dfaa44ffd",
+          "content_sha256": "b548919e916f065b69d60808cbd5bf7f174cac6cd57f4b9a88dc48e97e08db11",
+          "dirty": false,
+          "file_count": 472,
+          "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+          "repository": "https://github.com/techrote/astromecha",
+          "status_porcelain": "",
+          "tree": "8310c83ac71f6fd4a052d585419db4a0554dc1d6"
+        },
+        "source_run": "49076563140",
+        "artifact_id": "16661220006",
+        "archive_sha256": "2517a776147f0496c9598edd07b5db71b4bf79a0bac90ff173ce5fcb685c091f",
+        "archive_bytes": 149758352,
+        "run_member": "evidence/run.json",
+        "run_member_bytes": 644022596,
+        "qualification_status": "SCRIPT_COMPLETE",
+        "original_video": {
+          "name": "gameplay.webm",
+          "bytes": 45193527,
+          "sha256": "0c58d654f8f9ad907f5d5d77764ad1fee3a5038d4889ec6775281f6db908a68e"
+        },
+        "derivation": "Continuous eight-second excerpt, 320x180 at 12fps, audio omitted; original retained unchanged",
+        "requested_source_interval_s": [
+          151.125,
+          159.125
+        ],
+        "anchor": {
+          "name": "09-push-and-release",
+          "clock": {
+            "browser_ms": 153125,
+            "host_monotonic_s": 238.3743382275,
+            "roundtrip_ms": 16.182533000005606
+          },
+          "physics_tick": 8682
+        },
+        "timing_note": "Video/page start offset is not independently measured; source interval is estimated from browser navigation time. No subframe synchronization claim."
+      },
+      {
+        "video_name": "source-reacquisition-excavation.webm",
+        "mime": "video/webm",
+        "bytes": 74460,
+        "sha256": "80dbf7c4a04f151a0cd20db588fc51e102de417a60f8953cd330679b5b33bfd6",
+        "source": {
+          "checkout_rechecked_after_copy": true,
+          "commit": "f396a3e10cb2918039cc95e67dd8db8dfaa44ffd",
+          "content_sha256": "b548919e916f065b69d60808cbd5bf7f174cac6cd57f4b9a88dc48e97e08db11",
+          "dirty": false,
+          "file_count": 472,
+          "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+          "repository": "https://github.com/techrote/astromecha",
+          "status_porcelain": "",
+          "tree": "8310c83ac71f6fd4a052d585419db4a0554dc1d6"
+        },
+        "source_run": "49076563140",
+        "artifact_id": "16661220006",
+        "archive_sha256": "2517a776147f0496c9598edd07b5db71b4bf79a0bac90ff173ce5fcb685c091f",
+        "archive_bytes": 149758352,
+        "run_member": "evidence/run.json",
+        "run_member_bytes": 644022596,
+        "qualification_status": "SCRIPT_COMPLETE",
+        "original_video": {
+          "name": "gameplay.webm",
+          "bytes": 45193527,
+          "sha256": "0c58d654f8f9ad907f5d5d77764ad1fee3a5038d4889ec6775281f6db908a68e"
+        },
+        "derivation": "Continuous eight-second excerpt, 320x180 at 12fps, audio omitted; original retained unchanged",
+        "requested_source_interval_s": [
+          308.711,
+          316.711
+        ],
+        "anchor": {
+          "name": "08-anchored-excavation",
+          "clock": {
+            "browser_ms": 313711,
+            "host_monotonic_s": 398.95091680300004,
+            "roundtrip_ms": 33.58884400000761
+          },
+          "physics_tick": 18308
+        },
+        "timing_note": "Video/page start offset is not independently measured; source interval is estimated from browser navigation time. No subframe synchronization claim."
+      }
+    ],
+    "retained_original_video": "/workspace/scratch/d38eda49f78b/evidence/f396-cumulative-complete-review/gameplay-source-f396a3e1.webm"
+  },
+  "visual_review": {
+    "source_video_sha256": "0c58d654f8f9ad907f5d5d77764ad1fee3a5038d4889ec6775281f6db908a68e",
+    "source_video_bytes": 45193527,
+    "source_video_duration_seconds": 458.28,
+    "source_video_dimensions": [
+      1280,
+      720
+    ],
+    "source_video_fps": 25,
+    "has_audio": false,
+    "inspected_intervals_seconds": [
+      [
+        134,
+        140
+      ],
+      [
+        150,
+        158
+      ],
+      [
+        308,
+        314
+      ],
+      [
+        318,
+        326
+      ]
+    ],
+    "findings": [
+      "Contact acquisition changes the visible arm state from contact available to gripped; the actual grip-specific engine refusal and manual RCS authority are visible.",
+      "The arm shortens and extends while the hull moves relative to material; release changes the lifecycle label and subsequent motion continues.",
+      "Independent aiming changes OUT OF ARC to READY, followed by a real shot and three visibly separate material chunks while grip remains active.",
+      "After excavation, ordinary release, arm retraction and free-flight motion remain visible with the original camera tracking the spacecraft.",
+      "The selected frames retain a wide view of hull, arm and material. The earlier own-arm-induced camera collapse is absent in these intervals."
+    ],
+    "limitations": [
+      "Sparse representative frames and bounded clips do not establish owner comfort or acceptance.",
+      "The video-to-browser-clock presentation offset was not independently calibrated; native physics ticks and paired clocks remain the numerical evidence.",
+      "The finite anchored manual-attitude fallback was not exercised in this successful trajectory."
+    ]
+  }
+}

@@ -6,19 +6,22 @@ signal reset_requested(density: String)
 signal profile_requested(profile_id: String)
 signal capture_requested(enabled: bool)
 signal tool_fired(receipt: Dictionary)
+signal arm_laboratory_requested(scenario: String)
 
 const VISUAL = preload("res://presentation/astromecha/mecha_visual.gd")
 const HUD = preload("res://presentation/astromecha/flight_hud.gd")
 const TOOL = preload("res://presentation/astromecha/blast_tool.gd")
 const AUDIO = preload("res://presentation/astromecha/flight_audio.gd")
 const CAMERA_CONTROLLER = preload("res://presentation/astromecha/camera_controller.gd")
+const ESDF = preload("res://gameplay/astromecha/flight/propulsion_management.gd")
 const DEFAULTS: Dictionary = {
+	"control_preset": "esdf", "rotation_frame": "hull", "ctrl_descent": false,
 	"invert_y": false, "mouse_sensitivity": 1.0, "follow_hull": false,
 	"controller_deadzone": 0.14, "controller_curve": 1.55, "controller_invert_y": false,
-	"translation_assist": true, "rotation_assist": true,
+	"translation_assist": false, "rotation_assist": true,
 	"assist_strength": 1.0, "precision_scale": 0.24,
 	"camera_distance": 24.0, "orbit_sensitivity": 1.0,
-	"audio_level": 0.65, "landmark_markers": true, "translation_frame": "camera",
+	"audio_level": 0.65, "landmark_markers": true, "translation_frame": "hull",
 	"responsive_rotation": true, "starfield": false, "wheel_throttle": false,
 	"alignment_activation": "hold", "camera_follow": "rigid",
 	"camera_omega": 3.5, "camera_damping": 1.0, "camera_max_displacement": 3.0,
@@ -34,7 +37,16 @@ var camera_controller: RefCounted
 var machinery_audio: AudioStreamPlayer
 var settings: Dictionary = DEFAULTS.duplicate(true)
 var mode: String = "assisted"
-var main_throttle: float = 0.0
+var main_throttle: float = 0.0 # legacy only
+var engine_management = ESDF.new()
+var _retro_held: bool = false
+var _retro_blocked: bool = false
+var _retro_ready: bool = false
+var _retro_status: String = "INACTIVE"
+var _retro_direction := Vector3.ZERO
+var _retro_error: float = PI
+var _retro_cutoff_speed: float = 0.18
+var _pointer_was_captured: bool = false
 var capturing: bool = false
 var menu_open: bool = false
 var automation_enabled: bool = false
@@ -81,6 +93,7 @@ func _notification(what: int) -> void:
 		_handle_focus_loss.call_deferred()
 
 func _handle_focus_loss() -> void:
+	_cut_esdf("FOCUS LOST — RE-ENGAGE")
 	main_throttle = 0.0
 	_reset_steering()
 	_pending_fire = false
@@ -113,6 +126,23 @@ func _finish_setup() -> void:
 		return
 	_initialized = true
 	_load_settings()
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	if args.has("--legacy-controls") or args.has("--astromecha-smoke"):
+		settings.control_preset = "legacy"
+		settings.translation_frame = "camera"
+		settings.translation_assist = true
+	elif args.has("--esdf-controls"):
+		settings.control_preset = "esdf"
+		settings.translation_frame = "hull"
+		settings.rotation_frame = "hull"
+		settings.translation_assist = false
+		settings.rotation_assist = true
+	mode = "acro" if _is_esdf() else "assisted"
+	if _is_esdf():
+		# A fresh session starts in Acro. Persisted flags from a prior Assisted
+		# or Manual session must match that advertised inertial/rate policy.
+		settings.translation_assist = false
+		settings.rotation_assist = true
 	artwork = VISUAL.new()
 	ship.add_child(artwork)
 	artwork.build()
@@ -146,7 +176,7 @@ func _finish_setup() -> void:
 	_update_camera(0.0)
 	if DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	hud.show_notice("Mouse aims only  ·  F align  ·  G tool  ·  R view lock  ·  RMB orbit  ·  H / F1 controls", 8.0)
+	hud.show_notice("ESDF · Shift engine · E/D throttle · Q align · X retrograde · T view lock · H help" if _is_esdf() else "Mouse aims only  ·  F align  ·  G tool  ·  R view lock  ·  RMB orbit  ·  H / F1 controls", 8.0)
 
 func get_camera() -> Camera3D:
 	return camera
@@ -170,6 +200,7 @@ func get_settings_observation() -> Dictionary:
 	return hud.get_settings_observation() if is_instance_valid(hud) else {}
 
 func set_automation_enabled(enabled: bool) -> void:
+	_cut_esdf("AUTOMATION TRANSITION — RE-ENGAGE")
 	automation_enabled = enabled
 	main_throttle = 0.0
 	_reset_steering()
@@ -203,7 +234,7 @@ func _physics_process(delta: float) -> void:
 		_initial_target_pending = false
 		_select_target()
 	if not automation_enabled:
-		last_command = _read_command()
+		last_command = _read_command(delta)
 		_sequence += 1
 		last_command["sequence"] = _sequence
 		last_command["generation"] = ship.generation
@@ -221,6 +252,12 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	if not _initialized or not is_instance_valid(ship):
 		return
+	if _is_esdf() and not automation_enabled and DisplayServer.get_name() != "headless":
+		var captured: bool = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+		if _pointer_was_captured and not captured and not menu_open:
+			_cut_esdf("POINTER RELEASED — RE-ENGAGE")
+			_input_armed = false
+		_pointer_was_captured = captured
 	_frame_ms = lerpf(_frame_ms, delta * 1000.0, 0.12)
 	if not menu_open:
 		_update_camera(delta)
@@ -239,7 +276,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
-		if OS.has_feature("web"):
+		if OS.has_feature("web") or _is_esdf():
 			match key:
 				KEY_M: key = KEY_ESCAPE
 				KEY_H: key = KEY_F1
@@ -250,6 +287,9 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 		if menu_open:
+			return
+		if _is_esdf():
+			_esdf_key_press(key)
 			return
 		match key:
 			KEY_TAB:
@@ -311,13 +351,13 @@ func _input(event: InputEvent) -> void:
 			_freelook = event.pressed
 			if _freelook:
 				_camera_recenter_pending = false
-				var alignment_was_requested: bool = _alignment_active or _alignment_latched or Input.is_physical_key_pressed(KEY_F)
+				var alignment_was_requested: bool = _alignment_active or _alignment_latched or Input.is_physical_key_pressed(_alignment_key())
 				_clear_alignment(alignment_was_requested)
 			camera_controller.set_orbit_active(_freelook)
 		if event.pressed:
 			if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 				var step: float = 1.0 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -1.0
-				if bool(settings.wheel_throttle):
+				if bool(settings.wheel_throttle) and not _is_esdf():
 					main_throttle = clampf(main_throttle + step * 0.1, 0.0, 1.0)
 					if step > 0.0:
 						_main_inhibited = false
@@ -326,6 +366,7 @@ func _input(event: InputEvent) -> void:
 					_save_due = 0.5
 			elif event.button_index == MOUSE_BUTTON_LEFT and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 				if OS.has_feature("web"):
+					_cut_esdf("POINTER CAPTURE — RE-ENGAGE")
 					_input_armed = false
 				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseMotion and not menu_open and not automation_enabled and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -345,10 +386,15 @@ func _input(event: InputEvent) -> void:
 				JOY_BUTTON_Y:
 					_cycle_mode()
 
-func _read_command() -> Dictionary:
+func _read_command(delta: float = 1.0 / 60.0) -> Dictionary:
+	if _is_esdf() and OS.has_feature("web") and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		if engine_management.engaged:
+			engine_management.cut("POINTER NOT CAPTURED — RE-ENGAGE")
+		_input_armed = false
+		return _esdf_safe_command()
 	if not _input_armed:
 		var held: bool = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
-		for key in [KEY_SHIFT, KEY_W, KEY_Z, KEY_S, KEY_A, KEY_D, KEY_SPACE, KEY_CTRL, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_Q, KEY_E, KEY_B, KEY_F]:
+		for key in [KEY_SHIFT, KEY_W, KEY_Z, KEY_S, KEY_A, KEY_D, KEY_SPACE, KEY_CTRL, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_Q, KEY_E, KEY_B, KEY_F, KEY_G, KEY_R, KEY_C, KEY_V, KEY_X, KEY_T]:
 			held = held or Input.is_physical_key_pressed(key)
 		if OS.has_feature("web"):
 			held = held or Input.is_physical_key_pressed(KEY_V)
@@ -360,9 +406,13 @@ func _read_command() -> Dictionary:
 			for button in [JOY_BUTTON_A, JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]:
 				held = held or Input.is_joy_button_pressed(held_pad, button)
 		if held:
+			if _is_esdf():
+				return _esdf_safe_command()
 			return {"translation": Vector3.ZERO, "rotation": Vector3.ZERO, "main_throttle": 0.0, "brake": false,
 				"translation_assist": bool(settings.translation_assist), "rotation_assist": bool(settings.rotation_assist)}
 		_input_armed = true
+	if _is_esdf():
+		return _read_esdf_command(delta)
 	var descend: bool = Input.is_physical_key_pressed(KEY_CTRL) or (OS.has_feature("web") and Input.is_physical_key_pressed(KEY_V))
 	var translation := Vector3(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
 		float(Input.is_physical_key_pressed(KEY_SPACE)) - float(descend),
@@ -429,8 +479,8 @@ func _clear_alignment(interrupted: bool = false) -> void:
 	_alignment_target_valid = false
 	_alignment_target_retained = false
 	_alignment_interrupted = interrupted
-	_alignment_release_required = interrupted and Input.is_physical_key_pressed(KEY_F)
-	_alignment_status = "INTERRUPTED / PRESS F AGAIN" if interrupted else "INACTIVE"
+	_alignment_release_required = interrupted and Input.is_physical_key_pressed(_alignment_key())
+	_alignment_status = ("INTERRUPTED / PRESS Q AGAIN" if _is_esdf() else "INTERRUPTED / PRESS F AGAIN") if interrupted else "INACTIVE"
 
 func _release_retained_target_to_cursor() -> void:
 	# Preserve the visible aim when deliberate alignment or locking ends.
@@ -568,7 +618,7 @@ func _update_camera(delta: float) -> void:
 		_recovery_camera = false
 	var camera_roll: float = 0.0
 	if _freelook and _input_armed:
-		camera_roll = float(Input.is_physical_key_pressed(KEY_Q)) - float(Input.is_physical_key_pressed(KEY_E))
+		camera_roll = float(Input.is_physical_key_pressed(KEY_W)) - float(Input.is_physical_key_pressed(KEY_R)) if _is_esdf() else float(Input.is_physical_key_pressed(KEY_Q)) - float(Input.is_physical_key_pressed(KEY_E))
 	camera_controller.step(delta, settings, camera_roll)
 	_camera_reference_basis = camera_controller.basis()
 	var observation: Dictionary = camera_controller.get_observation()
@@ -579,7 +629,7 @@ func _update_camera(delta: float) -> void:
 	_camera_initialized = true
 
 func _make_status(telemetry: Dictionary) -> Dictionary:
-	var result: Dictionary = {"telemetry": telemetry, "tool": tool.get_status(), "settings": get_effective_settings(),
+	var result: Dictionary = {"propulsion_management": get_propulsion_observation(), "telemetry": telemetry, "tool": tool.get_status(), "settings": get_effective_settings(),
 		"mode": mode, "speed_m_s": ship.linear_velocity.length(), "main_throttle": float(telemetry.get("main_throttle", 0.0)),
 		"main_output": float(telemetry.get("main_output", 0.0)), "braking": bool(telemetry.get("brake", false)),
 		"frame_ms": _frame_ms, "capturing": capturing, "freelook": _freelook, "camera_blocked": _camera_blocked,
@@ -684,7 +734,7 @@ func _toggle_reference() -> void:
 	if not is_instance_valid(selected_target):
 		_select_target()
 	if not is_instance_valid(selected_target):
-		notify("Aim at an asteroid and press T to choose a reference")
+		notify("Aim at an asteroid and choose a reference in the Flight Console" if _is_esdf() else "Aim at an asteroid and press T to choose a reference")
 		return
 	reference_assist = not reference_assist
 	if reference_assist:
@@ -695,16 +745,23 @@ func _toggle_reference() -> void:
 
 func _cycle_mode() -> void:
 	var modes: Array[String] = ["manual", "assisted", "precision"]
+	if _is_esdf():
+		modes.append("acro")
 	_set_mode(modes[(modes.find(mode) + 1) % modes.size()])
 
 func _set_mode(next_mode: String) -> void:
-	if not ["manual", "assisted", "precision"].has(next_mode):
+	if not ["manual", "assisted", "precision", "acro"].has(next_mode):
 		return
 	mode = next_mode
+	if _is_esdf():
+		settings.translation_assist = mode in ["assisted", "precision"]
+		settings.rotation_assist = mode != "manual"
 	ship.set_flight_mode(mode)
 	notify(mode.to_upper() + " FLIGHT", 2.5)
 
 func _set_menu(open: bool) -> void:
+	if open:
+		_cut_esdf("PAUSED — RE-ENGAGE")
 	menu_open = open
 	get_tree().paused = open
 	hud.set_menu_open(open)
@@ -715,6 +772,11 @@ func _set_menu(open: bool) -> void:
 	if open:
 		_input_armed = false
 		_pending_fire = false
+		if OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge"):
+			# This particular pointer release is a consequence of an already
+			# admitted menu pause, not a second independent focus-loss event.
+			var bridge: Object = Engine.get_singleton("JavaScriptBridge")
+			bridge.call("eval", "window.astromechaPrepareMenuRelease && window.astromechaPrepareMenuRelease()")
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	else:
 		if DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
@@ -734,6 +796,17 @@ func _on_console_action(action: String, value: Variant) -> void:
 			_set_menu(false)
 		"mode":
 			_set_mode(str(value))
+		"control_preset":
+			_set_control_preset(str(value))
+		"tool_mode":
+			tool.cycle_mode()
+			notify(str(tool.get_status().label), 2.0)
+		"select_target":
+			_select_target()
+		"reference":
+			_toggle_reference()
+		"center_aim":
+			_reset_steering()
 		"profile":
 			_set_menu(false)
 			profile_requested.emit(str(value))
@@ -741,6 +814,9 @@ func _on_console_action(action: String, value: Variant) -> void:
 			var current_profile: String = str(ship.get_telemetry().get("profile_id", "industrial"))
 			_set_menu(false)
 			profile_requested.emit(current_profile)
+		"arm_laboratory":
+			_set_menu(false)
+			arm_laboratory_requested.emit(str(value))
 		"density":
 			_set_menu(false)
 			reset_requested.emit(str(value))
@@ -774,10 +850,15 @@ func _on_console_action(action: String, value: Variant) -> void:
 				else:
 					lab.apply_profile(lab.profile, float(value))
 		"defaults":
+			_cut_esdf("DEFAULTS — RE-ENGAGE")
+			var previous_preset: String = str(settings.control_preset)
 			_clear_alignment()
 			if camera_controller.is_lock_requested():
 				camera_controller.toggle_lock()
 			settings = DEFAULTS.duplicate(true)
+			settings.control_preset = previous_preset
+			settings.translation_frame = "hull" if _is_esdf() else "camera"
+			settings.translation_assist = not _is_esdf() or mode in ["assisted", "precision"]
 			_apply_tuning()
 			hud.state.settings = get_effective_settings()
 			hud.set_menu_open(true)
@@ -813,7 +894,7 @@ func _on_tool_fired(receipt: Dictionary) -> void:
 
 func _settings_path() -> String:
 	# Version the Web controls schema independently from native user settings.
-	return "user://astromecha_controls-research-002-web.cfg" if OS.has_feature("web") else "user://astromecha_controls-research-002.cfg"
+	return "user://astromecha_controls-esdf-001-web.cfg" if OS.has_feature("web") else "user://astromecha_controls-esdf-001.cfg"
 
 func _load_settings() -> void:
 	var config := ConfigFile.new()
@@ -831,6 +912,10 @@ func _load_settings() -> void:
 		settings.mouse_sensitivity = 1.0
 		settings.invert_y = false
 	settings.follow_hull = false # Lock activation is deliberately never restored.
+	if str(settings.control_preset) not in ["esdf", "legacy"]:
+		settings.control_preset = "esdf"
+	if str(settings.rotation_frame) not in ["hull", "camera"]:
+		settings.rotation_frame = "hull"
 	if not str(settings.alignment_activation) in ["hold", "toggle"]:
 		settings.alignment_activation = "hold"
 	if not str(settings.camera_follow) in ["rigid", "radial", "elastic_3d"]:
@@ -849,7 +934,7 @@ func _save_settings() -> void:
 	var config := ConfigFile.new()
 	for key in settings:
 		config.set_value("flight", key, settings[key])
-	config.set_value("flight", "controls_revision", 4)
+	config.set_value("flight", "controls_revision", 5)
 	config.save(_settings_path())
 
 func _exit_tree() -> void:
@@ -857,3 +942,267 @@ func _exit_tree() -> void:
 		get_tree().paused = false
 	if is_instance_valid(artwork):
 		artwork.queue_free()
+
+# ESDF experimental pilot layer. All returned vectors are commands, not poses.
+func _is_esdf() -> bool:
+	return str(settings.get("control_preset", "esdf")) == "esdf"
+
+func _alignment_key() -> int:
+	return KEY_Q if _is_esdf() else KEY_F
+
+func _esdf_safe_command() -> Dictionary:
+	return {"translation": Vector3.ZERO, "rotation": Vector3.ZERO,
+		"main_throttle": 0.0, "brake": false, "constrained_propulsion": true,
+		"translation_assist": false, "rotation_assist": false,
+		"responsive_rotation": bool(settings.responsive_rotation)}
+
+func _cut_esdf(reason: String) -> void:
+	engine_management.cut(reason)
+	_retro_ready = false
+	if not _is_esdf() or automation_enabled or not is_instance_valid(ship):
+		return
+	last_command = _esdf_safe_command()
+	_sequence = maxi(_sequence, int(ship.last_sequence)) + 1
+	last_command["sequence"] = _sequence
+	last_command["generation"] = ship.generation
+	last_command_receipt = ship.submit_command(last_command)
+
+func _set_control_preset(next_preset: String) -> void:
+	if next_preset not in ["legacy", "esdf"] or next_preset == str(settings.control_preset):
+		return
+	_cut_esdf("PRESET CHANGED — RE-ENGAGE")
+	main_throttle = 0.0
+	_main_inhibited = true
+	_input_armed = false
+	_reset_steering()
+	_retro_held = false
+	_retro_blocked = false
+	_retro_status = "INACTIVE"
+	settings.control_preset = next_preset
+	settings.translation_frame = "hull" if _is_esdf() else "camera"
+	settings.rotation_frame = "hull"
+	_set_mode("acro" if _is_esdf() else "assisted")
+	if not _is_esdf():
+		settings.translation_assist = true
+		settings.rotation_assist = true
+	if is_instance_valid(hud):
+		hud.state.settings = get_effective_settings()
+		hud.state.mode = mode
+		hud.set_menu_open(menu_open)
+	_save_due = 0.4
+
+func _esdf_key_press(key: int) -> void:
+	match key:
+		KEY_SHIFT:
+			if _input_armed:
+				if _mechanical_grip_active():
+					engine_management.cut("GRIP ACTIVE — RELEASE THEN RE-ENGAGE")
+					notify("Main engine inhibited while gripping; release O, then deliberately re-engage Shift")
+				else:
+					engine_management.toggle(Input.is_physical_key_pressed(KEY_X), _retro_ready and not _retro_blocked)
+		KEY_E, KEY_D:
+			if _input_armed:
+				engine_management.tap_adjust(1 if key == KEY_E else -1)
+		KEY_Q:
+			if _input_armed and not _freelook and not Input.is_physical_key_pressed(KEY_X) and str(settings.alignment_activation) == "toggle":
+				if _alignment_latched:
+					_clear_alignment()
+				else:
+					_alignment_latched = true
+					_alignment_target_valid = false
+					_alignment_interrupted = false
+					_alignment_release_required = false
+		KEY_T:
+			_request_camera_recenter()
+		KEY_TAB:
+			_cycle_mode()
+		KEY_BACKSPACE:
+			_reset_steering()
+		KEY_F1:
+			hud.help_visible = not hud.help_visible
+		KEY_F3:
+			hud.diagnostics_visible = not hud.diagnostics_visible
+		KEY_F9:
+			_toggle_capture()
+		_:
+			pass
+
+func _read_esdf_command(delta: float) -> Dictionary:
+	engine_management.hold_adjust(int(Input.is_physical_key_pressed(KEY_E)) - int(Input.is_physical_key_pressed(KEY_D)), delta)
+	var mechanically_constrained: bool = _mechanical_grip_active()
+	if mechanically_constrained and engine_management.engaged:
+		engine_management.cut("GRIP ACTIVE — RELEASE THEN RE-ENGAGE")
+		notify("Grip established; main engine inhibited, existing spool decays physically")
+	var descend: bool = Input.is_physical_key_pressed(KEY_Z) or ((not OS.has_feature("web") or bool(settings.ctrl_descent)) and Input.is_physical_key_pressed(KEY_CTRL))
+	var translation := Vector3(float(Input.is_physical_key_pressed(KEY_F)) - float(Input.is_physical_key_pressed(KEY_S)),
+		float(Input.is_physical_key_pressed(KEY_SPACE)) - float(descend), 0.0)
+	var rotation := Vector3(float(Input.is_physical_key_pressed(KEY_V)) - float(Input.is_physical_key_pressed(KEY_C)),
+		float(Input.is_physical_key_pressed(KEY_A)) - float(Input.is_physical_key_pressed(KEY_G)),
+		0.0 if _freelook else float(Input.is_physical_key_pressed(KEY_W)) - float(Input.is_physical_key_pressed(KEY_R)))
+	var frame: Basis = ship.global_basis.orthonormalized()
+	if str(settings.translation_frame) == "camera":
+		translation = frame.transposed() * _view_frame() * translation
+		translation.z = 0.0
+	if str(settings.rotation_frame) == "camera":
+		rotation = frame.transposed() * _view_frame() * rotation
+	var manual_attitude: bool = rotation.length_squared() > 0.000001
+	var held: bool = Input.is_physical_key_pressed(KEY_X)
+	var rate_override: bool = false
+	if mechanically_constrained:
+		# The arm/grip owns mechanical motion. Passive velocity/rate assistance
+		# and retained alignment must not oppose a legitimate swing or pull.
+		# Explicit manual RCS inputs remain available with their finite authority.
+		if _alignment_active or _alignment_latched:
+			_clear_alignment(true)
+		_retro_held = held
+		_retro_ready = false
+		_retro_blocked = held
+		_retro_status = "GRIP ACTIVE — RELEASE BEFORE RETROGRADE" if held else "INACTIVE"
+	elif held:
+		if not _retro_held:
+			_retro_blocked = false
+			if engine_management.engaged:
+				engine_management.cut("RETROGRADE — ALIGN THEN RE-ENGAGE")
+			if _alignment_active or _alignment_latched:
+				_clear_alignment(true)
+		_retro_held = true
+		if manual_attitude:
+			_retro_blocked = true
+			_retro_ready = false
+			_retro_status = "MANUAL INTERVENTION — RELEASE X"
+			if engine_management.engaged:
+				engine_management.cut("RETROGRADE INTERRUPTED — RE-ENGAGE")
+		elif not _retro_blocked:
+			rotation = _retrograde_rotation(frame)
+			rate_override = not _retro_blocked
+		else:
+			_retro_ready = false
+	else:
+		if _retro_held and engine_management.retrograde_burn:
+			engine_management.cut("RETROGRADE RELEASED — RE-ENGAGE")
+		_retro_held = false
+		_retro_blocked = false
+		_retro_ready = false
+		_retro_status = "INACTIVE"
+		var align_held: bool = Input.is_physical_key_pressed(KEY_Q)
+		if not align_held:
+			_alignment_release_required = false
+		if manual_attitude:
+			if _alignment_active or _alignment_latched or align_held:
+				_clear_alignment(true)
+		elif not _freelook:
+			var requested: bool = _alignment_latched if str(settings.alignment_activation) == "toggle" else align_held
+			if requested and not _alignment_release_required:
+				_alignment_active = true
+				_alignment_interrupted = false
+				rotation += _alignment_rotation(false)
+			elif _alignment_active:
+				_clear_alignment()
+	return {"translation": translation.clamp(-Vector3.ONE, Vector3.ONE),
+		"rotation": rotation.clamp(-Vector3.ONE, Vector3.ONE), "main_throttle": float(engine_management.effective()),
+		"brake": false, "constrained_propulsion": true, "rotation_rate_override": rate_override,
+		"translation_assist": bool(settings.translation_assist) and not mechanically_constrained,
+		"rotation_assist": bool(settings.rotation_assist) and not mechanically_constrained,
+		"responsive_rotation": bool(settings.responsive_rotation)}
+
+func _mechanical_grip_active() -> bool:
+	var controls: Node = get_parent().get_node_or_null("ArmControls")
+	if not is_instance_valid(controls):
+		return false
+	for grip: Node in controls.grips:
+		if is_instance_valid(grip) and bool(grip.active):
+			return true
+	return false
+
+func _retrograde_rotation(frame: Basis) -> Vector3:
+	# World-space velocity is authoritative for this explicit burn policy.
+	# Stop acquiring below a deadband, and retain the inhibit until X is released.
+	var velocity: Vector3 = ship.linear_velocity
+	var speed: float = velocity.length()
+	var profile: Dictionary = ship.propulsion.profile
+	var spool: float = float(ship.propulsion.last_result.get("main_spool_fraction", 0.0))
+	_retro_cutoff_speed = maxf(0.18, spool * float(profile.main_force_n) / ship.mass * float(profile.main_spool_down_s) + 0.12)
+	var minimum_speed: float = _retro_cutoff_speed if engine_management.retrograde_burn else 0.5
+	if speed <= minimum_speed:
+		_retro_ready = false
+		_retro_blocked = true
+		_retro_status = "LOW SPEED — RELEASE X"
+		if engine_management.engaged:
+			engine_management.cut("LOW SPEED CUTOFF — RE-ENGAGE")
+		return Vector3.ZERO
+	_retro_direction = -velocity / speed
+	var forward: Vector3 = -frame.z
+	_retro_error = forward.angle_to(_retro_direction)
+	_retro_ready = _retro_error <= deg_to_rad(12.0) and ship.angular_velocity.length() <= 0.18
+	_retro_status = "READY — SHIFT TO BURN" if _retro_ready else "ACQUIRING"
+	if engine_management.retrograde_burn:
+		if _retro_error > deg_to_rad(18.0) or ship.angular_velocity.length() > 0.3:
+			engine_management.cut("RETROGRADE ALIGNMENT LOST — RE-ENGAGE")
+		else:
+			_retro_status = "RETROGRADE BURN"
+	if _retro_error < 0.003:
+		return Vector3.ZERO
+	var axis: Vector3 = forward.cross(_retro_direction)
+	if axis.length_squared() < 0.00000001:
+		axis = frame.y # deterministic local antipode, not global up
+	var local_axis: Vector3 = frame.transposed() * axis.normalized()
+	return Vector3(local_axis.x, local_axis.y, 0.0) * minf(1.0, _retro_error * 2.2)
+
+func get_propulsion_observation() -> Dictionary:
+	var result: Dictionary = engine_management.observation()
+	result["preset"] = str(settings.control_preset)
+	result["mechanically_constrained"] = _mechanical_grip_active()
+	result["assistance_policy"] = "manual_finite_rcs_only_while_gripped" if _mechanical_grip_active() else "selected_flight_mode"
+	if not is_instance_valid(ship):
+		return result
+	var last: Dictionary = ship.propulsion.last_result
+	result["actual_output"] = float(last.get("main_output", 0.0))
+	if not _is_esdf():
+		return result
+	result["spool_fraction"] = float(last.get("main_spool_fraction", 0.0))
+	result["commanded_rcs_force_n"] = last.get("commanded_rcs_force_n", Vector3.ZERO)
+	result["delivered_rcs_force_n"] = last.get("delivered_rcs_force_n", Vector3.ZERO)
+	result["retrograde"] = {"held": _retro_held, "ready": _retro_ready, "blocked": _retro_blocked,
+		"status": _retro_status, "direction": _retro_direction, "error_rad": _retro_error,
+		"cutoff_speed_m_s": _retro_cutoff_speed, "reference": "world"}
+	var speed: float = ship.linear_velocity.length()
+	var main_capacity: float = 0.0
+	var delivered_main: float = 0.0
+	for nozzle in ship.propulsion.thrusters:
+		if str(nozzle.group) == "main":
+			main_capacity += float(nozzle.max_force_n) * float(nozzle.health)
+	for report in last.get("thrusters", []):
+		if str(report.group) == "main":
+			delivered_main += (report.force_n as Vector3).length()
+	result["delivered_main_force_n"] = delivered_main
+	result["available_main_force_n"] = main_capacity
+	result["actual_output"] = delivered_main / maxf(1.0, float(ship.propulsion.profile.main_force_n))
+	# Ideal free-flight braking moves the complete physical assembly. The
+	# separate low-speed spool cutoff intentionally retains its conservative
+	# hull-mass estimate above.
+	var braking_mass: float = maxf(ship.mass, ship.assembly_nominal_mass_kg)
+	result["braking_reference_mass_kg"] = braking_mass
+	var deceleration: float = main_capacity / braking_mass * float(engine_management.setpoint)
+	var angle: float = (-ship.global_basis.z).angle_to(-ship.linear_velocity.normalized()) if speed > 0.001 else 0.0
+	var profile: Dictionary = ship.propulsion.profile
+	var rates: Vector3 = profile.assisted_rate_rad_s
+	if bool(settings.responsive_rotation):
+		rates = (rates * 2.5).clamp(Vector3.ZERO, Vector3.ONE * 0.65)
+	var rate_scale: float = float(profile.precision_rate_scale) if mode == "precision" else 1.0
+	# The first Rapier trial took 8.08 s to reverse at 4.19 m/s.
+	# Include finite acceleration/deceleration in the advisory rather than
+	# implying that the rate limit is attained instantaneously.
+	var angular_accel: Vector3 = profile.angular_acceleration_rad_s2
+	if bool(settings.responsive_rotation):
+		angular_accel = (profile.brake_angular_acceleration_rad_s2 as Vector3) * 0.55
+	var authority: float = float(settings.precision_scale) if mode == "precision" else 1.0
+	var turn_rate: float = maxf(0.001, minf(rates.x, rates.y) * rate_scale)
+	var turn_accel: float = maxf(0.001, minf(angular_accel.x, angular_accel.y) * authority)
+	var slew_angle: float = maxf(0.0, angle - deg_to_rad(3.0))
+	var slew_time: float = 2.0 * sqrt(slew_angle / turn_accel) if slew_angle <= turn_rate * turn_rate / turn_accel else slew_angle / turn_rate + turn_rate / turn_accel
+	result["ideal_burn_distance_m"] = speed * speed / (2.0 * deceleration) if deceleration > 0.00001 else -1.0
+	result["reorientation_floor_m"] = speed * angle / maxf(0.001, maxf(rates.x, rates.y) * rate_scale)
+	result["reorientation_estimate_m"] = speed * slew_time
+	result["reorientation_estimate_s"] = slew_time
+	result["spool_allowance_m"] = speed * float(profile.main_spool_up_s)
+	return result

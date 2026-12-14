@@ -26,7 +26,10 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 def write_json(path, value):
-    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    # Multi-gigabyte high-rate run archives keep the exact JSON population in
+    # compact form; human-facing manifests and summaries remain indented.
+    options = {"separators": (",", ":")} if Path(path).name == "run.json" else {"indent": 2}
+    path.write_text(json.dumps(value, sort_keys=True, **options) + "\n", encoding="utf-8")
 
 def digest(path):
     with path.open("rb") as stream:
@@ -90,6 +93,19 @@ def ticks(page, count):
     target = state(page)["physics_tick"] + count
     return expect_state(page, "window.astromechaState.physics_tick >= " + str(target), 90000)
 
+def resume_console(page):
+    # Opening the console releases pointer capture asynchronously.  A second M
+    # before the Web observer consumes that release can correctly trigger the
+    # focus-loss safety pause again.  Admit the completed ordinary menu action
+    # before asking to resume; never disable the focus safety or retry a toggle.
+    page.wait_for_function("""() => {
+        const s = window.astromechaState;
+        return s && s.paused && s.menu && document.pointerLockElement === null
+            && s.focus_epoch === window.astromechaFocusEpoch;
+    }""", timeout=20000)
+    page.keyboard.press("KeyM")
+    return expect_state(page, "!window.astromechaState.paused && !window.astromechaState.menu")
+
 def ordinary(browser, url, output, commit):
     context = browser.new_context(viewport={"width": 1280, "height": 720}, accept_downloads=True)
     page = context.new_page()
@@ -97,7 +113,7 @@ def ordinary(browser, url, output, commit):
               "request_failures": [], "responses": [], "status": "FAIL"}
     observe(page, result)
     try:
-        result["cold_start_ms"] = ready(page, url)
+        result["cold_start_ms"] = ready(page, url + "?controls=legacy")
         s = state(page)
         check(result, "actual ordinary main scene / backend / version",
               s["scene"] == "res://scenes/astromecha/asteroid_run.tscn" and s["rapier"] == "0.36.1"
@@ -166,8 +182,7 @@ def ordinary(browser, url, output, commit):
         page.keyboard.press("KeyM")
         expect_state(page, "window.astromechaState.paused && window.astromechaState.menu")
         check(result, "settings pause", True)
-        page.keyboard.press("KeyM")
-        expect_state(page, "!window.astromechaState.paused && !window.astromechaState.menu")
+        resume_console(page)
         if not page.evaluate("document.pointerLockElement === document.getElementById('canvas')"):
             canvas.click()
             page.wait_for_function("document.pointerLockElement === document.getElementById('canvas')", timeout=20000)
@@ -193,8 +208,7 @@ def ordinary(browser, url, output, commit):
         # Clicking a real browser toolbar download must restore keyboard focus.
         page.wait_for_function("document.activeElement === document.getElementById('canvas')", timeout=15000)
         check(result, "download toolbar returns canvas keyboard focus", True)
-        page.keyboard.press("KeyM")
-        expect_state(page, "!window.astromechaState.paused")
+        resume_console(page)
         canvas.click()
         page.wait_for_function("document.pointerLockElement === document.getElementById('canvas')", timeout=20000)
         expect_state(page, "window.astromechaState.armed && window.astromechaState.mouse_captured")
@@ -208,8 +222,7 @@ def ordinary(browser, url, output, commit):
         s = expect_state(page, "window.astromechaState.paused && !window.astromechaState.armed", 15000)
         check(result, "browser focus loss pauses simulation and disarms input", True, s)
         page.locator("#focus").click()
-        page.keyboard.press("KeyM")
-        expect_state(page, "!window.astromechaState.paused")
+        resume_console(page)
         canvas.click()
         page.wait_for_function("document.pointerLockElement === document.getElementById('canvas')", timeout=20000)
         expect_state(page, "window.astromechaState.armed && window.astromechaState.mouse_captured")
@@ -220,7 +233,7 @@ def ordinary(browser, url, output, commit):
         page.wait_for_timeout(1000)
         page.screenshot(path=str(output / "ordinary.png"))
         # Reload the same immutable directory using the same browser context.
-        result["warm_start_ms"] = ready(page, url)
+        result["warm_start_ms"] = ready(page, url + "?controls=legacy")
         check(result, "warm reload retains exact build and real backend",
               page.evaluate("astromechaBuild.commit") == commit and state(page)["backend"] == "RapierPhysicsServer3D")
         check(result, "settings persist on warm reload", abs(state(page)["camera_distance"] - zoom) < .01, {"saved": zoom, "loaded": state(page)["camera_distance"]})

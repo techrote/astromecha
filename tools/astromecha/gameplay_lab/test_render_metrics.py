@@ -1,5 +1,5 @@
 import unittest
-from render_metrics import stats, summarize
+from render_metrics import MIXED_GAMEPLAY_SCENARIOS, stats, summarize
 
 def sample():
     return {"source":{"commit":"x"},"status":"SCRIPT_COMPLETE","scenario":"render-idle",
@@ -25,3 +25,17 @@ class RenderMetricsTests(unittest.TestCase):
         self.assertFalse(summarize(r)[0]["measurement_valid"])
     def test_percentiles(self):
         self.assertEqual(stats(list(range(1,101)))["p99"],99)
+    def test_cumulative_mixed_scope_preserves_strict_performance_scope(self):
+        self.assertIn("cumulative-combined", MIXED_GAMEPLAY_SCENARIOS)
+        self.assertNotIn("render-idle", MIXED_GAMEPLAY_SCENARIOS)
+        r=sample();r["scenario"]="cumulative-combined"
+        r["render_batches"][0]["payload"]["frames"][1][3]=True
+        r["instrumented_browser_drops"]=0
+        r["instrumented_batches"]=[{"payload":{"dropped_total":0,"samples":[
+            {"tick":i,"physics_delta_s":1/60} for i in range(61)]}}]
+        s,_=summarize(r)
+        self.assertFalse(s["measurement_valid"])
+        self.assertTrue(s["mixed_gameplay_measurement_valid"])
+        self.assertEqual(s["mixed_gameplay_physical_sample_count"],61)
+        r["instrumented_batches"][0]["payload"]["dropped_total"]=1
+        self.assertFalse(summarize(r)[0]["mixed_gameplay_measurement_valid"])

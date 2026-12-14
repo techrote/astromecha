@@ -1,0 +1,504 @@
+{
+  "schema": 1,
+  "mission": "ARTICULATED-CONTACT-AND-GRAPPLE-LOCOMOTION-001",
+  "source": {
+    "checkout_rechecked_after_copy": true,
+    "commit": "9c9f2b3001d4a975a7dfca52fa71cf799b42ed4e",
+    "content_sha256": "0797436a6bf863fd1136eb253f551b6013503dc07b76c56ef938ba4de040aa3b",
+    "dirty": false,
+    "disposition": "DRAFT_HOLD",
+    "engine": "4.7.2-stable",
+    "file_count": 377.0,
+    "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "main_scene": "res://scenes/astromecha/asteroid_run.tscn",
+    "owner_acceptance": "NOT_RUN",
+    "rapier": "0.36.1",
+    "repository": "https://github.com/techrote/astromecha",
+    "status_porcelain": "",
+    "tree": "362def475fe4533097c71510e71a890f09f3be61"
+  },
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "backend": "RapierPhysicsServer3D",
+  "rapier": "0.36.1",
+  "engine_binary_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "native_linux_files": [
+    {
+      "bytes": 11108112,
+      "path": "addons/godot-rapier3d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "6a15133604f0aec2b3771c1e2ba951d95289ab901a11ecabe41cec9c65f63914"
+    },
+    {
+      "bytes": 11041256,
+      "path": "addons/godot-rapier3d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "d6e52548e65b27a2d34752de885a46e7ba1525f84172ae053f6c25e0a8475809"
+    }
+  ],
+  "source_integrity": {
+    "source_bytes_unchanged": true,
+    "verified_files": 377
+  },
+  "articulation_checks": 77,
+  "articulation_failures": 0,
+  "actuator_checks": 20,
+  "actuator_failures": 0,
+  "contact_phases": [
+    {
+      "initial_hull_speed_m_s": 0.25,
+      "first_native_antecedent_normal_closing_m_s": 0.250031173229218,
+      "first_force_antecedent_normal_closing_m_s": 0.24998639523983,
+      "first_force_post_solver_normal_closing_m_s": 0.0,
+      "first_force_observed_physics_tick": 1108,
+      "first_force_impulse_epsilon_ns": 1e-06,
+      "hull_contact_frames": 0
+    },
+    {
+      "initial_hull_speed_m_s": 0.5,
+      "first_native_antecedent_normal_closing_m_s": 0.499984234571457,
+      "first_force_antecedent_normal_closing_m_s": 0.499975979328156,
+      "first_force_post_solver_normal_closing_m_s": 0.0,
+      "first_force_observed_physics_tick": 1688,
+      "first_force_impulse_epsilon_ns": 1e-06,
+      "hull_contact_frames": 61
+    },
+    {
+      "initial_hull_speed_m_s": 1.0,
+      "first_native_antecedent_normal_closing_m_s": 1.00000512599945,
+      "first_force_antecedent_normal_closing_m_s": 1.00000512599945,
+      "first_force_post_solver_normal_closing_m_s": 0.727618336677551,
+      "first_force_observed_physics_tick": 2218,
+      "first_force_impulse_epsilon_ns": 1e-06,
+      "hull_contact_frames": 47
+    },
+    {
+      "initial_hull_speed_m_s": 2.0,
+      "first_native_antecedent_normal_closing_m_s": 2.00000929832458,
+      "first_force_antecedent_normal_closing_m_s": 2.00000929832458,
+      "first_force_post_solver_normal_closing_m_s": 0.108190268278122,
+      "first_force_observed_physics_tick": 2725,
+      "first_force_impulse_epsilon_ns": 1e-06,
+      "hull_contact_frames": 18
+    }
+  ],
+  "rotating_contact_witness": {
+    "case": "rotating_contact_velocity",
+    "first_contact_rows": [
+      {
+        "collider_id": 194028504583,
+        "collider_world_position_m": [
+          -5.80018663406372,
+          -0.0826531648635864,
+          -1.36145973205566
+        ],
+        "impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "link": "PortContactPad",
+        "link_id": 193760069090,
+        "link_world_position_m": [
+          -5.7946310043335,
+          -0.0837335139513016,
+          -1.35382628440857
+        ],
+        "native_contact_coordinate_frame": "world_Rapier0.36.1",
+        "native_contact_velocity_phase": "post_solver_contact_callback",
+        "normal_world": [
+          0.67220264673233,
+          -0.0915129110217094,
+          0.734689772129059
+        ],
+        "observation_physics_tick": 3311,
+        "post_solver_collider_point_velocity_m_s": [
+          0.117802366614342,
+          0.00660504493862391,
+          0.0198881980031729
+        ],
+        "post_solver_link_point_velocity_m_s": [
+          -0.160261213779449,
+          0.0249633323401213,
+          -0.190259888768196
+        ],
+        "post_solver_normal_closing_speed_m_s": 0.342988729476929,
+        "post_solver_relative_point_speed_m_s": 0.349025219678879,
+        "post_solver_relative_point_velocity_m_s": [
+          -0.278063595294952,
+          0.0183582864701748,
+          -0.210148081183434
+        ],
+        "post_solver_signed_normal_speed_m_s": -0.342988729476929,
+        "previous_tick_estimate": {
+          "available": true,
+          "collider_point_velocity_m_s": [
+            0.117794685065746,
+            0.00659434031695127,
+            0.0199363026767969
+          ],
+          "collider_point_world_m": [
+            -5.80215072631836,
+            -0.0827630162239075,
+            -1.36179113388062
+          ],
+          "link_point_velocity_m_s": [
+            -0.160237908363342,
+            0.0249676592648029,
+            -0.190238863229752
+          ],
+          "link_point_world_m": [
+            -5.7919602394104,
+            -0.0841495096683502,
+            -1.35065543651581
+          ],
+          "method": "same_material_points_reconstructed_from_previous_native_rigid_state_not_exact_TOI",
+          "normal_closing_speed_m_s": 0.342962235212326,
+          "normal_world": [
+            0.671896278858185,
+            -0.0915968716144562,
+            0.734959483146667
+          ],
+          "observation_tick": 3311,
+          "relative_point_speed_m_s": 0.349017649888992,
+          "relative_point_velocity_m_s": [
+            -0.278032600879669,
+            0.0183733180165291,
+            -0.210175171494484
+          ],
+          "sample_interval_s": 0.0166666666666667,
+          "sample_tick": 3310,
+          "signed_normal_speed_m_s": -0.342962235212326
+        },
+        "reported_local_normal": [
+          0.67220264673233,
+          -0.0915129110217094,
+          0.734689772129059
+        ],
+        "reported_local_position_m": [
+          -5.7946310043335,
+          -0.0837335139513016,
+          -1.35382628440857
+        ],
+        "step_mean_force_n": 0.0
+      }
+    ],
+    "initial_target_angular_velocity_rad_s": [
+      -0.00222295592539012,
+      0.0243792589753866,
+      0.00507052661851048
+    ],
+    "initial_target_center_world_m": [
+      -5.04166460037231,
+      0.54489141702652,
+      -6.06277275085449
+    ],
+    "maximum_target_point_velocity_error_m_s": 5.79051402382902e-06,
+    "target_point_rotation_speed_m_s": 0.119651697576046
+  },
+  "actuator_transactions": [
+    {
+      "actuator": {
+        "angular_error_rad": 0.399999797344208,
+        "delivered_pair_work_j": -1.76774597167969,
+        "delivered_torque_nm": [
+          2686.99682617188,
+          -474.561004638672,
+          235.506195068359
+        ],
+        "joint": "shoulder",
+        "limit_nm": 9000.0,
+        "native_final_relative_angular_velocity_rad_s": [
+          0.214693665504456,
+          0.108496323227882,
+          -0.0503121614456177
+        ],
+        "native_initial_relative_angular_velocity_rad_s": [
+          -0.24966949224472,
+          0.120591521263123,
+          0.0102562215179205
+        ],
+        "relative_angular_velocity_rad_s": [
+          -0.24966949224472,
+          0.120591521263123,
+          0.0102562215179205
+        ],
+        "requested_torque_nm": [
+          4838.54541015625,
+          -530.602111816406,
+          -45.1272125244141
+        ],
+        "saturation": 0.304302951388889,
+        "stable_requested_torque_nm": [
+          2686.99682617188,
+          -474.561004638672,
+          235.506195068359
+        ],
+        "work_measurement": "immediate_native_torque_pair_boundary_at_fixed_dt"
+      },
+      "angular_pair_residual_kg_m2_s": 9.64343507803278e-06,
+      "axis_world": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "case": "immediate_native_torque_transaction",
+      "child_angular_impulse_error_kg_m2_s": 3.84438408218557e-06,
+      "child_mass_kg": 450.0,
+      "dt_s": 0.0166666666666667,
+      "linear_pair_residual_ns": 0.0,
+      "native_kinetic_change_j": -1.76774549484253,
+      "parent_angular_impulse_error_kg_m2_s": 8.38203231978696e-06,
+      "parent_mass_kg": 650.0,
+      "reported_work_j": -1.76774597167969,
+      "scope": "isolated native torque-call boundary; excludes later joint and contact solving",
+      "work_error_j": 4.76837158203125e-07
+    },
+    {
+      "actuator": {
+        "angular_error_rad": 0.399999797344208,
+        "delivered_pair_work_j": 6.4377695719401,
+        "delivered_torque_nm": [
+          508.75146484375,
+          1951.77880859375,
+          446.347045898438
+        ],
+        "joint": "shoulder",
+        "limit_nm": 9000.0,
+        "native_final_relative_angular_velocity_rad_s": [
+          -0.12238123267889,
+          0.392010033130646,
+          -0.0958217233419418
+        ],
+        "native_initial_relative_angular_velocity_rad_s": [
+          -0.24977970123291,
+          0.120394200086594,
+          0.0101710669696331
+        ],
+        "relative_angular_velocity_rad_s": [
+          -0.24977970123291,
+          0.120394200086594,
+          0.0101710669696331
+        ],
+        "requested_torque_nm": [
+          1099.03112792969,
+          3210.26538085938,
+          -44.7527847290039
+        ],
+        "saturation": 0.229532362196181,
+        "stable_requested_torque_nm": [
+          508.75146484375,
+          1951.77880859375,
+          446.347045898438
+        ],
+        "work_measurement": "immediate_native_torque_pair_boundary_at_fixed_dt"
+      },
+      "angular_pair_residual_kg_m2_s": 7.95403866504785e-06,
+      "axis_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "case": "immediate_native_torque_transaction",
+      "child_angular_impulse_error_kg_m2_s": 1.9073486328125e-06,
+      "child_mass_kg": 450.0,
+      "dt_s": 0.0166666666666667,
+      "linear_pair_residual_ns": 0.0,
+      "native_kinetic_change_j": 6.4377703666687,
+      "parent_angular_impulse_error_kg_m2_s": 8.64904268382816e-06,
+      "parent_mass_kg": 650.0,
+      "reported_work_j": 6.4377695719401,
+      "scope": "isolated native torque-call boundary; excludes later joint and contact solving",
+      "work_error_j": 7.94728596709149e-07
+    },
+    {
+      "actuator": {
+        "angular_error_rad": 0.399999797344208,
+        "delivered_pair_work_j": 1.7644780476888,
+        "delivered_torque_nm": [
+          859.874328613281,
+          84.9369201660156,
+          963.655578613281
+        ],
+        "joint": "shoulder",
+        "limit_nm": 9000.0,
+        "native_final_relative_angular_velocity_rad_s": [
+          -0.198163092136383,
+          -0.0122686699032784,
+          0.599723219871521
+        ],
+        "native_initial_relative_angular_velocity_rad_s": [
+          -0.24977970123291,
+          0.120394200086594,
+          0.0101710669696331
+        ],
+        "relative_angular_velocity_rad_s": [
+          -0.24977970123291,
+          0.120394200086594,
+          0.0101710669696331
+        ],
+        "requested_torque_nm": [
+          1099.03125,
+          -529.734375,
+          3695.24755859375
+        ],
+        "saturation": 0.143811876085069,
+        "stable_requested_torque_nm": [
+          859.874328613281,
+          84.9369201660156,
+          963.655578613281
+        ],
+        "work_measurement": "immediate_native_torque_pair_boundary_at_fixed_dt"
+      },
+      "angular_pair_residual_kg_m2_s": 4.5798715291312e-06,
+      "axis_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "case": "immediate_native_torque_transaction",
+      "child_angular_impulse_error_kg_m2_s": 6.33045101494645e-06,
+      "child_mass_kg": 450.0,
+      "dt_s": 0.0166666666666667,
+      "linear_pair_residual_ns": 0.0,
+      "native_kinetic_change_j": 1.76447677612305,
+      "parent_angular_impulse_error_kg_m2_s": 6.84805218043039e-06,
+      "parent_mass_kg": 650.0,
+      "reported_work_j": 1.7644780476888,
+      "scope": "isolated native torque-call boundary; excludes later joint and contact solving",
+      "work_error_j": 1.27156575513432e-06
+    }
+  ],
+  "max_corrected_actuator_work_error_j": 1.27156575513432e-06,
+  "max_corrected_angular_pair_residual_kg_m2_s": 9.64343507803278e-06,
+  "evidence_files": [
+    {
+      "file": "native-articulation-contact-final.json.gz",
+      "scope": "CLEAN_SOURCE_NATIVE_CONTACT_AND_ARTICULATION",
+      "source": {
+        "checkout_rechecked_after_copy": true,
+        "commit": "9c9f2b3001d4a975a7dfca52fa71cf799b42ed4e",
+        "content_sha256": "0797436a6bf863fd1136eb253f551b6013503dc07b76c56ef938ba4de040aa3b",
+        "dirty": false,
+        "disposition": "DRAFT_HOLD",
+        "engine": "4.7.2-stable",
+        "file_count": 377.0,
+        "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+        "main_scene": "res://scenes/astromecha/asteroid_run.tscn",
+        "owner_acceptance": "NOT_RUN",
+        "rapier": "0.36.1",
+        "repository": "https://github.com/techrote/astromecha",
+        "status_porcelain": "",
+        "tree": "362def475fe4533097c71510e71a890f09f3be61"
+      },
+      "sha256": "78509742bbe2c07892069488270213e0c2d4673aafd9bfe73587f68ae38c707b",
+      "raw_sha256": "81a1375065cee984ab553409d7c0854c3b9de5197591ac967484440175b243ec",
+      "checks": 77,
+      "failures": 0,
+      "failed_checks": []
+    },
+    {
+      "file": "native-actuator-work-final.json.gz",
+      "scope": "CLEAN_SOURCE_IMMEDIATE_NATIVE_TORQUE_TRANSACTION",
+      "source": {
+        "checkout_rechecked_after_copy": true,
+        "commit": "9c9f2b3001d4a975a7dfca52fa71cf799b42ed4e",
+        "content_sha256": "0797436a6bf863fd1136eb253f551b6013503dc07b76c56ef938ba4de040aa3b",
+        "dirty": false,
+        "disposition": "DRAFT_HOLD",
+        "engine": "4.7.2-stable",
+        "file_count": 377.0,
+        "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+        "main_scene": "res://scenes/astromecha/asteroid_run.tscn",
+        "owner_acceptance": "NOT_RUN",
+        "rapier": "0.36.1",
+        "repository": "https://github.com/techrote/astromecha",
+        "status_porcelain": "",
+        "tree": "362def475fe4533097c71510e71a890f09f3be61"
+      },
+      "sha256": "4c6c7df652163e7abdcb2c51aded4be211d1d33d9e6967c68d63379669e5c6b7",
+      "raw_sha256": "5b805b435d87e6f5f50f1e8b51d34ba31715fa2d2d47c2570aa6912e5d608a78",
+      "checks": 20,
+      "failures": 0,
+      "failed_checks": []
+    },
+    {
+      "file": "adverse-delayed-actuator-work.json.gz",
+      "scope": "DEVELOPMENT_REAL_DEFERRED_WORK_COUNTER_FAILURE",
+      "source": {
+        "checkout_rechecked_after_copy": true,
+        "commit": "820dcb1ef8d42e49823fc238b1e5491815bf116b",
+        "content_sha256": "d0cc4d84ddc4cc367363af9e19f5ff097897c4564aa333b92d1a5b9158f3d9ef",
+        "dirty": true,
+        "disposition": "DRAFT_HOLD",
+        "engine": "4.7.2-stable",
+        "file_count": 377.0,
+        "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+        "main_scene": "res://scenes/astromecha/asteroid_run.tscn",
+        "owner_acceptance": "NOT_RUN",
+        "rapier": "0.36.1",
+        "repository": "https://github.com/techrote/astromecha",
+        "status_porcelain": "?? tests/astromecha/arms/actuator_wrench_test.gd",
+        "tree": "019787700e785f142fa4bf97693a269d402ce191"
+      },
+      "sha256": "a2bb67fb0eab6fc2349a91c280ed91fcb15280a13c3c76c465c97fd23f2815a4",
+      "raw_sha256": "2358fa239b74aa37f452afa004b6e3f7d5f353e192e2a6c1d1432413fbf79b8c",
+      "checks": 20,
+      "failures": 3,
+      "failed_checks": [
+        "reported_actuator_work_matches_immediate_native_kinetic_change_axis_0",
+        "reported_actuator_work_matches_immediate_native_kinetic_change_axis_1",
+        "reported_actuator_work_matches_immediate_native_kinetic_change_axis_2"
+      ]
+    },
+    {
+      "file": "adverse-mixed-phase-harness.json.gz",
+      "scope": "DEVELOPMENT_HARNESS_PHASE_ERROR_PLUS_DEFERRED_WORK_FAILURE",
+      "source": {
+        "checkout_rechecked_after_copy": true,
+        "commit": "820dcb1ef8d42e49823fc238b1e5491815bf116b",
+        "content_sha256": "d35da3e42a3fa0836ff51aada1bc2150635dd86cfd14f159c7330791ae21ef6a",
+        "dirty": true,
+        "disposition": "DRAFT_HOLD",
+        "engine": "4.7.2-stable",
+        "file_count": 377.0,
+        "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+        "main_scene": "res://scenes/astromecha/asteroid_run.tscn",
+        "owner_acceptance": "NOT_RUN",
+        "rapier": "0.36.1",
+        "repository": "https://github.com/techrote/astromecha",
+        "status_porcelain": "?? tests/astromecha/arms/actuator_wrench_test.gd",
+        "tree": "019787700e785f142fa4bf97693a269d402ce191"
+      },
+      "sha256": "b8cfa7344b2d4b0f9fdd83411f3f7e52780986a9fde42a9ac69789222e9e70cd",
+      "raw_sha256": "f6ca6184eed50af7d19dc161b090847520cfe43ce1d0051cccc1e39be517ca48",
+      "checks": 19,
+      "failures": 9,
+      "failed_checks": [
+        "actual_native_angular_impulse_equals_torque_dt_axis_0",
+        "internal_torque_pair_preserves_angular_momentum_axis_0",
+        "reported_actuator_work_matches_immediate_native_kinetic_change_axis_0",
+        "actual_native_angular_impulse_equals_torque_dt_axis_1",
+        "internal_torque_pair_preserves_angular_momentum_axis_1",
+        "reported_actuator_work_matches_immediate_native_kinetic_change_axis_1",
+        "actual_native_angular_impulse_equals_torque_dt_axis_2",
+        "internal_torque_pair_preserves_angular_momentum_axis_2",
+        "reported_actuator_work_matches_immediate_native_kinetic_change_axis_2"
+      ]
+    }
+  ],
+  "limitations": [
+    "One-step antecedent material-point estimate is not exact time of impact.",
+    "Post-solver contact velocity is not approach speed.",
+    "Predictive manifold rows can have zero impulse and positive surface separation.",
+    "Immediate torque transaction evidence excludes later native joint/contact work.",
+    "General native angular momentum/contact limitations and owner acceptance remain separate."
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "status": "retained_adverse_with_bounded_pilot_correction",
+  "application_commit": "c4dd7523826f7d860a3e4b47e492aa6002f0f574",
+  "application_tree": "521b08ff5311058769091eb1e96c399a313dbf62",
+  "workflow_run": 49072586515,
+  "job_id": 150949594392,
+  "artifact": {
+    "id": 16659796147,
+    "bytes": 386397461,
+    "sha256": "46f65e47382ed2eb6c237fc325ac6dc55a65122300bf7bceb70707763a806834",
+    "url": "https://github.com/techrote/astromecha/actions/runs/49072586515/artifacts/16659796147"
+  },
+  "failure": "finite Precision trim did not position and arrest transverse reacquisition motion",
+  "stage": {
+    "start_tick": 13764,
+    "final_tick": 23998,
+    "budget_s": 169.30416218286553,
+    "initial_tangential_error_m": 8.729770541886259,
+    "minimum_observed_error_m": 6.71759408729728,
+    "minimum_error_tick": 22139,
+    "final_trace_error_m": 6.926006990326186,
+    "initial_trace_normal_gap_m": 12.367540138416377,
+    "final_trace_normal_gap_m": 38.791852021319436,
+    "native_target_angular_velocity_rad_s": [
+      -0.00111994333565235,
+      0.0009596953750588,
+      0.000225091425818391
+    ],
+    "last_normal_alignment_cosine": 0.9694166122940512,
+    "observed_transverse_speed_range_m_s": [
+      0.03,
+      0.05
+    ],
+    "typical_loop_spacing_s": 1.5
+  },
+  "diagnosis": "Unarrested outward coast amplified the rotating material plane's projection motion. The old pilot subtracted only target COM translation and therefore measured incorrect progress. Admission-only Precision pulses also supplied substantially less mean translation than the existing geometry-derived budget planned.",
+  "corrections": [
+    "Physically face the material normal, retain stowed >=7m/native-contact-free clearance, and explicitly engage/cut a low main burn to arrest outward separation before transverse staging.",
+    "Use the existing identity-matched native closed-system body COM, linear and angular velocity. Differentiate the actual P(surface+1.2*up-shoulder) error with P=I-n*n^T, surface/shoulder point velocities, up rotation and the changing normal.",
+    "Use stage-only finite Precision dwell capped0.6s, bounded by the smallest selected-axis velocity deficit, nominal0.096 lateral/0.072 vertical acceleration and0.20s release reserve. Release keys before logging. Keep contact-approach pulses unchanged."
+  ],
+  "unchanged": [
+    "Physics and actuator forces",
+    "Geometry-derived stage budget",
+    "0.14m/s planned relative stage speed",
+    "0.45m position and0.035m/s settle criteria",
+    "0.25m/s hull and0.251m/s native material-point contact envelope",
+    "Ordinary controls and explicit engine authority"
+  ],
+  "validation": {
+    "independent_finite_difference_derivative": {
+      "sample": "retained final c4 Chromium native state",
+      "dt_s": 0.0001,
+      "error_m_s": 0.000005400942477943507,
+      "old_com_only_velocity": [
+        0.001014237091689768,
+        0.027518719681692012,
+        -0.008125203886316046
+      ],
+      "actual_projected_error_closing_velocity": [
+        -0.03535306447611572,
+        -0.020230102054233215,
+        0.014370233592808233
+      ],
+      "actual_progress_along_error_m_s": -0.023871641718601712,
+      "pass": true
+    },
+    "python_compile": "PASS",
+    "actual_browser": "pending exact successor campaign"
+  },
+  "other_retained_failure": {
+    "browser": "Firefox Standard",
+    "job_id": 150949594408,
+    "artifact_id": 16658978771,
+    "sha256": "36a46af8b2aba4612cb04481d9a2d92e7f0784464982d87fd9eac8367acd792e",
+    "bytes": 414657766,
+    "error": "same finite Precision stage timeout; detailed independent trace not yet inspected"
+  }
+}

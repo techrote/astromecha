@@ -66,7 +66,7 @@ func _draw() -> void:
 	var speed: float = float(state.get("speed_m_s", 0.0))
 	_panel(Rect2(pad, pad, 357.0 * s, 78.0 * s))
 	_text(Vector2(pad + 18.0 * s, pad + 30.0 * s), "A S T R O M E C H A", 22, INK)
-	_text(Vector2(pad + 18.0 * s, pad + 57.0 * s), "RIG 01  /  " + profile + "  /  003 EXPERIMENT", 12, MUTED)
+	_text(Vector2(pad + 18.0 * s, pad + 57.0 * s), "RIG 01  /  " + profile + "  /  CUMULATIVE 001", 12, MUTED)
 	var mode_width: float = 270.0 * s
 	_panel(Rect2(size.x * 0.5 - mode_width * 0.5, pad, mode_width, 55.0 * s))
 	_text_center(Vector2(size.x * 0.5, pad + 24.0 * s), mode, 18, CYAN if mode != "MANUAL" else AMBER)
@@ -75,8 +75,9 @@ func _draw() -> void:
 	var align_text: String = "ALIGN ON / " + str(align.get("status", "ACQUIRING")) if bool(align.get("active", false)) else "ALIGN OFF"
 	if bool(align.get("manual_interrupted", false)):
 		align_text = str(align.get("status", "INTERRUPTED"))
-	_text_center(Vector2(size.x * 0.5, pad + 75.0 * s), align_text + "  /  F " + str(align.get("activation_policy", "hold")).to_upper(), 11, CYAN if str(align.get("status", "")) == "ALIGNED" else AMBER)
-	_text_center(Vector2(size.x * 0.5, pad + 94.0 * s), str(state.get("camera_label", "FREE VIEW")) + "  /  R TOGGLE", 11, CYAN)
+	var align_hint: String = "GRIP / MANUAL A G · C V" if _gripped_esdf() else align_text + ("  /  Q " if _esdf_hud() else "  /  F ") + str(align.get("activation_policy", "hold")).to_upper()
+	_text_center(Vector2(size.x * 0.5, pad + 75.0 * s), align_hint, 11, CYAN if str(align.get("status", "")) == "ALIGNED" else AMBER)
+	_text_center(Vector2(size.x * 0.5, pad + 94.0 * s), str(state.get("camera_label", "FREE VIEW")) + ("  /  T TOGGLE" if _esdf_hud() else "  /  R TOGGLE"), 11, CYAN)
 	_draw_target(pad, s)
 	_draw_flight_instruments(pad, s, tele, speed)
 	_draw_tool(pad, s, tool)
@@ -88,7 +89,7 @@ func _draw() -> void:
 	if help_visible:
 		_draw_help(pad, s)
 	else:
-		_text_center(Vector2(size.x * 0.5, size.y - 35.0 * s), "W / SHIFT MAIN   ·   B BRAKE   ·   F ALIGN HULL   ·   LMB FIRE   ·   G TOOL   ·   T TARGET   ·   " + ("H" if OS.has_feature("web") else "F1") + " CONTROLS", 13, MUTED)
+		_text_center(Vector2(size.x * 0.5, size.y - 35.0 * s), ("SHIFT ENGINE · E/D THROTTLE · X RETROGRADE · U ARMS · I REACH · O GRIP · " if _esdf_hud() else "W / SHIFT MAIN   ·   B BRAKE   ·   F ALIGN HULL   ·   LMB FIRE   ·   G TOOL   ·   T TARGET   ·   ") + ("H" if OS.has_feature("web") else "F1") + " CONTROLS", 13, MUTED)
 	if bool(state.get("capturing", false)):
 		_text(Vector2(pad + 4.0 * s, pad + 100.0 * s), "● PERFORMANCE CAPTURE  /  " + ("P" if OS.has_feature("web") else "F9") + " STOP", 13, AMBER)
 	if _notice_time > 0.0:
@@ -105,6 +106,9 @@ func _draw_flight_instruments(pad: float, s: float, tele: Dictionary, speed: flo
 	_text(Vector2(pad + 18.0 * s, y + 24.0 * s), "VELOCITY", 11, MUTED)
 	_text(Vector2(pad + 18.0 * s, y + 67.0 * s), "%05.1f" % speed, 38, INK)
 	_text(Vector2(pad + 172.0 * s, y + 65.0 * s), "m/s", 17, MUTED)
+	if _esdf_hud():
+		_draw_esdf_engine(pad, y, s)
+		return
 	var throttle: float = float(state.get("main_throttle", 0.0))
 	var output: float = float(state.get("main_output", throttle))
 	_text(Vector2(pad + 18.0 * s, y + 96.0 * s), "MAIN  %3d%%" % roundi(throttle * 100.0), 13, AMBER if throttle > 0.0 else MUTED)
@@ -128,7 +132,7 @@ func _draw_tool(pad: float, s: float, tool: Dictionary) -> void:
 	if bool(state.get("retained_target_off_view", false)):
 		status = "TARGET OFF VIEW / FIRE INHIBITED"
 	elif bool(tool.get("aim_limited", false)):
-		status = "OUT OF ARC / F TO ALIGN HULL"
+		status = _tool_arc_hint()
 	elif float(tool.get("cooldown_s", 0.0)) > 0.0:
 		status = "RECHARGING  %.1f s" % float(tool.get("cooldown_s", 0.0))
 	elif not bool(tool.get("ready", true)):
@@ -136,7 +140,7 @@ func _draw_tool(pad: float, s: float, tool: Dictionary) -> void:
 	_text(Vector2(x + 18.0 * s, y + 76.0 * s), status, 13, AMBER)
 	_text(Vector2(x + 18.0 * s, y + 108.0 * s), "%d CHUNKS DETACHED" % int(tool.get("detached_count", 0)), 14, INK)
 	_text(Vector2(x + 18.0 * s, y + 132.0 * s), "%.1f t EXCAVATED" % (float(tool.get("detached_mass_kg", 0.0)) / 1000.0), 12, MUTED)
-	_text(Vector2(x + 230.0 * s, y + 145.0 * s), "G SWITCH TOOL", 10, MUTED)
+	_text(Vector2(x + 230.0 * s, y + 145.0 * s), "TOOL IN CONSOLE" if _esdf_hud() else "G SWITCH TOOL", 10, MUTED)
 
 func _draw_target(pad: float, s: float) -> void:
 	var width: float = 365.0 * s
@@ -149,9 +153,9 @@ func _draw_target(pad: float, s: float) -> void:
 		var closing: float = float(state.get("closing_speed_m_s", 0.0))
 		_text(Vector2(x + 18.0 * s, pad + 53.0 * s), "%0.0f m" % distance, 20, CYAN)
 		_text(Vector2(x + 158.0 * s, pad + 53.0 * s), "%+.1f m/s CLOSING" % closing, 13, AMBER if closing > 10.0 else INK)
-		_text(Vector2(x + 18.0 * s, pad + 77.0 * s), str(state.get("target_range_label", "OBJECT CENTRE")) + "  ·  T SELECT  /  Y RELATIVE", 10, MUTED)
+		_text(Vector2(x + 18.0 * s, pad + 77.0 * s), str(state.get("target_range_label", "OBJECT CENTRE")) + ("  ·  REFERENCE IN CONSOLE" if _esdf_hud() else "  ·  T SELECT  /  Y RELATIVE"), 10, MUTED)
 	else:
-		_text(Vector2(x + 18.0 * s, pad + 54.0 * s), "T SELECTS THE OBJECT UNDER YOUR AIM", 11, MUTED)
+		_text(Vector2(x + 18.0 * s, pad + 54.0 * s), "SELECT REFERENCE IN FLIGHT CONSOLE" if _esdf_hud() else "T SELECTS THE OBJECT UNDER YOUR AIM", 11, MUTED)
 		_text(Vector2(x + 18.0 * s, pad + 77.0 * s), "POINTING AND TRAVEL ARE DIFFERENT", 10, CYAN)
 	if bool(state.get("reference_assist", false)):
 		_text(Vector2(x + 11.0 * s, pad + 115.0 * s), "TARGET-RELATIVE DAMPING", 12, CYAN)
@@ -171,15 +175,15 @@ func _draw_reticles(s: float, tool: Dictionary) -> void:
 			draw_circle(heading, 4.0 * s, MUTED, false, 1.0, true)
 			_text(heading + Vector2(10.0, -8.0) * s, "HULL", 10, MUTED)
 		else:
-			_text_center(Vector2(center.x, 154.0 * s), "HULL HEADING OFF VIEW  /  R LOCK  /  F ALIGN", 11, MUTED)
+			_text_center(Vector2(center.x, 154.0 * s), _off_view_hint(), 11, MUTED)
 	elif bool(state.get("hull_off_view", false)):
-		_text_center(Vector2(center.x, 154.0 * s), "HULL HEADING OFF VIEW  /  R LOCK  /  F ALIGN", 11, MUTED)
+		_text_center(Vector2(center.x, 154.0 * s), _off_view_hint(), 11, MUTED)
 	if bool(state.get("retained_target_off_view", false)):
 		_text_center(Vector2(center.x, center.y + 98.0 * s), "WORLD TARGET OFF VIEW / FIRING INHIBITED / MOVE MOUSE TO RETARGET", 11, AMBER)
 	elif bool(state.get("alignment", {}).get("target_retained", false)):
 		_text(aim + Vector2(26.0, -25.0) * s, "WORLD AIM", 10, CYAN)
 	if bool(tool.get("aim_limited", false)):
-		_text_center(aim + Vector2(0, 38.0 * s), "OUT OF ARC  /  F TO ALIGN HULL", 11, AMBER)
+		_text_center(aim + Vector2(0, 38.0 * s), _tool_arc_hint(), 11, AMBER)
 	if bool(state.get("tool_point_visible", false)):
 		var actual: Vector2 = state.get("tool_screen", aim)
 		var d: float = 7.0 * s
@@ -188,7 +192,7 @@ func _draw_reticles(s: float, tool: Dictionary) -> void:
 	if bool(state.get("freelook", false)):
 		_text_center(Vector2(center.x, center.y + 70.0 * s), "CAMERA ORBIT  /  RELEASE TO KEEP VIEW", 11, MUTED)
 	elif bool(state.get("recovery_camera", false)):
-		_text_center(Vector2(center.x, center.y + 70.0 * s), "HULL TUMBLE  /  HOLD B TO RECOVER", 12, AMBER)
+		_text_center(Vector2(center.x, center.y + 70.0 * s), "HULL TUMBLE / ACRO RATE DAMPING" if _esdf_hud() else "HULL TUMBLE  /  HOLD B TO RECOVER", 12, AMBER)
 
 func _draw_velocity(s: float, speed: float) -> void:
 	if speed < 0.15:
@@ -257,6 +261,7 @@ func _draw_diagnostics(pad: float, s: float, tele: Dictionary) -> void:
 	rows.append("Frame %.2f ms  |  physics %.2f ms" % [float(state.get("frame_ms", 0.0)), float(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)) * 1000.0])
 	rows.append("Strike %.2f ms  |  worst %.2f ms" % [float(world.get("last_destruction_ms", 0.0)), float(world.get("maximum_destruction_ms", 0.0))])
 	rows.append(("P" if OS.has_feature("web") else "F9") + " records a sustained performance capture")
+
 	for index in range(rows.size()):
 		_text(rect.position + Vector2(14.0 * s, (23.0 + index * 22.0) * s), rows[index], 12, CYAN if index == 0 else INK)
 
@@ -267,6 +272,22 @@ func _draw_help(pad: float, s: float) -> void:
 	var rows: Array[String] = [
 		"FLIGHT REFERENCE / " + ("H" if OS.has_feature("web") else "F1"), "W / Shift  —  hold main engines", "Mouse wheel  —  zoom (optional throttle)", "X  —  cut main throttle immediately", "Z / S  —  fine forward / reverse", "A / D  —  lateral translation", "Space / " + ("V" if OS.has_feature("web") else "Ctrl") + "  —  vertical translation", "Mouse  —  aim only; C centres reticle", "Arrows  —  pitch / yaw; Q / E roll", "B  —  finite braking; turn early", "Tab or 1 / 2 / 3  —  flight mode", "RMB  —  orbit camera; view stays", "F  —  align hull (hold or chosen toggle)", "R  —  toggle full hull camera lock", "RMB + Q / E  —  camera-only roll", "LMB  —  fire; G switches tool", "T  —  select reference; Y relative assist", ("M console  —  translation / rotation damping" if OS.has_feature("web") else "F4 / F5  —  translation / rotation damping"), ("M" if OS.has_feature("web") else "Esc") + "  —  pause and tune / restart", ("J  —  diagnostics; P capture" if OS.has_feature("web") else "F3  —  diagnostics; F9 capture"), "", "CONTROLLER", "Left stick translate; right stick rotate", "RT main / LT brake; bumpers up / down", "A fire; B tool; X target; Y flight mode", "D-pad left / right roll; Start console"
 	]
+	if _esdf_hud():
+		rows = ["ESDF FLIGHT REFERENCE / " + ("H" if OS.has_feature("web") else "F1"), "Shift — toggle main engine", "E / D — tap 2.5%; hold >0.20s: 35%/s",
+			"X — hold to align retrograde; Shift to burn", "No reverse engine or universal brake",
+			"S / F — lateral thrust; Space / Z — vertical", "Ctrl descent native; optional in browser (avoid shortcuts)",
+			"A / G — yaw; W / R — roll; C / V — pitch", "Q — explicit hull alignment, hold or toggle",
+			"Mouse — independent aim; LMB — fire", "RMB — spherical orbit; RMB + W/R — camera roll",
+			"T — full attitude camera lock", "Wheel — camera rest distance",
+			"Tab — flight mode (Acro, Manual, Assisted, Precision)",
+			"Acro arrests spin but coasts in translation", "M / Esc — flight console; cuts main engine",
+			"Console — references, tool, assistance, rendering",
+			"J — diagnostics; P — capture; Backspace — centre aim",
+			"U — arm mode; I — reach / stow",
+			"O — grip / release; [ / ] — pull / push",
+			"N — select arm; Backslash — reset arm course",
+			"Console — arm courses and historical flight preset",
+			"Grips use finite force; cut propulsion before contact"]
 	for index in range(rows.size()):
 		_text(rect.position + Vector2(18.0 * s, (28.0 + index * 22.0) * s), rows[index], 12 if index > 0 else 16, CYAN if index == 0 or rows[index] == "CONTROLLER" else INK)
 
@@ -289,23 +310,26 @@ func _build_menu() -> void:
 	_label(column, "Simulation paused. Settings are saved on this machine.", 14, MUTED)
 	_button(column, "RESUME FLIGHT  ·  " + ("M" if OS.has_feature("web") else "ESC"), "resume", true)
 	_heading(column, "CONTROL AND ASSISTANCE")
-	_option(column, "Flight mode", "mode", ["Manual inertial", "Assisted manoeuvring", "Precision operation"], ["manual", "assisted", "precision"])
+	_option(column, "Control preset", "control_preset", ["ESDF propulsion management", "Historical integrated controls"], ["esdf", "legacy"])
+	_option(column, "Flight mode", "mode", ["Manual inertial", "Assisted manoeuvring", "Precision operation", "Acro rate / inertial translation"], ["manual", "assisted", "precision", "acro"])
 	_option(column, "Trim reference", "translation_frame", ["Spacecraft axes", "Camera axes"], ["hull", "camera"])
-	_label(column, "Mouse aims independently. Arrows turn the hull; F explicitly aligns it.", 13, MUTED)
-	_option(column, "F alignment activation", "alignment_activation", ["Hold F (default)", "Press F to toggle"], ["hold", "toggle"])
-	_label(column, "Manual attitude or orbit cancels alignment. A new F press is required.", 13, MUTED)
+	_option(column, "Attitude reference (ESDF)", "rotation_frame", ["Spacecraft axes", "Camera axes"], ["hull", "camera"])
+	_toggle(column, "Allow Ctrl descent on Web (Z is browser-safe)", "ctrl_descent")
+	_label(column, "Mouse aims independently. ESDF: Q aligns, X requests retrograde; legacy: F aligns.", 13, MUTED)
+	_option(column, "Explicit alignment activation", "alignment_activation", ["Hold Q / F (default)", "Press Q / F to toggle"], ["hold", "toggle"])
+	_label(column, "Manual attitude or orbit cancels target alignment. Release and press Q / F again.", 13, MUTED)
 	_heading(column, "EXPERIMENTAL SPACE CAMERA")
-	_button(column, "TOGGLE FULL HULL ATTITUDE LOCK  ·  R", "camera_lock", true)
-	_label(column, "RMB orbits without poles; RMB + Q/E rolls the view and disengages lock.", 13, MUTED)
+	_button(column, "TOGGLE FULL HULL ATTITUDE LOCK  ·  T / LEGACY R", "camera_lock", true)
+	_label(column, "RMB orbits without poles; ESDF RMB + W/R rolls the view (legacy Q/E).", 13, MUTED)
 	_option(column, "Camera following", "camera_follow", ["Rigid reference", "Radial elastic tether", "Three-dimensional elastic centre"], ["rigid", "radial", "elastic_3d"])
 	_slider(column, "Tether rest distance (m)", "camera_distance", 13.0, 45.0, 1.0)
 	_slider(column, "Spring response (rad/s)", "camera_omega", 1.0, 10.0, 0.5)
 	_slider(column, "Damping ratio", "camera_damping", 0.5, 2.0, 0.1)
 	_slider(column, "Maximum displacement (m)", "camera_max_displacement", 0.0, 8.0, 0.5)
-	_label(column, "Locked view uses axial elasticity to preserve straight-astern geometry. Hold F with R to retain a world-space aim point; mouse motion retargets it.", 13, MUTED)
+	_label(column, "Locked view uses axial elasticity to preserve straight-astern geometry. Explicit alignment with hull lock retains a world-space aim point; mouse motion retargets it.", 13, MUTED)
 	_heading(column, "INPUT AND ASSISTANCE TUNING")
 	_toggle(column, "Responsive finite turning authority", "responsive_rotation")
-	_toggle(column, "Wheel latches main throttle (off: camera zoom)", "wheel_throttle")
+	_toggle(column, "Legacy only: wheel latches main throttle", "wheel_throttle")
 	_toggle(column, "Invert aim cursor Y", "invert_y")
 	_toggle(column, "Invert controller pitch", "controller_invert_y")
 	_toggle(column, "Translation damping in assisted modes", "translation_assist")
@@ -330,6 +354,11 @@ func _build_menu() -> void:
 	_button(column, "HEAVY INDUSTRIAL  ·  deliberate, 14 tonne machinery", "profile", "industrial")
 	_button(column, "BALANCED ORBITAL  ·  intermediate mass and authority", "profile", "balanced")
 	_button(column, "SURVEY RIG  ·  lighter and more agile", "profile", "survey")
+	_heading(column, "TOOL AND OPERATING REFERENCE")
+	_button(column, "CYCLE MOUNTED TOOL", "tool_mode", true)
+	_button(column, "SELECT TARGET UNDER AIM", "select_target", true)
+	_button(column, "TOGGLE TARGET-RELATIVE DAMPING", "reference", true)
+	_button(column, "CENTRE AIM CURSOR", "center_aim", true)
 	_heading(column, "FIELD AND EVIDENCE")
 	_label(column, "Field restart regenerates the seed and clears excavation and debris.", 13, MUTED)
 	var fields := HBoxContainer.new()
@@ -337,13 +366,22 @@ func _build_menu() -> void:
 	column.add_child(fields)
 	for density in ["sparse", "standard", "dense"]:
 		_button(fields, density.to_upper() + " FIELD", "density", density)
+	_heading(column, "EXPERIMENTAL PHYSICAL ARM LABORATORY")
+	_label(column, "Each course explicitly resets the physical initial condition. ESDF approach: Shift main engine, X retrograde alignment, Shift braking burn; arrive slowly. U arms · I reach · O grip · [ pull · ] push.", 13, MUTED)
+	for course: String in ["field", "field_comparison", "landing", "transit", "moving", "fragment"]:
+		var label: String = {"field": "ORDINARY FIELD  ·  articulated arm", "field_comparison": "ORDINARY FIELD  ·  arm-free comparison", "landing": "COMPLIANT CONTACT  ·  massive asteroid", "transit": "POWERED APPROACH  ·  main burn, brake and contact", "moving": "DYNAMIC ANCHOR  ·  moving / rotating asteroid", "fragment": "FRAGMENT HANDLING  ·  freely moving small body"}[course]
+		var button: Button = _button(column, label, "arm_laboratory", course)
+		button.set_meta("observation_action", "arm_laboratory")
+		button.set_meta("observation_value", course)
+		_settings_widgets["arm_lab_" + course] = button
+	_label(column, "Backslash repeats the selected arm course. O releases a held grip even with arm controls idle. Mouse aiming, LMB tool, RMB view, and flight controls remain available.", 13, MUTED)
 	_button(column, "START / STOP PERFORMANCE CAPTURE  ·  F9", "capture", true)
 	_button(column, "DOWNLOAD CAPTURES: BROWSER TOOLBAR" if OS.has_feature("web") else "OPEN CAPTURES FOLDER", "open_captures", true)
 	_button(column, "SHOW / HIDE ENGINEERING DIAGNOSTICS  ·  F3", "diagnostics", true)
 	_button(column, "RESTORE CONTROL DEFAULTS", "defaults", true)
 	_label(column, "Manual release preserves momentum. Assistance and braking use finite physical thrusters.", 13, MUTED)
-	_label(column, "Main throttle: W / Shift are momentary; optional wheel throttle latches. X cuts thrust.", 13, MUTED)
-	_label(column, "Hold B for strong finite braking. You can still steer deliberately while bracing.", 13, MUTED)
+	_label(column, "ESDF: Shift engages / disengages. E/D tap steps 2.5 percentage points; hold past 0.20s to adjust at 35 points/s, in standby or engaged. X aligns retrograde; no automatic burn.", 13, MUTED)
+	_label(column, "Only the legacy layout has momentary W/Shift and universal B braking. ESDF cuts on pause/focus loss and requires deliberate re-engagement.", 13, MUTED)
 	_button(column, "RESUME FLIGHT", "resume", true)
 	_button(column, "QUIT TO DESKTOP", "quit", true)
 
@@ -354,11 +392,17 @@ func get_settings_observation() -> Dictionary:
 		return {}
 	var result: Dictionary = {}
 	var clip: Rect2 = _menu_scroll.get_global_rect()
+	var scrollbar: VScrollBar = _menu_scroll.get_v_scroll_bar()
+	var scrollbar_rect: Rect2 = scrollbar.get_global_rect()
 	for key in _settings_widgets:
 		var control: Control = _settings_widgets[key]
 		var rect: Rect2 = control.get_global_rect()
 		var row: Dictionary = {"rect": [rect.position.x, rect.position.y, rect.size.x, rect.size.y],
-			"clip_rect": [clip.position.x, clip.position.y, clip.size.x, clip.size.y]}
+			"clip_rect": [clip.position.x, clip.position.y, clip.size.x, clip.size.y],
+			"scrollbar_rect": [scrollbar_rect.position.x, scrollbar_rect.position.y, scrollbar_rect.size.x, scrollbar_rect.size.y],
+			"scrollbar_value": scrollbar.value, "scrollbar_min": scrollbar.min_value,
+			"scrollbar_max": scrollbar.max_value, "scrollbar_page": scrollbar.page,
+			"scrollbar_visible": scrollbar.is_visible_in_tree()}
 		if control is OptionButton:
 			row.type = "option"
 			row.value = control.get_item_metadata(control.selected)
@@ -371,8 +415,12 @@ func get_settings_observation() -> Dictionary:
 			row.min = control.min_value
 			row.max = control.max_value
 			row.step = control.step
+		elif control is BaseButton and control.has_meta("observation_action"):
+			row.type = "action"
+			row.action = str(control.get_meta("observation_action"))
+			row.value = control.get_meta("observation_value")
 		elif control is BaseButton:
-			row.type = "toggle"
+			row.type = "toggle" if control.toggle_mode else "action"
 			row.value = control.button_pressed
 		result[key] = row
 	return result
@@ -424,6 +472,8 @@ func _button(parent: Control, text: String, action: String, value: Variant) -> B
 	button.add_theme_stylebox_override("pressed", _style(Color("204c58"), AMBER, 10))
 	button.pressed.connect(func(): action_requested.emit(action, value))
 	parent.add_child(button)
+	if action == "select_target":
+		_settings_widgets[action] = button
 	return button
 
 func _toggle(parent: Control, text: String, key: String) -> void:
@@ -503,3 +553,46 @@ func _vector(value: Variant) -> String:
 	if value is Vector3:
 		return "[%+.0f %+.0f %+.0f]" % [value.x, value.y, value.z]
 	return str(value)
+
+func _gripped_esdf() -> bool:
+	return _esdf_hud() and bool(state.get("propulsion_management", {}).get("mechanically_constrained", false))
+
+func _tool_arc_hint() -> String:
+	if _gripped_esdf():
+		return "OUT OF ARC / MANUAL A G · C V"
+	return "OUT OF ARC / Q TO ALIGN HULL" if _esdf_hud() else "OUT OF ARC / F TO ALIGN HULL"
+
+func _off_view_hint() -> String:
+	if _gripped_esdf():
+		return "HULL OFF VIEW / T LOCK / MANUAL A G · C V"
+	return "HULL HEADING OFF VIEW / T LOCK / Q ALIGN" if _esdf_hud() else "HULL HEADING OFF VIEW  /  R LOCK  /  F ALIGN"
+
+func _esdf_hud() -> bool:
+	return str(state.get("settings", {}).get("control_preset", "esdf")) == "esdf"
+
+func _draw_esdf_engine(pad: float, y: float, s: float) -> void:
+	var p: Dictionary = state.get("propulsion_management", {})
+	var engaged: bool = bool(p.get("engaged", false))
+	var inhibition: String = str(p.get("inhibition", ""))
+	var setpoint: float = float(p.get("setpoint", 0.5))
+	var actual: float = float(p.get("actual_output", 0.0))
+	_text(Vector2(pad + 18.0 * s, y + 91.0 * s), "%s · SET %d%% · OUT %d%%" % ["ENGAGED" if engaged else "STANDBY", roundi(setpoint * 100.0), roundi(actual * 100.0)], 12, AMBER if engaged else MUTED)
+	_bar(Rect2(pad + 18.0 * s, y + 98.0 * s, 326.0 * s, 7.0 * s), actual, AMBER)
+	var constrained: bool = bool(p.get("mechanically_constrained", false))
+	var retro: Dictionary = p.get("retrograde", {})
+	var label_text: String = str(retro.get("status", "INACTIVE"))
+	if not inhibition.is_empty():
+		label_text = inhibition
+	elif constrained:
+		label_text = "GRIP — MAIN ENGINE INHIBITED"
+	_text(Vector2(pad + 18.0 * s, y + 120.0 * s), label_text, 11, CYAN if bool(retro.get("ready", false)) else AMBER)
+	if constrained:
+		_text(Vector2(pad + 18.0 * s, y + 138.0 * s), "GRIP · PASSIVE ASSIST OFF · MANUAL RCS", 10, CYAN)
+		_text(Vector2(pad + 18.0 * s, y + 153.0 * s), "RELEASE O, THEN DELIBERATELY RE-ENGAGE SHIFT", 9, MUTED)
+		return
+	var distance: float = float(p.get("ideal_burn_distance_m", -1.0))
+	var turn: float = float(p.get("reorientation_estimate_m", p.get("reorientation_floor_m", 0.0)))
+	var spool: float = float(p.get("spool_allowance_m", 0.0))
+	var ideal: String = "%.0f m" % distance if distance >= 0.0 else "NO SETPOINT"
+	_text(Vector2(pad + 18.0 * s, y + 138.0 * s), "IDEAL BURN %s · TURN ~%.0f · SPOOL ~%.0f m" % [ideal, turn, spool], 10, MUTED)
+	_text(Vector2(pad + 18.0 * s, y + 153.0 * s), "WORLD SPEED · TURN/SPOOL ADVISORY ONLY", 9, MUTED)

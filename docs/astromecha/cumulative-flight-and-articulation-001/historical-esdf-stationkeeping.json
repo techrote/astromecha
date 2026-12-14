@@ -1,0 +1,150 @@
+{
+  "source": "5301fcd6856866bf6803ff8c7e3e237ef520de6c",
+  "run": 49059383641,
+  "artifact": 16652749932,
+  "outcome": "FAIL_LATERAL_TOWARD_THRUST_REDUCES_SEPARATION",
+  "scenario": {
+    "target_s": 45,
+    "description": "Actual asteroid selection, explicit aim alignment, transverse drive-by and measured separation corrections using ordinary input only",
+    "actions": [
+      [
+        "check",
+        "astromechaState.propulsion_management.preset === 'esdf' && astromechaState.mode === 'acro'",
+        "ESDF Acro initial mode"
+      ],
+      [
+        "setting",
+        "select_target",
+        true
+      ],
+      [
+        "aim_selected"
+      ],
+      [
+        "down",
+        "KeyQ"
+      ],
+      [
+        "wait",
+        "astromechaState.target_hull_angle_deg < 8 && astromechaState.angular_speed < .18",
+        90
+      ],
+      [
+        "up",
+        "KeyQ"
+      ],
+      [
+        "ticks",
+        60
+      ],
+      [
+        "checkpoint",
+        "station-aligned"
+      ],
+      [
+        "down",
+        "KeyA"
+      ],
+      [
+        "wait",
+        "astromechaState.target_hull_angle_deg >= 80",
+        90
+      ],
+      [
+        "up",
+        "KeyA"
+      ],
+      [
+        "ticks",
+        90
+      ],
+      [
+        "check",
+        "astromechaState.target_hull_angle_deg > 65 && astromechaState.target_hull_angle_deg < 125",
+        "Actual hull transverse to selected asteroid"
+      ],
+      [
+        "checkpoint",
+        "sideways-start"
+      ],
+      [
+        "press",
+        "Shift"
+      ],
+      [
+        "ticks",
+        100
+      ],
+      [
+        "press",
+        "Shift"
+      ],
+      [
+        "wait",
+        "!astromechaState.propulsion_management.engaged && astromechaState.propulsion_management.actual_output < .01",
+        90
+      ],
+      [
+        "checkpoint",
+        "station-tangential-coast"
+      ],
+      [
+        "lateral_relative",
+        "away",
+        150
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "checkpoint",
+        "sideways-port"
+      ],
+      [
+        "lateral_relative",
+        "toward",
+        360
+      ],
+      [
+        "ticks",
+        120
+      ],
+      [
+        "checkpoint",
+        "sideways-starboard"
+      ],
+      [
+        "check",
+        "astromechaState.target_relative_tangential_speed_m_s > .5 && !astromechaState.propulsion_management.engaged",
+        "Tangential momentum persists through lateral corrections"
+      ],
+      [
+        "press",
+        "Tab"
+      ],
+      [
+        "wait",
+        "astromechaState.mode === 'manual'",
+        30
+      ],
+      [
+        "press",
+        "Tab"
+      ],
+      [
+        "wait",
+        "astromechaState.mode === 'assisted'",
+        30
+      ],
+      [
+        "ticks",
+        180
+      ],
+      [
+        "checkpoint",
+        "station-assisted"
+      ]
+    ]
+  }
+}

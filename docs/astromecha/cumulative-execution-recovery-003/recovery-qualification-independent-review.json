@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "mission": "ASTROMECHA-CUMULATIVE-EXECUTION-RECOVERY-003",
+  "review_kind": "independent three-configuration recovery qualification review",
+  "application_commit": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+  "application_tree": "31f0ee407eb83311a4ed968da652d5898380f741",
+  "harness_commit": "6b0adae8c7e462a97c2b3fa517ec98b1c3cc749e",
+  "recovery_run": 49192265721,
+  "result": "3 PASS / 0 FAIL",
+  "archive_digests_reverified": true,
+  "configurations": {
+    "firefox_standard": {
+      "job": 151329989171,
+      "artifact": 16709491242,
+      "artifact_sha256": "96f9f0807fc5a814e27b8fc1c24fcc001f75528bc8f07eed956b38727e30b8d4",
+      "checkpoint": {
+        "reacquired_tick": 16730,
+        "reacquired_speed_m_s": 0.113683864474297,
+        "grip_active": true,
+        "acquisition_count": 2,
+        "excavation_tick": 21846,
+        "detached_cells": 3,
+        "shots": 1,
+        "grip_active_during_excavation": true,
+        "final_coast_tick": 22481,
+        "final_grip_active": false,
+        "final_environment_contact_count": 0
+      },
+      "timing": {
+        "measurement_valid": true,
+        "mixed_gameplay_measurement_valid": true,
+        "physics_ticks_per_wall_s": 59.99042985442868,
+        "real_time_ratio": 0.9998404975738114,
+        "single_generation": true,
+        "paused_draws": 0
+      },
+      "visual_review": {
+        "reacquisition": "Craft is visibly adjacent to the material face; arm HUD reports ARM 1 / GRIPPED and the second acquisition is visually coherent.",
+        "excavation": "Craft remains physically anchored while the material is visibly fragmented; HUD reports 3 CHUNKS DETACHED.",
+        "final_coast": "Grip is released; HUD reports physical momentum retained and the craft is visibly separated from the material.",
+        "result": "CONSISTENT_WITH_CHECKPOINT_AND_NATIVE_WITNESS"
+      }
+    },
+    "firefox_accelerated": {
+      "job": 151329988902,
+      "artifact": 16708479913,
+      "artifact_sha256": "67b19afefe4f3331a6f75ef612f8ca21bbcc1a92bee857609405f4913c71ec8c",
+      "checkpoint": {
+        "reacquired_tick": 15899,
+        "reacquired_speed_m_s": 0.113685205578804,
+        "grip_active": true,
+        "acquisition_count": 2,
+        "excavation_tick": 16636,
+        "detached_cells": 2,
+        "shots": 1,
+        "grip_active_during_excavation": true,
+        "final_coast_tick": 17205,
+        "final_grip_active": false,
+        "final_environment_contact_count": 0
+      },
+      "timing": {
+        "measurement_valid": true,
+        "mixed_gameplay_measurement_valid": true,
+        "physics_ticks_per_wall_s": 59.982690657318656,
+        "real_time_ratio": 0.999711510955311,
+        "single_generation": true,
+        "paused_draws": 0
+      },
+      "visual_review": {
+        "reacquisition": "Second grip is visible against the material face; HUD reports ARM 1 / GRIPPED.",
+        "excavation": "Craft remains anchored and HUD reports READY with 2 CHUNKS DETACHED; detached material is visibly separated.",
+        "final_coast": "Grip is released and the free craft is visibly separated from the work face.",
+        "result": "CONSISTENT_WITH_CHECKPOINT_AND_NATIVE_WITNESS"
+      }
+    },
+    "chromium_accelerated": {
+      "job": 151329989213,
+      "artifact": 16709551793,
+      "artifact_sha256": "33c242ec6f964a657dc4f44891d0aa8111d63412e2af365d0dff6d85f66754a2",
+      "checkpoint": {
+        "reacquired_tick": 22178,
+        "reacquired_speed_m_s": 0.0855928063392639,
+        "grip_active": true,
+        "acquisition_count": 2,
+        "excavation_tick": 28502,
+        "detached_cells": 6,
+        "shots": 2,
+        "grip_active_during_excavation": true,
+        "final_coast_tick": 29717,
+        "final_grip_active": false,
+        "final_environment_contact_count": 0
+      },
+      "timing": {
+        "measurement_valid": true,
+        "mixed_gameplay_measurement_valid": true,
+        "physics_ticks_per_wall_s": 59.78541407095049,
+        "real_time_ratio": 0.9964235678491747,
+        "single_generation": true,
+        "paused_draws": 0
+      },
+      "visual_review": {
+        "reacquisition": "Second grip is visibly established against the material face; HUD reports ARM 1 / GRIPPED.",
+        "excavation": "Camera is very close to the craft, but the arm HUD still reports GRIPPED and the tool HUD reports 6 CHUNKS DETACHED; no evidence of a failed acquisition is concealed by the view.",
+        "final_coast": "Grip is released; the craft is visibly clear of the material and HUD reports physical momentum retained.",
+        "result": "CONSISTENT_WITH_CHECKPOINT_AND_NATIVE_WITNESS",
+        "limitation": "Excavation composition is visually cramped on Chromium hosted software rendering; this is a presentation limitation, not a qualification bypass."
+      }
+    }
+  },
+  "disposition": "RECOVERY_CUMULATIVE_PHYSICAL_AND_VISUAL_REVIEW_PASS",
+  "caveat": "This review qualifies the dedicated recovery run against the unchanged c7fd714 payload. The authoritative full 36-job exact-head renewal remains separately required before publication."
+}

@@ -71,6 +71,7 @@ var _height: float = FREE_HEIGHT_M
 var _recovery_fraction: float = 1.0
 var _clearance_shape: SphereShape3D
 var _path_query: PhysicsShapeQueryParameters3D
+var _owned_assembly_bodies: Array[WeakRef] = []
 var _last_follow_model: String = "rigid"
 var _attitude_acquired: bool = false
 var _previous_body_orientation: Quaternion = Quaternion.IDENTITY
@@ -112,9 +113,31 @@ func initialize(view_camera: Camera3D, physical_ship: RigidBody3D) -> void:
 	_path_query.collision_mask = 3
 	_path_query.margin = 0.025
 	_path_query.exclude = [ship.get_rid()]
+	_owned_assembly_bodies.clear()
 	_initialized = false
 	_follow_reset_pending = true
 	_cache_model_bounds()
+
+func set_owned_assembly_bodies(bodies: Array) -> void:
+	# Articulated links belong to the same viewed craft as the hull. They must
+	# retain all physical collisions, but must not pull the chase camera inside
+	# its own craft when a released hull rotates past its arm. The scene supplies
+	# only this craft's current assembly; material/grip targets are never added.
+	_owned_assembly_bodies.clear()
+	for body: Variant in bodies:
+		if is_instance_valid(body) and body is RigidBody3D and body != ship:
+			_owned_assembly_bodies.append(weakref(body))
+	_refresh_owned_collision_exclusions()
+
+func _refresh_owned_collision_exclusions() -> void:
+	var excluded: Array[RID] = [ship.get_rid()]
+	for index in range(_owned_assembly_bodies.size() - 1, -1, -1):
+		var body: Variant = _owned_assembly_bodies[index].get_ref()
+		if not is_instance_valid(body) or body.is_queued_for_deletion():
+			_owned_assembly_bodies.remove_at(index)
+		else:
+			excluded.append(body.get_rid())
+	_path_query.exclude = excluded
 
 func basis() -> Basis:
 	return Basis(orientation).orthonormalized()
@@ -271,6 +294,7 @@ func step(delta: float, settings: Dictionary, roll_input: float = 0.0) -> void:
 	endpoint_recovered = false
 	obstruction_fraction = 1.0
 	var space: PhysicsDirectSpaceState3D = ship.get_world_3d().direct_space_state
+	_refresh_owned_collision_exclusions()
 	var arm_fraction: float = _sweep_fraction(space, pose.origin, desired)
 	blocked = arm_fraction < 0.99999
 	if arm_fraction < _recovery_fraction or not _initialized:
@@ -547,6 +571,7 @@ func get_observation() -> Dictionary:
 		"spring_relative_velocity": spring_relative_velocity, "rest_distance": rest_distance,
 		"separation": separation, "blocked": blocked, "path_blocked": path_blocked, "path_slide_count": path_slide_count, "path_contact_normal": path_contact_normal, "path_sweep_skip_reason": path_sweep_skip_reason, "craft_teleport_reset": craft_teleport_reset,
 		"clearance_failed": clearance_failed, "endpoint_recovered": endpoint_recovered, "obstruction_fraction": obstruction_fraction,
+		"owned_assembly_query_exclusion_count": _owned_assembly_bodies.size(),
 		"obstruction_recovering": obstruction_recovering, "obstruction_displacement": obstruction_displacement, "obstruction_return_speed_m_s": OBSTRUCTION_RETURN_SPEED_M_S,
 		"projected_ship_center": projected_ship_center, "projected_ship_visible": projected_ship_visible,
 		"model_bounds": model_bounds if _model_bounds_available else null, "follow_model": follow_model, "effective_follow_model": effective_follow_model,

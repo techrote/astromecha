@@ -1,0 +1,114 @@
+name: ASTROMECHA cumulative execution recovery 003
+
+on:
+  push:
+    branches: ["recovery/cumulative-execution-003"]
+    paths:
+      - ".github/workflows/astromecha-cumulative-recovery-003.yml"
+      - "tools/astromecha/gameplay_lab/pilot.py"
+      - "tools/astromecha/gameplay_lab/arm_pilot.py"
+      - "tools/astromecha/gameplay_lab/esdf_arm_pilot.py"
+      - "tools/astromecha/gameplay_lab/cumulative_pilot.py"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: astromecha-cumulative-recovery-003-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  cumulative-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: firefox-standard, browser: firefox, profile: standard, scale: '1'}
+          - {id: firefox-accelerated, browser: firefox, profile: laboratory-batched, scale: '0.25'}
+          - {id: chromium-accelerated, browser: chromium, profile: laboratory-batched, scale: '0.25'}
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      BROWSER: ${{ matrix.browser }}
+      PROFILE: ${{ matrix.profile }}
+      SCALE: ${{ matrix.scale }}
+      APPLICATION_COMMIT: c7fd71462d4ecb0adbf6f0c077793787b9263646
+      APPLICATION_TREE: 31f0ee407eb83311a4ed968da652d5898380f741
+      EXPORT_RUN: '49079139050'
+      EXPORT_ARTIFACT: '16661607505'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover exact authenticated application export
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: techrote/astromecha
+          run-id: 49079139050
+          artifact-ids: 16661607505
+          path: ${{ runner.temp }}/specimen
+      - name: Establish exact application and harness custody
+        shell: bash
+        run: |
+          set -euo pipefail
+          site="$(find "$RUNNER_TEMP/specimen" -type d -name site -print -quit)"
+          test -n "$site"
+          test -d "$site"
+          echo "SPECIMEN_SITE=$site" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/cumulative/evidence" "$RUNNER_TEMP/cumulative/video"
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"]) / "cumulative" / "evidence" / "recovery-custody.json"
+          row = {
+              "schema": 1,
+              "mission": "CUMULATIVE-EXECUTION-RECOVERY-003",
+              "application_commit": os.environ["APPLICATION_COMMIT"],
+              "application_tree": os.environ["APPLICATION_TREE"],
+              "export_run": int(os.environ["EXPORT_RUN"]),
+              "export_artifact": int(os.environ["EXPORT_ARTIFACT"]),
+              "harness_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "harness_tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+              "configuration": {
+                  "browser": os.environ["BROWSER"],
+                  "profile": os.environ["PROFILE"],
+                  "scale": os.environ["SCALE"],
+              },
+              "note": "Unchanged authenticated c7fd714 application export; only ordinary-input qualification harness is renewed."
+          }
+          out.write_text(json.dumps(row, indent=2) + "\n")
+          print(json.dumps(row))
+          PY
+      - name: Provision actual browser and synchronized recording
+        run: |
+          python -m pip install playwright==1.66.0 matplotlib==3.10.8 opencv-python-headless==4.11.0.86
+          python -m playwright install --with-deps "$BROWSER"
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
+      - name: Continuous ordinary ESDF, arm, reacquisition and excavation session
+        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/cumulative_pilot.py --site "$SPECIMEN_SITE" --source "$APPLICATION_COMMIT" --export-run "$EXPORT_RUN" --browser "$BROWSER" --render-profile "$PROFILE" --render-scale "$SCALE" --max-wall 1600 --output "$RUNNER_TEMP/cumulative/evidence" --video "$RUNNER_TEMP/cumulative/video"
+      - name: Preserve mixed gameplay timing and recording metadata
+        if: always()
+        run: |
+          set +e
+          python tools/astromecha/gameplay_lab/render_metrics.py "$RUNNER_TEMP/cumulative/evidence" --mixed-gameplay
+          timing_rc=$?
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of json "$RUNNER_TEMP/cumulative/video/gameplay.webm" > "$RUNNER_TEMP/cumulative/evidence/video-metadata.json"
+          video_rc=$?
+          test "$timing_rc" -eq 0 && test "$video_rc" -eq 0
+      - name: Retain exact recovery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ASTROMECHA-CUMULATIVE-RECOVERY-003-${{ matrix.id }}-c7fd714-${{ github.sha }}
+          path: ${{ runner.temp }}/cumulative/
+          if-no-files-found: warn
+          retention-days: 30

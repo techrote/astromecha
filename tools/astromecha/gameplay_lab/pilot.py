@@ -89,7 +89,8 @@ def capture_observation(page, result, output):
         result["observation"]={"clock":metadata.pop("observation_clock"),"samples":[],"events":[],"frames":[]}
         result.update(metadata)
         receipt={"status":"IN_PROGRESS","method":"Atomic shallow read-only reference snapshot, bounded protocol slices while ordinary console pause is active",
-                 "counts_expected":header["counts"],"counts_received":{},"chunk_limits":{"instrumented_batches":4,"render_batches":16,"other_streams":256}}
+                 "counts_expected":header["counts"],"counts_received":{},"chunk_limits":{"instrumented_batches":4,"render_batches":16,"other_streams":256},
+                 "protocol_encoding":{"instrumented_batches":"bounded JSON text", "render_batches":"bounded JSON text", "other_streams":"unchanged structured protocol"}}
         result["observation_capture"]=receipt
         for key,total in header["counts"].items():
             target=[] if total is not None else None
@@ -103,7 +104,22 @@ def capture_observation(page, result, output):
             limit=4 if key=="instrumented_batches" else 16 if key=="render_batches" else 256
             for start in range(0,total,limit):
                 end=min(start+limit,total)
-                chunk=snapshot.evaluate("(s,p) => s.arrays[p.key].slice(p.start,p.end)",{"key":key,"start":start,"end":end})
+                parameters={"key":key,"start":start,"end":end}
+                if key in ("instrumented_batches", "render_batches"):
+                    # These native payloads entered the archive through
+                    # JSON.parse already. Preserve every row while avoiding
+                    # Playwright's recursive per-property protocol expansion.
+                    # Manual browser event objects retain their existing
+                    # structured transfer (including undefined fields).
+                    encoded=snapshot.evaluate("(s,p) => JSON.stringify(s.arrays[p.key].slice(p.start,p.end))",parameters)
+                    chunk=json.loads(encoded)
+                    if start == 0:
+                        reference=snapshot.evaluate("(s,p) => s.arrays[p.key].slice(p.start,p.end)",parameters)
+                        if chunk != reference:
+                            raise RuntimeError("bounded JSON transport changed captured values for "+key)
+                        receipt.setdefault("protocol_equivalence",{})[key]={"rows":len(chunk),"pass":True}
+                else:
+                    chunk=snapshot.evaluate("(s,p) => s.arrays[p.key].slice(p.start,p.end)",parameters)
                 if len(chunk)!=end-start:
                     raise RuntimeError("snapshot chunk length mismatch for "+key)
                 target.extend(chunk)
@@ -130,6 +146,17 @@ class Pilot:
         self.deadline = deadline
         self.keys, self.buttons = set(), set()
         self.cursor = None
+        self._journal_count = 0
+
+    def journal(self, phase, kind, args):
+        """Persist bounded host receipts even if a browser roundtrip hangs."""
+        if self._journal_count >= 4096:
+            return
+        row = {"sequence": self._journal_count, "phase": phase, "action": kind,
+               "args": repr(args)[:512], "host_monotonic_s": time.monotonic()}
+        with (self.output / "ordinary-input-journal.jsonl").open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(row, separators=(",", ":")) + "\n")
+        self._journal_count += 1
 
     def state(self):
         return self.page.evaluate("window.astromechaState")
@@ -166,9 +193,13 @@ class Pilot:
     def action(self, kind, *args):
         if time.monotonic() >= self.deadline and kind not in ("up","mouse_up"):
             raise TimeoutError("scenario wall budget exhausted")
+        # Host-only bookkeeping comes before clock/state calls. The retained
+        # 66d Chromium job stalled here and its final run.json never survived.
+        self.journal("before_browser_roundtrips", kind, args)
         p = self.page
         row = {"action":kind,"args":args,"start":self.clock(),"tick":self.state()["physics_tick"]}
         self.result["actions"].append(row)
+        self.journal("before_input_dispatch", kind, args)
         try:
             if kind == "down":
                 self.keys.add(args[0]); p.keyboard.down(args[0])
@@ -222,6 +253,7 @@ class Pilot:
             else:
                 raise ValueError(kind)
         finally:
+            self.journal("before_final_clock", kind, args)
             row["end"] = self.clock()
 
     def cleanup(self):
@@ -238,17 +270,125 @@ class Pilot:
 
     def checkpoint(self, name):
         s = self.state()
-        self.result["checkpoints"].append({"name":name, "clock":self.clock(), "state":s,
-                                           "instrumented":self.latest_sample()})
+        entry = {"name":name, "clock":self.clock(), "state":s,
+                 "instrumented":self.latest_sample()}
+        self.result["checkpoints"].append(entry)
+        # One successfully observed checkpoint, never the growing full stream.
+        # This survives external job cancellation or a later blocked browser.
+        write_json(self.output/(name+"-checkpoint.json"), entry)
         print(name, s["physics_tick"], s["speed"], s["shots"], s["field"]["detached_cells"], flush=True)
         self.page.screenshot(path=str(self.output/(name+".png")), timeout=15000)
 
     def hold(self, key, ticks):
+        if key in ("KeyE", "KeyD") and self.result.get("control_preset") == "esdf":
+            return self.hold_throttle(key, ticks)
         self.action("down",key)
         try:
             self.ticks(ticks)
         finally:
             self.action("up",key)
+
+    def hold_throttle(self, key, ticks):
+        """Hold ordinary E/D against admitted physical ticks, then observe release.
+
+        Browser event dispatch, observer publication and physics are different
+        clocks. The old global-tick wait could end before the final key state
+        was observed. Keep the original setpoint predicates, and additionally
+        verify the exact admitted taps + physical-time adjustment, unclamped.
+        """
+        before = self.state()["propulsion_management"]
+        receipt = before["adjustment"]
+        count_key = "up_ticks" if key == "KeyE" else "down_ticks"
+        direction = 1 if key == "KeyE" else -1
+        self.action("down", key)
+        try:
+            self.wait("astromechaState.propulsion_management.adjustment.sequence > " + str(receipt["sequence"]) +
+                      " && astromechaState.propulsion_management.adjustment.last_direction === " + str(direction) +
+                      " && astromechaState.propulsion_management.adjustment." + count_key + " >= " + str(receipt[count_key] + ticks),
+                      max(8, ticks / 60 * 8))
+        finally:
+            self.action("up", key)
+        released = self.wait("astromechaState.propulsion_management.adjustment.held_axis === 0", 8)["propulsion_management"]
+        a = released["adjustment"]
+        expected_delta = .025 * ((a["up_taps"] - receipt["up_taps"]) - (a["down_taps"] - receipt["down_taps"])) + .35 * ((a["up_adjusting_s"] - receipt["up_adjusting_s"]) - (a["down_adjusting_s"] - receipt["down_adjusting_s"]))
+        expected = max(0., min(1., before["setpoint"] + expected_delta))
+        passed = abs(released["setpoint"] - expected) < .00001 and direction * (released["setpoint"] - before["setpoint"]) > .02
+        self.result.setdefault("throttle_trials", []).append({"key": key, "requested_physical_ticks": ticks,
+            "before": before, "after": released, "expected_setpoint": expected, "pass": passed})
+        if not passed:
+            raise AssertionError("Throttle adjustment disagrees with admitted ordinary input")
+
+    def transverse_attitude(self):
+        """Pilot finite yaw with a stopping lead instead of overshooting 90 degrees."""
+        initial = self.state()
+        if float(initial["target_hull_angle_deg"]) > 15:
+            raise AssertionError("Transverse acquisition requires deliberate initial target alignment")
+        self.action("down", "KeyA")
+        try:
+            for _ in range(180):
+                state = self.state()
+                rate = float(state["angular_speed"])
+                # Healthy industrial angular authority from the retained
+                # profile; this is a pilot planning estimate, never a force.
+                stop_deg = math.degrees(rate * rate / (2 * .275) + rate * .22)
+                if float(state["target_hull_angle_deg"]) + stop_deg >= 90:
+                    break
+                self.ticks(3)
+            else:
+                raise TimeoutError("Finite yaw failed to reach planned transverse release")
+        finally:
+            self.action("up", "KeyA")
+        self.wait("astromechaState.angular_speed < .025", 30)
+        for _ in range(5):
+            error = 90 - float(self.state()["target_hull_angle_deg"])
+            if abs(error) <= 5:
+                break
+            self.hold("KeyA" if error > 0 else "KeyG", max(3, min(12, int(abs(error) * .65))))
+            self.wait("astromechaState.angular_speed < .025", 30)
+        final = self.state()
+        self.result.setdefault("transverse_trials", []).append({"initial": initial, "final": final,
+            "planning_acceleration_rad_s2": .275, "planning_latency_s": .22})
+        if not 85 <= float(final["target_hull_angle_deg"]) <= 95:
+            raise AssertionError("Transverse attitude did not settle within five degrees")
+
+    def lateral_recover(self, arrest=False):
+        """Pilot actual radial motion using the existing finite lateral RCS."""
+        initial = self.state()
+        range_start = float(initial["target_center_range_m"])
+        lateral_fraction = abs(float(initial["target_local_offset"][0])) / max(range_start, .001)
+        tangent = float(initial["target_relative_tangential_speed_m_s"])
+        radial_authority = .4 * lateral_fraction - tangent * tangent / max(range_start, .001)
+        if radial_authority <= .04:
+            raise AssertionError("Pilot must reorient or reduce tangential speed before radial correction")
+        closing = float(initial["target_relative_radial_speed_m_s"])
+        bound_s = min(35., 2.5 * (abs(closing) + 1.) / radial_authority + 4.)
+        final_tick = int(initial["physics_tick"] + math.ceil(bound_s * 60))
+        toward = "KeyF" if float(initial["target_local_offset"][0]) > 0 else "KeyS"
+        away = "KeyS" if toward == "KeyF" else "KeyF"
+        key = away if arrest else toward
+        self.action("down", key)
+        try:
+            while True:
+                state = self.state()
+                radial = float(state["target_relative_radial_speed_m_s"])
+                separation = float(state["target_center_range_m"])
+                if (radial <= .10 if arrest else radial >= .35 and separation <= range_start - .30):
+                    break
+                if int(state["physics_tick"]) >= final_tick:
+                    raise TimeoutError("Finite lateral correction exhausted its measured acceleration budget")
+                self.ticks(6)
+        finally:
+            self.action("up", key)
+        self.ticks(45)
+        final = self.state()
+        self.result.setdefault("lateral_recovery_trials", []).append({"kind": "arrest" if arrest else "reverse_and_recover",
+            "initial": initial, "final": final, "ordinary_key": key,
+            "estimated_radial_authority_m_s2": radial_authority, "physical_budget_s": bound_s})
+        if arrest:
+            if abs(float(final["target_relative_radial_speed_m_s"])) > .30:
+                raise AssertionError("Opposite lateral burn did not control the inward approach")
+        elif not (float(final["target_center_range_m"]) < range_start - .20 and float(final["target_relative_radial_speed_m_s"]) > .20):
+            raise AssertionError("Inward lateral burn must reverse outward separation and recover range")
 
     def fire(self, ticks):
         self.action("mouse_down","left")
@@ -273,7 +413,7 @@ class Pilot:
         self.action("move",0,0)
         self.action("move",12,-6)
         self.action("move",-12,6)
-        self.action("press","KeyC")
+        self.action("press","Backspace" if self.result.get("control_preset")=="esdf" else "KeyC")
         self.ticks(30)
         for row in self.result["actions"][first:]:row["purpose"]="capture_calibration"
         self.result.setdefault("capture_calibrations",[]).append({"start":begin,"end":self.clock(),
@@ -284,6 +424,8 @@ class Pilot:
         self.action("press","KeyM")
         self.wait("astromechaState.menu && astromechaState.paused")
         self.page.wait_for_function("window.astromechaState.menu_controls && Object.keys(window.astromechaState.menu_controls).length")
+        scroll_trial = {"key": key, "attempts": []}
+        self.result.setdefault("console_scroll_trials", []).append(scroll_trial)
         for attempt in range(24):
             state=self.state()
             controls=state["menu_controls"]
@@ -303,16 +445,38 @@ class Pilot:
             clip=screen_rect(item.get("clip_rect",[0,0,measured_viewport[0],measured_viewport[1]]))
             if y>=clip[1]+8 and y+h<=clip[1]+clip[3]-8:
                 break
-            # Ordinary scroll within the actual console, not a game-state call.
-            self.page.mouse.move(clip[0]+clip[2]*.5,clip[1]+clip[3]*.5)
-            self.action("wheel",360 if y+h>clip[1]+clip[3]-8 else -360)
+            # Scroll on the observed scrollbar. The centre of the content may
+            # contain a slider or dropdown that consumes wheel input itself.
+            # Every interaction remains an ordinary browser mouse event.
+            scrollbar = screen_rect(item["scrollbar_rect"]) if item.get("scrollbar_visible") else [clip[0]+clip[2]-6,clip[1],6,clip[3]]
+            pointer = [scrollbar[0]+scrollbar[2]*.5, scrollbar[1]+scrollbar[3]*.5]
+            wheel = min(360, max(80, abs(y+h*.5 - (clip[1]+clip[3]*.5))*.7))
+            wheel *= 1 if y+h>clip[1]+clip[3]-8 else -1
+            scroll_trial["attempts"].append({"control_rect_css": [x,y,w,h], "clip_rect_css": clip,
+                "scrollbar_rect_css": scrollbar, "scrollbar_value": item.get("scrollbar_value"),
+                "wheel_css": wheel, "pointer_css": pointer, "clock": self.clock()})
+            self.page.mouse.move(*pointer)
+            self.action("wheel",wheel)
             self.page.wait_for_timeout(240)
         else:
+            scroll_trial["failure_state"] = self.state()
+            self.page.screenshot(path=str(self.output/("console-scroll-failed-"+key+".png")),timeout=15000)
             raise RuntimeError("console setting could not be scrolled into view: "+key)
         interaction={"key":key,"requested":value,"observed_control":item,"applied_screen_rect":[x,y,w,h],"canvas_mapping":canvas,"clock":self.clock(),"attempts":[]}
         self.result.setdefault("setting_interactions",[]).append(interaction)
         kind=item["type"]
-        if kind in ("option","OptionButton"):
+        if kind == "action" and item.get("action") == "arm_laboratory":
+            # An observed visible button can explicitly reset a course. This
+            # retains the real UI path; it does not call any in-game setter.
+            generation=self.state().get("spawn_generation")
+            self.action("click",x+w/2,y+h/2)
+            self.wait("!astromechaState.menu && !astromechaState.paused",20)
+            if item.get("action")=="arm_laboratory":
+                self.wait("astromechaState.spawn_generation > "+str(generation)+" && astromechaState.arms && astromechaState.arms.course === "+json.dumps(item["value"]),30)
+            interaction["completed_state"]=self.state()
+            self.rearm()
+            return
+        elif kind in ("option","OptionButton"):
             options=item["options"]
             values=[o.get("value",o.get("id")) if isinstance(o,dict) else o for o in options]
             index=values.index(value)
@@ -339,6 +503,9 @@ class Pilot:
                         self.checkpoint("setting-retry-"+key+"-"+str(attempt+1))
                 else:
                     raise RuntimeError("ordinary popup selection did not reach "+key+"="+str(value)+"; observed "+str(actual))
+        elif kind == "action" and key == "select_target":
+            self.action("click",x+w/2,y+h/2)
+            self.wait("Array.isArray(astromechaState.selected_target_position)",limit=10)
         elif kind in ("toggle","CheckButton","CheckBox"):
             if bool(item["value"])!=bool(value):self.action("click",x+w/2,y+h/2)
         elif kind in ("range","slider","HSlider"):
@@ -354,8 +521,9 @@ class Pilot:
             raise ValueError("unsupported visible console widget: "+kind)
         quoted=json.dumps(key)
         expected=json.dumps(value)
-        self.wait("Math.abs(Number(astromechaState.settings["+quoted+"])-Number("+expected+")) < .0001" if isinstance(value,(int,float)) and not isinstance(value,bool) else
-                  "astromechaState.settings["+quoted+"] === "+expected,limit=8)
+        if kind != "action":
+            self.wait("Math.abs(Number(astromechaState.settings["+quoted+"])-Number("+expected+")) < .0001" if isinstance(value,(int,float)) and not isinstance(value,bool) else
+                      "astromechaState.settings["+quoted+"] === "+expected,limit=8)
         self.checkpoint("setting-"+key+"-"+str(value).replace(".","_"))
         self.action("press","KeyM")
         self.wait("!astromechaState.menu && !astromechaState.paused")
@@ -364,33 +532,69 @@ class Pilot:
     def aim_world(self, point):
         """Project a documented scenario point, then aim by real mouse input.
 
-        This is a bounded geometry-aware pilot action, not a tool target setter.
-        The source world point is a requested target; actual ray and completed
-        receipts still determine whether an asteroid or fragment was struck.
+        Pointer-lock implementations can warp or coalesce a large single
+        Playwright stroke, especially Firefox Standard under load. Close the
+        loop on the exported requested cursor with small ordinary mouse moves.
+        This never sets aim, pose, target or weapon state directly.
         """
-        sample=self.latest_sample()
-        if not sample:
+        first = self.latest_sample()
+        if not first:
             raise RuntimeError("world-point aiming requires read-only camera observation")
-        q=sample["camera_quaternion"]
-        vector=[point[i]-sample["camera_position"][i] for i in range(3)]
-        # Rotate world vector by inverse unit camera quaternion.
-        x,y,z,w=-q[0],-q[1],-q[2],q[3]
-        tx=2*(y*vector[2]-z*vector[1]);ty=2*(z*vector[0]-x*vector[2]);tz=2*(x*vector[1]-y*vector[0])
-        local=[vector[0]+w*tx+y*tz-z*ty,vector[1]+w*ty+z*tx-x*tz,vector[2]+w*tz+x*ty-y*tx]
-        if local[2]>=-.05:
-            raise RuntimeError("requested world aim is behind the current independent view")
-        viewport=sample["viewport"]
-        focal=viewport[1]/(2*math.tan(math.radians(sample["camera_fov_deg"])/2))
-        desired=[viewport[0]/2+local[0]*focal/-local[2],viewport[1]/2-local[1]*focal/-local[2]]
-        current=sample.get("requested_cursor_screen") or sample["aim_screen"]
-        if not all(.04*viewport[i]<=desired[i]<=.96*viewport[i] for i in range(2)):
-            raise RuntimeError("requested world point outside reachable cursor area")
-        sensitivity=float(self.state().get("settings",{}).get("mouse_sensitivity",1))
-        self.result.setdefault("world_aim_requests",[]).append({"point":point,"projected_request":desired,"previous_cursor":current,"sample_tick":sample["tick"],"clock":self.clock()})
-        canvas=self.page.locator("#canvas").bounding_box()
-        self.action("move",(desired[0]-current[0])/sensitivity*canvas["width"]/viewport[0],
-                    (desired[1]-current[1])/sensitivity*canvas["height"]/viewport[1])
-        self.ticks(30)
+        sensitivity = float(self.state().get("settings", {}).get("mouse_sensitivity", 1))
+        canvas = self.page.locator("#canvas").bounding_box()
+        request = {"point": point, "sample_tick": first["tick"], "clock": self.clock(),
+                   "corrections": [], "policy": "bounded closed-loop ordinary mouse motion"}
+        self.result.setdefault("world_aim_requests", []).append(request)
+
+        for attempt in range(10):
+            sample = self.latest_sample()
+            q = sample["camera_quaternion"]
+            vector = [point[i] - sample["camera_position"][i] for i in range(3)]
+            # Rotate world vector by inverse unit camera quaternion.
+            x, y, z, w = -q[0], -q[1], -q[2], q[3]
+            tx = 2 * (y * vector[2] - z * vector[1])
+            ty = 2 * (z * vector[0] - x * vector[2])
+            tz = 2 * (x * vector[1] - y * vector[0])
+            local = [vector[0] + w * tx + y * tz - z * ty,
+                     vector[1] + w * ty + z * tx - x * tz,
+                     vector[2] + w * tz + x * ty - y * tx]
+            if local[2] >= -.05:
+                raise RuntimeError("requested world aim is behind the current independent view")
+            viewport = sample["viewport"]
+            focal = viewport[1] / (2 * math.tan(math.radians(sample["camera_fov_deg"]) / 2))
+            desired = [viewport[0] / 2 + local[0] * focal / -local[2],
+                       viewport[1] / 2 - local[1] * focal / -local[2]]
+            current = sample.get("requested_cursor_screen") or sample["aim_screen"]
+            if not all(.04 * viewport[i] <= desired[i] <= .96 * viewport[i] for i in range(2)):
+                raise RuntimeError("requested world point outside reachable cursor area")
+            error = [desired[i] - current[i] for i in range(2)]
+            correction = {"attempt": attempt, "sample_tick": sample["tick"],
+                          "projected_request": desired, "previous_cursor": current,
+                          "error_px": error}
+            request["corrections"].append(correction)
+            if attempt == 0:
+                # Preserve the historical review fields while adding the
+                # closed-loop trace used to diagnose browser-specific motion.
+                request["projected_request"] = desired
+                request["previous_cursor"] = current
+            if max(abs(error[0]), abs(error[1])) <= 3.0:
+                request.update(converged=True, final_cursor=current,
+                               final_projected_request=desired, attempts=attempt)
+                return
+
+            # Keep each requested game-space correction small. Large captured
+            # Firefox paths were observed to warp; <=96 px steps remain ordinary
+            # relative mouse motion and are independently observed after input.
+            scale = min(1.0, 96.0 / max(abs(error[0]), abs(error[1]), 1e-9))
+            self.action("move",
+                        error[0] * scale / sensitivity * canvas["width"] / viewport[0],
+                        error[1] * scale / sensitivity * canvas["height"] / viewport[1])
+            self.ticks(2)
+
+        sample = self.latest_sample()
+        request.update(converged=False,
+                       final_cursor=sample.get("requested_cursor_screen") or sample.get("aim_screen"),
+                       attempts=10)
 
     def execute(self, rows):
         for row in rows:
@@ -411,6 +615,23 @@ class Pilot:
                 self.setting(*args)
             elif op == "aim_world":
                 self.aim_world(args)
+            elif op == "aim_selected":
+                self.aim_world(self.state()["selected_target_position"])
+            elif op == "lateral_relative":
+                # Read-only observed local geometry determines which ordinary
+                # lateral key to hold; never set the ship position or velocity.
+                direction,count=args
+                local_x=float(self.state()["target_local_offset"][0])
+                if abs(local_x)<.01: raise AssertionError("No lateral target geometry")
+                toward="KeyF" if local_x>0 else "KeyS"
+                away="KeyS" if local_x>0 else "KeyF"
+                self.hold(toward if direction=="toward" else away,count)
+            elif op == "transverse_attitude":
+                self.transverse_attitude()
+            elif op == "lateral_recover":
+                self.lateral_recover()
+            elif op == "lateral_arrest":
+                self.lateral_recover(arrest=True)
             elif op == "orbit":
                 dx,dy,segments,pause_ticks=args
                 self.result.setdefault("orbital_strokes",[]).append({"requested_total_css_px":[dx,dy],"segments":segments,
@@ -423,7 +644,7 @@ class Pilot:
                     finally:
                         self.action("mouse_up","right")
                     self.action("move",-dx/segments,-dy/segments)
-                self.action("press","KeyC")
+                self.action("press","Backspace" if self.result.get("control_preset")=="esdf" else "KeyC")
             elif op == "pause_resume":
                 self.action("press","KeyM")
                 self.wait("astromechaState.menu && astromechaState.paused")
@@ -447,9 +668,13 @@ class Pilot:
                 self.rearm()
             elif op == "check":
                 expression,label=args
-                observed=self.page.evaluate("Boolean("+expression+")")
-                self.result.setdefault("checks",[]).append({"case":label,"pass":observed,"clock":self.clock(),"state":self.state()})
-                if not observed:raise AssertionError(label)
+                # Predicate and diagnostic state must describe the same sample.
+                # The retained D failure recorded a later, passing state beside
+                # an earlier failed Boolean because these were separate reads.
+                observed=self.page.evaluate("() => ({passed:Boolean("+expression+"), state:window.astromechaState, browser_ms:performance.now()})")
+                self.result.setdefault("checks",[]).append({"case":label,"pass":observed["passed"],"clock":self.clock(),
+                    "state":observed["state"],"predicate_sample_browser_ms":observed["browser_ms"]})
+                if not observed["passed"]:raise AssertionError(label)
             elif op == "burn":
                 # Feedback-driven real main-engine input, not direct velocity.
                 self.action("down","KeyW")
@@ -478,6 +703,7 @@ def main():
     ap.add_argument("--browser",choices=["chromium","firefox"],default="chromium")
     ap.add_argument("--scenario",required=True)
     ap.add_argument("--binding-profile",choices=["reference","candidate"],default="reference")
+    ap.add_argument("--control-preset",choices=["legacy","esdf"],default="legacy")
     ap.add_argument("--definitions",type=Path,default=Path(__file__).resolve().parents[3]/"tests/astromecha/gameplay_scenarios/initial.json")
     ap.add_argument("--instrumentation",choices=["true","false"],default="true")
     ap.add_argument("--sync-marker",choices=["true","false"],default="true")
@@ -498,7 +724,7 @@ def main():
          "definition":scenario,"status":"FAIL","console":[],"page_errors":[],"request_failures":[],
          "responses":[],"actions":[],"checkpoints":[],"cleanup_errors":[],"recording":args.record,
          "instrumentation_requested":args.instrumentation,"sync_marker_requested":args.sync_marker,
-         "definitions_file":str(args.definitions),"binding_profile":args.binding_profile,
+         "definitions_file":str(args.definitions),"binding_profile":args.binding_profile,"control_preset":args.control_preset,
          "environment":{"platform":platform.platform(),"host":platform.node(),"cpu_count":os.cpu_count(),
                         "cpuinfo":Path("/proc/cpuinfo").read_text().splitlines()[:8],
                         "meminfo":Path("/proc/meminfo").read_text().splitlines()[:4],
@@ -514,7 +740,7 @@ def main():
         server = ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(args.site)))
         threading.Thread(target=server.serve_forever,daemon=True).start()
         query=urlencode({"lab":"1" if args.instrumentation=="true" else "0",
-                         "lab_sync":"1" if args.sync_marker=="true" else "0"})
+                         "lab_sync":"1" if args.sync_marker=="true" else "0","controls":args.control_preset})
         url = "http://127.0.0.1:"+str(server.server_port)+"/index.html?"+query
         if args.render_profile:
             render_settings = {"render":args.render_profile,"measure":"1","telemetry":args.render_telemetry}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "RETAINED_ADVERSE_EARLIER_CANDIDATE_RELEASE_TIMEOUT",
+  "source": {
+    "checkout_rechecked_after_copy": true,
+    "commit": "8aadd15c976bac7cf299ba9993379666a88b33d7",
+    "content_sha256": "b8435527b91909758218488e87f5fcb8596b1fefe83352464b81c805de4718f7",
+    "dirty": false,
+    "file_count": 426,
+    "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "repository": "https://github.com/techrote/astromecha",
+    "status_porcelain": "",
+    "tree": "012e2fa48ad25679bda66734047a698fc2ea7938"
+  },
+  "workflow_run": 49067947069,
+  "job_id": 150934575581,
+  "artifact": {
+    "id": 16657112064,
+    "url": "https://github.com/techrote/astromecha/actions/runs/49067947069/artifacts/16657112064",
+    "sha256": "64023e47c426778a815ef94becf16f2bccc9b51ae9e2e7ce08a1d2cc8c1969aa"
+  },
+  "source_suite_outcome": "All 25 source suites passed, including ESDF84/startup14/articulation31",
+  "release_step": {
+    "aborted_script_error": false,
+    "command": [
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\ASTROMECHA extracted portable wdl55xmh\\ASTROMECHA\\ASTROMECHA.exe",
+      "--headless",
+      "--fixed-fps",
+      "60",
+      "--",
+      "--esdf-controls",
+      "--astromecha-cumulative-smoke",
+      "--report=D:\\a\\_temp\\astromecha-delivery\\extracted-cumulative-application-trace.json"
+    ],
+    "elapsed_s": 300.0930000000001,
+    "log": "extracted-cumulative-application.log",
+    "process_returncode": 1,
+    "returncode": 124,
+    "script_errors": [],
+    "step": "extracted-cumulative-application",
+    "timed_out": true,
+    "working_directory": "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\ASTROMECHA extracted portable wdl55xmh\\ASTROMECHA"
+  },
+  "retained_log": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)\nGodot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 3D: Rapier3D v0.36.1\u001b[39m\u001b[0m\nASTROMECHA_READY {\"backend\":\"RapierPhysicsServer3D\",\"density\":\"standard\",\"disposition\":\"DRAFT_HOLD\",\"engine\":\"4.7.2-stable (official)\",\"profile\":\"industrial\",\"rapier\":\"0.36.1\",\"scene\":\"res://scenes/astromecha/asteroid_run.tscn\",\"seed\":1701,\"startup_ms\":712.951}\n",
+  "log_sha256": "f92f7dcd39bde036f1122bdd40eff52f896a2f060c2593bc535ccbce8bc0a541",
+  "result_marker_present": false,
+  "trace_file_present": false,
+  "diagnosis": "Only authenticated engine/Rapier startup and application READY were emitted before the wall timeout. No failed predicate or phase trace exists; cause is not established. Do not reclassify this campaign as a pass.",
+  "later_exact_source_evidence": {
+    "commit": "6399d636a0711d820731678c42fa88a110269588",
+    "native_manifest": "native-6399.json",
+    "extracted_cumulative_checks_per_platform": 34,
+    "Windows_elapsed_s": 15.297,
+    "Linux_elapsed_s": 16.139407333999998,
+    "both_platforms_passed": true
+  }
+}

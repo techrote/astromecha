@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "mission": "ASTROMECHA-CUMULATIVE-EXECUTION-RECOVERY-003",
+  "review_kind": "independent exact-source final Web cumulative review",
+  "source": {
+    "commit": "29cce47864c10870b4764346a352a766e5e3f36a",
+    "tree": "2c75fcc08ea41848cb6764a16c0274790f18cdd7",
+    "content_sha256": "7c9fb74027e58837523aef472cf5f61dc3c838b5f359e48bf0526e3235da5f32"
+  },
+  "web_run": 49195333170,
+  "web_result": "36 PASS / 0 FAIL / 0 ACTIVE",
+  "configurations": {
+    "firefox_standard": {
+      "job": 151340546119,
+      "artifact": 16711071194,
+      "artifact_sha256": "3aa240369f45751742b8faa9e3c28236208d0a222cb2ac9caf6d3ad3ccbe874a",
+      "status": "PASS",
+      "timing": {
+        "measurement_valid": true,
+        "mixed_gameplay_measurement_valid": true,
+        "mixed_gameplay_sampled_simulation_s": 301.083,
+        "mixed_gameplay_wall_s": 301.235,
+        "physics_ticks_per_wall_s": 59.95983,
+        "real_time_ratio": 0.9993305,
+        "single_generation": true,
+        "paused_draws": 0
+      },
+      "physical": {
+        "reacquired_tick": 17511,
+        "reacquired_speed_m_s": 0.128854,
+        "acquisition_count": 2,
+        "excavation_tick": 18298,
+        "detached_cells": 3,
+        "shots": 1,
+        "final_coast_tick": 18952,
+        "final_grip_active": false,
+        "final_environment_contact_count": 0
+      }
+    },
+    "firefox_accelerated": {
+      "job": 151340546104,
+      "artifact": 16711471146,
+      "artifact_sha256": "45c71ccb0e4a82008fcb46d9c8fd7e8ebedd6aa2bc179eab09a934c99882e559",
+      "status": "PASS",
+      "timing": {
+        "measurement_valid": true,
+        "mixed_gameplay_measurement_valid": true,
+        "mixed_gameplay_sampled_simulation_s": 374.083,
+        "mixed_gameplay_wall_s": 374.162,
+        "physics_ticks_per_wall_s": 59.98204,
+        "real_time_ratio": 0.9997007,
+        "single_generation": true,
+        "paused_draws": 0
+      },
+      "physical": {
+        "reacquired_tick": 17451,
+        "reacquired_speed_m_s": 0.103931,
+        "acquisition_count": 2,
+        "excavation_tick": 22663,
+        "detached_cells": 3,
+        "shots": 1,
+        "final_coast_tick": 23202,
+        "final_grip_active": false,
+        "final_environment_contact_count": 0
+      }
+    },
+    "chromium_accelerated": {
+      "job": 151340546132,
+      "artifact": 16710823865,
+      "artifact_sha256": "99daa8b5dfbf98ba0d5e1b459eb91fc7f5fb54a1da314d5d619af903e2454c33",
+      "status": "PASS",
+      "timing": {
+        "measurement_valid": true,
+        "mixed_gameplay_measurement_valid": true,
+        "mixed_gameplay_sampled_simulation_s": 477.450000000001,
+        "mixed_gameplay_wall_s": 479.1493,
+        "physics_ticks_per_wall_s": 59.7746881817421,
+        "real_time_ratio": 0.9962448030290351,
+        "browser_window_real_time_ratio": 0.9963910650232994,
+        "single_generation": true,
+        "paused_draws": 0,
+        "projection_ok": true
+      },
+      "physical": {
+        "reacquired_tick": 22980,
+        "reacquired_speed_m_s": 0.0782687366008759,
+        "acquisition_count": 2,
+        "excavation_tick": 29229,
+        "detached_cells": 3,
+        "shots": 1,
+        "final_coast_tick": 30767,
+        "final_grip_active": false,
+        "final_environment_contact_count": 0,
+        "complete_tick": 30855
+      },
+      "visual_review": {
+        "reacquisition": "Second physical grip visibly established against the material face; HUD reports ARM 1 / GRIPPED.",
+        "excavation": "Craft remains visibly anchored; tool HUD reports three chunks detached and the material separation is visible.",
+        "final_coast": "Grip is released, complete assembly is visibly clear of the work face, and native state reports zero environment contacts."
+      }
+    }
+  },
+  "preserved_invariants": [
+    "35-degree physical mounted-tool arc",
+    "0.25 m/s contact-speed envelope",
+    "actual pad contact before grip",
+    "finite ordinary-input attitude and translation",
+    "same scene generation",
+    "real excavation and reaction physics",
+    "final contact-free coast"
+  ],
+  "disposition": "FULL_WEB_EXACT_SOURCE_PASS",
+  "native_admission": "PENDING_WINDOWS_ATTEMPT_2"
+}

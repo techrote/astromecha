@@ -128,6 +128,10 @@ func apply_scene_profile() -> void:
 	ProjectSettings.set_setting("astromecha/lab_vertex_materials", vertex)
 	if vertex or _vertex_active:
 		_update_material_lighting(app.field, vertex)
+		if "physical_arms" in app:
+			for arm: Node3D in app.physical_arms:
+				if is_instance_valid(arm):
+					_update_material_lighting(arm, vertex)
 		if app.rig.artwork.render_batch_receipt().placeholder:
 			_update_material_lighting(app.rig.artwork, vertex)
 	_vertex_active = vertex

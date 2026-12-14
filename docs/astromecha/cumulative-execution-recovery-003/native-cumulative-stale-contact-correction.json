@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "mission": "ASTROMECHA-CUMULATIVE-EXECUTION-RECOVERY-003",
+  "retained_adverse": {
+    "parent_source": "29cce47864c10870b4764346a352a766e5e3f36a",
+    "parent_tree": "2c75fcc08ea41848cb6764a16c0274790f18cdd7",
+    "windows_attempt2_run": 49195333155,
+    "windows_attempt2_job": 151347647867,
+    "source_qualification": "PASS",
+    "exported_portable_sha256": "73fd76f0406d44ce4ee1559e4487a9a5920c3e4bab8308210836f9dd49f6d898",
+    "focused_reproduction_run": 49199123991,
+    "focused_reproduction_job": 151352209631,
+    "focused_reproduction_artifact": 16711323502,
+    "focused_result": "FAIL",
+    "observation": "A real force-bearing contact and available grip candidate were observed in Acro. The native probe then switched to Manual, waited three physics ticks, and issued O without revalidating contact. On Windows-2022 the candidate had become no_contact; acquisition_count remained zero.",
+    "preserved_evidence": true
+  },
+  "measured_cause": "Native cumulative qualification pilot used stale contact admission across the Acro-to-Manual transition. This is a qualification harness race, not permission to weaken physical grip admission.",
+  "correction": {
+    "commit": "6f83577fe9032530133ac35d05f7187d4c65743a",
+    "tree": "0a888a7148b15902c8f746f08440488d62fd2ca3",
+    "file": "tests/astromecha/arms/cumulative_probe.gd",
+    "behavior": "Release trim inputs; if required select Manual; advance one native fixed tick; re-check the real grip candidate; only press O while the physical candidate is still available. If contact disappeared, continue the same bounded physical approach.",
+    "source_scope": "Native qualification probe only; no application gameplay/runtime source, grip threshold, contact envelope, force limit, pose, velocity, or remote acquisition changed."
+  },
+  "renewal": {
+    "native_run": 49199474078,
+    "linux_job": 151353351691,
+    "windows_job": 151353352036,
+    "windows2022_reproduction_run": 49199579739,
+    "exact_web_run": 49199474033,
+    "parent_full_web_run": 49195333170
+  },
+  "disposition": "HOLD_PENDING_CORRECTED_NATIVE_AND_EXACT_SOURCE_WEB_BASE_GATES"
+}

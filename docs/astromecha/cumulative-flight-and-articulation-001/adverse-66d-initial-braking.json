@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "source": {
+    "checkout_rechecked_after_copy": true,
+    "commit": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+    "content_sha256": "02bf3fa7a558b27405d8e9ababda8b5193ec8382912a51a0960ab20b5128a9dd",
+    "dirty": false,
+    "file_count": 433,
+    "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "repository": "https://github.com/techrote/astromecha",
+    "status_porcelain": "",
+    "tree": "70ee3df14a852c760a7836a8d82d4140be400ff3"
+  },
+  "provenance": {
+    "run_url": "https://github.com/techrote/astromecha/actions/runs/49070744243",
+    "job_id": 150943824542,
+    "artifact_id": 16658686366,
+    "artifact_url": "https://github.com/techrote/astromecha/actions/runs/49070744243/artifacts/16658686366",
+    "archive_sha256": "87f8f71cb4e28194592595713c17899ba2c1d15a7e24dc1d1cc03966b6aca435"
+  },
+  "original_browser_status": "FAIL",
+  "original_error": "TimeoutError('ESDF material-relative approach did not establish bounded physical pad contact')",
+  "new_retrospective_gate_status": "FAIL",
+  "measurement": {
+    "start_tick": 854,
+    "end_tick": 5043,
+    "generation": 2,
+    "retained_ticks": 4190,
+    "expected_ticks": 4190,
+    "all_native_ticks_retained": true,
+    "missing_native_contact_observations": 0,
+    "environment_contact_ticks": 244,
+    "scope": "Continuous main travel, inertial coast, retrograde slew/burn and completed operating slew; explicit earlier course initialization excluded; hull and every mechanical link included",
+    "first_environment_contact": {
+      "physics_tick": 4172,
+      "position_m": [
+        -0.715119004249573,
+        -0.0440800003707409,
+        3.79705929756165
+      ],
+      "velocity_m_s": [
+        -0.00922232307493687,
+        0.0144312856718898,
+        -0.227587133646011
+      ],
+      "hull_speed_m_s": 0.2282306216313873,
+      "environment_contact_count": 2,
+      "assembly_linear_momentum_ns": [
+        -15.7392654418945,
+        3.44454956054688,
+        -3319.15356445312
+      ],
+      "thruster_external_linear_impulse_ns": [
+        -15.7417764663696,
+        3.44327759742737,
+        -3318.8076171875
+      ],
+      "arm_contact_count": 0,
+      "propulsion_management": {
+        "actual_output": 0.00833333369663783,
+        "adjustment": {
+          "down_s": 1.33333333333333,
+          "down_taps": 1,
+          "down_ticks": 80,
+          "held_axis": 0,
+          "last_direction": -1,
+          "sequence": 1,
+          "up_s": 0,
+          "up_taps": 0,
+          "up_ticks": 0
+        },
+        "assistance_policy": "selected_flight_mode",
+        "available_main_force_n": 56000,
+        "commanded_rcs_force_n": [
+          6.4849853515625e-05,
+          -9.1552734375e-05,
+          3.814697265625e-06
+        ],
+        "delivered_main_force_n": 466.666687011719,
+        "delivered_rcs_force_n": [
+          0.0556182861328125,
+          0.000279540457995608,
+          -1.52587890625e-05
+        ],
+        "effective": 0.00833333333333257,
+        "engaged": true,
+        "ideal_burn_distance_m": 0.714366423310282,
+        "inhibition": "",
+        "mechanically_constrained": false,
+        "preset": "esdf",
+        "reorientation_estimate_m": 0,
+        "reorientation_estimate_s": 0,
+        "reorientation_floor_m": 0.0112347270812693,
+        "retrograde": {
+          "blocked": false,
+          "cutoff_speed_m_s": 0.18,
+          "direction": [
+            0.0404079109430313,
+            -0.0632311552762985,
+            0.99718052148819
+          ],
+          "error_rad": 0.0246126595884562,
+          "held": true,
+          "ready": true,
+          "reference": "world",
+          "status": "RETROGRADE BURN"
+        },
+        "retrograde_burn": true,
+        "setpoint": 0.00833333333333257,
+        "spool_allowance_m": 0.0958568626642227,
+        "spool_fraction": 0.00833333333333255
+      }
+    }
+  },
+  "check": {
+    "case": "main travel, retrograde braking and pre-reach slew remain continuously native contact-free",
+    "pass": false,
+    "measured": {
+      "start_tick": 854,
+      "end_tick": 5043,
+      "generation": 2,
+      "retained_ticks": 4190,
+      "expected_ticks": 4190,
+      "all_native_ticks_retained": true,
+      "missing_native_contact_observations": 0,
+      "environment_contact_ticks": 244,
+      "scope": "Continuous main travel, inertial coast, retrograde slew/burn and completed operating slew; explicit earlier course initialization excluded; hull and every mechanical link included",
+      "first_environment_contact": {
+        "physics_tick": 4172,
+        "position_m": [
+          -0.715119004249573,
+          -0.0440800003707409,
+          3.79705929756165
+        ],
+        "velocity_m_s": [
+          -0.00922232307493687,
+          0.0144312856718898,
+          -0.227587133646011
+        ],
+        "hull_speed_m_s": 0.2282306216313873,
+        "environment_contact_count": 2,
+        "assembly_linear_momentum_ns": [
+          -15.7392654418945,
+          3.44454956054688,
+          -3319.15356445312
+        ],
+        "thruster_external_linear_impulse_ns": [
+          -15.7417764663696,
+          3.44327759742737,
+          -3318.8076171875
+        ],
+        "arm_contact_count": 0,
+        "propulsion_management": {
+          "actual_output": 0.00833333369663783,
+          "adjustment": {
+            "down_s": 1.33333333333333,
+            "down_taps": 1,
+            "down_ticks": 80,
+            "held_axis": 0,
+            "last_direction": -1,
+            "sequence": 1,
+            "up_s": 0,
+            "up_taps": 0,
+            "up_ticks": 0
+          },
+          "assistance_policy": "selected_flight_mode",
+          "available_main_force_n": 56000,
+          "commanded_rcs_force_n": [
+            6.4849853515625e-05,
+            -9.1552734375e-05,
+            3.814697265625e-06
+          ],
+          "delivered_main_force_n": 466.666687011719,
+          "delivered_rcs_force_n": [
+            0.0556182861328125,
+            0.000279540457995608,
+            -1.52587890625e-05
+          ],
+          "effective": 0.00833333333333257,
+          "engaged": true,
+          "ideal_burn_distance_m": 0.714366423310282,
+          "inhibition": "",
+          "mechanically_constrained": false,
+          "preset": "esdf",
+          "reorientation_estimate_m": 0,
+          "reorientation_estimate_s": 0,
+          "reorientation_floor_m": 0.0112347270812693,
+          "retrograde": {
+            "blocked": false,
+            "cutoff_speed_m_s": 0.18,
+            "direction": [
+              0.0404079109430313,
+              -0.0632311552762985,
+              0.99718052148819
+            ],
+            "error_rad": 0.0246126595884562,
+            "held": true,
+            "ready": true,
+            "reference": "world",
+            "status": "RETROGRADE BURN"
+          },
+          "retrograde_burn": true,
+          "setpoint": 0.00833333333333257,
+          "spool_allowance_m": 0.0958568626642227,
+          "spool_fraction": 0.00833333333333255
+        }
+      }
+    }
+  },
+  "interpretation": "An actual retained throttle of0.0083333333 instead of requested0.05 caused excessive braking distance. Hull/native assembly contact began at4172 before first arm reach; the sharp speed reduction was collision-assisted. A subsequent Q slew while the hull remained touching material produced rebound. No arm-native contact receipt existed."
+}

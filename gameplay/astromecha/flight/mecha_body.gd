@@ -20,6 +20,7 @@ var control_sample_count: int = 0
 var control_elapsed_s: float = 0.0
 var cumulative_control_impulse_n_s := Vector3.ZERO
 var cumulative_control_angular_impulse_nm_s := Vector3.ZERO
+var cumulative_control_world_angular_impulse_nm_s := Vector3.ZERO
 var last_control_cost_us: int = 0
 var total_control_cost_us: int = 0
 var last_admission_tick: int = -1
@@ -29,8 +30,11 @@ var _pending_command: Dictionary = {}
 var _pending_sequence: int = -1
 var _reference_velocity_world_m_s := Vector3.ZERO
 var _reference_body: WeakRef
+var articulated_arm_count: int = 0
+var articulated_arm_mass_kg: float = 0.0
+var assembly_nominal_mass_kg: float = 0.0
 
-func configure(next_profile_id: String = "industrial") -> bool:
+func configure(next_profile_id: String = "industrial", assembly: Dictionary = {}) -> bool:
 	# Changing mass properties is a configuration operation, never a midflight
 	# handling trick. Parent respawns explicitly when the owner selects a loadout.
 	if is_inside_tree() or not propulsion.configure(next_profile_id):
@@ -38,10 +42,19 @@ func configure(next_profile_id: String = "industrial") -> bool:
 	profile_id = next_profile_id
 	flight_mode = "assisted"
 	var profile: Dictionary = propulsion.profile
-	mass = float(profile.mass_kg)
+	articulated_arm_count = clampi(int(assembly.get("articulated_arm_count", 0)), 0, 2)
+	articulated_arm_mass_kg = float(assembly.get("arm_mass_kg", 1200.0)) * articulated_arm_count
+	assembly_nominal_mass_kg = float(profile.mass_kg)
+	if not is_finite(articulated_arm_mass_kg) or articulated_arm_mass_kg < 0.0 or articulated_arm_mass_kg >= assembly_nominal_mass_kg * 0.5:
+		return false
+	# Explicit assembly construction reserves link mass from the old single-body
+	# budget. The residual hull is authored at the same COM with density-scaled
+	# inertia. Moving links add their own measured inertia and parallel-axis terms.
+	# This is a new loadout, not an assertion of unchanged assembly inertia.
+	mass = assembly_nominal_mass_kg - articulated_arm_mass_kg
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
 	center_of_mass = profile.center_of_mass_m
-	inertia = profile.inertia_kg_m2
+	inertia = (profile.inertia_kg_m2 as Vector3) * (mass / assembly_nominal_mass_kg)
 	gravity_scale = 0.0
 	linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
 	angular_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
@@ -79,6 +92,9 @@ func _build_collision() -> void:
 		shoulder.shape = sphere
 		shoulder.position = Vector3(side * 3.05, 0.95, 0.05)
 		add_child(shoulder)
+		if (side < 0.0 and articulated_arm_count >= 1) or (side > 0.0 and articulated_arm_count >= 2):
+			# The moving assembly supplies these collisions; the shoulder shell remains.
+			continue
 		var arm := CollisionShape3D.new()
 		arm.name = "ArmPort" if side < 0.0 else "ArmStarboard"
 		arm.set_meta("astromecha_collision", true)
@@ -167,7 +183,7 @@ func submit_command(input: Dictionary) -> Dictionary:
 	for field in ["translation", "rotation"]:
 		if not input.get(field, Vector3.ZERO) is Vector3 or not (input.get(field, Vector3.ZERO) as Vector3).is_finite():
 			return {"accepted": false, "reason": "invalid_or_nonfinite_vector", "field": field}
-	for field in ["brake", "translation_assist", "rotation_assist", "responsive_rotation"]:
+	for field in ["brake", "translation_assist", "rotation_assist", "responsive_rotation", "constrained_propulsion", "rotation_rate_override"]:
 		if input.has(field) and not input[field] is bool:
 			return {"accepted": false, "reason": "invalid_boolean", "field": field}
 	var throttle: Variant = input.get("main_throttle", 0.0)
@@ -185,6 +201,8 @@ func submit_command(input: Dictionary) -> Dictionary:
 		"translation_assist": bool(input.get("translation_assist", propulsion.command.translation_assist)),
 		"rotation_assist": bool(input.get("rotation_assist", propulsion.command.rotation_assist)),
 		"responsive_rotation": bool(input.get("responsive_rotation", false)),
+		"constrained_propulsion": bool(input.get("constrained_propulsion", false)),
+		"rotation_rate_override": bool(input.get("rotation_rate_override", false)),
 	}
 	if input.has("reference_velocity_world_m_s"):
 		_pending_command["reference_velocity_world_m_s"] = input.reference_velocity_world_m_s
@@ -219,6 +237,7 @@ func _physics_process(delta: float) -> void:
 		apply_force(frame * (actuation.force_n as Vector3), frame * (actuation.position_m as Vector3))
 	cumulative_control_impulse_n_s += frame * (result.force_n as Vector3) * delta
 	cumulative_control_angular_impulse_nm_s += frame * (result.torque_nm as Vector3) * delta
+	cumulative_control_world_angular_impulse_nm_s += (global_position.cross(frame * (result.force_n as Vector3)) + frame * (result.torque_nm as Vector3)) * delta
 	control_elapsed_s += delta
 	control_sample_count += 1
 	last_control_cost_us = Time.get_ticks_usec() - start_us
@@ -234,12 +253,19 @@ func get_telemetry() -> Dictionary:
 	return {
 		"profile_id": profile_id, "profile": profile_id, "title": propulsion.profile.get("title", profile_id),
 		"mode": flight_mode, "mass_kg": mass, "inertia_kg_m2": inertia, "center_of_mass_m": center_of_mass,
+		"assembly_nominal_mass_kg": assembly_nominal_mass_kg, "articulated_arm_count": articulated_arm_count,
+		"reserved_arm_mass_kg": articulated_arm_mass_kg,
 		"linear_velocity_m_s": linear_velocity, "velocity_m_s": linear_velocity, "local_velocity_m_s": local_velocity,
 		"angular_velocity_rad_s": angular_velocity, "local_angular_velocity_rad_s": frame.transposed() * angular_velocity,
 		"speed_m_s": linear_velocity.length(), "relative_speed_m_s": relative_velocity.length(),
 		"reference_velocity_world_m_s": _reference_velocity_world_m_s,
 		"main_throttle": float(reported_command.get("main_throttle", 0.0)),
 		"main_output": float(last.get("main_output", 0.0)),
+		"main_spool_fraction": float(last.get("main_spool_fraction", 0.0)),
+		"constrained_propulsion": bool(reported_command.get("constrained_propulsion", false)),
+		"requested_rcs_force_n": last.get("requested_rcs_force_n", Vector3.ZERO),
+		"commanded_rcs_force_n": last.get("commanded_rcs_force_n", Vector3.ZERO),
+		"delivered_rcs_force_n": last.get("delivered_rcs_force_n", Vector3.ZERO),
 		"brake": bool(reported_command.get("brake", false)),
 		"translation_assist": bool(propulsion.command.translation_assist),
 		"rotation_assist": bool(propulsion.command.rotation_assist),

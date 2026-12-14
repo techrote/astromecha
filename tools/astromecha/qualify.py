@@ -19,11 +19,38 @@ SUITES = [
     ("camera-lock-transition-002", "res://tests/astromecha/camera_lock_transition_test.gd", "ASTROMECHA_LOCK_TRANSITION_RESULT "),
     ("camera-reset-path-002", "res://tests/astromecha/camera_reset_path_test.gd", "ASTROMECHA_CAMERA_RESET_PATH_RESULT "),
     ("camera-obstruction-recovery-002", "res://tests/astromecha/camera_obstruction_recovery_test.gd", "ASTROMECHA_CAMERA_OBSTRUCTION_RECOVERY_RESULT "),
+    ("camera-owned-assembly", "res://tests/astromecha/camera_owned_assembly_test.gd", "ASTROMECHA_CAMERA_OWNED_ASSEMBLY_RESULT "),
     ("camera-attitude-acquisition-002", "res://tests/astromecha/camera_attitude_acquisition_test.gd", "ASTROMECHA_CAMERA_ATTITUDE_ACQUISITION_RESULT "),
     ("recoil-comparison", "res://tests/astromecha/presentation_recoil_comparison.gd", "ASTROMECHA_RECOIL_RESULT "),
     ("application", "res://tests/astromecha/application_route.gd", "ASTROMECHA_APPLICATION_RESULT "),
     ("render-profile", "res://tests/astromecha/render_profile_test.gd", "ASTROMECHA_RENDER_PROFILE_RESULT "),
+    ("esdf-propulsion", "res://tests/astromecha/esdf_propulsion_test.gd", "ASTROMECHA_ESDF_RESULT "),
+    ("esdf-startup", "res://tests/astromecha/esdf_startup_test.gd", "ASTROMECHA_ESDF_STARTUP_RESULT "),
+    ("esdf-articulation", "res://tests/astromecha/esdf_articulation_test.gd", "ASTROMECHA_ESDF_ARTICULATION_RESULT "),
+    ("arms-articulation", "res://tests/astromecha/arm_articulation_test.gd", "ARM_ARTICULATION_RESULT "),
+    ("arms-actuator-wrench", "res://tests/astromecha/arms/actuator_wrench_test.gd", "ARM_ACTUATOR_WRENCH_RESULT "),
+    ("arms-grip", "res://tests/astromecha/arms/grip_test.gd", "ASTROMECHA_GRIP_RESULT "),
+    ("arms-grip-assembly", "res://tests/astromecha/arms/arm_grip_test.gd", "ASTROMECHA_ARM_GRIP_RESULT "),
+    ("arms-performance", "res://tests/astromecha/arms/performance_test.gd", "ARM_PERFORMANCE_RESULT "),
+    ("arms-reach-controller", "res://tests/astromecha/arms/arm_reach_controller_test.gd", "ASTROMECHA_ARM_REACH_CONTROLLER_RESULT "),
+    ("arms-application", "res://tests/astromecha/arms/application_test.gd", "ASTROMECHA_ARM_APPLICATION_RESULT "),
+    ("arms-recoil-lifecycle", "res://tests/astromecha/arms/recoil_test.gd", "ASTROMECHA_ARM_RECOIL_RESULT "),
 ]
+
+MINIMUM_ARM_CHECKS = {
+    "camera-owned-assembly": 11,
+    "esdf-propulsion": 92,
+    "esdf-startup": 14,
+    "esdf-articulation": 35,
+    "arms-articulation": 77,
+    "arms-actuator-wrench": 20,
+    "arms-grip": 285,
+    "arms-grip-assembly": 50,
+    "arms-performance": 146,
+    "arms-reach-controller": 10,
+    "arms-application": 23,
+    "arms-recoil-lifecycle": 66,
+}
 
 
 def run(stage: Path, output: Path) -> dict:
@@ -34,8 +61,14 @@ def run(stage: Path, output: Path) -> dict:
               "owner_hardware_performance": "NOT_RUN"}
     for name, script, marker in SUITES:
         log = output / (name + ".log")
+        evidence_flags = ["--", "--report=" + str((output / (name + "-trace.json")).resolve())] if name.startswith("arms-") or name == "esdf-articulation" else []
+        # Startup qualification must exercise the real unforced default, even
+        # after persisted mode flags exist.  A preset override masks that path.
+        preset_flags = [] if name == "esdf-startup" else ["--esdf-controls" if name.startswith("esdf-") else "--legacy-controls"]
         row = run_logged([staged["engine"], "--headless", "--path", str(stage),
-                          "--fixed-fps", "60", "--script", script], log,
+                          "--fixed-fps", "60", "--script", script, "--",
+                          *preset_flags,
+                          *evidence_flags[1:]], log,
                          timeout=900 if name == "application" else 300, abort_on_script_error=True)
         text = log.read_text(encoding="utf-8", errors="replace")
         found = [line.split(marker, 1)[1] for line in text.splitlines() if marker in line]
@@ -48,8 +81,10 @@ def run(stage: Path, output: Path) -> dict:
         backend = result.get("backend_3d", result.get("backend")) if result else None
         row["check_count"] = check_count
         row["failure_count"] = failure_count
+        row["minimum_check_count"] = MINIMUM_ARM_CHECKS.get(name, 1)
+        row["coverage_complete"] = check_count >= row["minimum_check_count"]
         row["pass"] = bool(row["returncode"] == 0 and not row["script_errors"] and result
-                           and failure_count == 0 and check_count > 0
+                           and failure_count == 0 and row["coverage_complete"]
                            and backend == "RapierPhysicsServer3D")
         if not row["pass"]:
             report["status"] = "FAIL"

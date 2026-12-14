@@ -1,0 +1,581 @@
+{
+  "schema": 1,
+  "mission": "CUMULATIVE-FLIGHT-AND-ARTICULATION-INTEGRATION-001",
+  "repository": "techrote/astromecha",
+  "branch": "integration/cumulative-flight-and-articulation-001",
+  "pull_request": "https://github.com/techrote/astromecha/pull/11",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "mainline_merge_authorised": false,
+  "started_utc": "2026-12-13T04:08:18Z",
+  "hard_stop_utc": "2026-12-13T07:08:18Z",
+  "selected_application": null,
+  "initial_published_preflight": {
+    "commit": "9000b4032e74a783d0200323fe279711f50ac9bb",
+    "tree": "a88e567e241fa42d5f603bff7612013bd825d560",
+    "parents": [
+      "36c45cf8c5096419a847e8ad2a7cd6909b676226",
+      "84938c5e2ca44097db875e91146876d1a978cc52"
+    ],
+    "native_run": 49065501580,
+    "native_windows": "PASS",
+    "native_linux": "PASS",
+    "web_run": 49065501547,
+    "web_status": "COMPLETED_FAILURE",
+    "web_jobs_passed": 28,
+    "web_jobs_failed": 4
+  },
+  "qualification_status": "FINAL_NATIVE_PASS_WEB_34_PASS_0_FAIL_2_ACTIVE_HOLD",
+  "retained_failures": [
+    {
+      "programme": "esdf",
+      "case": "D reduces setpoint",
+      "run": 49059383641,
+      "artifact": 16652749781
+    },
+    {
+      "programme": "esdf",
+      "case": "stationkeeping separation reversal",
+      "run": 49059383641,
+      "artifact": 16652749932
+    },
+    {
+      "programme": "articulation",
+      "case": "transit bounded physical pad contact",
+      "run": 49062009803,
+      "artifact": 16654297954
+    },
+    {
+      "programme": "cumulative-preflight",
+      "case": "console select_target scroll visibility",
+      "run": 49065501547,
+      "job": 150927011281,
+      "artifact": 16655767652
+    },
+    {
+      "programme": "cumulative-preflight",
+      "case": "near-surface tool aim outside retained arc",
+      "run": 49065501547,
+      "artifact": 16656051963
+    },
+    {
+      "programme": "cumulative-candidate-cc542",
+      "case": "ordinary Firefox console resume",
+      "run": 49066198627,
+      "artifact": 16655548360
+    },
+    {
+      "programme": "cumulative-candidate-cc542",
+      "case": "Standard continuous approach/push sequence",
+      "run": 49066198627,
+      "artifact": 16656347599
+    },
+    {
+      "programme": "cumulative-candidate-cc542",
+      "case": "accelerated continuous approaches and reacquisition",
+      "run": 49066198627,
+      "jobs": [
+        150929195868,
+        150929195888
+      ]
+    },
+    {
+      "programme": "cumulative-candidate-8a",
+      "case": "Windows extracted cumulative timeout without localized predicate",
+      "run": 49067947069,
+      "artifact": 16657112064,
+      "cause": "UNPROVEN",
+      "evidence": "../cumulative-flight-articulation-001/native-8a-release-timeout.json"
+    },
+    {
+      "programme": "cumulative-candidate-8a",
+      "case": "second-contact geometry in all three continuous browser sessions",
+      "run": 49067947063,
+      "artifacts": [
+        16657072648,
+        16656869597,
+        16657359414
+      ],
+      "correction": "66d846 staged physical clearance, attitude and transverse positioning; browser renewal pending"
+    },
+    {
+      "programme": "cumulative-candidate-8a",
+      "case": "delayed ordinary release after a measured successful push",
+      "run": 49067947063,
+      "job": 150935040163,
+      "artifact": 16657173314,
+      "correction": "prompt ordinary release plus stronger adjacent-native-tick witness"
+    },
+    {
+      "programme": "cumulative-candidate-6399",
+      "case": "repeated second-contact timeout in Firefox accelerated",
+      "run": 49068102572,
+      "artifact": 16658295989
+    },
+    {
+      "programme": "cumulative-candidate-8a",
+      "case": "own physical arm obstructed chase-camera query after release",
+      "run": 49067947063,
+      "artifact": 16656869597,
+      "correction": "66d846 explicit own-assembly presentation exclusions; native11 checks passed; actual browser footage renewal pending"
+    },
+    {
+      "programme": "cumulative-candidate-66d",
+      "case": "weak throttle admission caused hull collision during nominal retrograde braking",
+      "run": 49070744243,
+      "artifact": 16658686366,
+      "correction": "c4 precise ordinary throttle admission and full native contact-free approach predicate",
+      "evidence": "adverse-66d-initial-braking.json"
+    },
+    {
+      "programme": "cumulative-candidate-66d",
+      "case": "anchored tool point outside real35-degree arc after successful Standard reacquisition",
+      "run": 49070744243,
+      "job": 150943824529,
+      "artifact": 16659590284,
+      "correction": "b8 finite manual anchored attitude and opposite-key angular-rate arrest; renewal pending"
+    },
+    {
+      "programme": "cumulative-candidate-66d",
+      "case": "Chromium stalled after radial camera selection before course entry;35-minute runner limit",
+      "run": 49070744243,
+      "job": 150943824515,
+      "artifact": 16659536367,
+      "cause": "UNDER_INVESTIGATION"
+    },
+    {
+      "programme": "cumulative-candidate-66d",
+      "case": "first native coast tick6776 retained one environmental contact despite low-rate clear snapshot",
+      "run": 49070744243,
+      "artifact": 16659590284,
+      "correction": "Native online coast admission under review; strict original postcapture gate retained"
+    },
+    {
+      "programme": "cumulative-candidate-c4dd",
+      "case": "pilot waited for.09m/s while actual outward peak.0879003; valid>=.06 window103ticks",
+      "run": 49072586515,
+      "job": 150949594348,
+      "correction": "b8 prompt ordinary release trigger.075 with unchanged>=.06 native gate and direct pull key-up before logging",
+      "evidence": "adverse-c4dd-push-window.json"
+    },
+    {
+      "programme": "cumulative-candidate-b8",
+      "case": "Chromium fresh tap timing overshot unchanged low-throttle window",
+      "run": 49074017637,
+      "job": 150954017232,
+      "correction": "baee uses one ordinary fresh keypress API; original held-time arithmetic and acceptance window unchanged",
+      "evidence": "../cumulative-flight-articulation-001/throttle-pilot-b8-chromium-adverse.json"
+    },
+    {
+      "programme": "cumulative-candidate-b8",
+      "case": "Standard pilot missed70-tick native>=.06m/s push window by waiting for.075",
+      "run": 49074017637,
+      "job": 150954017225,
+      "correction": "baee pilot uses the unchanged actual native.06 requirement; adjacent-tick gate unchanged",
+      "evidence": "retained-adverse/b8-standard-push-window.json"
+    },
+    {
+      "programme": "cumulative-candidate-c4dd",
+      "case": "Chromium and Standard finite transverse staging timeout on rotating material plane",
+      "run": 49072586515,
+      "jobs": [
+        150949594392,
+        150949594408
+      ],
+      "measured_cause": "Outward coast increases rotating-plane projection drift; COM-relative velocity omits material frame rotation; short pulse duty does not sustain planned transverse progress",
+      "correction": "Bounded ordinary outward arrest and material-frame-relative pilot correction under review; no timeout, force or acceptance-limit waiver"
+    },
+    {
+      "programme": "cumulative-candidate-59",
+      "case": "duplicate Shift cut toggles engine back on; finite spool wait fails",
+      "run": 49076865145,
+      "job": 150963047078,
+      "artifact": 16660209849,
+      "native_evidence": "retained-adverse/59-double-main-toggle.json",
+      "correction_source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+      "correction": "Observe a single ordinary disengagement on a newer physical tick before waiting for actual spool decay. Final browser renewal pending."
+    },
+    {
+      "programme": "cumulative-candidate-f396",
+      "case": "second normal-attitude acquisition oscillates in Acro",
+      "run": 49076563140,
+      "job": 150962153907,
+      "evidence": "../cumulative-flight-articulation-001/normal-attitude-f396-chromium-adverse.json",
+      "measured_cause": "Crosses 0.49 degrees at 0.232rad/s then repeatedly overshoots; held-command latency",
+      "correction_source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+      "correction": "Explicit existing Precision mode, bounded ordinary key pulses released before observer reads; retained75s/2.5degree/.035rad/s gates. Final browser renewal pending."
+    },
+    {
+      "programme": "cumulative-candidate-f396",
+      "case": "staged Standard reacquisition aims at no material surface",
+      "run": 49076563140,
+      "job": 150962153950,
+      "artifact": 16660801327,
+      "artifact_sha256": "495b90505de1edc9bf9d4191a40523ee90c6615d5ccfd7e81bf52d56c6a85271",
+      "evidence": "retained-adverse/f396-standard-reach-ray.json",
+      "measured_cause": "Actual I presses18634/18660; reach_refused(no_surface) sequence15 tick18670; no input admission failure",
+      "correction_source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+      "correction": "Refresh actual moving-surface mouse aim and require observed physical material ray before fresh I; retained15s budget. Final browser renewal pending."
+    }
+  ],
+  "outstanding": [
+    "Complete all three final-source cumulative Firefox accelerated, Firefox Standard and Chromium sequences with retained predicates",
+    "Inspect final-source recordings/native telemetry and complete the applicable full Web campaign",
+    "Transfer qualified unchanged immutable Web payload through prepared IO infrastructure",
+    "Verify actual served files/runtime and both browsers before selecting and re-verifying the cumulative route"
+  ],
+  "publication": {
+    "status": "NOT_PUBLISHED_PENDING_STANDARD_CHROMIUM_AND_FINAL_REVIEW_LIVE_VERIFICATION",
+    "prior_io_selection": "a00f12ead806594a924a041309519d0175f00865",
+    "prior_immutable_route": "https://techrote.github.io/astromecha/builds/a00f12ead806594a924a041309519d0175f00865/",
+    "live_selection_verified": false,
+    "owner_hardware_performance": "NOT_RUN",
+    "subjective_owner_acceptance": "NOT_RUN",
+    "hosting_branch": "platform/astromecha-cumulative-evaluation-001",
+    "hosting_preparation_commit": "568caf1b83ee42946ae957b1c1025447ef23bac5",
+    "retained_integrated_route": "https://techrote.github.io/astromecha/builds/2b698b85bc4d63eb1a9f31c830ed7fe1a656a4b5/",
+    "expected_defaults": {
+      "control_preset": "esdf",
+      "flight_mode": "acro",
+      "ordinary_arm_count": 1
+    },
+    "prepared_exact_request": "../cumulative-flight-articulation-001/publication-preparation/astromecha-evaluation-request.json",
+    "prepared_pending_manifest": "../cumulative-flight-articulation-001/publication-preparation/astromecha-pending-version.json"
+  },
+  "latest_application": {
+    "commit": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "tree": "31f0ee407eb83311a4ed968da652d5898380f741",
+    "native_run": 49079139030,
+    "web_run": 49079139050,
+    "status": "FINAL_CORRECTIVE_CANDIDATE_IN_QUALIFICATION"
+  },
+  "native_qualification": {
+    "status": "PASS",
+    "application": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "native_run": 49079139030,
+    "platforms": [
+      "Windows",
+      "Linux"
+    ],
+    "source_suite_count_per_platform": 26,
+    "source_assertions_per_platform": 1512,
+    "extracted_release_probe_count_per_platform": 5,
+    "extracted_release_assertions_per_platform": 159,
+    "cumulative_release_checks_per_platform": 35,
+    "payload_files_verified_per_platform": 370,
+    "canonical_git_source_files_verified": 490,
+    "cross_platform_identical_files": 475,
+    "exact_lf_to_crlf_files": 15,
+    "unexplained_source_differences": 0,
+    "evidence": "../cumulative-flight-articulation-001/native-c7fd714.json",
+    "source_normalization": "../cumulative-flight-articulation-001/native-c7fd714-source-comparison.json"
+  },
+  "candidate_history": [
+    {
+      "commit": "cc54262181d563df19379a0f3b75a3ba65243166",
+      "tree": "9dd7858c58123fb112e94ba03d1be6cc9818e46c",
+      "native_run": 49066198578,
+      "native_status": "FAIL_EXTRACTED_HISTORICAL_ARM_PRESET",
+      "web_run": 49066198627,
+      "web_jobs_passed": 32,
+      "web_jobs_failed": 4,
+      "esdf_scenarios_passed": 7,
+      "articulated_scenarios_passed": 8
+    },
+    {
+      "commit": "8aadd15c976bac7cf299ba9993379666a88b33d7",
+      "tree": "012e2fa48ad25679bda66734047a698fc2ea7938",
+      "native_run": 49067947069,
+      "native_linux": "PASS",
+      "native_windows": "FAIL_EXTRACTED_CUMULATIVE_TIMEOUT",
+      "web_run": 49067947063,
+      "web_status": "COMPLETED_FAILURE",
+      "web_jobs_passed": 32,
+      "web_jobs_failed": 4
+    },
+    {
+      "commit": "6399d636a0711d820731678c42fa88a110269588",
+      "tree": "6ff23ebaa672a5827292ba885f9f861a91c11818",
+      "native_run": 49068102013,
+      "web_run": 49068102572,
+      "native_windows": "PASS",
+      "native_linux": "PASS",
+      "web_status": "COMPLETED_FAILURE",
+      "web_jobs_passed": 33,
+      "web_jobs_failed": 3
+    },
+    {
+      "commit": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+      "tree": "70ee3df14a852c760a7836a8d82d4140be400ff3",
+      "native_run": 49070744408,
+      "native_windows": "PASS",
+      "native_linux": "PASS",
+      "web_run": 49070744243,
+      "web_status": "COMPLETED_FAILURE",
+      "web_jobs_passed": 33,
+      "web_jobs_failed": 2,
+      "web_jobs_cancelled": 1,
+      "note": "Standard reached second grip; anchored tool aim and separately reviewed initial native coast boundary failed. Chromium stalled before course entry and reached job limit."
+    },
+    {
+      "commit": "c4dd7523826f7d860a3e4b47e492aa6002f0f574",
+      "tree": "521b08ff5311058769091eb1e96c399a313dbf62",
+      "native_run": 49072586523,
+      "native_windows": "PASS",
+      "native_linux": "PASS",
+      "web_run": 49072586515,
+      "web_status": "COMPLETED_FAILURE",
+      "web_jobs_passed_at_checkpoint": 33,
+      "web_jobs_failed_at_checkpoint": 1,
+      "web_jobs_active_at_checkpoint": 2,
+      "note": "All33 noncumulative jobs passed. Accelerated Firefox reached valid first grip then pilot missed measured push-release window.",
+      "web_jobs_passed": 33,
+      "web_jobs_failed": 3
+    },
+    {
+      "commit": "b8f9eae20bf0f713706fdc558ed804354b5a6c0b",
+      "tree": "4d1cb1126aa77dce76c6a0db85cf2f011ead31cc",
+      "native_run": 49074017638,
+      "web_run": 49074017637,
+      "native_windows": "PASS",
+      "native_linux": "PASS",
+      "web_status": "COMPLETED_FAILURE",
+      "esdf_scenarios_passed": 7,
+      "articulated_scenarios_passed": 8,
+      "retained_cumulative_failures": [
+        "Chromium fresh-tap host roundtrip admitted3\u20135 held ticks; exact application arithmetic passed",
+        "Standard push peak.068961 below extra.075 pilot trigger;70 native ticks met unchanged.06 requirement"
+      ],
+      "web_jobs_passed": 33,
+      "web_jobs_failed": 3
+    },
+    {
+      "commit": "baee3382f929674c3caca8f72ed55159746c8c50",
+      "tree": "c9f060315ab4062591e85c19522de01e10c4a7fc",
+      "native_run": 49075330338,
+      "web_run": 49075330337,
+      "native_windows": "PASS",
+      "native_linux": "PASS",
+      "web_jobs_passed": 33,
+      "web_jobs_failed": 3
+    },
+    {
+      "commit": "f396a3e10cb2918039cc95e67dd8db8dfaa44ffd",
+      "tree": "8310c83ac71f6fd4a052d585419db4a0554dc1d6",
+      "native_run": 49076563138,
+      "web_run": 49076563140,
+      "native_windows": "PASS",
+      "native_linux": "PASS",
+      "web_jobs_passed": 33,
+      "web_jobs_failed": 3,
+      "complete_firefox_physical_checks": "64/64 PASS; historical job postcapture allowlist failure retained"
+    },
+    {
+      "commit": "59e52cccefd0983c01743b976744fe1a20760fac",
+      "tree": "db1b0d1f929db58948ee29773cdb34c03dab14a5",
+      "native_run": 49076865167,
+      "web_run": 49076865145,
+      "native_windows": "PASS",
+      "native_linux": "PASS",
+      "web_jobs_passed": 33,
+      "web_jobs_failed": 3,
+      "esdf_scenarios_passed": 7,
+      "articulated_scenarios_passed": 8,
+      "job_register": "../cumulative-flight-articulation-001/web-jobs-59e52.json"
+    }
+  ],
+  "active_ci": [
+    {
+      "run": 49079139050,
+      "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+      "scope": "final complete Web export and actual browser qualification"
+    }
+  ],
+  "updated_utc": "2026-12-13T07:06:50Z",
+  "web_export": {
+    "status": "AUTHENTICATED_FINAL_BROWSER_QUALIFICATION_PENDING",
+    "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "artifact": 16661607505,
+    "artifact_bytes": 42079206,
+    "artifact_sha256": "3a7c053996b7a113c55f0d7bf8e8da0f6209bfe30f308ab259a0a312e7a55471",
+    "manifest_sha256": "2675163493934e250e88fb1ab8efcfe3b3545ac862311ce7600b9fbb8c3b504c",
+    "payload_files_verified": 367,
+    "canonical_source_files_verified": 490,
+    "runtime": {
+      "godot": "4.7.2",
+      "rapier3d": "0.36.1"
+    },
+    "evidence": "../cumulative-flight-articulation-001/web-export-c7fd714.json"
+  },
+  "known_limits": [
+    {
+      "source": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+      "scope": "ideal burn-distance display only",
+      "description": "Residual hull mass makes one-arm ideal burn component8.57% below whole-assembly ideal; actual mass/forces unchanged, spool cutoff conservative",
+      "evidence": "../cumulative-flight-articulation-001/ADVISORY-LIMITS.md",
+      "status": "CORRECTED_IN_C4DD_AND_RENEWED_NATIVE35",
+      "correction": "Ideal burn-distance advisory now uses14,000kg full assembly; actual forces unchanged; conservative spool cutoff retained."
+    },
+    {
+      "scope": "provisional arm ergonomics",
+      "description": "U/I/O and bracket controls preserve flight and number-row allocation, but require reaching across keyboard"
+    }
+  ],
+  "two_hour_assessment": {
+    "assessed_utc": "2026-12-13T06:09:04Z",
+    "elapsed_seconds": 7246,
+    "remaining_to_hard_stop_seconds": 3554,
+    "completed": [
+      "Genuine cumulative donor-history integration and Draft PR",
+      "Native Windows/Linux and extracted portable evaluator qualification on preceding candidates",
+      "All7 ESDF and all8 arm browser scenarios on cumulative source",
+      "Source/runtime authentication and source-conflict record",
+      "Measured correction of original throttle/stationkeeping/transit failures",
+      "Evidence-driven camera, throttle, push timing, coast observation, anchored aiming and HUD refinement"
+    ],
+    "remaining": [
+      "Complete applicable final-source continuous Firefox/Chromium/Standard operating loops",
+      "Resolve measured return-approach geometry and contact lifecycle failures",
+      "Inspect exact recordings and synchronized telemetry",
+      "Transfer qualified immutable Web payload; authenticate served files and both browsers; select and verify route",
+      "Deliver source-matched Windows evaluator and final continuation"
+    ],
+    "scope_decision": "Close existing integration and delivery only; no new programme; do not extend beyond07:08:18Z"
+  },
+  "next_executable_actions": [
+    "Read final native49079139030 and Web49079139050 before starting any new CI; inspect all36 Web jobs, not only first30",
+    "For a completed cumulative artifact, run review-tools/inspect_arm_native.py with --archive, --source, --sha256, --run, --artifact and --output; requires ijson and preserves original contact, release, coast and recoil gates",
+    "If cumulative job fails, obtain its exact-source original artifact and use last checkpoint/native trace to diagnose the specific failed predicate; retain adverse evidence",
+    "If all applicable current-source qualification passes, independently verify final export and Windows payload source/runtime correspondence",
+    "Set both IO request and pending-version manifests to exact qualified source/tree/run/manifest digest; stage unchanged export on existing prepared hosting branch",
+    "Publish immutable payload unselected, verify actual served runtime/files and Firefox/Chromium startup, then select and reverify; preserve both previous immutable routes",
+    "No ASTROMECHA mainline merge; further agent work beyond07:08:18Z requires owner authorization"
+  ],
+  "portable_windows": {
+    "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "tree": "31f0ee407eb83311a4ed968da652d5898380f741",
+    "filename": "ASTROMECHA-CUMULATIVE-001-c7fd71462d4e-Windows.zip",
+    "bytes": 71710582,
+    "sha256": "d73e7f26bb4cc6bb989cfb8a55f4f97159e87fafde2d174a9578010140e593df",
+    "native_run": 49079139030,
+    "job": 150969920230,
+    "artifact": 16661757505,
+    "payload_files_independently_verified": 370,
+    "launch": "Extract complete folder and run 000PLAY.bat",
+    "status": "SOURCE_MATCHED_FINAL_NATIVE_PASS_WEB_ADMISSION_PENDING"
+  },
+  "complete_physical_witness": {
+    "source": "f396a3e10cb2918039cc95e67dd8db8dfaa44ffd",
+    "tree": "8310c83ac71f6fd4a052d585419db4a0554dc1d6",
+    "run": 49076563140,
+    "job": 150962153887,
+    "artifact": 16661220006,
+    "artifact_bytes": 149758352,
+    "artifact_sha256": "2517a776147f0496c9598edd07b5db71b4bf79a0bac90ff173ce5fcb685c091f",
+    "physical_checks_passed": 64,
+    "physical_checks_failed": 0,
+    "same_generation_phases": 8,
+    "simulation_seconds": 301.9167,
+    "continuous_browser_wall_seconds": 302.232,
+    "session_wall_seconds": 314.4588,
+    "native_samples": 18129,
+    "measurement_valid": true,
+    "mixed_gameplay_measurement_valid": true,
+    "full_video_bytes": 45193527,
+    "full_video_duration_seconds": 458.28,
+    "full_video_sha256": "0c58d654f8f9ad907f5d5d77764ad1fee3a5038d4889ec6775281f6db908a68e",
+    "video_note": "Original includes paused capture tail; full video length is not continuous performance time.",
+    "root_actual_video_review_seconds": [
+      308,
+      314
+    ],
+    "independent_native_review": "native-admission-witnesses/f396-firefox-complete-loop.json",
+    "media_and_clock_manifest": "../cumulative-flight-articulation-001/complete-loop-f396.json",
+    "original_clock_summary": "../cumulative-flight-articulation-001/render-summary-f396-original.json",
+    "scope": "One full Firefox physical sequence passed; original job failed at postcapture scenario allowlist. Other f396 cumulative browser jobs genuinely failed. This does not establish complete browser admission.",
+    "root_actual_video_review_intervals_seconds": [
+      [
+        308,
+        314
+      ],
+      [
+        318,
+        326
+      ]
+    ]
+  },
+  "final_corrections": {
+    "application_physics_changed_after_59": false,
+    "ordinary_pilot_changes": [
+      "single observed engine disengagement",
+      "finite Precision attitude pulses",
+      "material-ray-verified ordinary reach"
+    ],
+    "test_predicates_relaxed": false,
+    "pose_or_velocity_setters_added": false,
+    "qualification_status": "PENDING"
+  },
+  "esdf_browser_qualification": {
+    "status": "PASS",
+    "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "scenarios_passed": 7,
+    "scenarios_failed": 0,
+    "strict_checks_passed": 49,
+    "evidence": "../cumulative-flight-articulation-001/propulsion-browser-c7fd714.json"
+  },
+  "completed_final_ci": [
+    {
+      "run": 49079139030,
+      "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+      "scope": "Windows/Linux source and extracted portable qualification",
+      "status": "PASS"
+    }
+  ],
+  "web_qualification": {
+    "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "run": 49079139050,
+    "snapshot_utc": "2026-12-13T07:06:50Z",
+    "total_jobs": 36,
+    "passed": 34,
+    "failed": 0,
+    "active": 2,
+    "remaining_job_ids": [
+      150970185242,
+      150970185258
+    ],
+    "register": "qualification-register.json",
+    "status": "IN_PROGRESS_NOT_ADMITTED"
+  },
+  "articulation_browser_qualification": {
+    "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "status": "PASS",
+    "scenarios_passed": 8,
+    "scenarios_failed": 0,
+    "transit_control_preset": "esdf",
+    "register": "qualification-register.json"
+  },
+  "execution_boundary": {
+    "hard_stop_utc": "2026-12-13T07:08:18Z",
+    "specialist_stop_by_utc": "2026-12-13T07:07:00Z",
+    "no_extension_authorised": true,
+    "existing_ci_left_running": true,
+    "further_agent_session_requires_owner_authorisation": true
+  },
+  "final_cumulative_firefox": {
+    "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "run": 49079139050,
+    "job": 150970185243,
+    "status": "PASS",
+    "artifact": 16661950606,
+    "artifact_bytes": 138964883,
+    "api_sha256": "d9ad2cb3286f58420b8d52aa02b9eedb7e30d700faa196c740c56d9ca5cb1337",
+    "independent_archive_native_and_visual_review": "PENDING_AFTER_HARD_STOP",
+    "physical_sample_seconds": 283.2,
+    "draw_wall_seconds": 283.264,
+    "browser_window_seconds": 283.422,
+    "shot_count": 1,
+    "detached_cells": 3,
+    "final_contact_free_coast_tick": 17653,
+    "completed_tick": 17679,
+    "both_clock_gates_passed": true
+  }
+}
