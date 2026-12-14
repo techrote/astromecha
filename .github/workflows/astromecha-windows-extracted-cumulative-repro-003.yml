@@ -1,0 +1,123 @@
+name: ASTROMECHA extracted Windows cumulative reproduction 003
+
+on:
+  push:
+    branches: ["recovery/cumulative-execution-003"]
+    paths: [".github/workflows/astromecha-windows-extracted-cumulative-repro-003.yml"]
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: astromecha-windows-extracted-cumulative-repro-003
+  cancel-in-progress: false
+
+jobs:
+  extracted-cumulative:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    env:
+      SOURCE_SHA: 29cce47864c10870b4764346a352a766e5e3f36a
+      SOURCE_TREE: 2c75fcc08ea41848cb6764a16c0274790f18cdd7
+      SOURCE_ARTIFACT_ID: "16711388438"
+      SOURCE_ARTIFACT_SHA256: bfabae4b62d5af6ec3e8f821428af438cefbf004988a934d47bd7ef691477a85
+      PORTABLE_SHA256: 73fd76f0406d44ce4ee1559e4487a9a5920c3e4bab8308210836f9dd49f6d898
+      PORTABLE_BYTES: "71639209"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download and authenticate exact attempt-2 artifact
+        shell: pwsh
+        run: |
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = "application/vnd.github+json"; "X-GitHub-Api-Version" = "2022-11-28" }
+          Invoke-WebRequest -Headers $headers -Uri "https://api.github.com/repos/techrote/astromecha/actions/artifacts/$env:SOURCE_ARTIFACT_ID/zip" -OutFile "$env:RUNNER_TEMP\attempt2.zip" -MaximumRedirection 10
+          $hash = (Get-FileHash "$env:RUNNER_TEMP\attempt2.zip" -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne $env:SOURCE_ARTIFACT_SHA256) { throw "Artifact digest mismatch: $hash" }
+          Expand-Archive "$env:RUNNER_TEMP\attempt2.zip" "$env:RUNNER_TEMP\attempt2"
+          $portable = "$env:RUNNER_TEMP\attempt2\unqualified-windows.zip"
+          if (-not (Test-Path $portable)) { throw "Exact portable archive absent" }
+          $portableHash = (Get-FileHash $portable -Algorithm SHA256).Hash.ToLower()
+          if ($portableHash -ne $env:PORTABLE_SHA256) { throw "Portable digest mismatch: $portableHash" }
+          if ((Get-Item $portable).Length -ne [int64]$env:PORTABLE_BYTES) { throw "Portable size mismatch" }
+          Expand-Archive $portable "$env:RUNNER_TEMP\portable"
+          if (-not (Test-Path "$env:RUNNER_TEMP\portable\ASTROMECHA\000PLAY.bat")) { throw "000PLAY.bat absent" }
+          if (-not (Test-Path "$env:RUNNER_TEMP\portable\ASTROMECHA\ASTROMECHA.exe")) { throw "ASTROMECHA.exe absent" }
+
+      - name: Run only the missing extracted cumulative gate
+        shell: pwsh
+        run: |
+          @'
+          import json, os, pathlib, subprocess, sys, time
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          exe = root / "portable" / "ASTROMECHA" / "ASTROMECHA.exe"
+          report = root / "extracted-cumulative-reproduction.json"
+          log = root / "extracted-cumulative-reproduction.log"
+          cmd = [str(exe), "--headless", "--fixed-fps", "60", "--",
+                 "--esdf-controls", "--astromecha-cumulative-smoke",
+                 "--report=" + str(report)]
+          started = time.monotonic()
+          try:
+              cp = subprocess.run(cmd, text=True, stdout=subprocess.PIPE,
+                                  stderr=subprocess.STDOUT, timeout=360)
+              timed_out = False
+              rc = cp.returncode
+              output = cp.stdout or ""
+          except subprocess.TimeoutExpired as exc:
+              timed_out = True
+              rc = 124
+              output = exc.stdout or ""
+              if isinstance(output, bytes):
+                  output = output.decode("utf-8", "replace")
+          elapsed = time.monotonic() - started
+          log.write_text(output, encoding="utf-8", errors="replace")
+          result = {
+              "schema": 1,
+              "source_commit": os.environ["SOURCE_SHA"],
+              "source_tree": os.environ["SOURCE_TREE"],
+              "portable_sha256": os.environ["PORTABLE_SHA256"],
+              "portable_bytes": int(os.environ["PORTABLE_BYTES"]),
+              "command": cmd,
+              "elapsed_s": elapsed,
+              "returncode": rc,
+              "timed_out": timed_out,
+              "report_present": report.exists(),
+          }
+          if report.exists():
+              try:
+                  payload = json.loads(report.read_text(encoding="utf-8"))
+                  result["suite"] = payload.get("suite")
+                  result["failures"] = payload.get("failures")
+                  result["checks"] = len(payload.get("checks", []))
+                  result["report_status"] = "PASS" if not payload.get("failures") else "FAIL"
+              except Exception as e:
+                  result["report_parse_error"] = repr(e)
+          (root / "extracted-cumulative-reproduction-summary.json").write_text(
+              json.dumps(result, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(result, sort_keys=True))
+          if timed_out or rc != 0 or not report.exists() or result.get("report_status") != "PASS":
+              sys.exit(1)
+          '@ | Set-Content "$env:RUNNER_TEMP\run_reproduction.py"
+          python "$env:RUNNER_TEMP\run_reproduction.py"
+
+      - name: Preserve qualified exact portable and reproduction evidence
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\qualified" | Out-Null
+          Copy-Item "$env:RUNNER_TEMP\attempt2\unqualified-windows.zip" "$env:RUNNER_TEMP\qualified\ASTROMECHA-CUMULATIVE-003-29cce47864c1-Windows.zip"
+          Copy-Item "$env:RUNNER_TEMP\extracted-cumulative-reproduction-summary.json" "$env:RUNNER_TEMP\qualified\" -ErrorAction SilentlyContinue
+          Copy-Item "$env:RUNNER_TEMP\extracted-cumulative-reproduction.json" "$env:RUNNER_TEMP\qualified\" -ErrorAction SilentlyContinue
+          Copy-Item "$env:RUNNER_TEMP\extracted-cumulative-reproduction.log" "$env:RUNNER_TEMP\qualified\" -ErrorAction SilentlyContinue
+          Copy-Item "$env:RUNNER_TEMP\attempt2\delivery-report.json" "$env:RUNNER_TEMP\qualified\attempt2-delivery-report.json"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-CUMULATIVE-003-Windows-29cce47864c1
+          path: ${{ runner.temp }}/qualified/
+          if-no-files-found: error
+          retention-days: 30
