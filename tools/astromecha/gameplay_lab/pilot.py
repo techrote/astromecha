@@ -532,33 +532,69 @@ class Pilot:
     def aim_world(self, point):
         """Project a documented scenario point, then aim by real mouse input.
 
-        This is a bounded geometry-aware pilot action, not a tool target setter.
-        The source world point is a requested target; actual ray and completed
-        receipts still determine whether an asteroid or fragment was struck.
+        Pointer-lock implementations can warp or coalesce a large single
+        Playwright stroke, especially Firefox Standard under load. Close the
+        loop on the exported requested cursor with small ordinary mouse moves.
+        This never sets aim, pose, target or weapon state directly.
         """
-        sample=self.latest_sample()
-        if not sample:
+        first = self.latest_sample()
+        if not first:
             raise RuntimeError("world-point aiming requires read-only camera observation")
-        q=sample["camera_quaternion"]
-        vector=[point[i]-sample["camera_position"][i] for i in range(3)]
-        # Rotate world vector by inverse unit camera quaternion.
-        x,y,z,w=-q[0],-q[1],-q[2],q[3]
-        tx=2*(y*vector[2]-z*vector[1]);ty=2*(z*vector[0]-x*vector[2]);tz=2*(x*vector[1]-y*vector[0])
-        local=[vector[0]+w*tx+y*tz-z*ty,vector[1]+w*ty+z*tx-x*tz,vector[2]+w*tz+x*ty-y*tx]
-        if local[2]>=-.05:
-            raise RuntimeError("requested world aim is behind the current independent view")
-        viewport=sample["viewport"]
-        focal=viewport[1]/(2*math.tan(math.radians(sample["camera_fov_deg"])/2))
-        desired=[viewport[0]/2+local[0]*focal/-local[2],viewport[1]/2-local[1]*focal/-local[2]]
-        current=sample.get("requested_cursor_screen") or sample["aim_screen"]
-        if not all(.04*viewport[i]<=desired[i]<=.96*viewport[i] for i in range(2)):
-            raise RuntimeError("requested world point outside reachable cursor area")
-        sensitivity=float(self.state().get("settings",{}).get("mouse_sensitivity",1))
-        self.result.setdefault("world_aim_requests",[]).append({"point":point,"projected_request":desired,"previous_cursor":current,"sample_tick":sample["tick"],"clock":self.clock()})
-        canvas=self.page.locator("#canvas").bounding_box()
-        self.action("move",(desired[0]-current[0])/sensitivity*canvas["width"]/viewport[0],
-                    (desired[1]-current[1])/sensitivity*canvas["height"]/viewport[1])
-        self.ticks(30)
+        sensitivity = float(self.state().get("settings", {}).get("mouse_sensitivity", 1))
+        canvas = self.page.locator("#canvas").bounding_box()
+        request = {"point": point, "sample_tick": first["tick"], "clock": self.clock(),
+                   "corrections": [], "policy": "bounded closed-loop ordinary mouse motion"}
+        self.result.setdefault("world_aim_requests", []).append(request)
+
+        for attempt in range(10):
+            sample = self.latest_sample()
+            q = sample["camera_quaternion"]
+            vector = [point[i] - sample["camera_position"][i] for i in range(3)]
+            # Rotate world vector by inverse unit camera quaternion.
+            x, y, z, w = -q[0], -q[1], -q[2], q[3]
+            tx = 2 * (y * vector[2] - z * vector[1])
+            ty = 2 * (z * vector[0] - x * vector[2])
+            tz = 2 * (x * vector[1] - y * vector[0])
+            local = [vector[0] + w * tx + y * tz - z * ty,
+                     vector[1] + w * ty + z * tx - x * tz,
+                     vector[2] + w * tz + x * ty - y * tx]
+            if local[2] >= -.05:
+                raise RuntimeError("requested world aim is behind the current independent view")
+            viewport = sample["viewport"]
+            focal = viewport[1] / (2 * math.tan(math.radians(sample["camera_fov_deg"]) / 2))
+            desired = [viewport[0] / 2 + local[0] * focal / -local[2],
+                       viewport[1] / 2 - local[1] * focal / -local[2]]
+            current = sample.get("requested_cursor_screen") or sample["aim_screen"]
+            if not all(.04 * viewport[i] <= desired[i] <= .96 * viewport[i] for i in range(2)):
+                raise RuntimeError("requested world point outside reachable cursor area")
+            error = [desired[i] - current[i] for i in range(2)]
+            correction = {"attempt": attempt, "sample_tick": sample["tick"],
+                          "projected_request": desired, "previous_cursor": current,
+                          "error_px": error}
+            request["corrections"].append(correction)
+            if attempt == 0:
+                # Preserve the historical review fields while adding the
+                # closed-loop trace used to diagnose browser-specific motion.
+                request["projected_request"] = desired
+                request["previous_cursor"] = current
+            if max(abs(error[0]), abs(error[1])) <= 3.0:
+                request.update(converged=True, final_cursor=current,
+                               final_projected_request=desired, attempts=attempt)
+                return
+
+            # Keep each requested game-space correction small. Large captured
+            # Firefox paths were observed to warp; <=96 px steps remain ordinary
+            # relative mouse motion and are independently observed after input.
+            scale = min(1.0, 96.0 / max(abs(error[0]), abs(error[1]), 1e-9))
+            self.action("move",
+                        error[0] * scale / sensitivity * canvas["width"] / viewport[0],
+                        error[1] * scale / sensitivity * canvas["height"] / viewport[1])
+            self.ticks(2)
+
+        sample = self.latest_sample()
+        request.update(converged=False,
+                       final_cursor=sample.get("requested_cursor_screen") or sample.get("aim_screen"),
+                       attempts=10)
 
     def execute(self, rows):
         for row in rows:
