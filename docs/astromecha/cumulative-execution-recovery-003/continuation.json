@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "mission": "ASTROMECHA-CUMULATIVE-EXECUTION-RECOVERY-003",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "mainline_merge_authorized": false,
+  "started_utc": "2026-12-14T00:55:00Z",
+  "hard_stop_utc": "2026-12-14T02:55:00Z",
+  "authoritative_pr": 11,
+  "authoritative_branch": "integration/cumulative-flight-and-articulation-001",
+  "qualification_source": {
+    "commit": "29cce47864c10870b4764346a352a766e5e3f36a",
+    "tree": "2c75fcc08ea41848cb6764a16c0274790f18cdd7"
+  },
+  "documentation_successors": [
+    "01812f15effbd6e59c08df3cbc588f5923da51fe",
+    "7a98591d3c1ff3c869f6ae444ec951d94c455fc9",
+    "4db643e48be253357eedaf4a7787f010204b2be2"
+  ],
+  "recovered_predecessor_work": {
+    "commit": "0087c4845ecdd0735a94e973f165ff4aae19c302",
+    "purpose": "bounded closed-loop ordinary pointer-lock world aiming",
+    "disposition": "PRESERVED_AND_USED"
+  },
+  "dedicated_recovery": {
+    "run": 49192265721,
+    "result": "3_PASS_0_FAIL",
+    "application_commit": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "harness_commit": "6b0adae8c7e462a97c2b3fa517ec98b1c3cc749e",
+    "independent_review": "docs/astromecha/cumulative-execution-recovery-003/recovery-qualification-independent-review.json"
+  },
+  "full_native_renewal": {
+    "run": 49195333155,
+    "last_observed": "LINUX_PASS_WINDOWS_IN_PROGRESS",
+    "final_result": null
+  },
+  "full_web_renewal": {
+    "run": 49195333170,
+    "last_observed": "8_SUCCESS_3_IN_PROGRESS_19_QUEUED_NO_FAILURES",
+    "final_result": null,
+    "export": {
+      "artifact": 16709518545,
+      "size_bytes": 42080521,
+      "sha256": "2eb11a3b16d3717fe1e942574bcd6a1f35518b21420246033a659fffe96e3fc2"
+    },
+    "base_browser_gates": {
+      "chromium": "PASS",
+      "firefox": "PASS"
+    }
+  },
+  "publication": {
+    "owner_repository": "techrote/techrote.github.io",
+    "preparation_branch": "publication/astromecha-cumulative-recovery-003",
+    "prior_selection": "a00f12ead806594a924a041309519d0175f00865",
+    "selected_candidate": false,
+    "immutable_staged": false,
+    "live_verified": false,
+    "request_file_must_not_be_created_until_full_native_and_web_success": true
+  },
+  "next_actions": [
+    "Complete exact-head native and full Web renewals; do not infer pass from queued or dispatched jobs.",
+    "If both pass, create the gated publication request for commit 29cce478 / tree 2c75fcc using runs 49195333170 and 49195333155.",
+    "Stage immutable build unselected on the fresh current-main publication branch and authenticate the staged manifest.",
+    "Merge only the scoped immutable build/evidence/pending state into current IO main, preserving unrelated work.",
+    "Require live Firefox and Chromium candidate-source verification against the public immutable route.",
+    "Only then update the selected evaluator and independently reverify it; restore/retain a00f12ea on any failure.",
+    "Deliver exact source-matched Windows and Linux packages from the completed native run."
+  ]
+}
