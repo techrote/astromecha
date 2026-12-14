@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "mission": "ASTROMECHA-CUMULATIVE-EXECUTION-RECOVERY-003",
+  "source": {
+    "commit": "6f83577fe9032530133ac35d05f7187d4c65743a",
+    "tree": "0a888a7148b15902c8f746f08440488d62fd2ca3"
+  },
+  "native_run": 49199474078,
+  "result": "PASS",
+  "platforms": {
+    "windows": {
+      "job": 151353352036,
+      "artifact": 16710999529,
+      "artifact_sha256": "ca363b2dc56de9ed7c0c51a379c94371f91c50364f5bd3393cbee319bcd28797",
+      "portable_file": "ASTROMECHA-CUMULATIVE-001-6f83577fe903-Windows.zip",
+      "portable_bytes": 71713127,
+      "portable_sha256": "5e84b00b09fae68f384b099f1aeeb735f669b3ee401d6f0a805586e2d396aac0",
+      "source_suites": 26,
+      "source_assertions": 1512,
+      "source_failures": 0,
+      "payload_files_verified": 369,
+      "extracted": {
+        "ordinary_application_checks": 26,
+        "arm_application_checks": 23,
+        "cumulative_checks": 35,
+        "cumulative_failures": 0,
+        "cumulative_elapsed_s": 19.938,
+        "cumulative_timed_out": false
+      }
+    },
+    "linux": {
+      "job": 151353351691,
+      "artifact": 16712361070,
+      "artifact_sha256": "def7f2eed0000a6db289714a839589afcb5e8dbd6da08a32107c26f3e0286f18",
+      "portable_file": "ASTROMECHA-CUMULATIVE-001-6f83577fe903-Linux.zip",
+      "portable_bytes": 61788767,
+      "portable_sha256": "04df8663cf5a150fdfd7a303d318487103bb555a5bba6df7f9e55613811ddc7f",
+      "source_suites": 26,
+      "source_assertions": 1512,
+      "source_failures": 0,
+      "payload_files_verified": 369,
+      "extracted": {
+        "ordinary_application_checks": 26,
+        "arm_application_checks": 23,
+        "cumulative_checks": 35,
+        "cumulative_failures": 0,
+        "cumulative_elapsed_s": 14.486018989999991,
+        "cumulative_timed_out": false
+      }
+    }
+  },
+  "corrected_predicate_witness": {
+    "windows_first_contact_hull_speed_m_s": 0.142561569809914,
+    "windows_first_contact_material_closing_m_s": 0.118193574249744,
+    "windows_first_grip_acquisition_count": 1,
+    "windows_first_grip_candidate_relative_speed_m_s": 0.0751529783010483,
+    "windows_push_outward_m_s": 0.0611255392432213,
+    "windows_reacquisition_count": 2,
+    "windows_reacquisition_material_closing_m_s": 0.0647521018981934,
+    "windows_reacquisition_hull_speed_m_s": 0.091758981347084,
+    "physical_thresholds_unchanged": true
+  },
+  "owner_hardware_performance": "NOT_RUN",
+  "owner_control_feel": "NOT_RUN",
+  "disposition": "NATIVE_QUALIFIED_DRAFT_HOLD_PENDING_WEB_PUBLICATION"
+}
