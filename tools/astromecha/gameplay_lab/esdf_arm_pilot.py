@@ -38,83 +38,45 @@ def tangent(a, normal):
 
 
 def qualify_reacquisition(result):
-    """Admit the exact pre-grip second encounter from retained native evidence.
-
-    The earlier collector scanned the whole staging interval and could select an
-    unrelated force-bearing contact long before the actual second acquisition.
-    Tie the gate to the ordinary pilot's recorded first_contact state instead,
-    then require the exact native contact tick and its preceding fixed tick.
-    """
+    """Admit the second encounter from retained native fixed-tick evidence."""
     preparation = result.get("esdf_reacquisition_preparation", {})
     encounter = result.get("esdf_reacquisition", {})
-    approach = encounter.get("before", {})
-    first_state = encounter.get("first_contact", {}).get("state", {})
-    after = encounter.get("after", {})
+    start = preparation.get("physics_tick")
+    end = encounter.get("after", {}).get("physics_tick")
     generation = preparation.get("spawn_generation")
-
-    selected_arms = first_state.get("arms", {}).get("arms", [])
-    contacts = [contact for selected in selected_arms
-                for contact in selected.get("arm", {}).get("contacts", [])
-                if vector_distance(contact.get("impulse_ns", [0, 0, 0]), [0, 0, 0]) > 1e-6]
-    contact_ticks = sorted({int(contact["observation_physics_tick"]) for contact in contacts
-                            if contact.get("observation_physics_tick") is not None})
-    contact_tick = contact_ticks[0] if len(contact_ticks) == 1 else None
-
     rows = {}
-    if contact_tick is not None:
+    if start is not None and end is not None:
         for batch in result.get("instrumented_batches", []):
             for row in batch.get("payload", {}).get("samples", []):
-                tick = row.get("tick", -1)
-                if row.get("generation") == generation and contact_tick - 1 <= tick <= contact_tick:
-                    rows[tick] = row
-
-    current = rows.get(contact_tick) if contact_tick is not None else None
-    previous = rows.get(contact_tick - 1) if contact_tick is not None else None
-    antecedents = [contact.get("previous_tick_estimate", {}) for contact in contacts]
-    complete = bool(contacts) and all(entry.get("available") for entry in antecedents)
-    closing = max((float(entry.get("normal_closing_speed_m_s", math.inf))
-                   for entry in antecedents), default=math.inf)
-    speed = vector_distance(current.get("velocity", [math.inf, 0, 0]), [0, 0, 0]) if current else math.inf
-    preceding = vector_distance(previous.get("velocity", [math.inf, 0, 0]), [0, 0, 0]) if previous else math.inf
-
-    first_tick = first_state.get("physics_tick")
-    approach_tick = approach.get("physics_tick")
-    after_tick = after.get("physics_tick")
-    same_generation = (generation is not None
-                       and first_state.get("spawn_generation") == generation
-                       and approach.get("spawn_generation") == generation
-                       and after.get("spawn_generation") == generation)
-    pregrip = bool(selected_arms) and all(
-        not selected.get("grip", {}).get("active", False) for selected in selected_arms)
-    in_approach = (first_tick is not None and approach_tick is not None and after_tick is not None
-                   and approach_tick <= first_tick <= after_tick)
-    contemporaneous = (contact_tick is not None and first_tick is not None
-                        and 0 <= first_tick - contact_tick <= 1)
-    adjacent_native = current is not None and previous is not None
-
-    measurement = {
-        "generation": generation,
-        "approach_start_tick": approach_tick,
-        "first_contact_state_tick": first_tick,
-        "contact_observation_tick": contact_tick,
-        "after_grip_tick": after_tick,
-        "contact_count": len(contacts),
-        "contact_observation_ticks": contact_ticks,
-        "pregrip_witness": pregrip,
-        "same_generation": same_generation,
-        "within_actual_contact_approach": in_approach,
-        "contact_state_is_contemporaneous": contemporaneous,
-        "adjacent_native_ticks_retained": adjacent_native,
-        "maximum_antecedent_normal_closing_m_s": closing,
-        "hull_speed_m_s": speed,
-        "preceding_hull_speed_m_s": preceding,
-        "contacts": contacts,
-        "source": "recorded esdf_reacquisition.first_contact pre-grip witness plus exact adjacent native ticks",
-        "interpretation": "Native material-point antecedents reconstruct the preceding fixed tick; missing or non-contemporaneous evidence fails the gate"
-    }
-    passed = (same_generation and pregrip and in_approach and contemporaneous
-              and adjacent_native and complete and closing <= .251
-              and max(speed, preceding) <= .25)
+                if row.get("generation") == generation and start <= row.get("tick", -1) <= end:
+                    rows[row["tick"]] = row
+    first = None
+    for tick in sorted(rows):
+        row = rows[tick]
+        contacts = [contact for selected in row.get("mechanics", {}).get("arms", [])
+                    for contact in selected.get("arm", {}).get("contacts", [])
+                    if vector_distance(contact.get("impulse_ns", [0, 0, 0]), [0, 0, 0]) > 1e-6]
+        if contacts:
+            first = (row, contacts)
+            break
+    measurement = {"start_tick": start, "end_tick": end, "generation": generation,
+                   "retained_ticks": len(rows), "source": "fresh native force-bearing contact after separated coast"}
+    contiguous = start is not None and end is not None and len(rows) == end - start + 1
+    measurement["all_native_ticks_retained"] = contiguous
+    passed = False
+    if first:
+        row, contacts = first
+        antecedents = [contact.get("previous_tick_estimate", {}) for contact in contacts]
+        complete = all(entry.get("available") for entry in antecedents)
+        closing = max((float(entry.get("normal_closing_speed_m_s", math.inf)) for entry in antecedents), default=math.inf)
+        previous = rows.get(row["tick"] - 1)
+        speed = vector_distance(row.get("velocity", [math.inf, 0, 0]), [0, 0, 0])
+        preceding = vector_distance(previous["velocity"], [0, 0, 0]) if previous else math.inf
+        measurement.update(physics_tick=row["tick"], contacts=contacts,
+                           maximum_antecedent_normal_closing_m_s=closing,
+                           hull_speed_m_s=speed, preceding_hull_speed_m_s=preceding,
+                           interpretation="Native material-point antecedents reconstruct the preceding fixed tick; they are not exact time-of-impact measurements")
+        passed = contiguous and complete and closing <= .251 and max(speed, preceding) <= .25
     result["reacquisition_contact_measurement"] = measurement
     result.setdefault("checks", []).append({
         "case": "fresh force-bearing reacquisition preserves the 0.25 m/s hull and native material-point approach envelope",
@@ -640,7 +602,7 @@ class ESDFArmPilot(ArmPilot):
         first_contact = None
         trace = []
         self.result.setdefault("esdf_approach_plans", []).append({"start_tick": start_tick,
-            "initial_normal_gap_m": gap, "planned_closing_speed_m_s": .12,
+            "initial_normal_gap_m": gap, "planned_closing_speed_m_s": .08 if reacquisition else .12,
             "simulation_budget_s": budget_s, "reacquisition": reacquisition,
             "policy": "Observed material-relative lateral/vertical trim plus deliberate low main propulsion; finite physical arm reach"})
         try:
@@ -707,9 +669,18 @@ class ESDFArmPilot(ArmPilot):
                 closing = -dot(sub(state["velocity"], target_velocity), normal)
                 engine = state.get("propulsion_management", {})
                 forward = rotate_vector(quaternion, [0, 0, -1])
-                if engine.get("engaged") and (closing >= .105 or actual_contact or state["speed"] >= .19):
+                # The retained Chromium cumulative run proved that one
+                # browser observation interval can span enough native ticks for
+                # a 2.5% reacquisition burn to cross the 0.25 m/s contact gate
+                # before the next ordinary Shift cut is admitted. Preserve the
+                # application physics and the strict gate; only the return pilot
+                # cuts earlier and waits for lower closing speed before re-light.
+                cut_closing = .06 if reacquisition else .105
+                cut_speed = .14 if reacquisition else .19
+                relight_closing = .02 if reacquisition else .055
+                if engine.get("engaged") and (closing >= cut_closing or actual_contact or state["speed"] >= cut_speed):
                     self.action("press", "ShiftLeft")
-                elif not engine.get("engaged") and closing < .055 and not actual_contact and dot(forward, scaled(normal, -1)) > .7:
+                elif not engine.get("engaged") and closing < relight_closing and not actual_contact and dot(forward, scaled(normal, -1)) > .7:
                     self.action("press", "ShiftLeft")
                 if not trace or state["physics_tick"] - trace[-1]["tick"] >= 30:
                     trace.append({"tick": state["physics_tick"], "velocity_m_s": state["velocity"],
