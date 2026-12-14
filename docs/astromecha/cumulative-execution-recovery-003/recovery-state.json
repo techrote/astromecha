@@ -1,0 +1,63 @@
+{
+  "mission": "ASTROMECHA-CUMULATIVE-EXECUTION-RECOVERY-003",
+  "started_at_utc": "2026-12-14T00:55:00Z",
+  "disposition": "Experimental / Draft / HOLD",
+  "repository": "techrote/astromecha",
+  "recovery_branch": "recovery/cumulative-execution-003",
+  "authoritative_pr": 11,
+  "authoritative_pr_head": "f9f57057cdea7ea9c8cc7bfb5f29988934c7a952",
+  "frozen_application": {
+    "commit": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "tree": "31f0ee407eb83311a4ed968da652d5898380f741"
+  },
+  "predecessor_recovery": {
+    "published_successor_branch_found": false,
+    "published_successor_commit_found": false,
+    "recovery_or_qualification_branch_found": false,
+    "notes": "Live PR #11 remains Draft/HOLD at the predecessor documentation head. No published Sol-002 corrective branch or commit was found in repository branch searches at intake."
+  },
+  "qualification": {
+    "native_run": 49079139030,
+    "native_summary": "Windows and Linux PASS",
+    "web_run": 49079139050,
+    "web_summary": "34 PASS / 2 FAIL / 0 ACTIVE",
+    "failures": [
+      {
+        "job": 150970185242,
+        "configuration": "Firefox Standard",
+        "artifact": 16662545320,
+        "artifact_sha256": "d0f6cef99fb4e93b02419c07bb5e8b649ef4badc46431ecd08545a481ceb7db8"
+      },
+      {
+        "job": 150970185258,
+        "configuration": "Chromium accelerated",
+        "artifact": 16661104186,
+        "artifact_sha256": "3365735e537bc04f0a0516bbd5c49932890703cf8d9ad1aa28821c04e880bb36"
+      }
+    ],
+    "successful_cumulative_reference": {
+      "job": 150970185243,
+      "configuration": "Firefox accelerated",
+      "artifact": 16661950606,
+      "artifact_sha256": "d9ad2cb3286f58420b8d52aa02b9eedb7e30d700faa196c740c56d9ca5cb1337"
+    }
+  },
+  "publication": {
+    "qualified": false,
+    "io_selected": false,
+    "current_export_artifact": 16661607505,
+    "current_export_label": "UNQUALIFIED"
+  },
+  "checkpoint": {
+    "stage": "execution intake and recovery",
+    "work_completed": [
+      "Verified repository and PR accessibility",
+      "Verified Actions job and artifact access",
+      "Confirmed exact 34/36 final Web result",
+      "Confirmed exact failed and successful cumulative artifacts remain retained",
+      "Created separate recovery branch from predecessor documentation head"
+    ],
+    "active_action": "Inspect original failure logs/artifacts and source implementation; determine smallest causal correction.",
+    "blocker": null
+  }
+}
