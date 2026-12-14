@@ -2,30 +2,41 @@
 
 Status: **Experimental / Draft / HOLD**. No ASTROMECHA mainline merge is authorized.
 
-## Intake checkpoint
+## Recovery checkpoint
 
-Mission intake began from the published predecessor state at `f9f57057cdea7ea9c8cc7bfb5f29988934c7a952`. The frozen application under investigation remains `c7fd71462d4ecb0adbf6f0c077793787b9263646` (tree `31f0ee407eb83311a4ed968da652d5898380f741`).
+The frozen application remains `c7fd71462d4ecb0adbf6f0c077793787b9263646` (tree `31f0ee407eb83311a4ed968da652d5898380f741`). Recovery work changes the browser qualification pilot only; it does not alter ASTROMECHA runtime physics, controls, rendering or application code.
 
-Live inspection confirmed:
+At intake PR #11 remained at `f9f57057cdea7ea9c8cc7bfb5f29988934c7a952`, native qualification was green, and Web run 49079139050 was complete at **34 PASS / 2 FAIL / 0 ACTIVE**.
 
-- PR #11 remains open, Draft/HOLD, and has no published successor application head.
-- No remote branch matching the intended recovery/qualification work was present at intake.
-- Native run 49079139030 remains the latest qualified native baseline.
-- Web run 49079139050 is complete at **34 PASS / 2 FAIL / 0 ACTIVE**.
-- Firefox Standard job 150970185242 failed and retained artifact 16662545320.
-- Firefox accelerated job 150970185243 passed and retained artifact 16661950606.
-- Chromium accelerated job 150970185258 failed and retained artifact 16661104186.
-- The authenticated Web export artifact 16661607505 remains correctly labelled UNQUALIFIED.
-- No cumulative payload or selection is promoted by this recovery checkpoint.
+### Recovered predecessor/concurrent work
 
-## Recovery findings
+Commit `0087c4845ecdd0735a94e973f165ff4aae19c302` appeared on the recovery branch after intake: **Make world aiming robust to pointer-lock stroke warping**. It is retained. It replaces one large world-aim stroke with bounded closed-loop ordinary mouse corrections and requires fresh exported cursor observations. No aim, pose or target setter is introduced.
 
-No identifiable published Sol-002 corrective branch or commit was found during intake. Inaccessible private predecessor work is not assumed to exist and will not block execution. If genuine unpublished work becomes accessible later, it must be preserved and reconciled separately.
+### Firefox Standard root cause
 
-## Current engineering action
+Artifact 16662545320 was re-authenticated at SHA-256 `d0f6cef99fb4e93b02419c07bb5e8b649ef4badc46431ecd08545a481ceb7db8`.
 
-The next action is evidence-first causal diagnosis of the two retained cumulative failures, followed by the smallest source-justified correction. Physical thresholds, mounted-tool arc, grip/contact requirements, finite actuation and ordinary-input constraints remain binding.
+The final finite anchored-attitude manoeuvre completed, but the subsequent pointer-locked mouse transport did not converge. The requested screen point was approximately `(1054.0, 990.5)` from an observed requested cursor near `(711.3, 891.3)`; the failure checkpoint instead reported approximately `(1423.8, 1036.8)`. The tool ray still identified the material body but remained physically arc-limited. This is a pilot input-transport failure, not evidence that the 35-degree mounted-tool arc should be widened.
 
-## Publication guard
+The recovered `0087c484` correction closes the ordinary mouse loop in <=96 px game-space steps, using fresh browser observations for up to ten corrections.
 
-No Web selection or immutable-build promotion is authorized until applicable exact-source qualification and independent evidence review are complete.
+### Chromium accelerated root cause
+
+Artifact 16661104186 was re-authenticated at SHA-256 `3365735e537bc04f0a0516bbd5c49932890703cf8d9ad1aa28821c04e880bb36`.
+
+The strict postcapture gate is valid and remains unchanged. It found the **first** native force-bearing return contact at tick 23,773 with:
+
+- hull speed 0.2764209 m/s,
+- preceding hull speed 0.2785054 m/s,
+- maximum antecedent normal closing speed 0.2604934 m/s,
+- complete retained native ticks.
+
+That contact genuinely exceeded the 0.25 m/s envelope even though the later grip checkpoint was slower.
+
+The browser trace shows why: closing speed progressed from about -0.035 m/s at tick 21,860 to +0.067 m/s with the 2.5% engine engaged at tick 21,970, then +0.199 m/s at tick 22,050; by the next observed cut state at tick 22,114 the physical closing speed had reached about +0.272 m/s. The browser pilot had crossed its old .105 m/s cut point between observations and the real spool tail completed the overshoot.
+
+The recovery correction keeps all application physics and acceptance thresholds unchanged. On **reacquisition only**, the ordinary pilot now cuts at 0.06 m/s closing or 0.14 m/s hull speed and does not relight until closing is below 0.02 m/s. The original first-contact native scan remains authoritative.
+
+## Qualification disposition
+
+The prior 33 noncumulative jobs and Firefox accelerated cumulative job remain retained exact-application evidence. A new focused recovery campaign must run **Firefox Standard, Firefox accelerated and Chromium accelerated** against the unchanged authenticated `c7fd7146…` Web export using the corrected harness. No publication or IO selection is permitted before that campaign and independent evidence review succeed.
