@@ -1,0 +1,59 @@
+name: ASTROMECHA exact Chromium gate recovery 003
+
+on:
+  push:
+    branches: ["recovery/cumulative-execution-003"]
+    paths: [".github/workflows/astromecha-exact-chromium-gate-003.yml"]
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: astromecha-exact-chromium-gate-003
+  cancel-in-progress: false
+
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SOURCE_SHA: 6f83577fe9032530133ac35d05f7187d4c65743a
+      SOURCE_TREE: 0a888a7148b15902c8f746f08440488d62fd2ca3
+      EXPORT_ARTIFACT_ID: "16711194629"
+      EXPORT_ARTIFACT_SHA256: 785ee819bfb623e02c759663185607029ef98fbceca892af944d4b5e1d41beea
+      GH_TOKEN: ${{ github.token }}
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Authenticate exact source and exact export
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git show -s --format=%T HEAD)" = "$SOURCE_TREE"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            -L "https://api.github.com/repos/techrote/astromecha/actions/artifacts/$EXPORT_ARTIFACT_ID/zip" \
+            -o "$RUNNER_TEMP/export.zip"
+          test "$(sha256sum "$RUNNER_TEMP/export.zip" | awk '{print $1}')" = "$EXPORT_ARTIFACT_SHA256"
+          mkdir -p "$RUNNER_TEMP/astromecha-web"
+          unzip -q "$RUNNER_TEMP/export.zip" -d "$RUNNER_TEMP/astromecha-web"
+      - name: Provision pinned Chromium
+        shell: bash
+        run: |
+          python -m pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium
+      - name: Run identical ordinary Chromium qualification
+        run: xvfb-run -a python tools/astromecha/web/qualify.py --site "$RUNNER_TEMP/astromecha-web/site" --output "$RUNNER_TEMP/astromecha-browser" --browser chromium
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ASTROMECHA-Web-chromium-evidence-6f83577fe9032530133ac35d05f7187d4c65743a
+          path: ${{ runner.temp }}/astromecha-browser/
+          if-no-files-found: error
+          retention-days: 30
