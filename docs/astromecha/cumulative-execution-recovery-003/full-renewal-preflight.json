@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "mission": "ASTROMECHA-CUMULATIVE-EXECUTION-RECOVERY-003",
+  "qualification_source": {
+    "commit": "29cce47864c10870b4764346a352a766e5e3f36a",
+    "tree": "2c75fcc08ea41848cb6764a16c0274790f18cdd7",
+    "content_sha256": "7c9fb74027e58837523aef472cf5f61dc3c838b5f359e48bf0526e3235da5f32",
+    "full_web_run": 49195333170,
+    "full_native_run": 49195333155
+  },
+  "web_export": {
+    "artifact": 16709518545,
+    "size_bytes": 42080521,
+    "archive_sha256": "2eb11a3b16d3717fe1e942574bcd6a1f35518b21420246033a659fffe96e3fc2",
+    "payload_files": 367,
+    "independently_rehashed": true
+  },
+  "base_browser_gates": {
+    "chromium": {
+      "job": 151340546016,
+      "artifact": 16709569936,
+      "status": "PASS",
+      "version": "160.0.8195.19",
+      "ordinary": true,
+      "shared_smoke": true,
+      "shared_stress": true
+    },
+    "firefox": {
+      "job": 151340546059,
+      "artifact": 16709729277,
+      "status": "PASS",
+      "version": "162.0",
+      "ordinary": true,
+      "shared_smoke": true,
+      "shared_stress": true
+    }
+  },
+  "runtime_binary_correspondence": {
+    "comparison_source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "byte_identical": [
+      "index.js",
+      "index.wasm",
+      "index.side.wasm",
+      "godot_rapier.wasm"
+    ],
+    "source_distinct_payload_entries": [
+      "PROVENANCE.json",
+      "SOURCE-FILES.json",
+      "build.json",
+      "index.html",
+      "index.pck",
+      "notices/Rapier-native-dependencies/license-audit.json"
+    ],
+    "interpretation": "The renewed candidate is a distinct immutable source/export identity and is independently qualified. Major executable Web binaries remain byte-identical to the prior c7fd application; changed files include source/provenance/build identity and package content."
+  },
+  "admission": "PENDING_COMPLETE_NATIVE_AND_FULL_WEB_RENEWAL",
+  "publication": "NOT_STAGED_OR_SELECTED"
+}
