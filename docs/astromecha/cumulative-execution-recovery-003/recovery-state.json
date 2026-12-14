@@ -1,5 +1,5 @@
 {
-  "schema": 2,
+  "schema": 3,
   "mission": "ASTROMECHA-CUMULATIVE-EXECUTION-RECOVERY-003",
   "started_at_utc": "2026-12-14T00:55:00Z",
   "disposition": "Experimental / Draft / HOLD",
@@ -61,10 +61,23 @@
     "firefox_standard": {
       "classification": "ordinary-input pilot / pointer-lock transport",
       "measured": {
-        "final_requested_world_point_m": [-6.912044048309321, 3.168135195970539, -4.130358219146729],
-        "projected_screen_request_px": [1054.0450747893865, 990.5425515577952],
-        "pre_move_requested_cursor_px": [711.299865722656, 891.299987792969],
-        "failure_requested_cursor_px": [1423.7998046875, 1036.80004882812],
+        "final_requested_world_point_m": [
+          -6.912044048309321,
+          3.168135195970539,
+          -4.130358219146729
+        ],
+        "projected_screen_request_px": [
+          1054.0450747893865,
+          990.5425515577952
+        ],
+        "pre_move_requested_cursor_px": [
+          711.299865722656,
+          891.299987792969
+        ],
+        "failure_requested_cursor_px": [
+          1423.7998046875,
+          1036.80004882812
+        ],
         "failure_tick": 32552,
         "target_body_hit_id": 106518548140,
         "aim_limited": true
@@ -74,7 +87,12 @@
         "commit": "0087c4845ecdd0735a94e973f165ff4aae19c302",
         "policy": "Reproject from fresh camera observations and close the exported requested cursor using ordinary mouse moves bounded to 96 px game-space steps, at most ten corrections; retain real target/arc receipts."
       },
-      "preserved_invariants": ["35-degree mounted-tool arc", "ordinary mouse input", "finite manual attitude", "no pose/target setter"]
+      "preserved_invariants": [
+        "35-degree mounted-tool arc",
+        "ordinary mouse input",
+        "finite manual attitude",
+        "no pose/target setter"
+      ]
     },
     "chromium_accelerated": {
       "classification": "ordinary-input pilot / coarse browser observation cadence",
@@ -87,7 +105,7 @@
       },
       "browser_trace": {
         "tick_21860_closing_m_s": -0.0346,
-        "tick_21970_engine_engaged_closing_m_s": 0.0670,
+        "tick_21970_engine_engaged_closing_m_s": 0.067,
         "tick_22050_engine_engaged_closing_m_s": 0.1988,
         "tick_22114_engine_cut_closing_m_s": 0.2724
       },
@@ -100,7 +118,13 @@
         "relight_closing_m_s": 0.02,
         "planned_closing_m_s": 0.08
       },
-      "preserved_invariants": ["original native first-contact scan", "0.25 m/s hull envelope", "0.251 m/s antecedent tolerance", "ordinary Shift toggle", "unchanged propulsion physics"]
+      "preserved_invariants": [
+        "original native first-contact scan",
+        "0.25 m/s hull envelope",
+        "0.251 m/s antecedent tolerance",
+        "ordinary Shift toggle",
+        "unchanged propulsion physics"
+      ]
     }
   },
   "current_recovery_candidate": {
@@ -117,7 +141,49 @@
     "io_selected": false,
     "current_export_artifact": 16661607505,
     "current_export_label": "UNQUALIFIED",
-    "selection_must_remain_unchanged_until_qualification": true
+    "selection_must_remain_unchanged_until_qualification": true,
+    "previous_selection": "a00f12ead806594a924a041309519d0175f00865"
   },
-  "next_action": "Run all three cumulative browser configurations against exact authenticated c7fd714 export using recovery harness; if successful, independently review evidence and reconcile PR #11 before publication."
+  "next_action": "Await runner admission for exact-head native/full-Web renewal while preparing immutable unselected IO staging; do not select or publish as qualified until those runs complete successfully.",
+  "authoritative_pr_current_head": "29cce47864c10870b4764346a352a766e5e3f36a",
+  "recovery_branch_head_at_promotion": "29cce47864c10870b4764346a352a766e5e3f36a",
+  "recovery_qualification": {
+    "run": 49192265721,
+    "harness_commit": "6b0adae8c7e462a97c2b3fa517ec98b1c3cc749e",
+    "application_commit": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "result": "3 PASS / 0 FAIL",
+    "jobs": {
+      "firefox_standard": {
+        "job": 151329989171,
+        "artifact": 16709491242,
+        "artifact_sha256": "96f9f0807fc5a814e27b8fc1c24fcc001f75528bc8f07eed956b38727e30b8d4"
+      },
+      "firefox_accelerated": {
+        "job": 151329988902,
+        "artifact": 16708479913,
+        "artifact_sha256": "67b19afefe4f3331a6f75ef612f8ca21bbcc1a92bee857609405f4913c71ec8c"
+      },
+      "chromium_accelerated": {
+        "job": 151329989213,
+        "artifact": 16709551793,
+        "artifact_sha256": "33c242ec6f964a657dc4f44891d0aa8111d63412e2af365d0dff6d85f66754a2"
+      }
+    },
+    "archive_digests_reverified_locally": true,
+    "timing_gates": "PASS in all three configurations",
+    "note": "Exact authenticated c7fd714 Web payload was reused; recovery changed the ordinary-input qualification harness, not runtime application code."
+  },
+  "full_renewal": {
+    "reason": "The recovered global aim_world pointer-lock correction is shared by other browser scenarios; renew the complete matrices instead of assuming the preceding 33 green jobs are unaffected.",
+    "source_head": "29cce47864c10870b4764346a352a766e5e3f36a",
+    "native_run": {
+      "id": 49195333155,
+      "status": "QUEUED"
+    },
+    "web_run": {
+      "id": 49195333170,
+      "status": "QUEUED"
+    },
+    "admission": "PENDING"
+  }
 }
