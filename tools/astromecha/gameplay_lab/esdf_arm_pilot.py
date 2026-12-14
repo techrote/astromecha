@@ -640,7 +640,7 @@ class ESDFArmPilot(ArmPilot):
         first_contact = None
         trace = []
         self.result.setdefault("esdf_approach_plans", []).append({"start_tick": start_tick,
-            "initial_normal_gap_m": gap, "planned_closing_speed_m_s": .08,
+            "initial_normal_gap_m": gap, "planned_closing_speed_m_s": .12,
             "simulation_budget_s": budget_s, "reacquisition": reacquisition,
             "policy": "Observed material-relative lateral/vertical trim plus deliberate low main propulsion; finite physical arm reach"})
         try:
@@ -707,14 +707,9 @@ class ESDFArmPilot(ArmPilot):
                 closing = -dot(sub(state["velocity"], target_velocity), normal)
                 engine = state.get("propulsion_management", {})
                 forward = rotate_vector(quaternion, [0, 0, -1])
-                # Hosted Chromium can advance many native ticks between browser
-                # observations. Cut the low-throttle burn well before the physical
-                # 0.25 m/s admission envelope so input/observer latency and the
-                # real spool tail cannot turn a nominally slow approach into an
-                # unsafe first pad strike. This changes only ordinary pilot timing.
-                if engine.get("engaged") and (closing >= .06 or actual_contact or state["speed"] >= .14):
+                if engine.get("engaged") and (closing >= .105 or actual_contact or state["speed"] >= .19):
                     self.action("press", "ShiftLeft")
-                elif not engine.get("engaged") and closing < .02 and not actual_contact and dot(forward, scaled(normal, -1)) > .7:
+                elif not engine.get("engaged") and closing < .055 and not actual_contact and dot(forward, scaled(normal, -1)) > .7:
                     self.action("press", "ShiftLeft")
                 if not trace or state["physics_tick"] - trace[-1]["tick"] >= 30:
                     trace.append({"tick": state["physics_tick"], "velocity_m_s": state["velocity"],
