@@ -17,8 +17,8 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 30
     env:
-      SOURCE_SHA: 29cce47864c10870b4764346a352a766e5e3f36a
-      SOURCE_TREE: 2c75fcc08ea41848cb6764a16c0274790f18cdd7
+      SOURCE_SHA: 6f83577fe9032530133ac35d05f7187d4c65743a
+      SOURCE_TREE: 0a888a7148b15902c8f746f08440488d62fd2ca3
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,7 +32,7 @@ jobs:
         run: |
           $actual = git rev-parse HEAD
           if ($actual -ne $env:SOURCE_SHA) { throw "Wrong source: $actual" }
-          $tree = git rev-parse HEAD^{tree}
+          $tree = git show -s --format=%T HEAD
           if ($tree -ne $env:SOURCE_TREE) { throw "Wrong tree: $tree" }
           if (git status --porcelain) { throw "Dirty exact-source checkout" }
       - name: Cache authenticated archives and notices
