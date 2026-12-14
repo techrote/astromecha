@@ -58,7 +58,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -d "$RUNNER_TEMP/specimen/site"
+          site="$(find "$RUNNER_TEMP/specimen" -type d -name site -print -quit)"
+          test -n "$site"
+          test -d "$site"
+          echo "SPECIMEN_SITE=$site" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/cumulative/evidence" "$RUNNER_TEMP/cumulative/video"
           python - <<'PY'
           import json, os, subprocess
@@ -91,7 +94,7 @@ jobs:
           sudo apt-get install -y ffmpeg
           python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
       - name: Continuous ordinary ESDF, arm, reacquisition and excavation session
-        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/cumulative_pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$APPLICATION_COMMIT" --export-run "$EXPORT_RUN" --browser "$BROWSER" --render-profile "$PROFILE" --render-scale "$SCALE" --max-wall 1600 --output "$RUNNER_TEMP/cumulative/evidence" --video "$RUNNER_TEMP/cumulative/video"
+        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/cumulative_pilot.py --site "$SPECIMEN_SITE" --source "$APPLICATION_COMMIT" --export-run "$EXPORT_RUN" --browser "$BROWSER" --render-profile "$PROFILE" --render-scale "$SCALE" --max-wall 1600 --output "$RUNNER_TEMP/cumulative/evidence" --video "$RUNNER_TEMP/cumulative/video"
       - name: Preserve mixed gameplay timing and recording metadata
         if: always()
         run: |
