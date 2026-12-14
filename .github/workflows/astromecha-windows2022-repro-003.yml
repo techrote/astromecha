@@ -1,0 +1,54 @@
+name: ASTROMECHA Windows 2022 exact-source reproduction 003
+
+on:
+  push:
+    branches: ["recovery/cumulative-execution-003"]
+    paths: [".github/workflows/astromecha-windows2022-repro-003.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: astromecha-windows2022-repro-003
+  cancel-in-progress: false
+
+jobs:
+  windows-exact-source:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      SOURCE_SHA: 29cce47864c10870b4764346a352a766e5e3f36a
+      SOURCE_TREE: 2c75fcc08ea41848cb6764a16c0274790f18cdd7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Assert exact immutable source
+        shell: pwsh
+        run: |
+          $actual = git rev-parse HEAD
+          if ($actual -ne $env:SOURCE_SHA) { throw "Wrong source: $actual" }
+          $tree = git rev-parse HEAD^{tree}
+          if ($tree -ne $env:SOURCE_TREE) { throw "Wrong tree: $tree" }
+          if (git status --porcelain) { throw "Dirty exact-source checkout" }
+      - name: Cache authenticated archives and notices
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/astromecha-toolchain
+          key: astromecha-${{ runner.os }}-472-0361-${{ hashFiles('addons/rapier/*.lock.json') }}
+      - name: Preserve donor tooling regression checks
+        run: python -m unittest discover -s tests/physical -p "test_*.py"
+      - name: Qualify and export exact application
+        run: python tools/astromecha/package_evaluator.py --output "${{ runner.temp }}/astromecha-delivery" --cache "${{ runner.temp }}/astromecha-toolchain"
+      - name: Publish exact-source Windows evaluator and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ASTROMECHA-RECOVERY-Windows2022-${{ env.SOURCE_SHA }}
+          path: ${{ runner.temp }}/astromecha-delivery/
+          if-no-files-found: error
+          retention-days: 30
