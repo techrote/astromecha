@@ -712,13 +712,33 @@ class ArmPilot(Pilot):
                     break
                 self.action("press", "Tab")
                 self.ticks(6)
-        self.aim_world(point)
-        observed = self.latest_sample()
+        # Firefox pointer-lock can report a stale absolute Playwright anchor
+        # after a long attitude manoeuvre. One large ordinary mouse move can
+        # therefore overshoot even though the requested world point is valid.
+        # Re-project the same physical point from fresh observations and correct
+        # it with ordinary mouse input until the actual mounted ray confirms the
+        # unchanged target/arc predicate. No tool target or pose is assigned.
+        confirmations = []
+        observed = {}
+        for correction in range(4):
+            self.aim_world(point)
+            self.ticks(3)
+            observed = self.latest_sample() or {}
+            valid = not observed.get("aim_limited", True) and observed.get("physical_hit_id") == target_id
+            confirmations.append({"correction": correction, "physics_tick": observed.get("tick"),
+                "requested_cursor_screen": observed.get("requested_cursor_screen"),
+                "aim_limited": observed.get("aim_limited"), "muzzle_hit_id": observed.get("physical_hit_id"),
+                "view_hit_id": observed.get("view_hit_id"), "camera_ray_target": observed.get("camera_ray_target"),
+                "valid": valid})
+            if valid:
+                break
+        record["final_aim_confirmations"] = confirmations
         return {"policy": "finite-manual-anchored-attitude", "requested_world_m": point,
             "physics_tick": observed.get("tick"), "aim_limited": observed.get("aim_limited"),
             "muzzle_hit_id": observed.get("physical_hit_id"), "camera_ray_target": observed.get("camera_ray_target"),
             "muzzle_origin": observed.get("muzzle_origin"), "target_body_id": target_id,
-            "valid": not observed.get("aim_limited", True) and observed.get("physical_hit_id") == target_id}
+            "valid": not observed.get("aim_limited", True) and observed.get("physical_hit_id") == target_id,
+            "ordinary_mouse_corrections": confirmations}
 
     def anchored_recoil(self):
         # Recoil candidate 44086ac retained the port contact reticle. The actual
@@ -753,14 +773,23 @@ class ArmPilot(Pilot):
             else:
                 offset = rotate_vector(sample["hull_quaternion"], [offset_x, -1.35, -20.0])
                 point = [sample["position"][i] + offset[i] for i in range(3)]
-            self.aim_world(point)
-            observed = self.latest_sample()
             target_id = (self.state().get("arm_course") or {}).get("target_body_id")
-            valid = not observed.get("aim_limited", True) and observed.get("physical_hit_id") == target_id
-            trials.append({"policy": policy, "requested_world_m": point, "physics_tick": observed.get("tick"),
-                "aim_limited": observed.get("aim_limited"), "muzzle_hit_id": observed.get("physical_hit_id"),
-                "camera_ray_target": observed.get("camera_ray_target"), "muzzle_origin": observed.get("muzzle_origin"),
-                "target_body_id": target_id, "valid": valid})
+            valid = False
+            # Confirm each candidate from fresh pointer-lock observations. The
+            # repeated calls are still ordinary mouse motion; they merely close
+            # the browser-input loop before abandoning a physically valid point.
+            for correction in range(3):
+                self.aim_world(point)
+                self.ticks(3)
+                observed = self.latest_sample() or {}
+                valid = not observed.get("aim_limited", True) and observed.get("physical_hit_id") == target_id
+                trials.append({"policy": policy, "correction": correction, "requested_world_m": point,
+                    "physics_tick": observed.get("tick"), "requested_cursor_screen": observed.get("requested_cursor_screen"),
+                    "aim_limited": observed.get("aim_limited"), "muzzle_hit_id": observed.get("physical_hit_id"),
+                    "view_hit_id": observed.get("view_hit_id"), "camera_ray_target": observed.get("camera_ray_target"),
+                    "muzzle_origin": observed.get("muzzle_origin"), "target_body_id": target_id, "valid": valid})
+                if valid:
+                    break
             if valid:
                 break
         self.result["recoil_aim_trials"] = trials
