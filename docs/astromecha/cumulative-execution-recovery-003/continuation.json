@@ -8,8 +8,8 @@
   "authoritative_pr": 11,
   "authoritative_branch": "integration/cumulative-flight-and-articulation-001",
   "qualification_source": {
-    "commit": "29cce47864c10870b4764346a352a766e5e3f36a",
-    "tree": "2c75fcc08ea41848cb6764a16c0274790f18cdd7"
+    "commit": "6f83577fe9032530133ac35d05f7187d4c65743a",
+    "tree": "0a888a7148b15902c8f746f08440488d62fd2ca3"
   },
   "documentation_successors": [
     "01812f15effbd6e59c08df3cbc588f5923da51fe",
@@ -54,15 +54,36 @@
     "selected_candidate": false,
     "immutable_staged": false,
     "live_verified": false,
-    "request_file_must_not_be_created_until_full_native_and_web_success": true
+    "request_file_must_not_be_created_until_full_native_and_web_success": true,
+    "request_file_must_not_be_created_until_corrected_native_and_exact_web_base_success": true
   },
   "next_actions": [
-    "Complete exact-head native and full Web renewals; do not infer pass from queued or dispatched jobs.",
-    "If both pass, create the gated publication request for commit 29cce478 / tree 2c75fcc using runs 49195333170 and 49195333155.",
-    "Stage immutable build unselected on the fresh current-main publication branch and authenticate the staged manifest.",
-    "Merge only the scoped immutable build/evidence/pending state into current IO main, preserving unrelated work.",
-    "Require live Firefox and Chromium candidate-source verification against the public immutable route.",
-    "Only then update the selected evaluator and independently reverify it; restore/retain a00f12ea on any failure.",
-    "Deliver exact source-matched Windows and Linux packages from the completed native run."
-  ]
+    "Complete corrected native run 49199474078; both Linux and Windows must pass.",
+    "Obtain exact-source browser (Firefox) and browser (Chromium) PASS from run 49199474033; full parent 36/36 run 49195333170 remains the corresponding broader Web qualification because the only non-document source delta is the native cumulative probe.",
+    "Only then create the gated IO publication request for source 6f83577f / tree 0a888a7 using corrected native run 49199474078, exact Web run 49199474033, and parent full Web run 49195333170.",
+    "Stage immutable payload unselected, verify served Firefox and Chromium, then and only then change the selected evaluator and reverify.",
+    "Retain a00f12ea selection on any failure or hard-stop continuation."
+  ],
+  "parent_full_web_qualification": {
+    "source": "29cce47864c10870b4764346a352a766e5e3f36a",
+    "tree": "2c75fcc08ea41848cb6764a16c0274790f18cdd7",
+    "run": 49195333170,
+    "result": "36_PASS_0_FAIL",
+    "carry_forward_basis": "Only non-document delta to corrected source is tests/astromecha/arms/cumulative_probe.gd, which is invoked by native CLI cumulative smoke, not ordinary browser execution."
+  },
+  "corrected_native_renewal": {
+    "run": 49199474078,
+    "last_observed": "LINUX_PASS_WINDOWS_IN_PROGRESS",
+    "final_result": null
+  },
+  "corrected_exact_web": {
+    "run": 49199474033,
+    "last_observed": "EXPORT_PASS_BROWSER_JOBS_QUEUED",
+    "final_result": null
+  },
+  "windows2022_exact_source": {
+    "run": 49199579739,
+    "last_observed": "EXACT_SOURCE_AUTHENTICATED_QUALIFICATION_IN_PROGRESS",
+    "final_result": null
+  }
 }
