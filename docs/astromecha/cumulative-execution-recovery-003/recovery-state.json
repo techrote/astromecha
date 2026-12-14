@@ -1,63 +1,123 @@
 {
+  "schema": 2,
   "mission": "ASTROMECHA-CUMULATIVE-EXECUTION-RECOVERY-003",
   "started_at_utc": "2026-12-14T00:55:00Z",
   "disposition": "Experimental / Draft / HOLD",
   "repository": "techrote/astromecha",
   "recovery_branch": "recovery/cumulative-execution-003",
   "authoritative_pr": 11,
-  "authoritative_pr_head": "f9f57057cdea7ea9c8cc7bfb5f29988934c7a952",
+  "authoritative_pr_head_at_intake": "f9f57057cdea7ea9c8cc7bfb5f29988934c7a952",
   "frozen_application": {
     "commit": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
-    "tree": "31f0ee407eb83311a4ed968da652d5898380f741"
+    "tree": "31f0ee407eb83311a4ed968da652d5898380f741",
+    "runtime_changed_by_recovery": false
   },
   "predecessor_recovery": {
-    "published_successor_branch_found": false,
-    "published_successor_commit_found": false,
-    "recovery_or_qualification_branch_found": false,
-    "notes": "Live PR #11 remains Draft/HOLD at the predecessor documentation head. No published Sol-002 corrective branch or commit was found in repository branch searches at intake."
+    "published_successor_branch_found_at_intake": false,
+    "published_successor_commit_found_at_intake": false,
+    "recovered_during_execution": true,
+    "recovered_commit": "0087c4845ecdd0735a94e973f165ff4aae19c302",
+    "recovered_commit_time_utc": "2026-12-14T01:05:46Z",
+    "recovered_commit_message": "Make world aiming robust to pointer-lock stroke warping",
+    "disposition": "PRESERVED_AND_USED",
+    "notes": "The commit appeared on the recovery branch after intake and before the local arm-specific retry was published. Its global bounded closed-loop ordinary mouse correction supersedes the redundant arm-local retry."
   },
-  "qualification": {
+  "qualification_baseline": {
     "native_run": 49079139030,
     "native_summary": "Windows and Linux PASS",
     "web_run": 49079139050,
     "web_summary": "34 PASS / 2 FAIL / 0 ACTIVE",
-    "failures": [
-      {
-        "job": 150970185242,
-        "configuration": "Firefox Standard",
-        "artifact": 16662545320,
-        "artifact_sha256": "d0f6cef99fb4e93b02419c07bb5e8b649ef4badc46431ecd08545a481ceb7db8"
-      },
-      {
-        "job": 150970185258,
-        "configuration": "Chromium accelerated",
-        "artifact": 16661104186,
-        "artifact_sha256": "3365735e537bc04f0a0516bbd5c49932890703cf8d9ad1aa28821c04e880bb36"
-      }
-    ],
-    "successful_cumulative_reference": {
-      "job": 150970185243,
-      "configuration": "Firefox accelerated",
-      "artifact": 16661950606,
-      "artifact_sha256": "d9ad2cb3286f58420b8d52aa02b9eedb7e30d700faa196c740c56d9ca5cb1337"
+    "successful_unaffected_web_jobs": 33,
+    "cumulative": {
+      "firefox_standard": "FAIL",
+      "firefox_accelerated": "PASS",
+      "chromium_accelerated": "FAIL"
     }
+  },
+  "original_artifacts": {
+    "firefox_standard": {
+      "job": 150970185242,
+      "artifact": 16662545320,
+      "size_bytes": 308138659,
+      "sha256": "d0f6cef99fb4e93b02419c07bb5e8b649ef4badc46431ecd08545a481ceb7db8",
+      "archive_digest_reverified": true
+    },
+    "firefox_accelerated": {
+      "job": 150970185243,
+      "artifact": 16661950606,
+      "size_bytes": 138964883,
+      "sha256": "d9ad2cb3286f58420b8d52aa02b9eedb7e30d700faa196c740c56d9ca5cb1337",
+      "archive_digest_reverified": true
+    },
+    "chromium_accelerated": {
+      "job": 150970185258,
+      "artifact": 16661104186,
+      "size_bytes": 287346509,
+      "sha256": "3365735e537bc04f0a0516bbd5c49932890703cf8d9ad1aa28821c04e880bb36",
+      "archive_digest_reverified": true
+    }
+  },
+  "root_causes": {
+    "firefox_standard": {
+      "classification": "ordinary-input pilot / pointer-lock transport",
+      "measured": {
+        "final_requested_world_point_m": [-6.912044048309321, 3.168135195970539, -4.130358219146729],
+        "projected_screen_request_px": [1054.0450747893865, 990.5425515577952],
+        "pre_move_requested_cursor_px": [711.299865722656, 891.299987792969],
+        "failure_requested_cursor_px": [1423.7998046875, 1036.80004882812],
+        "failure_tick": 32552,
+        "target_body_hit_id": 106518548140,
+        "aim_limited": true
+      },
+      "cause": "A single large pointer-locked Playwright mouse stroke warped/overshot under Firefox Standard after the long finite anchored attitude manoeuvre. The physical hull manoeuvre completed; the independent mouse request did not converge to the requested screen point.",
+      "correction": {
+        "commit": "0087c4845ecdd0735a94e973f165ff4aae19c302",
+        "policy": "Reproject from fresh camera observations and close the exported requested cursor using ordinary mouse moves bounded to 96 px game-space steps, at most ten corrections; retain real target/arc receipts."
+      },
+      "preserved_invariants": ["35-degree mounted-tool arc", "ordinary mouse input", "finite manual attitude", "no pose/target setter"]
+    },
+    "chromium_accelerated": {
+      "classification": "ordinary-input pilot / coarse browser observation cadence",
+      "measured_first_force_contact": {
+        "physics_tick": 23773,
+        "hull_speed_m_s": 0.27642091782781897,
+        "preceding_hull_speed_m_s": 0.2785053897678605,
+        "maximum_antecedent_normal_closing_m_s": 0.260493397712708,
+        "all_native_ticks_retained": true
+      },
+      "browser_trace": {
+        "tick_21860_closing_m_s": -0.0346,
+        "tick_21970_engine_engaged_closing_m_s": 0.0670,
+        "tick_22050_engine_engaged_closing_m_s": 0.1988,
+        "tick_22114_engine_cut_closing_m_s": 0.2724
+      },
+      "cause": "The 2.5% return burn remained engaged across a coarse Chromium observation interval. The old .105 m/s cut threshold was crossed between observations and the real spool tail carried the first pad strike beyond the retained 0.25 m/s envelope.",
+      "correction": {
+        "commit": "4f82af2ffb8f005854f415fac51d5783fe91d74f",
+        "scope": "reacquisition pilot only",
+        "cut_closing_m_s": 0.06,
+        "cut_hull_speed_m_s": 0.14,
+        "relight_closing_m_s": 0.02,
+        "planned_closing_m_s": 0.08
+      },
+      "preserved_invariants": ["original native first-contact scan", "0.25 m/s hull envelope", "0.251 m/s antecedent tolerance", "ordinary Shift toggle", "unchanged propulsion physics"]
+    }
+  },
+  "current_recovery_candidate": {
+    "head": "4f82af2ffb8f005854f415fac51d5783fe91d74f",
+    "runtime_application": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "net_runtime_changes": 0,
+    "net_harness_changes": [
+      "tools/astromecha/gameplay_lab/pilot.py",
+      "tools/astromecha/gameplay_lab/esdf_arm_pilot.py"
+    ]
   },
   "publication": {
     "qualified": false,
     "io_selected": false,
     "current_export_artifact": 16661607505,
-    "current_export_label": "UNQUALIFIED"
+    "current_export_label": "UNQUALIFIED",
+    "selection_must_remain_unchanged_until_qualification": true
   },
-  "checkpoint": {
-    "stage": "execution intake and recovery",
-    "work_completed": [
-      "Verified repository and PR accessibility",
-      "Verified Actions job and artifact access",
-      "Confirmed exact 34/36 final Web result",
-      "Confirmed exact failed and successful cumulative artifacts remain retained",
-      "Created separate recovery branch from predecessor documentation head"
-    ],
-    "active_action": "Inspect original failure logs/artifacts and source implementation; determine smallest causal correction.",
-    "blocker": null
-  }
+  "next_action": "Run all three cumulative browser configurations against exact authenticated c7fd714 export using recovery harness; if successful, independently review evidence and reconcile PR #11 before publication."
 }
