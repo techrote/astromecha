@@ -309,6 +309,7 @@ func _build_menu() -> void:
 	_label(column, "FLIGHT CONSOLE", 26, CYAN)
 	_label(column, "Simulation paused. Settings are saved on this machine.", 14, MUTED)
 	_button(column, "RESUME FLIGHT  ·  " + ("M" if OS.has_feature("web") else "ESC"), "resume", true)
+	_button(column, "OPEN MOUSE FLIGHT PANEL  ·  ESDF", "mouse_flight_panel", true)
 	_heading(column, "CONTROL AND ASSISTANCE")
 	_option(column, "Control preset", "control_preset", ["ESDF propulsion management", "Historical integrated controls"], ["esdf", "legacy"])
 	_option(column, "Flight mode", "mode", ["Manual inertial", "Assisted manoeuvring", "Precision operation", "Acro rate / inertial translation"], ["manual", "assisted", "precision", "acro"])

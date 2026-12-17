@@ -1,0 +1,81 @@
+extends PanelContainer
+## Session-only mouse alternative; emits bounded pilot intent, never physics changes.
+signal requested(action: String)
+const DURATIONS: Array[float] = [0.25, 0.75, 1.5, 3.0]
+var duration_index: int = 1
+var buttons: Dictionary = {}
+var status: Label
+
+func _ready() -> void:
+	name = "MouseFlightPanel"
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	custom_minimum_size.x = 290.0
+	var skin := StyleBoxFlat.new()
+	skin.bg_color = Color("10232def")
+	skin.border_color = Color("3f737f")
+	skin.set_border_width_all(1)
+	skin.set_corner_radius_all(9)
+	skin.content_margin_left = 8
+	skin.content_margin_right = 8
+	skin.content_margin_top = 6
+	skin.content_margin_bottom = 6
+	add_theme_stylebox_override("panel", skin)
+	var stack := VBoxContainer.new()
+	add_child(stack)
+	var heading := Label.new()
+	heading.text = "MOUSE FLIGHT  /  ESDF"
+	heading.add_theme_color_override("font_color", Color("9aebee"))
+	stack.add_child(heading)
+	status = Label.new()
+	stack.add_child(status)
+	_row(stack, [["Arm", "arm"], ["CUT / SAFE", "cut"], ["Console", "console"]])
+	_row(stack, [["Engine toggle", "toggle"], ["−2.5%", "less"], ["+2.5%", "more"]])
+	_row(stack, [["Pulse 0.75 s", "duration"], ["Damp", "damp"], ["Acro", "acro"]])
+	_row(stack, [["Port", "port"], ["Starboard", "starboard"], ["Up", "up"], ["Down", "down"]])
+	_row(stack, [["Yaw ←", "yaw_left"], ["Yaw →", "yaw_right"], ["Nose ↑", "pitch_up"], ["Nose ↓", "pitch_down"]])
+	_row(stack, [["Roll ←", "roll_left"], ["Roll →", "roll_right"], ["Align", "align"]])
+	_row(stack, [["Aim centre", "center"], ["Tool", "tool"], ["FIRE", "fire"]])
+	_row(stack, [["Return to keyboard", "off"]])
+	var help := Label.new()
+	help.text = "Click the scene to aim. FIRE is separate."
+	help.add_theme_color_override("font_color", Color("9dbac4"))
+	stack.add_child(help)
+
+func _process(_delta: float) -> void:
+	position = Vector2(23.0, maxf(112.0, (get_viewport_rect().size.y - size.y) * 0.49))
+
+func _row(stack: VBoxContainer, entries: Array) -> void:
+	var row := HBoxContainer.new()
+	stack.add_child(row)
+	for entry: Array in entries:
+		var button := Button.new()
+		var id: String = str(entry[1])
+		button.name = "Mouse_" + id
+		button.text = str(entry[0])
+		button.focus_mode = Control.FOCUS_NONE
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.custom_minimum_size.y = 31
+		button.pressed.connect(_clicked.bind(id))
+		buttons[id] = button
+		row.add_child(button)
+
+func _clicked(id: String) -> void:
+	if id == "duration":
+		duration_index = (duration_index + 1) % DURATIONS.size()
+		buttons.duration.text = "Pulse %s s" % str(DURATIONS[duration_index])
+		return
+	requested.emit(id)
+
+func duration() -> float:
+	return DURATIONS[duration_index]
+
+func update_status(armed: bool, main: bool, setpoint: float, gripped: bool) -> void:
+	if not is_instance_valid(status):
+		return
+	status.text = "%s   ·   %s   ·   SET %.1f%%" % [
+		"ARMED" if armed else "SAFE", "GRIP" if gripped else ("MAIN ON" if main else "MAIN OFF"), setpoint * 100.0]
+	for id: String in ["toggle", "less", "more", "port", "starboard", "up", "down",
+			"yaw_left", "yaw_right", "pitch_up", "pitch_down", "roll_left", "roll_right", "align", "fire"]:
+		buttons[id].disabled = not armed or (gripped and id in ["toggle", "align"])
+	buttons.arm.disabled = armed

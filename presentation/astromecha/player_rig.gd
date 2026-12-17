@@ -88,11 +88,138 @@ var _alignment_error: float = 0.0
 var _aim_revision: int = 0
 var _alignment_target_revision: int = -1
 
+const MOUSE_FLIGHT_PANEL = preload("res://presentation/astromecha/mouse_flight_panel.gd")
+var mouse_flight_panel: Control
+var _mouse_panel_enabled: bool = false
+var _mouse_panel_armed: bool = false
+var _mouse_panel_translation: Vector3 = Vector3.ZERO
+var _mouse_panel_rotation: Vector3 = Vector3.ZERO
+var _mouse_panel_translation_left: Vector3 = Vector3.ZERO
+var _mouse_panel_rotation_left: Vector3 = Vector3.ZERO
+var _mouse_panel_align_left: float = 0.0
+var _mouse_panel_generation: int = -1
+
+func _mouse_panel_set_enabled(enabled: bool) -> void:
+	_mouse_panel_stop("MOUSE PANEL CHANGED — RE-ARM")
+	_mouse_panel_enabled = enabled and _is_esdf() and not automation_enabled
+	mouse_flight_panel.visible = _mouse_panel_enabled and not menu_open
+	if _mouse_panel_enabled:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		notify("Mouse flight is SAFE. Click Arm, aim in the scene, then use FIRE.")
+	elif not menu_open and not enabled:
+		_set_menu(true)
+
+func _mouse_panel_stop(reason: String) -> void:
+	if not _mouse_panel_enabled:
+		return
+	_mouse_panel_armed = false
+	_mouse_panel_translation = Vector3.ZERO
+	_mouse_panel_rotation = Vector3.ZERO
+	_mouse_panel_translation_left = Vector3.ZERO
+	_mouse_panel_rotation_left = Vector3.ZERO
+	_mouse_panel_align_left = 0.0
+	_pending_fire = false
+	if _mouse_panel_enabled:
+		_cut_esdf(reason)
+
+func _mouse_panel_live() -> bool:
+	return (_mouse_panel_enabled and _is_esdf() and not automation_enabled and _initialized
+		and is_instance_valid(ship) and not menu_open and not get_tree().paused
+		and (DisplayServer.get_name() == "headless" or get_window().has_focus()))
+
+func _mouse_panel_request(action: String) -> void:
+	if action == "off":
+		_mouse_panel_set_enabled(false)
+		return
+	if action == "console":
+		_set_menu(true)
+		return
+	if action == "cut":
+		_mouse_panel_stop("PANEL CUT — RE-ARM")
+		return
+	if not _mouse_panel_live():
+		return
+	match action:
+		"arm":
+			_mouse_panel_stop("ARMED — ENGINE STILL OFF")
+			_mouse_panel_generation = ship.generation
+			_mouse_panel_armed = true
+			return
+		"acro", "damp":
+			_set_mode("acro" if action == "acro" else "assisted")
+			return
+		"center":
+			_reset_steering()
+			return
+		"tool":
+			tool.cycle_mode()
+			notify(str(tool.get_status().label))
+			return
+	if not _mouse_panel_armed or ship.generation != _mouse_panel_generation:
+		return
+	var seconds: float = mouse_flight_panel.duration()
+	match action:
+		"toggle":
+			if not _mechanical_grip_active():
+				engine_management.toggle(false, false)
+		"less", "more":
+			engine_management.tap_adjust(1 if action == "more" else -1)
+		"fire":
+			_pending_fire = true
+		"align":
+			if not _mechanical_grip_active():
+				_mouse_panel_align_left = seconds
+		"port", "starboard":
+			_mouse_panel_translation.x = 1.0 if action == "starboard" else -1.0
+			_mouse_panel_translation_left.x = seconds
+		"up", "down":
+			_mouse_panel_translation.y = 1.0 if action == "up" else -1.0
+			_mouse_panel_translation_left.y = seconds
+		"pitch_up", "pitch_down":
+			_mouse_panel_rotation.x = 1.0 if action == "pitch_down" else -1.0
+			_mouse_panel_rotation_left.x = seconds
+		"yaw_left", "yaw_right":
+			_mouse_panel_rotation.y = 1.0 if action == "yaw_left" else -1.0
+			_mouse_panel_rotation_left.y = seconds
+		"roll_left", "roll_right":
+			_mouse_panel_rotation.z = 1.0 if action == "roll_left" else -1.0
+			_mouse_panel_rotation_left.z = seconds
+
+func _mouse_panel_command(delta: float) -> Dictionary:
+	if (_mouse_panel_armed or engine_management.engaged) and (not _mouse_panel_live() or ship.generation != _mouse_panel_generation):
+		_mouse_panel_stop("MOUSE PANEL SAFE — RE-ARM")
+	if not _mouse_panel_armed:
+		return _esdf_safe_command()
+	var t := Vector3.ZERO
+	var r := Vector3.ZERO
+	for i: int in range(3):
+		if _mouse_panel_translation_left[i] > 0.0:
+			t[i] = _mouse_panel_translation[i]
+			_mouse_panel_translation_left[i] = maxf(0.0, _mouse_panel_translation_left[i] - delta)
+		if _mouse_panel_rotation_left[i] > 0.0:
+			r[i] = _mouse_panel_rotation[i]
+			_mouse_panel_rotation_left[i] = maxf(0.0, _mouse_panel_rotation_left[i] - delta)
+	var align: bool = _mouse_panel_align_left > 0.0
+	_mouse_panel_align_left = maxf(0.0, _mouse_panel_align_left - delta)
+	return _read_esdf_command(delta, true, t, r, align)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _mouse_panel_live() and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		var half: Vector2 = get_viewport().get_visible_rect().size * 0.5
+		if half.x > 0.0 and half.y > 0.0:
+			_clear_alignment()
+			aim_stick = ((event.position - half) / half).clamp(Vector2(-0.92, -0.92), Vector2(0.92, 0.92))
+			_aim_revision += 1
+			_select_target()
+			get_viewport().set_input_as_handled()
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _initialized and not automation_enabled:
+		_mouse_panel_stop("FOCUS LOST — RE-ARM")
 		_handle_focus_loss.call_deferred()
 
 func _handle_focus_loss() -> void:
+	_mouse_panel_stop("FOCUS LOST — RE-ARM")
 	_cut_esdf("FOCUS LOST — RE-ENGAGE")
 	main_throttle = 0.0
 	_reset_steering()
@@ -171,11 +298,17 @@ func _finish_setup() -> void:
 	hud = HUD.new()
 	canvas.add_child(hud)
 	hud.action_requested.connect(_on_console_action)
+	mouse_flight_panel = MOUSE_FLIGHT_PANEL.new()
+	mouse_flight_panel.visible = false
+	canvas.add_child(mouse_flight_panel)
+	mouse_flight_panel.requested.connect(_mouse_panel_request)
 	_apply_tuning()
 	ship.set_flight_mode(mode)
 	_update_camera(0.0)
 	if DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if args.has("--mouse-flight-panel"):
+		_mouse_panel_set_enabled(true)
 	hud.show_notice("ESDF · Shift engine · E/D throttle · Q align · X retrograde · T view lock · H help" if _is_esdf() else "Mouse aims only  ·  F align  ·  G tool  ·  R view lock  ·  RMB orbit  ·  H / F1 controls", 8.0)
 
 func get_camera() -> Camera3D:
@@ -234,13 +367,13 @@ func _physics_process(delta: float) -> void:
 		_initial_target_pending = false
 		_select_target()
 	if not automation_enabled:
-		last_command = _read_command(delta)
+		last_command = _mouse_panel_command(delta) if _mouse_panel_enabled else _read_command(delta)
 		_sequence += 1
 		last_command["sequence"] = _sequence
 		last_command["generation"] = ship.generation
 		last_command_receipt = ship.submit_command(last_command)
 	var fire: bool = _pending_fire
-	if not automation_enabled and _input_armed:
+	if not automation_enabled and _input_armed and not _mouse_panel_enabled:
 		fire = fire or (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))
 		var pad: int = _controller()
 		fire = fire or (pad >= 0 and Input.is_joy_button_pressed(pad, JOY_BUTTON_A))
@@ -266,6 +399,8 @@ func _process(delta: float) -> void:
 	machinery_audio.update_thrust(telemetry)
 	_last_status = _make_status(telemetry)
 	hud.refresh(_last_status)
+	if _mouse_panel_enabled and is_instance_valid(mouse_flight_panel):
+		mouse_flight_panel.update_status(_mouse_panel_armed, engine_management.engaged, engine_management.setpoint, _mechanical_grip_active())
 	if _save_due >= 0.0:
 		_save_due -= delta
 		if _save_due < 0.0:
@@ -286,7 +421,7 @@ func _input(event: InputEvent) -> void:
 			_set_menu(not menu_open)
 			get_viewport().set_input_as_handled()
 			return
-		if menu_open:
+		if menu_open or _mouse_panel_enabled:
 			return
 		if _is_esdf():
 			_esdf_key_press(key)
@@ -346,7 +481,7 @@ func _input(event: InputEvent) -> void:
 			KEY_MINUS:
 				settings.camera_distance = clampf(float(settings.camera_distance) + 1.5, 13.0, 45.0)
 				_save_due = 0.5
-	if event is InputEventMouseButton and not menu_open:
+	if event is InputEventMouseButton and not menu_open and not _mouse_panel_enabled:
 		if event.button_index == MOUSE_BUTTON_RIGHT:
 			_freelook = event.pressed
 			if _freelook:
@@ -761,10 +896,13 @@ func _set_mode(next_mode: String) -> void:
 
 func _set_menu(open: bool) -> void:
 	if open:
+		_mouse_panel_stop("PAUSED — RE-ARM")
 		_cut_esdf("PAUSED — RE-ENGAGE")
 	menu_open = open
 	get_tree().paused = open
 	hud.set_menu_open(open)
+	if is_instance_valid(mouse_flight_panel):
+		mouse_flight_panel.visible = _mouse_panel_enabled and not open
 	machinery_audio.stream_paused = open
 	_freelook = false
 	camera_controller.clear_transient_input()
@@ -779,7 +917,9 @@ func _set_menu(open: bool) -> void:
 			bridge.call("eval", "window.astromechaPrepareMenuRelease && window.astromechaPrepareMenuRelease()")
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	else:
-		if DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
+		if _mouse_panel_enabled:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		elif DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		elif OS.has_feature("web"):
 			notify("Click the flight canvas to recapture the pointer.", 4.0)
@@ -792,6 +932,12 @@ func _toggle_capture() -> void:
 
 func _on_console_action(action: String, value: Variant) -> void:
 	match action:
+		"mouse_flight_panel":
+			_mouse_panel_set_enabled(true)
+			if _mouse_panel_enabled:
+				_set_menu(false)
+			else:
+				notify("Select the ESDF control preset to use the mouse panel.")
 		"resume":
 			_set_menu(false)
 		"mode":
@@ -970,6 +1116,10 @@ func _cut_esdf(reason: String) -> void:
 func _set_control_preset(next_preset: String) -> void:
 	if next_preset not in ["legacy", "esdf"] or next_preset == str(settings.control_preset):
 		return
+	if _mouse_panel_enabled and next_preset != "esdf":
+		_mouse_panel_stop("PRESET CHANGED — RE-ARM")
+		_mouse_panel_enabled = false
+		mouse_flight_panel.hide()
 	_cut_esdf("PRESET CHANGED — RE-ENGAGE")
 	main_throttle = 0.0
 	_main_inhibited = true
@@ -1027,8 +1177,9 @@ func _esdf_key_press(key: int) -> void:
 		_:
 			pass
 
-func _read_esdf_command(delta: float) -> Dictionary:
-	engine_management.hold_adjust(int(Input.is_physical_key_pressed(KEY_E)) - int(Input.is_physical_key_pressed(KEY_D)), delta)
+func _read_esdf_command(delta: float, panel: bool = false, panel_t: Vector3 = Vector3.ZERO,
+		panel_r: Vector3 = Vector3.ZERO, panel_align: bool = false) -> Dictionary:
+	engine_management.hold_adjust(0 if panel else int(Input.is_physical_key_pressed(KEY_E)) - int(Input.is_physical_key_pressed(KEY_D)), delta)
 	var mechanically_constrained: bool = _mechanical_grip_active()
 	if mechanically_constrained and engine_management.engaged:
 		engine_management.cut("GRIP ACTIVE — RELEASE THEN RE-ENGAGE")
@@ -1039,6 +1190,9 @@ func _read_esdf_command(delta: float) -> Dictionary:
 	var rotation := Vector3(float(Input.is_physical_key_pressed(KEY_V)) - float(Input.is_physical_key_pressed(KEY_C)),
 		float(Input.is_physical_key_pressed(KEY_A)) - float(Input.is_physical_key_pressed(KEY_G)),
 		0.0 if _freelook else float(Input.is_physical_key_pressed(KEY_W)) - float(Input.is_physical_key_pressed(KEY_R)))
+	if panel:
+		translation = panel_t
+		rotation = panel_r
 	var frame: Basis = ship.global_basis.orthonormalized()
 	if str(settings.translation_frame) == "camera":
 		translation = frame.transposed() * _view_frame() * translation
@@ -1046,7 +1200,7 @@ func _read_esdf_command(delta: float) -> Dictionary:
 	if str(settings.rotation_frame) == "camera":
 		rotation = frame.transposed() * _view_frame() * rotation
 	var manual_attitude: bool = rotation.length_squared() > 0.000001
-	var held: bool = Input.is_physical_key_pressed(KEY_X)
+	var held: bool = not panel and Input.is_physical_key_pressed(KEY_X)
 	var rate_override: bool = false
 	if mechanically_constrained:
 		# The arm/grip owns mechanical motion. Passive velocity/rate assistance
@@ -1084,14 +1238,14 @@ func _read_esdf_command(delta: float) -> Dictionary:
 		_retro_blocked = false
 		_retro_ready = false
 		_retro_status = "INACTIVE"
-		var align_held: bool = Input.is_physical_key_pressed(KEY_Q)
+		var align_held: bool = panel_align if panel else Input.is_physical_key_pressed(KEY_Q)
 		if not align_held:
 			_alignment_release_required = false
 		if manual_attitude:
 			if _alignment_active or _alignment_latched or align_held:
 				_clear_alignment(true)
 		elif not _freelook:
-			var requested: bool = _alignment_latched if str(settings.alignment_activation) == "toggle" else align_held
+			var requested: bool = panel_align if panel else (_alignment_latched if str(settings.alignment_activation) == "toggle" else align_held)
 			if requested and not _alignment_release_required:
 				_alignment_active = true
 				_alignment_interrupted = false
