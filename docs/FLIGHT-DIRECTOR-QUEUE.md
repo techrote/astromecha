@@ -30,3 +30,17 @@ On DevRig the launcher writes `flight-director-practice.log`. Copy a run's log e
 ## Local interface boundary
 
 `director_queue.gd` is a typed reducer with copied leg parameters, stable leg IDs, monotonically increasing queue revision and bounded pending rows. It never sends a ship command. The local rig inspects the head, rechecks authority, starts the existing routine and records the admission in the same synchronous operation. The regular physics loop remains the sole propulsion writer. Logs distinguish explicit starts, finished legs with neutral demand and admission, and refused requests. This version has no inter-process transport, remote observation lease, external model, or arbitrary executable input. Those are separate work, starting with a read-only observation adapter and an offline proposal corpus.
+
+## Coast handoff (experimental follow-up)
+
+The queue now separates **Ended** from **Now** once a leg finishes. Ended is retained until the next finished leg; Now is a fresh read against the same reference, not the old end reading. The panel shows centre range, signed radial speed (positive means opening), and sideways speed. It only shows range change when both observations refer to the same session, ship generation and lock. Re-locking the same body intentionally invalidates the comparison. Centre range is not surface clearance. A neutral demand accepted by the command interface does not stop a coasting ship.
+
+The local `get_director_handoff()` accessor returns detached data. `FLIGHT_QUEUE` started/finished events also include the observation, exact leg options, session, lock revision and observed physics tick. The started observation's queue revision is sampled **before** admission; the containing event's revision is **after** admission. The ship's normal recheck and explicit **Continue** remain authoritative; terminal and preview values do not admit or issue commands. The tick is the physics counter observed at the read, not a screenshot or render timestamp. No capture, remote bridge, freshness lease, model call, automatic braking or automatic advance is introduced.
+
+The historical in-game route above is the source for the observer's 51.173 → 59.259 m synthetic fixture. This increment's isolated Godot test checks opening sign, sideways speed, immutable terminal evidence, identity and order mismatch, missing/non-finite readings and unknown clearance:
+
+```sh
+godot --headless --path . --script tests/astromecha/director_coast_test.gd
+```
+
+That command exercises only the read-only observer. It is not a new visible DevRig route, a Rapier qualification, or a clearance guarantee. Run the ordinary visible flight before treating this build as an evaluated pilot interface.
