@@ -7,6 +7,7 @@ var _speed: SpinBox
 var _arc: SpinBox
 var _port: SpinBox
 var _rise: SpinBox
+var _gate: SpinBox
 var _plane: OptionButton
 var _reverse: CheckButton
 var _state: Label
@@ -53,6 +54,9 @@ func _ready() -> void:
 	_go(actions,"Start planar step","step")
 	_go(actions,"Brake to world rest","match")
 	_go(_row(),"Match locked body","match_body")
+	var approach := _row()
+	_gate=_number(approach,"Stand-off centre m",12,400,1,53)
+	_go(approach,"Approach (RCS)","approach")
 	var extra := _row()
 	_fire=_button(extra,"FIRE (manual)","fire")
 	_button(extra,"Back to mouse flight","routine_close")
@@ -112,13 +116,15 @@ func _go(row: Control, label: String, id: String) -> void:
 
 func _start(id: String) -> void:
 	# Commit edits even if the user just typed into a numeric field.
-	for spin in [_radius,_speed,_arc,_port,_rise]: spin.apply()
+	for spin in [_radius,_speed,_arc,_port,_rise,_gate]: spin.apply()
 	match id:
 		"circle":
 			start_requested.emit(id,{"radius_m":_radius.value,"speed_m_s":_speed.value,"arc_deg":_arc.value,
 				"normal":Vector3.UP if _plane.selected==0 else Vector3.RIGHT,"direction":-1 if _reverse.button_pressed else 1})
 		"step":
 			start_requested.emit(id,{"offset_m":Vector2(_port.value,_rise.value)})
+		"approach":
+			start_requested.emit(id,{"stand_off_m":_gate.value})
 		"match", "match_body":
 			start_requested.emit(id,{})
 
@@ -132,6 +138,7 @@ func refresh(run: Dictionary, target: String, data: Dictionary, can_start: bool)
 	if run.kind=="step" and run.elapsed_s>0.0: _speed_line.text+=" · axial %+.2f m" % float(run.axial_coast_m)
 	var name: String = str(run.kind).capitalize()
 	if run.kind=="match": name="Match body" if run.matching_body else "World brake"
+	if run.kind=="approach" and busy: name=str(run.reason).replace("_"," ").capitalize()
 	_state.text=("%s · %d%% · %.1fs" % [("Acquiring arc" if run.reason=="approach" else name),roundi(float(run.progress)*100.0),float(run.elapsed_s)]
 		if busy else str(run.reason).replace("_"," ").capitalize())
 	if not busy and run.reason=="complete":
@@ -140,7 +147,7 @@ func refresh(run: Dictionary, target: String, data: Dictionary, can_start: bool)
 	_lock.disabled=busy or not can_start
 	_use_range.disabled=busy or not can_start or _range_m<_radius.min_value or _range_m>_radius.max_value
 	_fire.disabled=not busy
-	for i in range(_start_buttons.size()): _start_buttons[i].disabled=busy or not can_start or (i in [0,3] and _range_m<0.0)
+	for i in range(_start_buttons.size()): _start_buttons[i].disabled=busy or not can_start or (i in [0,3,4] and _range_m<0.0)
 	for widget in _options:
 		if widget is SpinBox: widget.editable=not busy
 		elif widget is BaseButton: widget.disabled=busy

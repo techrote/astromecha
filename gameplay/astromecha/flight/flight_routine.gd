@@ -1,5 +1,6 @@
 extends RefCounted
 ## Single-run owner of a gameplay maneuver; no physics writes or input injection.
+const STAND_OFF = preload("res://gameplay/astromecha/flight/stand_off.gd")
 const STRAFE = preload("res://gameplay/astromecha/flight/circle_strafe.gd")
 const MATCH = preload("res://gameplay/astromecha/flight/velocity_match.gd")
 const STEP = preload("res://gameplay/astromecha/flight/planar_step.gd")
@@ -21,6 +22,7 @@ var _initial_error := 0.0
 var _step_axis := Vector3.BACK
 var axial_coast_m := 0.0
 var matching_body := false
+var stand_off_m := 0.0
 
 func neutral() -> Dictionary:
 	return {"translation":Vector3.ZERO,"rotation":Vector3.ZERO,"main_throttle":0.0,
@@ -42,6 +44,7 @@ func start(action: String, options: Dictionary, body: RigidBody3D, reference: Va
 		return false
 	var config := options.duplicate()
 	matching_body=false
+	stand_off_m=0.0
 	axial_coast_m=0.0
 	var travel: Variant = config.get("travel_limit_m",60.0)
 	config.erase("travel_limit_m")
@@ -82,6 +85,16 @@ func start(action: String, options: Dictionary, body: RigidBody3D, reference: Va
 			if not is_finite(_initial_error): return false
 			matching_body=reference_body!=null
 			_pilot=matcher
+		"approach":
+			if reference==null: return false
+			_point=reference if reference is Vector3 else reference_body.global_position
+			var ref_velocity := reference_body.linear_velocity if reference_body!=null else Vector3.ZERO
+			var approach=STAND_OFF.new()
+			if not approach.start(config,profile,body.global_position-_point,body.linear_velocity-ref_velocity,basis):
+				reason=approach.reason
+				return false
+			stand_off_m=float(config.get("stand_off_m",53.0))
+			_pilot=approach
 		"step":
 			if reference!=null: return false
 			for key in config:
@@ -105,7 +118,7 @@ func start(action: String, options: Dictionary, body: RigidBody3D, reference: Va
 	progress=0.0
 	elapsed_s=0.0
 	active=true
-	reason="approach" if kind=="circle" else "running"
+	reason="approach" if kind=="circle" else ("aligning_rcs" if kind=="approach" else "running")
 	return true
 
 func tick(dt: float, body: RigidBody3D) -> Dictionary:
@@ -136,6 +149,12 @@ func tick(dt: float, body: RigidBody3D) -> Dictionary:
 			cmd=_pilot.step(dt,body.global_position-centre,speed-(target.linear_velocity if target!=null else Vector3.ZERO),frame)
 			reason=_pilot.reason
 			progress=clampf(rad_to_deg(_pilot.angle_rad)/_arc_deg,0,1)
+		"approach":
+			var centre := target.global_position if target!=null else _point
+			var reference_velocity := target.linear_velocity if target!=null else Vector3.ZERO
+			cmd=_pilot.step(dt,body.global_position-centre,speed-reference_velocity,frame)
+			reason=_pilot.reason
+			progress=_pilot.progress
 		"match":
 			var desired := target.linear_velocity if target!=null else _point
 			var error := speed-desired

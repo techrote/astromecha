@@ -8,6 +8,7 @@ from pathlib import Path
 TOL = 0.125
 PREFIX = "PILOT_DRILL "
 ACTIONS = ("world_brake", "match_beacon")
+OBSERVATION_ACTIONS = (*ACTIONS, "approach", "circle", "step")
 
 
 def number(value):
@@ -24,7 +25,7 @@ def unique_pairs(pairs):
 
 
 def field_check(row):
-    if type(row) is not dict or row.get("action") not in ACTIONS:
+    if type(row) is not dict or row.get("action") not in OBSERVATION_ACTIONS:
         raise ValueError("unexpected action in reference comparison")
     for k in ("world_speed_m_s", "relative_speed_m_s", "beacon_speed_m_s",
               "range_m", "closing_m_s", "lateral_m_s", "duration_s"):
@@ -97,13 +98,33 @@ def score(rows):
     return {"verdict":"not demonstrated", "finished_maneuvers":len(rows)}
 
 
+def score_approach(rows):
+    for begin, end in rows:
+        if begin["action"] != "approach" or end["reason"] != "complete":
+            continue
+        gate, minimum, relative, main = (end.get(k) for k in (
+            "stand_off_m", "min_range_m", "peak_relative_speed_m_s", "peak_main_demand"))
+        if not all(number(v) for v in (gate, minimum, relative, main)):
+            raise ValueError("missing approach telemetry")
+        if (begin.get("stand_off_m")==gate and begin["relative_speed_m_s"] <= 0.25
+                and 1.0 <= begin["range_m"]-gate <= 30.0
+                and minimum >= gate-0.17 and minimum<=end["range_m"]+0.01
+                and abs(end["range_m"]-gate) <= 0.17 and end["relative_speed_m_s"] <= 0.085
+                and 0 <= relative <= 1.35 and main == 0 and begin["shots"]==end["shots"]):
+            return {"verdict":"pass","stand_off_m":gate,"arrival_range_m":end["range_m"],
+                    "min_range_m":minimum,"exit_relative_m_s":end["relative_speed_m_s"],
+                    "peak_relative_m_s":relative,"peak_main_demand":main,"elapsed_s":end["duration_s"]}
+    return {"verdict":"not demonstrated","finished_maneuvers":len(rows)}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("log", type=Path)
+    p.add_argument("--stand-off", action="store_true", help="score the separate approach maneuver")
     a = p.parse_args()
     try:
         with a.log.open(encoding="utf-8-sig", errors="replace") as source:
-            result = score(receipts(source))
+            result = (score_approach if a.stand_off else score)(receipts(source))
     except (OSError, ValueError, RecursionError) as e:
         p.exit(2, f"REFUSED: {e}\n")
     print(json.dumps(result, sort_keys=True, allow_nan=False))

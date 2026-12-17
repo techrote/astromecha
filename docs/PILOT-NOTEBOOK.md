@@ -54,3 +54,7 @@ A separate visible **−2.00 m/s** mirror run also passed: world brake **0.102 w
 ### Log the next flight
 
 Record: build + profile + mode; body and frame; initial world/relative/closing speeds; maneuver, commands and duration; min clearance and final world/relative/closing; stop cause and what worked. If you can't see a number, mark it unmeasured. Keep aborted trials and state whether the movement was manual, panel-run or a scripted fixture. The fastest run is only useful if it leaves room to stop.
+
+## Stand-off follow-up
+
+Use the [visible RCS stand-off practice](STAND-OFF-PRACTICE.md) for a bounded approach after matching. Do not chain off an abort even when the HUD appears close to the desired range. The [flight-director design](FLIGHT-DIRECTOR.md) records the planned shared queue and future proposal-only planner adapter.

@@ -109,7 +109,7 @@ var _routine_lock_pending := false
 func get_flight_routine() -> Dictionary:
 	return {"active":_routine.active,"kind":_routine.kind,"reason":_routine.reason,
 		"progress":_routine.progress,"elapsed_s":_routine.elapsed_s,
-		"axial_coast_m":_routine.axial_coast_m,"matching_body":_routine.matching_body}
+		"axial_coast_m":_routine.axial_coast_m,"matching_body":_routine.matching_body,"stand_off_m":_routine.stand_off_m}
 
 func _routine_held_key() -> bool:
 	for key: int in ROUTINE_OVERRIDE_KEYS:
@@ -149,9 +149,9 @@ func _routine_selected_reference() -> RigidBody3D:
 	return target if is_instance_valid(target) and not target.is_queued_for_deletion() else null
 
 func _start_panel_routine(kind: String, options: Dictionary) -> void:
-	var target: RigidBody3D = _routine_selected_reference() if kind in ["circle","match_body"] else null
-	if kind=="match_body" and target==null:
-		notify("Lock a moving reference before matching its velocity.",3.0)
+	var target: RigidBody3D = _routine_selected_reference() if kind in ["circle","match_body","approach"] else null
+	if kind in ["match_body","approach"] and target==null:
+		notify("Lock a body before matching or approaching it.",3.0)
 		return
 	if not start_flight_routine("match" if kind=="match_body" else kind,options,target):
 		notify("Routine refused. Check reference, range, flight mode and held controls.",4.0)
