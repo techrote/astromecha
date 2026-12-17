@@ -140,7 +140,7 @@ func _spawn_player(profile_id: String) -> void:
             var arm: Node3D = load("res://gameplay/astromecha/arms/physical_arm.gd").new()
             arm.name = "PhysicalArmPort" if index == 0 else "PhysicalArmStarboard"
             add_child(arm)
-            if not arm.configure(ship, {"side": -1.0 if index == 0 else 1.0, "generation": spawn_generation}):
+            if not arm.configure(ship, {"side": -1.0 if index == 0 else 1.0, "generation": spawn_generation, "contact_rack": arm_course.is_empty() or "--contact-rack" in OS.get_cmdline_user_args()}):
                 push_error("Arm loadout failed to initialize")
                 arm.queue_free()
                 continue

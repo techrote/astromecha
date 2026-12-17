@@ -30,3 +30,11 @@ No scripts, shell commands, absolute desktop paths, credentials, free-text opcod
 ### Next implementation gate
 
 The manual-Continue route, stale target refusal and STOP are now demonstrated. Next, add a read-only outcome snapshot and an offline English-to-proposal fixture. Expose drift at each handoff. Consider automatic advance only after a separate visible acceptance pass proves the measured entry conditions and the user chooses to arm it. Keep Terra and camera features off in that tranche.
+
+### Optional flight view and numerical readout
+
+In **Flight Console → Experimental Space Camera**, choose **Cinematic soft follow** under **Camera following**. It uses the existing collision-checked 3D tether with a critically damped 2 rad/s response, slowly brings the craft's nose around in the view, and leads modestly when the craft is already moving forward. It doesn't copy hull roll. Hold RMB to orbit manually; auto-follow resumes two seconds after release. T (or legacy R) still requests the existing exact hull lock. Tether distance and maximum lag remain adjustable. Camera-relative controls, if selected, continue to use the current camera axes.
+
+Separately enable **World vector / orientation readout**. POS and VEL are the hull body's world XYZ position (m) and velocity (m/s), not distances to the selected asteroid or interpolated camera samples. NOSE and HULL UP are the unit direction vectors that define hull attitude. Readout is hidden while Help or the Console overlays the same area.
+
+Both options default off and work in ordinary and scripted flight. For a one-run scripted presentation, append `--cinematic-camera --flight-readout` to the game's user arguments (after Godot's `--`; for example `godot --path . -- --cinematic-camera --flight-readout`). These launch flags do not alter the saved preferences unless you change the corresponding options in the Console. No Flight Director motion, queue, mining or command authority changes.

@@ -77,11 +77,14 @@ func _draw() -> void:
 		note = "Pad in acquisition envelope · O to grip"
 	if not active and float(candidate.get("relative_speed_m_s", 0.0)) > 0.25:
 		note = "BRAKE: pad relative speed %.2f m/s; start at 0.2 m/s" % float(candidate.relative_speed_m_s)
+	var rack: Dictionary = arm.get("contact_rack", {})
+	if not active and str(rack.get("phase", "idle")) != "idle":
+		note = "PUNCH %s  ·  RACK %.2f m" % [str(rack.phase).to_upper(), float(rack.rack_travel_m)]
 	_text(Vector2(x, y + 74.0 * s), note, 11, color if active or available else AMBER)
 	_text(Vector2(x, y + 103.0 * s), "I REACH / STOW   ·   O GRIP / RELEASE", 12, INK)
 	_text(Vector2(x, y + 125.0 * s), "[ PULL / RETRACT   ·   ] PUSH / EXTEND", 12, INK)
 	var select_hint: String = "N SELECT ARM   ·   " if int(state.get("count", 0)) > 1 else ""
-	_text(Vector2(x, y + 151.0 * s), select_hint + "START AT 0.2 m/s CONTACT   ·   \\ RESET COURSE", 10, MUTED)
+	_text(Vector2(x, y + 151.0 * s), select_hint + ("; CONTACT PUNCH   ·   \\ RESET COURSE" if not rack.is_empty() else "START AT 0.2 m/s CONTACT   ·   \\ RESET COURSE"), 10, MUTED)
 	_draw_world_markers(arm, grip, candidate, color, s)
 
 func _draw_world_markers(arm: Dictionary, grip: Dictionary, candidate: Dictionary, color: Color, s: float) -> void:

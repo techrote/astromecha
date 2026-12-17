@@ -81,6 +81,8 @@ func _draw() -> void:
 	_draw_target(pad, s)
 	_draw_flight_instruments(pad, s, tele, speed)
 	_draw_tool(pad, s, tool)
+	if not help_visible and not menu_open and state.has("flight_vector_readout"):
+		_draw_flight_vectors(pad, s, state.flight_vector_readout)
 	_draw_reticles(s, tool)
 	_draw_velocity(s, speed)
 	_draw_landmarks(s)
@@ -119,6 +121,25 @@ func _draw_flight_instruments(pad: float, s: float, tele: Dictionary, speed: flo
 	_text(Vector2(pad + 18.0 * s, y + 145.0 * s), "CURRENT ATTITUDE ESTIMATE · SPOOL ADDS DISTANCE", 9, MUTED)
 	if bool(state.get("braking", false)):
 		_text(Vector2(pad + 210.0 * s, y + 122.0 * s), "COUNTERTHRUST", 10, CYAN)
+
+func _draw_flight_vectors(pad: float, s: float, sample: Dictionary) -> void:
+	var width: float = 374.0 * s
+	var x: float = size.x - pad - width
+	var y: float = size.y - 354.0 * s
+	_panel(Rect2(x, y, width, 113.0 * s))
+	var left: float = x + 16.0 * s
+	_text(Vector2(left, y + 20.0 * s), "FLIGHT VECTORS · WORLD XYZ", 12, CYAN)
+	var rows: Array[String] = [
+		"POS m     " + _vector_components(sample.position_m, 1),
+		"VEL m/s   " + _vector_components(sample.velocity_m_s, 2),
+		"NOSE      " + _vector_components(sample.forward, 3),
+		"HULL UP   " + _vector_components(sample.up, 3),
+	]
+	for index in range(rows.size()):
+		_text(Vector2(left, y + (41.0 + index * 19.0) * s), rows[index], 12, INK)
+
+func _vector_components(vector: Vector3, digits: int) -> String:
+	return "[%+.*f, %+.*f, %+.*f]" % [digits, vector.x, digits, vector.y, digits, vector.z]
 
 func _draw_tool(pad: float, s: float, tool: Dictionary) -> void:
 	var width: float = 374.0 * s
@@ -316,13 +337,17 @@ func _build_menu() -> void:
 	_option(column, "Trim reference", "translation_frame", ["Spacecraft axes", "Camera axes"], ["hull", "camera"])
 	_option(column, "Attitude reference (ESDF)", "rotation_frame", ["Spacecraft axes", "Camera axes"], ["hull", "camera"])
 	_toggle(column, "Allow Ctrl descent on Web (Z is browser-safe)", "ctrl_descent")
+	_toggle(column, "Experimental side / vertical boosts (ESDF)", "side_boost_enabled")
+	_label(column, "Hold S/F/Space/Z and tap B, or use Boost arrows in the mouse flight panel.", 13, MUTED)
 	_label(column, "Mouse aims independently. ESDF: Q aligns, X requests retrograde; legacy: F aligns.", 13, MUTED)
 	_option(column, "Explicit alignment activation", "alignment_activation", ["Hold Q / F (default)", "Press Q / F to toggle"], ["hold", "toggle"])
 	_label(column, "Manual attitude or orbit cancels target alignment. Release and press Q / F again.", 13, MUTED)
 	_heading(column, "EXPERIMENTAL SPACE CAMERA")
 	_button(column, "TOGGLE FULL HULL ATTITUDE LOCK  ·  T / LEGACY R", "camera_lock", true)
 	_label(column, "RMB orbits without poles; ESDF RMB + W/R rolls the view (legacy Q/E).", 13, MUTED)
-	_option(column, "Camera following", "camera_follow", ["Rigid reference", "Radial elastic tether", "Three-dimensional elastic centre"], ["rigid", "radial", "elastic_3d"])
+	_option(column, "Camera following", "camera_follow", ["Rigid reference", "Radial elastic tether", "Three-dimensional elastic centre", "Cinematic soft follow"], ["rigid", "radial", "elastic_3d", "cinematic"])
+	_toggle(column, "World vector / orientation readout", "flight_vector_readout")
+	_label(column, "Cinematic follows the nose and leads forward motion without copying hull roll. RMB temporarily takes over. While unlocked, it uses a fixed soft spring; rest distance and lag limit still apply.", 13, MUTED)
 	_slider(column, "Tether rest distance (m)", "camera_distance", 13.0, 45.0, 1.0)
 	_slider(column, "Spring response (rad/s)", "camera_omega", 1.0, 10.0, 0.5)
 	_slider(column, "Damping ratio", "camera_damping", 0.5, 2.0, 0.1)

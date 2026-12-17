@@ -32,6 +32,10 @@ SUITES = [
     ("arms-grip", "res://tests/astromecha/arms/grip_test.gd", "ASTROMECHA_GRIP_RESULT "),
     ("arms-grip-assembly", "res://tests/astromecha/arms/arm_grip_test.gd", "ASTROMECHA_ARM_GRIP_RESULT "),
     ("arms-performance", "res://tests/astromecha/arms/performance_test.gd", "ARM_PERFORMANCE_RESULT "),
+    ("cinematic-flight-view", "res://tests/astromecha/cinematic_flight_view_test.gd", "ASTROMECHA_CINEMATIC_VIEW_RESULT "),
+    ("esdf-side-boost", "res://tests/astromecha/side_boost_test.gd", "ASTROMECHA_SIDE_BOOST_JSON "),
+    ("arms-contact-rack", "res://tests/astromecha/arms/contact_rack_test.gd", "ASTROMECHA_CONTACT_RACK_RESULT "),
+    ("arms-contact-rack-native", "res://tests/astromecha/arms/contact_rack_native_test.gd", "ASTROMECHA_CONTACT_RACK_NATIVE_RESULT "),
     ("arms-reach-controller", "res://tests/astromecha/arms/arm_reach_controller_test.gd", "ASTROMECHA_ARM_REACH_CONTROLLER_RESULT "),
     ("arms-application", "res://tests/astromecha/arms/application_test.gd", "ASTROMECHA_ARM_APPLICATION_RESULT "),
     ("arms-recoil-lifecycle", "res://tests/astromecha/arms/recoil_test.gd", "ASTROMECHA_ARM_RECOIL_RESULT "),
@@ -47,6 +51,10 @@ MINIMUM_ARM_CHECKS = {
     "arms-grip": 285,
     "arms-grip-assembly": 50,
     "arms-performance": 146,
+    "cinematic-flight-view": 17,
+    "esdf-side-boost": 54,
+    "arms-contact-rack": 18,
+    "arms-contact-rack-native": 11,
     "arms-reach-controller": 10,
     "arms-application": 23,
     "arms-recoil-lifecycle": 66,
@@ -65,9 +73,10 @@ def run(stage: Path, output: Path) -> dict:
         # Startup qualification must exercise the real unforced default, even
         # after persisted mode flags exist.  A preset override masks that path.
         preset_flags = [] if name == "esdf-startup" else ["--esdf-controls" if name.startswith("esdf-") else "--legacy-controls"]
+        feature_flags = {"cinematic-flight-view": ["--cinematic-camera", "--flight-readout"], "esdf-side-boost": ["--side-boosts"]}.get(name, [])
         row = run_logged([staged["engine"], "--headless", "--path", str(stage),
                           "--fixed-fps", "60", "--script", script, "--",
-                          *preset_flags,
+                          *preset_flags, *feature_flags,
                           *evidence_flags[1:]], log,
                          timeout=900 if name == "application" else 300, abort_on_script_error=True)
         text = log.read_text(encoding="utf-8", errors="replace")

@@ -23,7 +23,7 @@ const DEFAULTS: Dictionary = {
 	"camera_distance": 24.0, "orbit_sensitivity": 1.0,
 	"audio_level": 0.65, "landmark_markers": true, "translation_frame": "hull",
 	"responsive_rotation": true, "starfield": false, "wheel_throttle": false,
-	"alignment_activation": "hold", "camera_follow": "rigid",
+	"alignment_activation": "hold", "camera_follow": "rigid", "flight_vector_readout": false, "side_boost_enabled": false,
 	"camera_omega": 3.5, "camera_damping": 1.0, "camera_max_displacement": 3.0,
 }
 
@@ -36,6 +36,7 @@ var camera: Camera3D
 var camera_controller: RefCounted
 var machinery_audio: AudioStreamPlayer
 var settings: Dictionary = DEFAULTS.duplicate(true)
+var _view_launch_originals: Dictionary = {}
 var mode: String = "assisted"
 var main_throttle: float = 0.0 # legacy only
 var engine_management = ESDF.new()
@@ -87,6 +88,11 @@ var _alignment_direction: Vector3 = Vector3.FORWARD
 var _alignment_error: float = 0.0
 var _aim_revision: int = 0
 var _alignment_target_revision: int = -1
+
+const SIDE_BOOST = preload("res://gameplay/astromecha/flight/side_boost.gd")
+var _side_boost_enabled: bool = false
+var _side_boost_request := Vector3.ZERO
+var _side_boost_request_left_s: float = 0.0
 
 const MOUSE_FLIGHT_PANEL = preload("res://presentation/astromecha/mouse_flight_panel.gd")
 var mouse_flight_panel: Control
@@ -308,6 +314,7 @@ func _refresh_routine_reference() -> void:
 
 
 func _mouse_panel_set_enabled(enabled: bool) -> void:
+	_cancel_side_boost()
 	_mouse_panel_stop("MOUSE PANEL CHANGED — RE-ARM")
 	_mouse_panel_enabled = enabled and _is_esdf() and not automation_enabled
 	mouse_flight_panel.visible = _mouse_panel_enabled and not menu_open
@@ -396,6 +403,12 @@ func _mouse_panel_request(action: String) -> void:
 		return
 	var seconds: float = mouse_flight_panel.duration()
 	match action:
+		"boost_port", "boost_starboard", "boost_up", "boost_down":
+			var directions: Dictionary = {
+				"boost_port": Vector3.LEFT, "boost_starboard": Vector3.RIGHT,
+				"boost_up": Vector3.UP, "boost_down": Vector3.DOWN}
+			if _side_boost_live(true):
+				_request_side_boost(directions[action])
 		"toggle":
 			if not _mechanical_grip_active():
 				engine_management.toggle(false, false)
@@ -492,6 +505,15 @@ func _finish_setup() -> void:
 	_initialized = true
 	_load_settings()
 	var args: PackedStringArray = OS.get_cmdline_user_args()
+	if args.has("--cinematic-camera"):
+		_view_launch_originals.camera_follow = settings.camera_follow
+		settings.camera_follow = "cinematic"
+	if args.has("--side-boosts"):
+		_view_launch_originals.side_boost_enabled = settings.side_boost_enabled
+		settings.side_boost_enabled = true
+	if args.has("--flight-readout"):
+		_view_launch_originals.flight_vector_readout = settings.flight_vector_readout
+		settings.flight_vector_readout = true
 	if args.has("--legacy-controls") or args.has("--astromecha-smoke"):
 		settings.control_preset = "legacy"
 		settings.translation_frame = "camera"
@@ -553,6 +575,8 @@ func _finish_setup() -> void:
 	if args.has("--mouse-flight-panel"):
 		_mouse_panel_set_enabled(true)
 	hud.show_notice("ESDF · Shift engine · E/D throttle · Q align · X retrograde · T view lock · H help" if _is_esdf() else "Mouse aims only  ·  F align  ·  G tool  ·  R view lock  ·  RMB orbit  ·  H / F1 controls", 8.0)
+	if _side_boost_enabled and _is_esdf() and not _mouse_panel_enabled:
+		notify("Side boosts: hold S/F/Space/Z for direction, then tap B.", 8.0)
 
 func get_camera() -> Camera3D:
 	return camera
@@ -660,6 +684,8 @@ func _process(delta: float) -> void:
 	_last_status = _make_status(telemetry)
 	hud.refresh(_last_status)
 	if _mouse_panel_enabled and is_instance_valid(mouse_flight_panel):
+		mouse_flight_panel.update_boosts(_side_boost_enabled, _side_boost_live(true)
+			and _side_boost_request_left_s <= 0.0 and float(ship.side_boost.rearm_in_s) <= 0.000001)
 		mouse_flight_panel.update_status(_mouse_panel_armed, engine_management.engaged, engine_management.setpoint, _mechanical_grip_active())
 		if mouse_flight_panel.routines.visible:
 			var ref_body := _routine_selected_reference()
@@ -1050,6 +1076,14 @@ func _make_status(telemetry: Dictionary) -> Dictionary:
 		"aim_screen": _aim_screen(), "world": field.get_stats(), "reference_assist": reference_assist,
 		"automation_enabled": automation_enabled, "menu_open": menu_open, "input_sequence": _sequence,
 		"input_armed": _input_armed}
+	if bool(settings.flight_vector_readout):
+		var hull: Basis = ship.global_basis.orthonormalized()
+		result["flight_vector_readout"] = {
+			"position_m": ship.global_position,
+			"velocity_m_s": ship.linear_velocity,
+			"forward": -hull.z,
+			"up": hull.y,
+		}
 	var tool_point: Vector3 = tool.aim_point_world
 	result["tool_point_visible"] = not camera.is_position_behind(tool_point)
 	if result.tool_point_visible:
@@ -1278,6 +1312,7 @@ func _on_console_action(action: String, value: Variant) -> void:
 			_clear_alignment()
 			if camera_controller.is_lock_requested():
 				camera_controller.toggle_lock()
+			_view_launch_originals.clear()
 			settings = DEFAULTS.duplicate(true)
 			settings.control_preset = previous_preset
 			settings.translation_frame = "hull" if _is_esdf() else "camera"
@@ -1288,6 +1323,7 @@ func _on_console_action(action: String, value: Variant) -> void:
 			_save_settings()
 		_:
 			if DEFAULTS.has(action):
+				_view_launch_originals.erase(action)
 				settings[action] = value
 				if action == "alignment_activation":
 					_clear_alignment()
@@ -1297,6 +1333,9 @@ func _on_console_action(action: String, value: Variant) -> void:
 				_save_due = 0.4
 
 func _apply_tuning() -> void:
+	_side_boost_enabled = bool(settings.side_boost_enabled)
+	if not _side_boost_enabled:
+		_cancel_side_boost()
 	if is_instance_valid(ship):
 		ship.set_tuning({"assist_strength": float(settings.assist_strength), "precision_scale": float(settings.precision_scale)})
 	if is_instance_valid(machinery_audio):
@@ -1341,7 +1380,7 @@ func _load_settings() -> void:
 		settings.rotation_frame = "hull"
 	if not str(settings.alignment_activation) in ["hold", "toggle"]:
 		settings.alignment_activation = "hold"
-	if not str(settings.camera_follow) in ["rigid", "radial", "elastic_3d"]:
+	if not str(settings.camera_follow) in ["rigid", "radial", "elastic_3d", "cinematic"]:
 		settings.camera_follow = "rigid"
 	settings.camera_omega = clampf(float(settings.camera_omega), 1.0, 10.0)
 	settings.camera_damping = clampf(float(settings.camera_damping), 0.5, 2.0)
@@ -1356,7 +1395,7 @@ func _load_settings() -> void:
 func _save_settings() -> void:
 	var config := ConfigFile.new()
 	for key in settings:
-		config.set_value("flight", key, settings[key])
+		config.set_value("flight", key, _view_launch_originals.get(key, settings[key]))
 	config.set_value("flight", "controls_revision", 5)
 	config.save(_settings_path())
 
@@ -1380,6 +1419,7 @@ func _esdf_safe_command() -> Dictionary:
 		"responsive_rotation": bool(settings.responsive_rotation)}
 
 func _cut_esdf(reason: String) -> void:
+	_cancel_side_boost()
 	_director.disarm(reason.to_lower())
 	if _routine.active:
 		_routine.stop("manual_stop" if reason.begins_with("DIRECTOR STOP") else ("cancelled" if reason.begins_with("AUTOPILOT CANCELLED") else "safety_cut"))
@@ -1422,6 +1462,43 @@ func _set_control_preset(next_preset: String) -> void:
 		hud.set_menu_open(menu_open)
 	_save_due = 0.4
 
+func _cancel_side_boost() -> void:
+	_side_boost_request = Vector3.ZERO
+	_side_boost_request_left_s = 0.0
+
+func _side_boost_live(panel: bool = false) -> bool:
+	if not (_side_boost_enabled and _is_esdf() and not menu_open and not automation_enabled
+			and not _routine.active and is_instance_valid(ship) and mode != "precision"
+			and not _mechanical_grip_active()
+			and (DisplayServer.get_name() == "headless" or get_window().has_focus())):
+		return false
+	if panel:
+		return (_mouse_panel_live() and _mouse_panel_armed and ship.generation == _mouse_panel_generation
+			and not mouse_flight_panel.routines.visible)
+	return (_input_armed and not _mouse_panel_enabled and not Input.is_physical_key_pressed(KEY_X)
+		and (not OS.has_feature("web") or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED))
+
+func _side_boost_press() -> void:
+	if not _side_boost_live():
+		return
+	var num_directions: int = (int(Input.is_physical_key_pressed(KEY_S)) + int(Input.is_physical_key_pressed(KEY_F))
+		+ int(Input.is_physical_key_pressed(KEY_SPACE)) + int(Input.is_physical_key_pressed(KEY_Z)))
+	if num_directions != 1:
+		notify("Hold exactly one direction (S / F / Space / Z) and tap B.", 2.0)
+		return
+	var direction := Vector3(int(Input.is_physical_key_pressed(KEY_F)) - int(Input.is_physical_key_pressed(KEY_S)),
+		int(Input.is_physical_key_pressed(KEY_SPACE)) - int(Input.is_physical_key_pressed(KEY_Z)), 0)
+	_request_side_boost(direction)
+
+func _request_side_boost(direction: Vector3) -> void:
+	var rearm_in_s: float = float(ship.side_boost.rearm_in_s)
+	if _side_boost_request_left_s > 0.0 or rearm_in_s > 0.000001:
+		notify("Side boost recharging (%.1f s)" % rearm_in_s, 1.0)
+		return
+	_side_boost_request = direction
+	_side_boost_request_left_s = SIDE_BOOST.DURATION_S
+	notify("SIDE BOOST", 0.75)
+
 func _esdf_key_press(key: int) -> void:
 	match key:
 		KEY_SHIFT:
@@ -1443,6 +1520,8 @@ func _esdf_key_press(key: int) -> void:
 					_alignment_target_valid = false
 					_alignment_interrupted = false
 					_alignment_release_required = false
+		KEY_B:
+			_side_boost_press()
 		KEY_T:
 			_request_camera_recenter()
 		KEY_TAB:
@@ -1533,7 +1612,13 @@ func _read_esdf_command(delta: float, panel: bool = false, panel_t: Vector3 = Ve
 				rotation += _alignment_rotation(false)
 			elif _alignment_active:
 				_clear_alignment()
-	return {"translation": translation.clamp(-Vector3.ONE, Vector3.ONE),
+	if not _side_boost_live(panel):
+		_cancel_side_boost()
+	var boost_demand := Vector3.ZERO
+	if _side_boost_request_left_s > 0.0:
+		boost_demand = _side_boost_request
+		_side_boost_request_left_s = maxf(_side_boost_request_left_s - delta, 0.0)
+	return {"translation": translation.clamp(-Vector3.ONE, Vector3.ONE), "side_boost": boost_demand,
 		"rotation": rotation.clamp(-Vector3.ONE, Vector3.ONE), "main_throttle": float(engine_management.effective()),
 		"brake": false, "constrained_propulsion": true, "rotation_rate_override": rate_override,
 		"translation_assist": bool(settings.translation_assist) and not mechanically_constrained,

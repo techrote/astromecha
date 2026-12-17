@@ -8,6 +8,8 @@ var status: Label
 const ROUTINES = preload("res://presentation/astromecha/autopilot_panel.gd")
 var routines: Control
 var _manual: VBoxContainer
+var _boost_row: HBoxContainer
+const BOOST_BUTTONS: Array[String] = ["boost_port", "boost_starboard", "boost_up", "boost_down"]
 signal routine_start(kind: String, options: Dictionary)
 
 func _ready() -> void:
@@ -44,6 +46,9 @@ func _ready() -> void:
 	_row(_manual, [["Engine toggle", "toggle"], ["−2.5%", "less"], ["+2.5%", "more"]])
 	_row(_manual, [["Pulse 0.75 s", "duration"], ["Damp", "damp"], ["Acro", "acro"]])
 	_row(_manual, [["Port", "port"], ["Starboard", "starboard"], ["Up", "up"], ["Down", "down"]])
+	_boost_row = _row(_manual, [["Boost ←", "boost_port"], ["Boost →", "boost_starboard"],
+		["Boost ↑", "boost_up"], ["Boost ↓", "boost_down"]])
+	_boost_row.hide()
 	_row(_manual, [["Yaw ←", "yaw_left"], ["Yaw →", "yaw_right"], ["Nose ↑", "pitch_up"], ["Nose ↓", "pitch_down"]])
 	_row(_manual, [["Roll ←", "roll_left"], ["Roll →", "roll_right"], ["Align", "align"]])
 	_row(_manual, [["Aim centre", "center"], ["Tool", "tool"], ["FIRE", "fire"]])
@@ -61,7 +66,7 @@ func show_routines(show: bool) -> void:
 func _process(_delta: float) -> void:
 	position = Vector2(23.0, maxf(112.0, (get_viewport_rect().size.y - size.y) * 0.49))
 
-func _row(stack: VBoxContainer, entries: Array) -> void:
+func _row(stack: VBoxContainer, entries: Array) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	stack.add_child(row)
 	for entry: Array in entries:
@@ -75,6 +80,7 @@ func _row(stack: VBoxContainer, entries: Array) -> void:
 		button.pressed.connect(_clicked.bind(id))
 		buttons[id] = button
 		row.add_child(button)
+	return row
 
 func _clicked(id: String) -> void:
 	if id == "duration":
@@ -95,3 +101,12 @@ func update_status(armed: bool, main: bool, setpoint: float, gripped: bool) -> v
 			"yaw_left", "yaw_right", "pitch_up", "pitch_down", "roll_left", "roll_right", "align", "fire"]:
 		buttons[id].disabled = not armed or (gripped and id in ["toggle", "align"])
 	buttons.arm.disabled = armed
+
+func update_boosts(enabled: bool, ready: bool) -> void:
+	if not is_instance_valid(_boost_row):
+		return
+	if _boost_row.visible != enabled:
+		_boost_row.visible = enabled
+		reset_size.call_deferred()
+	for action in BOOST_BUTTONS:
+		buttons[action].disabled = not ready
