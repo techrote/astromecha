@@ -53,8 +53,16 @@ func _checks(profile: Dictionary) -> bool:
 	checks.append(not p.start({"speed_m_s":20.0,"radius_m":30.0},profile))
 	checks.append(p.start({"direction":-1,"arc_deg":1.0},profile))
 	p.step(1.0/60.0,Vector3.BACK*91.0,Vector3.LEFT*6.0,Basis.IDENTITY)
-	var next := Vector3.BACK.rotated(Vector3.UP,-deg_to_rad(2.0))*91.0
-	checks.append(p.step(1.0/60.0,next,Vector3.LEFT*6.0,Basis.IDENTITY)==p.neutral() and p.reason=="complete" and p.angle_rad>0.0)
+	var end_command: Dictionary = {}
+	for i in range(1,18):
+		var angle := -float(i)*6.0/(91.0*60.0)
+		var next := Vector3.BACK.rotated(Vector3.UP,angle)*91.0
+		end_command=p.step(1.0/60.0,next,Vector3.LEFT.rotated(Vector3.UP,angle)*6.0,Basis.IDENTITY)
+	checks.append(end_command==p.neutral() and p.reason=="complete" and p.angle_rad>0.0)
+	checks.append(not p.start({"radius_m":100.0,"speed_m_s":9.6},profile))
+	checks.append(p.start({"arc_deg":90.0},profile))
+	p.step(1.0/60.0,Vector3.BACK*91.0,Vector3.RIGHT*6.0,Basis.IDENTITY)
+	checks.append(p.step(1.0/60.0,Vector3.RIGHT*91.0,Vector3.FORWARD*6.0,Basis.IDENTITY)==p.neutral() and p.reason=="reference_discontinuity" and p.angle_rad==0.0)
 	checks.append(p.start({"timeout_s":1.0},profile))
 	for i in range(61):
 		p.step(1.0/60.0,Vector3.BACK*91.0,Vector3.ZERO,Basis.IDENTITY)
@@ -96,13 +104,16 @@ func _run() -> void:
 		return
 	ship.propulsion.set_mode("acro")
 	var ticks := 0
-	var start_tick := 0
+	var start_tick := -1
 	var hits_at_start := 0
 	var mass_at_start := 0.0
 	var lo := INF
 	var hi := 0.0
 	var rejected := 0
 	while pilot.active:
+		if not is_instance_valid(ship) or app.ship!=ship:
+			pilot.stop("body_replaced")
+			break
 		var centre := Vector3.ZERO
 		var centre_velocity := Vector3.ZERO
 		if fixed_point != null:
@@ -128,7 +139,7 @@ func _run() -> void:
 				safe["generation"] = generation
 				ship.submit_command(safe)
 		if pilot.tracking:
-			if not start_tick:
+			if start_tick<0:
 				start_tick=ticks
 				hits_at_start=int(app.rig.tool.total_detached_count)
 				mass_at_start=float(app.rig.tool.total_detached_mass_kg)
@@ -138,8 +149,8 @@ func _run() -> void:
 				app.rig.request_fire_at(centre)
 		ticks+=1
 		await physics_frame
-	var chunks: int = app.rig.tool.total_detached_count-hits_at_start
-	var mined_kg: float = app.rig.tool.total_detached_mass_kg-mass_at_start
+	var chunks: int = app.rig.tool.total_detached_count-hits_at_start if start_tick>=0 else 0
+	var mined_kg: float = app.rig.tool.total_detached_mass_kg-mass_at_start if start_tick>=0 else 0.0
 	print("STRAFE result ",JSON.stringify({"reason":pilot.reason,"angle_deg":rad_to_deg(pilot.angle_rad),
 		"seconds_tracking":float(ticks-1-start_tick)/60.0 if pilot.tracking else 0.0,
 		"min_radius_m":lo if pilot.tracking else null,"max_radius_m":hi if pilot.tracking else null,

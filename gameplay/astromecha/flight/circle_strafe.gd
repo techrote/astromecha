@@ -20,6 +20,9 @@ var _pos := Vector3(0.4, 0.3, 0)
 var _neg := _pos
 var _last_radial := Vector3.ZERO
 var _elapsed := 0.0
+var _has_sample := false
+var _last_offset := Vector3.ZERO
+var _last_velocity := Vector3.ZERO
 
 func start(config: Dictionary, profile: Dictionary) -> bool:
 	stop("bad_configuration")
@@ -64,9 +67,10 @@ func start(config: Dictionary, profile: Dictionary) -> bool:
 	_main_accel = float(main)/float(mass)
 	_pos = positive / float(mass)
 	_neg = negative / float(mass)
-	if _corridor >= _radius * 0.75 or _speed * _speed / _radius >= _main_accel * _authority * 0.9:
+	if _corridor >= _radius * 0.75 or _speed * _speed / _radius >= minf(_main_accel * _authority * 0.9,0.9):
 		return false
 	_elapsed = 0.0
+	_has_sample = false
 	angle_rad = 0.0
 	tracking = false
 	_last_radial = Vector3.ZERO
@@ -87,7 +91,7 @@ func step(dt: float, offset: Vector3, relative_velocity: Vector3, hull: Basis) -
 	var command := neutral()
 	if not active:
 		return command
-	if not is_finite(dt) or dt <= 0.0 or dt > 0.1 or not offset.is_finite() or not relative_velocity.is_finite() or not hull.is_finite() or absf(hull.determinant()-1.0)>0.05:
+	if not is_finite(dt) or dt <= 0.0 or dt > 0.1 or not offset.is_finite() or not relative_velocity.is_finite() or not hull.is_finite() or not hull.is_conformal() or absf(hull.determinant()-1.0)>0.01:
 		stop("invalid_sample")
 		return command
 	_elapsed += dt
@@ -100,6 +104,16 @@ func step(dt: float, offset: Vector3, relative_velocity: Vector3, hull: Basis) -
 	if distance < maxf(2.0, _radius-_corridor) or absf(height) > _corridor * 2.0 or (tracking and offset.length() > _radius + _corridor):
 		stop("outside_corridor")
 		return command
+	# A swapped reference/teleport must not count as arc progress. Compare
+	# the displacement to the relative velocity integrated across this tick.
+	if _has_sample:
+		var residual := offset-_last_offset-0.5*dt*(relative_velocity+_last_velocity)
+		if not residual.is_finite() or residual.length()>0.25:
+			stop("reference_discontinuity")
+			return command
+	_has_sample = true
+	_last_offset = offset
+	_last_velocity = relative_velocity
 	var radial := planar / distance
 	var tangent := _normal.cross(radial) * _direction
 	var rv := relative_velocity.dot(radial)
