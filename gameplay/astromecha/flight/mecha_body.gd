@@ -4,6 +4,7 @@ extends RigidBody3D
 ## positioned finite force. Camera/presentation must never change this body's pose.
 
 const PROFILES = preload("res://gameplay/astromecha/flight/handling_profiles.gd")
+const SIDE_BOOST = preload("res://gameplay/astromecha/flight/side_boost.gd")
 const THRUSTERS = preload("res://gameplay/astromecha/flight/thruster_system.gd")
 
 signal profile_requested(profile_id: String)
@@ -11,6 +12,8 @@ signal flight_mode_changed(mode: String)
 signal command_admitted(sequence: int, physics_tick: int)
 
 var propulsion = THRUSTERS.new()
+var side_boost = SIDE_BOOST.new()
+var side_boost_force_body_n := Vector3.ZERO
 var generation: int = 0
 var profile_id: String = "industrial"
 var flight_mode: String = "assisted"
@@ -186,6 +189,11 @@ func submit_command(input: Dictionary) -> Dictionary:
 	for field in ["brake", "translation_assist", "rotation_assist", "responsive_rotation", "constrained_propulsion", "rotation_rate_override"]:
 		if input.has(field) and not input[field] is bool:
 			return {"accepted": false, "reason": "invalid_boolean", "field": field}
+	var boost_direction: Variant = input.get("side_boost", Vector3.ZERO)
+	if not SIDE_BOOST.valid_direction(boost_direction):
+		return {"accepted": false, "reason": "invalid_side_boost_direction"}
+	if boost_direction != Vector3.ZERO and (not input.get("constrained_propulsion", false) or input.get("brake", false)):
+		return {"accepted": false, "reason": "side_boost_requires_esdf_without_brake"}
 	var throttle: Variant = input.get("main_throttle", 0.0)
 	if not (throttle is float or throttle is int) or not is_finite(float(throttle)):
 		return {"accepted": false, "reason": "invalid_or_nonfinite_throttle"}
@@ -195,6 +203,7 @@ func submit_command(input: Dictionary) -> Dictionary:
 	var translation: Vector3 = input.get("translation", Vector3.ZERO)
 	var rotation: Vector3 = input.get("rotation", Vector3.ZERO)
 	_pending_command = {
+		"side_boost": boost_direction,
 		"translation": translation.clamp(Vector3(-1, -1, -1), Vector3.ONE),
 		"rotation": rotation.clamp(Vector3(-1, -1, -1), Vector3.ONE),
 		"main_throttle": clampf(float(throttle), 0.0, 1.0), "brake": bool(input.get("brake", false)),
@@ -216,7 +225,9 @@ func _physics_process(delta: float) -> void:
 	var start_us: int = Time.get_ticks_usec()
 	if not _configured or not authoritative or freeze:
 		return
+	var boost_demand := Vector3.ZERO
 	if not _pending_command.is_empty():
+		boost_demand = _pending_command.side_boost
 		propulsion.command = _pending_command.duplicate()
 		if _pending_command.has("reference_velocity_world_m_s"):
 			_reference_velocity_world_m_s = _pending_command.reference_velocity_world_m_s
@@ -235,9 +246,25 @@ func _physics_process(delta: float) -> void:
 	var result: Dictionary = propulsion.step(delta, local_velocity, local_angular)
 	for actuation in result.actuations:
 		apply_force(frame * (actuation.force_n as Vector3), frame * (actuation.position_m as Vector3))
-	cumulative_control_impulse_n_s += frame * (result.force_n as Vector3) * delta
+	# Renew boost admission each tick. A stale or stopped producer never
+	# leaves a discretionary boost firing, even if ordinary flight demand is held.
+	var boost_force_n: float = side_boost.step(delta, boost_demand if flight_mode != "precision" else Vector3.ZERO, assembly_nominal_mass_kg)
+	side_boost_force_body_n = side_boost.active_direction * boost_force_n
+	if boost_force_n > 0.0:
+		# Real force pair uses the remaining hull's COM and opposite fore/aft offsets.
+		var half_force_world: Vector3 = frame * side_boost_force_body_n * 0.5
+		var offset: Vector3 = frame * Vector3(0.0, 0.0, SIDE_BOOST.JET_SPACING_M)
+		var center: Vector3 = frame * center_of_mass
+		apply_force(half_force_world, center + offset)
+		apply_force(half_force_world, center - offset)
+	var delivered_force: Vector3 = result.force_n + side_boost_force_body_n
+	cumulative_control_impulse_n_s += frame * delivered_force * delta
 	cumulative_control_angular_impulse_nm_s += frame * (result.torque_nm as Vector3) * delta
-	cumulative_control_world_angular_impulse_nm_s += (global_position.cross(frame * (result.force_n as Vector3)) + frame * (result.torque_nm as Vector3)) * delta
+	# The ordinary nozzle ledger is about the hull origin. The boost pair
+	# resultant acts at the actual hull COM, which may shift with an arm.
+	var ordinary_moment: Vector3 = global_position.cross(frame * (result.force_n as Vector3)) + frame * (result.torque_nm as Vector3)
+	var boost_moment: Vector3 = (global_position + frame * center_of_mass).cross(frame * side_boost_force_body_n)
+	cumulative_control_world_angular_impulse_nm_s += (ordinary_moment + boost_moment) * delta
 	control_elapsed_s += delta
 	control_sample_count += 1
 	last_control_cost_us = Time.get_ticks_usec() - start_us
@@ -270,7 +297,10 @@ func get_telemetry() -> Dictionary:
 		"translation_assist": bool(propulsion.command.translation_assist),
 		"rotation_assist": bool(propulsion.command.rotation_assist),
 		"requested_force_n": last.get("requested_force_n", Vector3.ZERO),
-		"delivered_force_n": last.get("force_n", Vector3.ZERO),
+		"delivered_force_n": (last.get("force_n", Vector3.ZERO) as Vector3) + side_boost_force_body_n,
+		"side_boost_force_body_n": side_boost_force_body_n,
+		"side_boost_remaining_s": side_boost.remaining_s,
+		"side_boost_rearm_s": side_boost.rearm_in_s,
 		"requested_torque_nm": last.get("requested_torque_nm", Vector3.ZERO),
 		"delivered_torque_nm": last.get("torque_nm", Vector3.ZERO),
 		"thrusters": last.get("thrusters", []),

@@ -11,6 +11,7 @@ class ReferenceArm extends Node:
 		return {"accepted": accepts, "reason": "outside_forward_shoulder_envelope" if not accepts else "accepted"}
 	func stow() -> void: stowed = true
 	func set_extension_input(_value: float) -> void: pass
+	func cancel_punch() -> void: pass
 
 class MaterialBody extends Node3D:
 	var generation: int = 0

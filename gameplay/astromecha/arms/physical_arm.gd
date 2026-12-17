@@ -4,6 +4,7 @@ extends Node3D
 ## All components are siblings under this inertial service, not children of hull.
 
 const CONFIG = preload("res://gameplay/astromecha/arms/mechanical_config.gd")
+const RACK = preload("res://gameplay/astromecha/arms/contact_rack.gd")
 const PAD_LOCAL := Vector3(0.0, 0.0, -0.32)
 const PAD_FORWARD := Vector3.FORWARD
 const CONTACT_IMPULSE_EPSILON_NS: float = 0.000001
@@ -43,6 +44,9 @@ var _last_contacts: Array[Dictionary] = []
 var _peak_contact_force_n: float = 0.0
 var _initial_link_transforms: Array[Transform3D] = []
 var _retired: bool = false
+var _rack = RACK.new()
+var _rack_enabled: bool = false
+var _rack_rest_tip := Vector3.ZERO
 var _contact_motion_refs: Dictionary = {}
 var _previous_contact_motion: Dictionary = {}
 var _first_native_contact_receipt: Dictionary = {}
@@ -58,6 +62,7 @@ func configure(parent_hull: RigidBody3D, options: Dictionary = {}) -> bool:
 	config = CONFIG.make(float(options.get("side", -1.0)))
 	arm_id = str(options.get("arm_id", "port" if float(config.side) < 0.0 else "starboard"))
 	generation = int(options.get("generation", 0))
+	_rack_enabled = bool(options.get("contact_rack", false))
 	_first_native_contact_receipt.clear()
 	_first_force_bearing_contact_receipt.clear()
 	# Only explicitly authored scalar tuning is admitted. Geometry and mass stay
@@ -270,11 +275,14 @@ func reach_limit_m() -> float:
 
 func set_enabled(active: bool) -> void:
 	enabled = active
-	if not enabled: _extension_input = 0.0
+	if not enabled:
+		_extension_input = 0.0
+		cancel_punch()
 
 func set_gripped(active: bool) -> void:
 	gripped = active
 	if active:
+		cancel_punch()
 		# Preserve the current actuator reference. The attachment reaction must
 		# move the hull; snapping a reference to contact would erase compliance.
 		_set_state("gripped")
@@ -283,6 +291,60 @@ func set_gripped(active: bool) -> void:
 
 func set_extension_input(value: float) -> void:
 	_extension_input = clampf(value, -1.0, 1.0) if is_finite(value) else 0.0
+	if absf(_extension_input) > 0.001: cancel_punch()
+
+func request_punch() -> bool:
+	if not _rack_enabled or not _configured or not enabled or gripped or _retired:
+		return false
+	var axis: Vector3 = pad_world() - shoulder_world()
+	if not _rack.start(axis, _native_omega(hull)):
+		return false
+	_rack_rest_tip = hull.to_local(pad_world())
+	return true
+
+func cancel_punch() -> void:
+	_rack.cancel()
+
+func _rack_contact() -> Dictionary:
+	var direct := PhysicsServer3D.body_get_direct_state(end_effector.get_rid())
+	var best: Dictionary = {}
+	var best_score := 0.0
+	if direct == null: return best
+	for i in range(direct.get_contact_count()):
+		var rock := direct.get_contact_collider_object(i) as RigidBody3D
+		if not is_instance_valid(rock) or rock.is_queued_for_deletion() or not rock.has_method("get_cell"): continue
+		# Rapier reports world-space normals and positions for the pad.
+		var normal := direct.get_contact_local_normal(i).normalized()
+		var point := direct.get_contact_local_position(i)
+		var other_point := direct.get_contact_collider_position(i)
+		var relative := direct.get_contact_local_velocity_at_position(i) - direct.get_contact_collider_velocity_at_position(i)
+		if not point.is_finite() or not normal.is_finite() or not other_point.is_finite() or not relative.is_finite(): continue
+		# Do not spend rack travel against a speculative gap or a separating hit.
+		if (point - other_point).length_squared() > 0.04 * 0.04: continue
+		if (point - end_effector.global_position).dot(_rack.axis) < 0.0: continue
+		if _rack.phase == "loaded" and rock.get_instance_id() != _rack.contact_body_id(): continue
+		var impulse := direct.get_contact_impulse(i).length()
+		if impulse < RACK.MIN_IMPULSE_NS and relative.dot(normal) > 0.12: continue
+		var face: float = -normal.dot(_rack.axis)
+		var score := face * (1.0 + impulse)
+		if face < RACK.MIN_FACE or not is_finite(score) or score <= best_score: continue
+		best_score = score
+		best = {"id":rock.get_instance_id(), "generation":_contact_generation(rock), "normal":normal,
+			"lever":point - hull.to_global(hull.center_of_mass), "impulse_ns":impulse}
+	return best
+
+func _rack_target(delta: float) -> Vector3:
+	if _rack.phase == "idle": return _command_target_local
+	var contact: Dictionary = _rack_contact() if _rack.phase != "recovery" else {}
+	_rack.step(delta, _native_omega(hull), contact)
+	if _rack.phase == "idle" or _rack.phase == "recovery": return _command_target_local
+	var shoulder: Vector3 = config.shoulder_local_m
+	var axis_local: Vector3 = hull.global_basis.orthonormalized().transposed() * _rack.axis
+	var offset: Vector3 = _rack_rest_tip - shoulder + axis_local * _rack.travel_m
+	if Vector3.FORWARD.angle_to(offset.normalized()) > float(config.shoulder_cone_rad):
+		cancel_punch()
+		return _command_target_local
+	return shoulder + offset.normalized() * clampf(offset.length(), float(config.min_reach_m), reach_limit_m())
 
 func set_target_world(target: Vector3) -> Dictionary:
 	if not _configured or not target.is_finite() or not is_instance_valid(hull):
@@ -297,6 +359,7 @@ func set_target_world(target: Vector3) -> Dictionary:
 		return {"accepted": false, "reason": last_reason, "angle_rad": forward_angle}
 	var requested_reach: float = offset.length()
 	var clamped_reach: float = clampf(requested_reach, float(config.min_reach_m), float(config.max_reach_m))
+	cancel_punch()
 	_command_target_local = config.shoulder_local_m + offset.normalized() * clamped_reach
 	_set_state("gripped" if gripped else "reaching")
 	last_reason = "reach_clamped_to_mechanical_limit" if absf(clamped_reach - requested_reach) > 0.001 else "physical_reach_requested"
@@ -306,6 +369,7 @@ func set_target_world(target: Vector3) -> Dictionary:
 func stow() -> void:
 	if not _configured or gripped:
 		return
+	cancel_punch()
 	_command_target_local = config.shoulder_local_m + config.stowed_offset_m
 	_extension_input = 0.0
 	_set_state("stowed")
@@ -351,11 +415,15 @@ func _physics_process(delta: float) -> void:
 				float(config.min_reach_m), float(config.max_reach_m))
 			_command_target_local = config.shoulder_local_m + offset.normalized() * next_length
 			_set_state("gripped" if gripped else "reaching")
-		_target_local = _target_local.move_toward(_command_target_local, float(config.target_speed_m_s) * delta)
+		var reference: Vector3 = _rack_target(delta)
+		var rate: float = RACK.RACK_RATE_M_S if _rack.phase == "approach" or _rack.phase == "loaded" else float(config.target_speed_m_s)
+		_target_local = _target_local.move_toward(reference, rate * delta)
 		var desired: Array[Transform3D] = _desired_local_frames(_target_local)
 		_servo(hull, upper, desired[0].basis, "shoulder", delta)
 		_servo(upper, forearm, desired[0].basis.transposed() * desired[1].basis, "elbow", delta)
 		_servo(forearm, end_effector, desired[1].basis.transposed() * desired[2].basis, "wrist", delta)
+	elif _rack.phase != "idle":
+		_rack.step(delta, Vector3.ZERO, {})
 	var error: float = constraint_error_m()
 	max_constraint_error_m = maxf(max_constraint_error_m, error)
 	_last_contact_count = 0
@@ -396,7 +464,7 @@ func _physics_process(delta: float) -> void:
 	_latch_first_contacts()
 	_cache_contact_motion()
 	if error > float(config.max_structural_error_m):
-		enabled = false
+		set_enabled(false)
 		last_reason = "structural_constraint_error_actuators_disabled"
 		_set_state("fault")
 	last_cost_us = Time.get_ticks_usec() - begin
@@ -558,6 +626,7 @@ func assembly_snapshot() -> Dictionary:
 func snapshot() -> Dictionary:
 	var result: Dictionary = {"arm_id": arm_id, "generation": generation, "state": state,
 		"enabled": enabled, "gripped": gripped, "last_reason": last_reason,
+		"contact_rack": _rack.snapshot() if _rack_enabled else {},
 		"reach_m": shoulder_world().distance_to(pad_world()),
 		"target_reach_m": (_command_target_local - (config.get("shoulder_local_m", Vector3.ZERO) as Vector3)).length(),
 		"max_reach_m": reach_limit_m(), "min_reach_m": config.get("min_reach_m", 0.0),
@@ -582,6 +651,7 @@ func snapshot() -> Dictionary:
 func retire(reason: String = "assembly_reset") -> void:
 	if _retired: return
 	_retired = true
+	cancel_punch()
 	enabled = false
 	gripped = false
 	last_reason = reason

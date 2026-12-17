@@ -10,6 +10,7 @@ const KEY_REACH: int = KEY_I
 const KEY_GRIP: int = KEY_O
 const KEY_RETRACT: int = KEY_BRACKETLEFT
 const KEY_EXTEND: int = KEY_BRACKETRIGHT
+const KEY_PUNCH: int = KEY_SEMICOLON
 const KEY_SELECT: int = KEY_N
 const KEY_COURSE: int = KEY_BACKSLASH
 
@@ -77,6 +78,9 @@ func _input(event: InputEvent) -> void:
 				_pending.append("release")
 			elif operation_mode and bool(app.rig._input_armed):
 				_pending.append("grip")
+		KEY_PUNCH:
+			if operation_mode and bool(app.rig._input_armed):
+				_pending.append("punch")
 		KEY_SELECT:
 			if operation_mode:
 				_pending.append("select")
@@ -113,8 +117,10 @@ func _physics_process(_delta: float) -> void:
 	var extension: float = 0.0
 	if operation_mode and bool(app.rig._input_armed):
 		extension = float(Input.is_physical_key_pressed(KEY_EXTEND)) - float(Input.is_physical_key_pressed(KEY_RETRACT))
+	var routine_active: bool = bool(app.rig.get_flight_routine().active)
 	for index: int in range(arms.size()):
 		if is_instance_valid(arms[index]):
+			if routine_active: arms[index].cancel_punch()
 			arms[index].set_extension_input(extension if index == selected_index else 0.0)
 	if absf(extension) > 0.001:
 		# Explicit free extension takes over the reference from assisted reach.
@@ -148,6 +154,13 @@ func _execute(action: String) -> void:
 			selected_index = (selected_index + 1) % maxi(1, arms.size())
 			last_reason = "Arm %d selected" % (selected_index + 1)
 			_record("selection", {"selected_index": selected_index})
+		"punch":
+			var arm: Node = _selected_arm()
+			if is_instance_valid(arm) and bool(app.rig._input_armed) and not bool(app.rig.get_flight_routine().active) and arm.request_punch():
+				_reach_targets.erase(selected_index)
+				_reaching[selected_index] = false
+				last_reason = "Contact punch requested"
+				_record("punch", {"accepted": true})
 		"reach":
 			if bool(app.rig._input_armed):
 				_request_reach()
@@ -286,6 +299,7 @@ func _zero_extension() -> void:
 	for arm: Node in arms:
 		if is_instance_valid(arm):
 			arm.set_extension_input(0.0)
+			arm.cancel_punch()
 	_last_extension = 0.0
 
 func _record(kind: String, data: Dictionary) -> void:

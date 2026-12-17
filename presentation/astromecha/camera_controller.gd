@@ -9,6 +9,9 @@ const ACQUISITION_MAX_SPEED: float = 2.5
 const ACQUISITION_MAX_ACCELERATION: float = 3.0
 const ACQUISITION_OMEGA: float = 3.5
 const ACQUISITION_POSE_TOLERANCE_RAD: float = 0.00002
+const CINEMATIC_OMEGA: float = 2.0
+const CINEMATIC_TURN_RATE: float = 0.95
+const CINEMATIC_ORBIT_GRACE_S: float = 2.0
 const FREE_HEIGHT_M: float = 3.0
 const CLEARANCE_RADIUS_M: float = 0.55
 const MAX_STEP_S: float = 0.25
@@ -67,6 +70,8 @@ var _previous_target_velocity := Vector3.ZERO
 var _previous_body_position := Vector3.ZERO
 var _initialized: bool = false
 var _follow_reset_pending: bool = true
+var _cinematic_orbit_grace_s: float = 0.0
+var _cinematic_steering: bool = false
 var _height: float = FREE_HEIGHT_M
 var _recovery_fraction: float = 1.0
 var _clearance_shape: SphereShape3D
@@ -91,6 +96,8 @@ func initialize(view_camera: Camera3D, physical_ship: RigidBody3D) -> void:
 	_craft_teleport_pending = false
 	craft_teleport_reset = false
 	orbit_input_active = false
+	_cinematic_orbit_grace_s = 0.0
+	_cinematic_steering = false
 	_height = FREE_HEIGHT_M
 	_recovery_fraction = 1.0
 	obstruction_recovering = false
@@ -195,6 +202,8 @@ func status_label() -> String:
 		"locked": return "HULL LOCKED"
 		"acquiring": return "ACQUIRING LOCK"
 		"obstructed": return "LOCK OBSTRUCTED"
+	if follow_model == "cinematic":
+		return "CINEMATIC FOLLOW" if _cinematic_steering else "CINEMATIC · FREE LOOK"
 	return "FREE VIEW"
 
 func step(delta: float, settings: Dictionary, roll_input: float = 0.0) -> void:
@@ -210,6 +219,19 @@ func step(delta: float, settings: Dictionary, roll_input: float = 0.0) -> void:
 	if not _initialized:
 		orientation = body_orientation
 		requested_orientation = orientation
+	follow_model = str(settings.get("camera_follow", "rigid"))
+	if follow_model not in ["rigid", "radial", "elastic_3d", "cinematic"]:
+		follow_model = "rigid"
+	var step_s: float = minf(dt, MAX_STEP_S)
+	_cinematic_steering = false
+	if orbit_input_active:
+		_cinematic_orbit_grace_s = CINEMATIC_ORBIT_GRACE_S
+	else:
+		_cinematic_orbit_grace_s = maxf(0.0, _cinematic_orbit_grace_s - step_s)
+	if follow_model == "cinematic" and not lock_requested and not orbit_input_active:
+		_cinematic_steering = _cinematic_orbit_grace_s <= 0.0
+		if _cinematic_steering:
+			_advance_cinematic_heading(pose.basis, step_s)
 	if orbit_input_active and absf(roll_input) > 0.0001:
 		if lock_requested:
 			set_lock(false)
@@ -227,10 +249,7 @@ func step(delta: float, settings: Dictionary, roll_input: float = 0.0) -> void:
 		_height = move_toward(_height, FREE_HEIGHT_M, 6.0 * minf(dt, MAX_STEP_S))
 	var frame: Basis = basis()
 	rest_distance = clampf(float(settings.get("camera_distance", 24.0)), 13.0, 45.0)
-	follow_model = str(settings.get("camera_follow", "rigid"))
-	if follow_model not in ["rigid", "radial", "elastic_3d"]:
-		follow_model = "rigid"
-	effective_follow_model = "radial" if lock_requested and follow_model != "rigid" else follow_model
+	effective_follow_model = "radial" if lock_requested and follow_model != "rigid" else ("elastic_3d" if follow_model == "cinematic" else follow_model)
 	var model_changed: bool = effective_follow_model != _last_follow_model
 	var elastic_transition: bool = model_changed and _initialized and not _follow_reset_pending and dt <= MAX_STEP_S and _last_follow_model != "rigid" and effective_follow_model != "rigid"
 	if elastic_transition:
@@ -271,9 +290,10 @@ func step(delta: float, settings: Dictionary, roll_input: float = 0.0) -> void:
 			spring_displacement = frame.z * spring_displacement.dot(frame.z)
 			spring_relative_velocity = frame.z * spring_relative_velocity.dot(frame.z)
 			acceleration = frame.z * acceleration.dot(frame.z)
+		var cinematic_tether: bool = follow_model == "cinematic" and not lock_requested
 		var state: Array[Vector3] = SPRING.advance(spring_displacement, spring_relative_velocity, acceleration,
-			clampf(float(settings.get("camera_omega", 3.5)), 0.8, 10.0),
-			clampf(float(settings.get("camera_damping", 1.0)), 0.4, 2.0), minf(dt, MAX_STEP_S))
+			CINEMATIC_OMEGA if cinematic_tether else clampf(float(settings.get("camera_omega", 3.5)), 0.8, 10.0),
+			1.0 if cinematic_tether else clampf(float(settings.get("camera_damping", 1.0)), 0.4, 2.0), step_s)
 		spring_displacement = state[0]
 		spring_relative_velocity = state[1].limit_length(12.0)
 		if spring_displacement.length() > max_displacement:
@@ -370,6 +390,29 @@ func step(delta: float, settings: Dictionary, roll_input: float = 0.0) -> void:
 	state_engine_us = Time.get_ticks_usec()
 	_craft_teleport_pending = false
 	_initialized = true
+
+func _advance_cinematic_heading(hull_basis: Basis, delta: float) -> void:
+	if delta <= 0.0:
+		return
+	# Transport camera up with the shortest forward swing, without copying hull
+	# roll or introducing a world horizon. Never swing around to follow retrograde drift.
+	var forward: Vector3 = -hull_basis.z.normalized()
+	var velocity: Vector3 = ship.linear_velocity
+	if velocity.length_squared() > 0.000001:
+		var motion_direction: Vector3 = velocity.normalized()
+		var lead: float = 0.28 * smoothstep(1.0, 5.0, velocity.length()) * smoothstep(0.0, 0.65, forward.dot(motion_direction))
+		forward = forward.lerp(motion_direction, lead).normalized()
+	var frame: Basis = basis()
+	var current_forward: Vector3 = -frame.z
+	var angle: float = current_forward.angle_to(forward)
+	if angle <= 0.00001:
+		return
+	var swing_axis: Vector3 = current_forward.cross(forward)
+	if swing_axis.length_squared() < 0.00000001:
+		swing_axis = frame.y # Stable, orthogonal axis for exact reversals.
+	var step_angle: float = minf(angle * (1.0 - exp(-1.7 * delta)), CINEMATIC_TURN_RATE * delta)
+	orientation = (Quaternion(swing_axis.normalized(), step_angle) * orientation).normalized()
+	requested_orientation = orientation
 
 func _advance_attitude_acquisition(delta: float, previous_target: Quaternion, current_target: Quaternion) -> void:
 	if delta <= 0.000001:
