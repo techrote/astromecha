@@ -106,21 +106,47 @@ var _routine = AUTOPILOT.new()
 var _routine_target: WeakRef
 var _routine_lock_pending := false
 const DIRECTOR_QUEUE = preload("res://gameplay/astromecha/flight/director_queue.gd")
+const DIRECTOR_COAST = preload("res://gameplay/astromecha/flight/director_coast.gd")
 const DIRECTOR_PANEL = preload("res://presentation/astromecha/director_queue_panel.gd")
 var _director = DIRECTOR_QUEUE.new()
 var _director_panel: Control
 var _queue_open := false
 var _queue_launching := false
 var _director_lock_revision := 0
+var _director_session := Crypto.new().generate_random_bytes(16).hex_encode()
+var _director_terminal: Dictionary = {}
 
 func get_director_queue() -> Dictionary:
 	return _director.snapshot()
+
+func _queue_coast(row: Dictionary) -> Dictionary:
+	var identity := {"session":_director_session,"tick":Engine.get_physics_frames(),
+		"leg_id":row.get("id",0),"generation":ship.generation if is_instance_valid(ship) else -1,
+		"queued_generation":row.get("generation",-1),"queue_revision":_director.revision,
+		"target_id":row.get("target_id",0),"lock_revision":row.get("lock_revision",-1),
+		"current_lock_revision":_director_lock_revision}
+	var motion := {}
+	if is_instance_valid(ship):
+		motion={"position":ship.global_position,"velocity":ship.linear_velocity}
+		var target := _routine_selected_reference()
+		if target!=null and target.get_instance_id()==identity.target_id and identity.lock_revision==_director_lock_revision:
+			motion.reference=target.global_position
+			motion.reference_velocity=target.linear_velocity
+	return DIRECTOR_COAST.sample(identity,motion)
+
+func get_director_handoff() -> Dictionary:
+	# Current is a read on the latest observed physics tick, not a render-frame
+	# or screenshot timestamp. Keep the terminal receipt immutable.
+	var terminal := _director_terminal.duplicate(true)
+	var current: Dictionary = _queue_coast(terminal.leg) if not terminal.is_empty() else {}
+	return {"terminal":terminal,"current":current,
+		"delta":DIRECTOR_COAST.compare(terminal.get("sample",{}),current)}
 
 func _render_queue() -> void:
 	if not is_instance_valid(_director_panel): return
 	_director_panel.visible=_queue_open and _mouse_panel_enabled and not menu_open and mouse_flight_panel.routines.visible
 	if _director_panel.visible:
-		_director_panel.refresh(_director.snapshot(),get_flight_routine(),_routine_can_run() and not _routine.active)
+		_director_panel.refresh(_director.snapshot(),get_flight_routine(),_routine_can_run() and not _routine.active,get_director_handoff())
 
 func _queue_toggle(to: bool) -> void:
 	if not to:
@@ -130,23 +156,32 @@ func _queue_toggle(to: bool) -> void:
 	mouse_flight_panel.routines.queue_mode(to)
 	_render_queue()
 
-func _queue_event(event: String, verdict: String, row: Dictionary = {}) -> void:
+func _queue_event(event: String, verdict: String, row: Dictionary = {}, sample: Dictionary = {}) -> void:
 	var data := {"event":event,"reason":verdict,"leg_id":row.get("id",0),"kind":row.get("kind",""),
-		"target_id":row.get("target_id",0),"queue_revision":_director.revision,"tick":Engine.get_physics_frames()}
-	if is_instance_valid(ship):
-		data.generation=ship.generation
-		data.world_speed_m_s=ship.linear_velocity.length()
-		var target := _routine_selected_reference()
-		if target!=null and target.get_instance_id()==row.get("target_id",0) and row.get("lock_revision",-1)==_director_lock_revision:
-			data.range_m=ship.global_position.distance_to(target.global_position)
-			data.relative_m_s=(ship.linear_velocity-target.linear_velocity).length()
-	data.command_accepted=last_command_receipt.get("accepted",false) if event=="finished" else null
-	data.neutral_demand=last_command.get("translation",Vector3.INF)==Vector3.ZERO and last_command.get("main_throttle",-1.0)==0.0 and last_command.get("rotation",Vector3.INF)==Vector3.ZERO if event=="finished" else null
+		"target_id":row.get("target_id",0),"queue_revision":_director.revision,"tick":Engine.get_physics_frames(),
+		"session":_director_session,"lock_revision":row.get("lock_revision",-1)}
+	if is_instance_valid(ship): data.generation=ship.generation
+	if not sample.is_empty():
+		data.observation=sample
+		data.leg_options=row.get("options",{})
+		data.world_speed_m_s=sample.world_speed_m_s
+		if sample.reference_state=="locked":
+			data.range_m=sample.range_m
+			data.relative_m_s=sample.relative_m_s
+	data.command_accepted=_director_terminal.get("command_accepted",false) if event=="finished" else null
+	data.neutral_demand=_director_terminal.get("neutral_demand",false) if event=="finished" else null
 	print("FLIGHT_QUEUE ",JSON.stringify(data))
 
 func _queue_finish(why: String) -> void:
 	var row: Dictionary = _director.finish(why)
-	if not row.is_empty(): _queue_event("finished",why,row)
+	if row.is_empty(): return
+	var sample := _queue_coast(row)
+	var accepted: bool = bool(last_command_receipt.get("accepted",false))
+	var neutral: bool = last_command.get("translation",Vector3.INF)==Vector3.ZERO \
+		and last_command.get("main_throttle",-1.0)==0.0 and last_command.get("rotation",Vector3.INF)==Vector3.ZERO
+	_director_terminal={"leg":row.duplicate(true),"sample":sample,"reason":why,
+		"command_accepted":accepted,"neutral_demand":neutral}
+	_queue_event("finished",why,row,sample)
 
 func _queue_warn(why: String) -> void:
 	notify("Flight queue: "+why.replace("_"," "),3.5)
@@ -177,6 +212,7 @@ func _director_action(action: String, expected: int, id: int) -> void:
 				_queue_warn(check.reason)
 				return
 			var leg: Dictionary=check.leg
+			var entry_sample := _queue_coast(leg)
 			var native_kind: String="match" if leg.kind=="match_body" else leg.kind
 			_queue_launching=true
 			var started:=start_flight_routine(native_kind,leg.options,target if leg.target_id!=0 else null)
@@ -190,7 +226,7 @@ func _director_action(action: String, expected: int, id: int) -> void:
 				_director.disarm("queue_revision_changed")
 				_queue_event("refused","queue_revision_changed",leg)
 			else:
-				_queue_event("started","explicit_continue",leg)
+				_queue_event("started","explicit_continue",leg,entry_sample)
 			return
 		_:
 			var edit: Dictionary=_director.edit(expected,action,id)

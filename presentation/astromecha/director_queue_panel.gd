@@ -4,6 +4,7 @@ signal requested(action: String, revision: int, id: int)
 var _stack: VBoxContainer
 var _status: Label
 var _active: Label
+var _handoff: Label
 var _list: ItemList
 var _buttons := {}
 var _seen := -1
@@ -37,6 +38,11 @@ func _ready() -> void:
 	_row([["Move ↑","up"],["Move ↓","down"],["Remove","remove"]])
 	_row([["Continue","continue"],["STOP / SAFE","stop"],["Re-arm","rearm"]])
 	_row([["Clear pending","clear"],["Close queue","close"]])
+	_handoff=_label("")
+	_handoff.name="CoastHandoff"
+	_handoff.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	_handoff.add_theme_font_size_override("font_size",13)
+	_handoff.hide()
 	_label("One leg per Continue. Never auto-advances.")
 
 func _process(_dt: float) -> void:
@@ -77,7 +83,36 @@ func _selection() -> void:
 	_buttons.down.disabled=which.is_empty() or which[0]==_list.item_count-1
 	_buttons.remove.disabled=which.is_empty()
 
-func refresh(s: Dictionary, flight: Dictionary, can_continue: bool) -> void:
+func _reading(sample: Dictionary) -> String:
+	if sample.get("reference_state")=="locked":
+		if sample.opening_m_s==null:
+			return "%.1f m centre · direction unavailable" % float(sample.range_m)
+		return "%.1f m centre · %+.2f m/s radial · %.2f m/s sideways" % [
+			float(sample.range_m),float(sample.opening_m_s),float(sample.transverse_m_s)]
+	if sample.get("world_speed_m_s")!=null:
+		return "%.2f m/s world · %s" % [float(sample.world_speed_m_s),
+			"no body reference" if sample.reference_state=="world" else "prior reference unavailable"]
+	return "telemetry unavailable"
+
+func _update_handoff(handoff: Dictionary) -> void:
+	var terminal: Dictionary = handoff.get("terminal",{})
+	_handoff.visible=not terminal.is_empty()
+	if terminal.is_empty(): return
+	var current: Dictionary = handoff.get("current",{})
+	var delta: Dictionary = handoff.get("delta",{})
+	var command_text := "neutral accepted" if terminal.neutral_demand and terminal.command_accepted else (
+		"command not accepted" if not terminal.command_accepted else "demand was not neutral")
+	var text_value := "Ended · %s (%s): %s\n%s · %s" % [
+		str(terminal.leg.label),str(terminal.reason).replace("_"," "),_reading(terminal.sample),
+		command_text,"not a hold"]
+	if not current.is_empty():
+		text_value+="\nNow: "+_reading(current)
+	if not delta.is_empty():
+		text_value+=" · %+.1f m since end" % float(delta.range_change_m)
+		text_value+="\nPositive radial = opening. Clearance unknown."
+	if _handoff.text!=text_value: _handoff.text=text_value
+
+func refresh(s: Dictionary, flight: Dictionary, can_continue: bool, handoff: Dictionary = {}) -> void:
 	if _seen!=int(s.revision):
 		var selected := _selected_id()
 		_list.clear()
@@ -97,3 +132,4 @@ func refresh(s: Dictionary, flight: Dictionary, can_continue: bool) -> void:
 	_buttons["continue"].disabled=s.blocked or not s.active.is_empty() or s.rows.is_empty() or not can_continue
 	_buttons.rearm.disabled=not s.blocked or not s.active.is_empty() or not can_continue
 	_buttons.clear.disabled=s.rows.is_empty()
+	_update_handoff(handoff)
