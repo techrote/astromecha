@@ -105,6 +105,97 @@ const ROUTINE_OVERRIDE_KEYS = [KEY_SHIFT,KEY_E,KEY_D,KEY_F,KEY_S,KEY_SPACE,KEY_Z
 var _routine = AUTOPILOT.new()
 var _routine_target: WeakRef
 var _routine_lock_pending := false
+const DIRECTOR_QUEUE = preload("res://gameplay/astromecha/flight/director_queue.gd")
+const DIRECTOR_PANEL = preload("res://presentation/astromecha/director_queue_panel.gd")
+var _director = DIRECTOR_QUEUE.new()
+var _director_panel: Control
+var _queue_open := false
+var _queue_launching := false
+var _director_lock_revision := 0
+
+func get_director_queue() -> Dictionary:
+	return _director.snapshot()
+
+func _render_queue() -> void:
+	if not is_instance_valid(_director_panel): return
+	_director_panel.visible=_queue_open and _mouse_panel_enabled and not menu_open and mouse_flight_panel.routines.visible
+	if _director_panel.visible:
+		_director_panel.refresh(_director.snapshot(),get_flight_routine(),_routine_can_run() and not _routine.active)
+
+func _queue_toggle(to: bool) -> void:
+	if not to:
+		_director.disarm("queue_closed")
+		if not _director.snapshot().active.is_empty(): stop_flight_routine("queue_closed")
+	_queue_open=to
+	mouse_flight_panel.routines.queue_mode(to)
+	_render_queue()
+
+func _queue_event(event: String, verdict: String, row: Dictionary = {}) -> void:
+	var data := {"event":event,"reason":verdict,"leg_id":row.get("id",0),"kind":row.get("kind",""),
+		"target_id":row.get("target_id",0),"queue_revision":_director.revision,"tick":Engine.get_physics_frames()}
+	if is_instance_valid(ship):
+		data.generation=ship.generation
+		data.world_speed_m_s=ship.linear_velocity.length()
+		var target := _routine_selected_reference()
+		if target!=null and target.get_instance_id()==row.get("target_id",0) and row.get("lock_revision",-1)==_director_lock_revision:
+			data.range_m=ship.global_position.distance_to(target.global_position)
+			data.relative_m_s=(ship.linear_velocity-target.linear_velocity).length()
+	data.command_accepted=last_command_receipt.get("accepted",false) if event=="finished" else null
+	data.neutral_demand=last_command.get("translation",Vector3.INF)==Vector3.ZERO and last_command.get("main_throttle",-1.0)==0.0 and last_command.get("rotation",Vector3.INF)==Vector3.ZERO if event=="finished" else null
+	print("FLIGHT_QUEUE ",JSON.stringify(data))
+
+func _queue_finish(why: String) -> void:
+	var row: Dictionary = _director.finish(why)
+	if not row.is_empty(): _queue_event("finished",why,row)
+
+func _queue_warn(why: String) -> void:
+	notify("Flight queue: "+why.replace("_"," "),3.5)
+
+func _director_action(action: String, expected: int, id: int) -> void:
+	if not _queue_open or not _mouse_panel_live(): return
+	match action:
+		"stop":
+			_director.disarm("manual_stop")
+			_mouse_panel_stop("DIRECTOR STOP — RE-ARM")
+			return
+		"close":
+			_queue_toggle(false)
+			return
+		"rearm":
+			if not _routine_can_run() or _routine.active or _routine_held_key(): return
+			var result: Dictionary=_director.rearm(expected)
+			if not result.ok: _queue_warn(result.reason)
+			return
+		"continue":
+			if not _routine_can_run() or _routine.active or _routine_held_key(): return
+			var target := _routine_selected_reference()
+			var check: Dictionary=_director.inspect_next(expected,ship.generation,
+				target.get_instance_id() if target!=null else 0,_director_lock_revision)
+			if not check.ok:
+				if check.reason in ["stale ship generation","stale reference lock"]: _director.disarm(check.reason)
+				_queue_event("refused",check.reason)
+				_queue_warn(check.reason)
+				return
+			var leg: Dictionary=check.leg
+			var native_kind: String="match" if leg.kind=="match_body" else leg.kind
+			_queue_launching=true
+			var started:=start_flight_routine(native_kind,leg.options,target if leg.target_id!=0 else null)
+			_queue_launching=false
+			if not started:
+				_director.disarm(_routine.reason)
+				_queue_event("refused",_routine.reason,leg)
+				_queue_warn(_routine.reason)
+			elif not _director.commit_start(expected,int(leg.id)):
+				stop_flight_routine("queue_revision_changed")
+				_director.disarm("queue_revision_changed")
+				_queue_event("refused","queue_revision_changed",leg)
+			else:
+				_queue_event("started","explicit_continue",leg)
+			return
+		_:
+			var edit: Dictionary=_director.edit(expected,action,id)
+			if not edit.ok: _queue_warn(edit.reason)
+
 
 func get_flight_routine() -> Dictionary:
 	return {"active":_routine.active,"kind":_routine.kind,"reason":_routine.reason,
@@ -121,10 +212,12 @@ func _routine_can_run() -> bool:
 
 func start_flight_routine(kind: String, options: Dictionary, reference: Variant = null) -> bool:
 	# Same explicitly opted-in, focused local session for UI and GDScript. No IPC.
-	if _routine.active or not _routine_can_run() or _routine_held_key():
+	if _routine.active or (_queue_open and not _queue_launching) or not _routine_can_run() or _routine_held_key():
 		return false
 	if not _routine.start(kind,options,ship,reference):
 		return false
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus is LineEdit: focus.release_focus()
 	# Clear prior manual pulses without cutting the just-admitted routine.
 	_mouse_panel_armed=false
 	_mouse_panel_translation=Vector3.ZERO
@@ -149,7 +242,14 @@ func _routine_selected_reference() -> RigidBody3D:
 	return target if is_instance_valid(target) and not target.is_queued_for_deletion() else null
 
 func _start_panel_routine(kind: String, options: Dictionary) -> void:
+	if not _mouse_panel_live(): return
 	var target: RigidBody3D = _routine_selected_reference() if kind in ["circle","match_body","approach"] else null
+	if _queue_open:
+		var staged: Dictionary=_director.append(_director.revision,kind,options,ship.generation,
+			target.get_instance_id() if target!=null else 0,_director_lock_revision,
+			_target_name(target,field.get_landmarks()) if target!=null else "")
+		if not staged.ok: _queue_warn(staged.reason)
+		return
 	if kind in ["match_body","approach"] and target==null:
 		notify("Lock a body before matching or approaching it.",3.0)
 		return
@@ -207,13 +307,18 @@ func _mouse_panel_request(action: String) -> void:
 				_mouse_panel_stop("ROUTINES OPEN — MANUAL SAFE")
 				mouse_flight_panel.show_routines(true)
 			return
+		"queue_toggle":
+			if _mouse_panel_live() and mouse_flight_panel.routines.visible: _queue_toggle(not _queue_open)
+			return
 		"routine_close":
+			_queue_toggle(false)
 			_mouse_panel_stop("ROUTINES CLOSED — RE-ARM")
 			mouse_flight_panel.show_routines(false)
 			return
 		"routine_lock":
 			if not _routine.active and _routine_can_run():
 				_clear_alignment(true)
+				_director_lock_revision+=1
 				_routine_target=null
 				_routine_lock_pending=true
 			return
@@ -400,6 +505,10 @@ func _finish_setup() -> void:
 	canvas.add_child(mouse_flight_panel)
 	mouse_flight_panel.requested.connect(_mouse_panel_request)
 	mouse_flight_panel.routine_start.connect(_start_panel_routine)
+	_director_panel=DIRECTOR_PANEL.new()
+	_director_panel.hide()
+	canvas.add_child(_director_panel)
+	_director_panel.requested.connect(_director_action)
 	_apply_tuning()
 	ship.set_flight_mode(mode)
 	_update_camera(0.0)
@@ -461,6 +570,8 @@ func set_capture_state(enabled: bool, message: String = "") -> void:
 func _physics_process(delta: float) -> void:
 	if _routine.active and not is_instance_valid(ship):
 		_routine.stop("body_replaced")
+		last_command_receipt={}
+		_queue_finish("body_replaced")
 	if not _initialized or not is_instance_valid(ship) or menu_open or get_tree().paused:
 		return
 	if _initial_target_pending:
@@ -481,6 +592,8 @@ func _physics_process(delta: float) -> void:
 		last_command_receipt = ship.submit_command(last_command)
 		if _routine.active and not last_command_receipt.get("accepted",false):
 			stop_flight_routine("command_rejected")
+		if not _routine.active:
+			_queue_finish(_routine.reason if last_command_receipt.get("accepted",false) else "neutral_rejected")
 	var fire: bool = _pending_fire
 	if not automation_enabled and _input_armed and not _mouse_panel_enabled:
 		fire = fire or (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))
@@ -520,6 +633,7 @@ func _process(delta: float) -> void:
 				data=FLIGHT_OBSERVATION.sample(ship.global_position,ship.linear_velocity,ref_body.global_position,ref_body.linear_velocity)
 				target_label="%s · %.0f m" % [_target_name(ref_body,field.get_landmarks()),float(data.get("range_m",0.0))]
 			mouse_flight_panel.routines.refresh(get_flight_routine(),target_label,data,_routine_can_run())
+	_render_queue()
 	if _save_due >= 0.0:
 		_save_due -= delta
 		if _save_due < 0.0:
@@ -544,6 +658,9 @@ func _input(event: InputEvent) -> void:
 			stop_flight_routine("manual_override")
 			get_viewport().set_input_as_handled()
 			return
+		if _queue_open and key in ROUTINE_OVERRIDE_KEYS:
+			var input_focus := get_viewport().gui_get_focus_owner()
+			if not (input_focus is LineEdit and input_focus.editable): _director.disarm("manual_override")
 		if menu_open or _mouse_panel_enabled:
 			return
 		if _is_esdf():
@@ -1026,6 +1143,7 @@ func _set_menu(open: bool) -> void:
 	hud.set_menu_open(open)
 	if is_instance_valid(mouse_flight_panel):
 		mouse_flight_panel.visible = _mouse_panel_enabled and not open
+	_render_queue()
 	machinery_audio.stream_paused = open
 	_freelook = false
 	camera_controller.clear_transient_input()
@@ -1226,8 +1344,9 @@ func _esdf_safe_command() -> Dictionary:
 		"responsive_rotation": bool(settings.responsive_rotation)}
 
 func _cut_esdf(reason: String) -> void:
+	_director.disarm(reason.to_lower())
 	if _routine.active:
-		_routine.stop("cancelled" if reason.begins_with("AUTOPILOT CANCELLED") else "safety_cut")
+		_routine.stop("manual_stop" if reason.begins_with("DIRECTOR STOP") else ("cancelled" if reason.begins_with("AUTOPILOT CANCELLED") else "safety_cut"))
 	engine_management.cut(reason)
 	_retro_ready = false
 	if not _is_esdf() or automation_enabled or not is_instance_valid(ship):
@@ -1237,6 +1356,7 @@ func _cut_esdf(reason: String) -> void:
 	last_command["sequence"] = _sequence
 	last_command["generation"] = ship.generation
 	last_command_receipt = ship.submit_command(last_command)
+	_queue_finish(_routine.reason if last_command_receipt.get("accepted",false) else "neutral_rejected")
 
 func _set_control_preset(next_preset: String) -> void:
 	if next_preset not in ["legacy", "esdf"] or next_preset == str(settings.control_preset):

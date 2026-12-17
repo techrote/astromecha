@@ -14,6 +14,8 @@ var _state: Label
 var _target: Label
 var _speed_line: Label
 var _start_buttons: Array[Button] = []
+var _queue_button: Button
+var _staging := false
 var _options: Array[Control] = []
 var _lock: Button
 var _use_range: Button
@@ -60,7 +62,9 @@ func _ready() -> void:
 	var extra := _row()
 	_fire=_button(extra,"FIRE (manual)","fire")
 	_button(extra,"Back to mouse flight","routine_close")
-	_button(_row(),"Flight Console","console")
+	var nav := _row()
+	_queue_button=_button(nav,"Open flight queue","queue_toggle")
+	_button(nav,"Flight Console","console")
 	_label(self,"Flight keys override. STOP cuts input, not inertia.")
 
 func _row() -> HBoxContainer:
@@ -128,6 +132,12 @@ func _start(id: String) -> void:
 		"match", "match_body":
 			start_requested.emit(id,{})
 
+func queue_mode(staging: bool) -> void:
+	_staging=staging
+	_queue_button.text="Close flight queue" if staging else "Open flight queue"
+	var labels := ["Add arc","Add planar step","Add world brake","Add body match","Add RCS approach"] if staging else ["Start circle / arc","Start planar step","Brake to world rest","Match locked body","Approach (RCS)"]
+	for i in range(_start_buttons.size()): _start_buttons[i].text=labels[i]
+
 func refresh(run: Dictionary, target: String, data: Dictionary, can_start: bool) -> void:
 	var busy: bool=run.active
 	_range_m=float(data.get("range_m",-1.0)) if data.get("range_m")!=null else -1.0
@@ -147,7 +157,7 @@ func refresh(run: Dictionary, target: String, data: Dictionary, can_start: bool)
 	_lock.disabled=busy or not can_start
 	_use_range.disabled=busy or not can_start or _range_m<_radius.min_value or _range_m>_radius.max_value
 	_fire.disabled=not busy
-	for i in range(_start_buttons.size()): _start_buttons[i].disabled=busy or not can_start or (i in [0,3,4] and _range_m<0.0)
+	for i in range(_start_buttons.size()): _start_buttons[i].disabled=(busy and not _staging) or not can_start or (i in [0,3,4] and _range_m<0.0)
 	for widget in _options:
 		if widget is SpinBox: widget.editable=not busy
 		elif widget is BaseButton: widget.disabled=busy

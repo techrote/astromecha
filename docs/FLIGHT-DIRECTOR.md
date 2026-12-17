@@ -1,6 +1,6 @@
 # ASTROMECHA flight director: next interface
 
-**Decision, 17 December 2026:** build the flight director and shared local toolkit before drones or camera changes. It should work for a person editing a queue and for a future optional English-language planner. The flight loops stay in the game. This is a staged design, not an implemented queue or API connection.
+**Decision, 17 December 2026:** build the flight director and shared local toolkit before drones or camera changes. It should work for a person editing a queue and for a future optional English-language planner. The flight loops stay in the game. [The first local queue is implemented and visibly tested](FLIGHT-DIRECTOR-QUEUE.md). This document still describes the longer-term interface; there is no API connection.
 
 ## First useful loop: in-process player queue
 
@@ -29,4 +29,4 @@ No scripts, shell commands, absolute desktop paths, credentials, free-text opcod
 
 ### Next implementation gate
 
-Implement the local typed queue and a visible **one-click Continue** between completed legs. Verify a clean approach→arc→match run, a stale target refusal and a manual STOP while the next leg is queued. Log predicted versus measured handoffs. Leave Terra and camera features off until those controls are trustworthy.
+The manual-Continue route, stale target refusal and STOP are now demonstrated. Next, add a read-only outcome snapshot and an offline English-to-proposal fixture. Expose drift at each handoff. Consider automatic advance only after a separate visible acceptance pass proves the measured entry conditions and the user chooses to arm it. Keep Terra and camera features off in that tranche.

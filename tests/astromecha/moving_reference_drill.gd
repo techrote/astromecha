@@ -39,6 +39,7 @@ func _open() -> void:
 	root.add_child(_app)
 	current_scene=_app
 	root.title="ASTROMECHA Stand-off Practice" if OS.get_environment("ASTROMECHA_GATE_PRACTICE")=="1" else "ASTROMECHA Moving Reference Drill"
+	if OS.get_environment("ASTROMECHA_QUEUE_PRACTICE")=="1": root.title="ASTROMECHA Flight Director Practice"
 	var ship: RigidBody3D=_app.ship
 	# Initial state only. Use a quiet sector outside the asteroid field.
 	ship.global_position=Vector3(5000,0,0)
