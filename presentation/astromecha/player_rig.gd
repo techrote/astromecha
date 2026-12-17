@@ -98,6 +98,73 @@ var _mouse_panel_translation_left: Vector3 = Vector3.ZERO
 var _mouse_panel_rotation_left: Vector3 = Vector3.ZERO
 var _mouse_panel_align_left: float = 0.0
 var _mouse_panel_generation: int = -1
+const AUTOPILOT = preload("res://gameplay/astromecha/flight/flight_routine.gd")
+const ROUTINE_OVERRIDE_KEYS = [KEY_SHIFT,KEY_E,KEY_D,KEY_F,KEY_S,KEY_SPACE,KEY_Z,KEY_CTRL,
+	KEY_V,KEY_C,KEY_A,KEY_G,KEY_W,KEY_R,KEY_X,KEY_Q,KEY_U]
+var _routine = AUTOPILOT.new()
+var _routine_target: WeakRef
+var _routine_lock_pending := false
+
+func get_flight_routine() -> Dictionary:
+	return {"active":_routine.active,"kind":_routine.kind,"reason":_routine.reason,
+		"progress":_routine.progress,"elapsed_s":_routine.elapsed_s}
+
+func _routine_held_key() -> bool:
+	for key: int in ROUTINE_OVERRIDE_KEYS:
+		if Input.is_physical_key_pressed(key): return true
+	return false
+
+func _routine_can_run() -> bool:
+	return _mouse_panel_live() and mode in ["acro","assisted"] and not _mechanical_grip_active()
+
+func start_flight_routine(kind: String, options: Dictionary, reference: Variant = null) -> bool:
+	# Same explicitly opted-in, focused local session for UI and GDScript. No IPC.
+	if _routine.active or not _routine_can_run() or _routine_held_key():
+		return false
+	if not _routine.start(kind,options,ship,reference):
+		return false
+	# Clear prior manual pulses without cutting the just-admitted routine.
+	_mouse_panel_armed=false
+	_mouse_panel_translation=Vector3.ZERO
+	_mouse_panel_rotation=Vector3.ZERO
+	_mouse_panel_translation_left=Vector3.ZERO
+	_mouse_panel_rotation_left=Vector3.ZERO
+	_mouse_panel_align_left=0.0
+	_pending_fire=false
+	_routine_lock_pending=false
+	engine_management.cut("AUTOPILOT OWNS MOVEMENT — MANUAL MAIN OFF")
+	_clear_alignment(true)
+	_sequence=maxi(_sequence,int(ship.last_sequence))
+	return true
+
+func stop_flight_routine(reason: String = "cancelled") -> void:
+	if not _routine.active: return
+	_routine.stop(reason)
+	_cut_esdf("AUTOPILOT STOP — RE-ARM")
+
+func _routine_selected_reference() -> RigidBody3D:
+	var target: RigidBody3D = _routine_target.get_ref() as RigidBody3D if _routine_target!=null else null
+	return target if is_instance_valid(target) and not target.is_queued_for_deletion() else null
+
+func _start_panel_routine(kind: String, options: Dictionary) -> void:
+	var target: RigidBody3D = _routine_selected_reference() if kind=="circle" else null
+	if not start_flight_routine(kind,options,target):
+		notify("Routine refused. Check reference, range, flight mode and held controls.",4.0)
+
+func _refresh_routine_reference() -> void:
+	# Called only following the next actual tool tick. Do not fall back to a
+	# previous hit or a nearest landmark after the cursor has moved.
+	_routine_lock_pending=false
+	_routine_target=null
+	if not _routine_can_run(): return
+	var body: Object = tool.current_hit.get("collider")
+	if is_instance_valid(body) and body is RigidBody3D and body!=ship and not body.is_queued_for_deletion() \
+			and tool.lab_aim_tick==Engine.get_physics_frames() and tool.lab_view_hit_id==body.get_instance_id():
+		_routine_target=weakref(body)
+		notify("Routine reference locked: "+_target_name(body,field.get_landmarks()))
+	else:
+		notify("No body at the current aim point.",3.0)
+
 
 func _mouse_panel_set_enabled(enabled: bool) -> void:
 	_mouse_panel_stop("MOUSE PANEL CHANGED — RE-ARM")
@@ -113,6 +180,7 @@ func _mouse_panel_stop(reason: String) -> void:
 	if not _mouse_panel_enabled:
 		return
 	_mouse_panel_armed = false
+	_routine_lock_pending=false
 	_mouse_panel_translation = Vector3.ZERO
 	_mouse_panel_rotation = Vector3.ZERO
 	_mouse_panel_translation_left = Vector3.ZERO
@@ -128,6 +196,29 @@ func _mouse_panel_live() -> bool:
 		and (DisplayServer.get_name() == "headless" or get_window().has_focus()))
 
 func _mouse_panel_request(action: String) -> void:
+	match action:
+		"routine_open":
+			if _mouse_panel_live():
+				_mouse_panel_stop("ROUTINES OPEN — MANUAL SAFE")
+				mouse_flight_panel.show_routines(true)
+			return
+		"routine_close":
+			_mouse_panel_stop("ROUTINES CLOSED — RE-ARM")
+			mouse_flight_panel.show_routines(false)
+			return
+		"routine_lock":
+			if not _routine.active and _routine_can_run():
+				_clear_alignment(true)
+				_routine_target=null
+				_routine_lock_pending=true
+			return
+		"routine_stop":
+			_mouse_panel_stop("AUTOPILOT CANCELLED — RE-ARM")
+			return
+	if _routine.active and action not in ["off","console","cut"]:
+		if action=="fire" and _routine_can_run():
+			_pending_fire=true
+		return
 	if action == "off":
 		_mouse_panel_set_enabled(false)
 		return
@@ -210,7 +301,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_clear_alignment()
 			aim_stick = ((event.position - half) / half).clamp(Vector2(-0.92, -0.92), Vector2(0.92, 0.92))
 			_aim_revision += 1
-			_select_target()
+			if not mouse_flight_panel.routines.visible:
+				_select_target()
 			get_viewport().set_input_as_handled()
 
 func _notification(what: int) -> void:
@@ -302,6 +394,7 @@ func _finish_setup() -> void:
 	mouse_flight_panel.visible = false
 	canvas.add_child(mouse_flight_panel)
 	mouse_flight_panel.requested.connect(_mouse_panel_request)
+	mouse_flight_panel.routine_start.connect(_start_panel_routine)
 	_apply_tuning()
 	ship.set_flight_mode(mode)
 	_update_camera(0.0)
@@ -361,17 +454,28 @@ func set_capture_state(enabled: bool, message: String = "") -> void:
 		notify(message, 5.0)
 
 func _physics_process(delta: float) -> void:
+	if _routine.active and not is_instance_valid(ship):
+		_routine.stop("body_replaced")
 	if not _initialized or not is_instance_valid(ship) or menu_open or get_tree().paused:
 		return
 	if _initial_target_pending:
 		_initial_target_pending = false
 		_select_target()
 	if not automation_enabled:
-		last_command = _mouse_panel_command(delta) if _mouse_panel_enabled else _read_command(delta)
+		if _routine.active and (not _routine_can_run() or _routine_held_key()):
+			stop_flight_routine("control_override")
+		if _routine.active:
+			last_command=_routine.tick(delta,ship)
+			if not _routine.active:
+				engine_management.cut("AUTOPILOT %s — MANUAL MAIN OFF" % _routine.reason.replace("_"," ").to_upper())
+		else:
+			last_command = _mouse_panel_command(delta) if _mouse_panel_enabled else _read_command(delta)
 		_sequence += 1
 		last_command["sequence"] = _sequence
 		last_command["generation"] = ship.generation
 		last_command_receipt = ship.submit_command(last_command)
+		if _routine.active and not last_command_receipt.get("accepted",false):
+			stop_flight_routine("command_rejected")
 	var fire: bool = _pending_fire
 	if not automation_enabled and _input_armed and not _mouse_panel_enabled:
 		fire = fire or (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))
@@ -381,6 +485,8 @@ func _physics_process(delta: float) -> void:
 	var retained_target: Variant = _alignment_target_world if _alignment_target_retained and _alignment_target_valid else null
 	var target_off_view: bool = retained_target != null and not _retained_target_visible()
 	tool.tick(delta, fire, camera, _aim_screen(), _freelook or target_off_view, retained_target)
+	if _routine_lock_pending:
+		_refresh_routine_reference()
 
 func _process(delta: float) -> void:
 	if not _initialized or not is_instance_valid(ship):
@@ -401,6 +507,10 @@ func _process(delta: float) -> void:
 	hud.refresh(_last_status)
 	if _mouse_panel_enabled and is_instance_valid(mouse_flight_panel):
 		mouse_flight_panel.update_status(_mouse_panel_armed, engine_management.engaged, engine_management.setpoint, _mechanical_grip_active())
+		if mouse_flight_panel.routines.visible:
+			var ref_body := _routine_selected_reference()
+			var target_label := "none" if ref_body==null else "%s · %.0f m" % [_target_name(ref_body,field.get_landmarks()),ship.global_position.distance_to(ref_body.global_position)]
+			mouse_flight_panel.routines.refresh(get_flight_routine(),target_label,ship.global_position.distance_to(ref_body.global_position) if ref_body!=null else -1.0,_routine_can_run())
 	if _save_due >= 0.0:
 		_save_due -= delta
 		if _save_due < 0.0:
@@ -419,6 +529,10 @@ func _input(event: InputEvent) -> void:
 				KEY_P: key = KEY_F9
 		if key == KEY_ESCAPE:
 			_set_menu(not menu_open)
+			get_viewport().set_input_as_handled()
+			return
+		if _routine.active and key in ROUTINE_OVERRIDE_KEYS:
+			stop_flight_routine("manual_override")
 			get_viewport().set_input_as_handled()
 			return
 		if menu_open or _mouse_panel_enabled:
@@ -1103,6 +1217,8 @@ func _esdf_safe_command() -> Dictionary:
 		"responsive_rotation": bool(settings.responsive_rotation)}
 
 func _cut_esdf(reason: String) -> void:
+	if _routine.active:
+		_routine.stop("cancelled" if reason.begins_with("AUTOPILOT CANCELLED") else "safety_cut")
 	engine_management.cut(reason)
 	_retro_ready = false
 	if not _is_esdf() or automation_enabled or not is_instance_valid(ship):
