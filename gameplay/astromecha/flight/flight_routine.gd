@@ -18,6 +18,9 @@ var _generation := -1
 var _travel_limit := 60.0
 var _arc_deg := 45.0
 var _initial_error := 0.0
+var _step_axis := Vector3.BACK
+var axial_coast_m := 0.0
+var matching_body := false
 
 func neutral() -> Dictionary:
 	return {"translation":Vector3.ZERO,"rotation":Vector3.ZERO,"main_throttle":0.0,
@@ -38,6 +41,8 @@ func start(action: String, options: Dictionary, body: RigidBody3D, reference: Va
 	if not is_instance_valid(body) or not body.is_inside_tree() or body.is_queued_for_deletion() or not body.global_position.is_finite():
 		return false
 	var config := options.duplicate()
+	matching_body=false
+	axial_coast_m=0.0
 	var travel: Variant = config.get("travel_limit_m",60.0)
 	config.erase("travel_limit_m")
 	if not (travel is float or travel is int) or not is_finite(float(travel)) or travel<1 or travel>180: return false
@@ -75,6 +80,7 @@ func start(action: String, options: Dictionary, body: RigidBody3D, reference: Va
 			var speed: Vector3 = reference_body.linear_velocity if reference_body!=null else _point
 			_initial_error=(body.linear_velocity-speed).length()
 			if not is_finite(_initial_error): return false
+			matching_body=reference_body!=null
 			_pilot=matcher
 		"step":
 			if reference!=null: return false
@@ -86,6 +92,7 @@ func start(action: String, options: Dictionary, body: RigidBody3D, reference: Va
 			if not offset is Vector2 or not (speed is float or speed is int) or not (timeout is float or timeout is int): return false
 			var planar=STEP.new()
 			if not planar.start(offset,basis,profile,float(speed),float(timeout)): return false
+			_step_axis=basis.z
 			_initial_error=offset.length()
 			_point=basis*Vector3(offset.x,offset.y,0)
 			_pilot=planar
@@ -136,7 +143,9 @@ func tick(dt: float, body: RigidBody3D) -> Dictionary:
 			progress=clampf(1.0-error.length()/maxf(0.12,_initial_error),0,1) if error.is_finite() else 0.0
 		_:
 			cmd=_pilot.step(dt,displacement,speed,frame)
-			progress=clampf(1.0-(_point-displacement).length()/_initial_error,0,1)
+			axial_coast_m=displacement.dot(_step_axis)
+			var planar_error := _point-(displacement-_step_axis*axial_coast_m)
+			progress=clampf(1.0-planar_error.length()/_initial_error,0,1)
 	if not _pilot.active:
 		var result: String = _pilot.reason
 		if result=="complete": progress=1.0

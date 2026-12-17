@@ -18,3 +18,7 @@ Godot 4.7.2 with native Rapier3D 0.36.1, industrial loadout. Before the final di
 The separate foreground evaluator verified real mouse clicks, a completed 3 m step, out-of-range refusal, STOP in motion, a real Anvil 15° horizontal arc at ~185 m and explicit drift cancellation from ~4.0 to ~0.1 m/s. After the display polish, **Use range** populated the radius, a 10° reverse vertical Anvil arc completed in 19.4 s, a single manual tool shot detached one chunk (521.9 t) without interrupting tracking, and pause/resume showed Safety Cut with no restart. The evaluated session was left paused. Physical keyboard confirmation remains open: the remote F-key attempt did not cancel the visible run, even though the injected game input-event probe passes. Use STOP for the verified mouse path. No browser, controller or other loadout qualification.
 
 The branch includes a reproducible scene probe at `tests/astromecha/autopilot_panel_probe.gd`. No mainline merge.
+
+## Follow-up: explicit velocity frames
+
+The previous Cancel Drift button is now **Brake to world rest**; its behavior is unchanged. **Match locked body** is a separate action, disabled without a valid reference. The panel displays world speed and, when locked, relative speed. Planar progress now excludes axial drift, which is displayed independently. See the [pilot notebook and runnable drill](PILOT-NOTEBOOK.md) for visible measured examples.

@@ -98,6 +98,7 @@ var _mouse_panel_translation_left: Vector3 = Vector3.ZERO
 var _mouse_panel_rotation_left: Vector3 = Vector3.ZERO
 var _mouse_panel_align_left: float = 0.0
 var _mouse_panel_generation: int = -1
+const FLIGHT_OBSERVATION = preload("res://gameplay/astromecha/flight/flight_observation.gd")
 const AUTOPILOT = preload("res://gameplay/astromecha/flight/flight_routine.gd")
 const ROUTINE_OVERRIDE_KEYS = [KEY_SHIFT,KEY_E,KEY_D,KEY_F,KEY_S,KEY_SPACE,KEY_Z,KEY_CTRL,
 	KEY_V,KEY_C,KEY_A,KEY_G,KEY_W,KEY_R,KEY_X,KEY_Q,KEY_U]
@@ -107,7 +108,8 @@ var _routine_lock_pending := false
 
 func get_flight_routine() -> Dictionary:
 	return {"active":_routine.active,"kind":_routine.kind,"reason":_routine.reason,
-		"progress":_routine.progress,"elapsed_s":_routine.elapsed_s}
+		"progress":_routine.progress,"elapsed_s":_routine.elapsed_s,
+		"axial_coast_m":_routine.axial_coast_m,"matching_body":_routine.matching_body}
 
 func _routine_held_key() -> bool:
 	for key: int in ROUTINE_OVERRIDE_KEYS:
@@ -147,8 +149,11 @@ func _routine_selected_reference() -> RigidBody3D:
 	return target if is_instance_valid(target) and not target.is_queued_for_deletion() else null
 
 func _start_panel_routine(kind: String, options: Dictionary) -> void:
-	var target: RigidBody3D = _routine_selected_reference() if kind=="circle" else null
-	if not start_flight_routine(kind,options,target):
+	var target: RigidBody3D = _routine_selected_reference() if kind in ["circle","match_body"] else null
+	if kind=="match_body" and target==null:
+		notify("Lock a moving reference before matching its velocity.",3.0)
+		return
+	if not start_flight_routine("match" if kind=="match_body" else kind,options,target):
 		notify("Routine refused. Check reference, range, flight mode and held controls.",4.0)
 
 func _refresh_routine_reference() -> void:
@@ -509,8 +514,12 @@ func _process(delta: float) -> void:
 		mouse_flight_panel.update_status(_mouse_panel_armed, engine_management.engaged, engine_management.setpoint, _mechanical_grip_active())
 		if mouse_flight_panel.routines.visible:
 			var ref_body := _routine_selected_reference()
-			var target_label := "none" if ref_body==null else "%s · %.0f m" % [_target_name(ref_body,field.get_landmarks()),ship.global_position.distance_to(ref_body.global_position)]
-			mouse_flight_panel.routines.refresh(get_flight_routine(),target_label,ship.global_position.distance_to(ref_body.global_position) if ref_body!=null else -1.0,_routine_can_run())
+			var data := {"world_speed_m_s":ship.linear_velocity.length()}
+			var target_label := "none"
+			if ref_body!=null:
+				data=FLIGHT_OBSERVATION.sample(ship.global_position,ship.linear_velocity,ref_body.global_position,ref_body.linear_velocity)
+				target_label="%s · %.0f m" % [_target_name(ref_body,field.get_landmarks()),float(data.get("range_m",0.0))]
+			mouse_flight_panel.routines.refresh(get_flight_routine(),target_label,data,_routine_can_run())
 	if _save_due >= 0.0:
 		_save_due -= delta
 		if _save_due < 0.0:

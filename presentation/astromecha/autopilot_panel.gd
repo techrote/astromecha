@@ -11,6 +11,7 @@ var _plane: OptionButton
 var _reverse: CheckButton
 var _state: Label
 var _target: Label
+var _speed_line: Label
 var _start_buttons: Array[Button] = []
 var _options: Array[Control] = []
 var _lock: Button
@@ -23,6 +24,7 @@ func _ready() -> void:
 	_label(self,"AUTOPILOT ROUTINES")
 	_state=_label(self,"Idle · main off")
 	_target=_label(self,"Reference: none")
+	_speed_line=_label(self,"World speed: —")
 	var top := _row()
 	_lock=_button(top,"Lock aimed body","routine_lock")
 	_use_range=_button(top,"Use range","routine_range")
@@ -49,7 +51,8 @@ func _ready() -> void:
 	_rise=_number(step,"Up m", -10,10,0.5,0)
 	var actions := _row()
 	_go(actions,"Start planar step","step")
-	_go(actions,"Cancel drift","match")
+	_go(actions,"Brake to world rest","match")
+	_go(_row(),"Match locked body","match_body")
 	var extra := _row()
 	_fire=_button(extra,"FIRE (manual)","fire")
 	_button(extra,"Back to mouse flight","routine_close")
@@ -116,21 +119,28 @@ func _start(id: String) -> void:
 				"normal":Vector3.UP if _plane.selected==0 else Vector3.RIGHT,"direction":-1 if _reverse.button_pressed else 1})
 		"step":
 			start_requested.emit(id,{"offset_m":Vector2(_port.value,_rise.value)})
-		"match":
+		"match", "match_body":
 			start_requested.emit(id,{})
 
-func refresh(run: Dictionary, target: String, range_m: float, can_start: bool) -> void:
+func refresh(run: Dictionary, target: String, data: Dictionary, can_start: bool) -> void:
 	var busy: bool=run.active
-	_range_m=range_m
-	_state.text=("%s · %d%% · %.1fs" % [("Acquiring arc" if run.reason=="approach" else str(run.kind).capitalize()),roundi(float(run.progress)*100.0),float(run.elapsed_s)]
+	_range_m=float(data.get("range_m",-1.0)) if data.get("range_m")!=null else -1.0
+	var world: Variant = data.get("world_speed_m_s")
+	var relative: Variant = data.get("relative_speed_m_s")
+	_speed_line.text=("World %.2f m/s" % float(world)) if world!=null else "World speed: —"
+	if relative!=null: _speed_line.text+=" · relative %.2f" % float(relative)
+	if run.kind=="step" and run.elapsed_s>0.0: _speed_line.text+=" · axial %+.2f m" % float(run.axial_coast_m)
+	var name: String = str(run.kind).capitalize()
+	if run.kind=="match": name="Match body" if run.matching_body else "World brake"
+	_state.text=("%s · %d%% · %.1fs" % [("Acquiring arc" if run.reason=="approach" else name),roundi(float(run.progress)*100.0),float(run.elapsed_s)]
 		if busy else str(run.reason).replace("_"," ").capitalize())
 	if not busy and run.reason=="complete":
-		_state.text="%s complete · %.1fs" % [str(run.kind).capitalize(), float(run.elapsed_s)]
+		_state.text="%s complete · %.1fs" % [name, float(run.elapsed_s)]
 	_target.text="Reference: " + target
 	_lock.disabled=busy or not can_start
 	_use_range.disabled=busy or not can_start or _range_m<_radius.min_value or _range_m>_radius.max_value
 	_fire.disabled=not busy
-	for i in range(_start_buttons.size()): _start_buttons[i].disabled=busy or not can_start or (i==0 and _range_m<0.0)
+	for i in range(_start_buttons.size()): _start_buttons[i].disabled=busy or not can_start or (i in [0,3] and _range_m<0.0)
 	for widget in _options:
 		if widget is SpinBox: widget.editable=not busy
 		elif widget is BaseButton: widget.disabled=busy
