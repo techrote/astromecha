@@ -309,6 +309,7 @@ func _draw_help(pad: float, s: float) -> void:
 			"N — select arm; Backslash — reset arm course",
 			"Console — arm courses and historical flight preset",
 			"Grips use finite force; cut propulsion before contact"]
+	rows.append("TETHER   , attach/release   . reel   / pay out")
 	for index in range(rows.size()):
 		_text(rect.position + Vector2(18.0 * s, (28.0 + index * 22.0) * s), rows[index], 12 if index > 0 else 16, CYAN if index == 0 or rows[index] == "CONTROLLER" else INK)
 

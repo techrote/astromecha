@@ -9,12 +9,15 @@ const RENDER_LAB = preload("res://presentation/astromecha/render_lab.gd")
 const ARM_COURSE = preload("res://scenes/astromecha/arm_laboratory.gd")
 const ARM_CONTROLS = preload("res://presentation/astromecha/arms/arm_controls.gd")
 
+const TETHER = preload("res://gameplay/astromecha/flight/traversal_tether.gd")
+
 signal application_ready
 var ship: RigidBody3D
 var field: Node3D
 var rig: Node3D
 var capture: Node
 var render_lab: Node
+var harpoon: Node3D
 var arm_controls: Node
 var physical_arms: Array[Node3D] = []
 var physical_grips: Array[Node3D] = []
@@ -68,7 +71,13 @@ func _ready() -> void:
         "seed": field_seed, "profile": selected_profile, "density": selected_density,
         "startup_ms": startup_ms, "scene": scene_file_path, "disposition": "DRAFT_HOLD"}))
     for argument: String in OS.get_cmdline_user_args():
-        if argument == "--astromecha-cumulative-smoke":
+        if argument == "--astromecha-harpoon-smoke" and not get_tree().has_meta("traversal_smoke_started"):
+            # A single probe compares explicit resets of this ordinary scene.
+            get_tree().set_meta("traversal_smoke_started", true)
+            var probe: Node = load("res://tests/astromecha/harpoon_traversal_probe.gd").new()
+            add_child(probe)
+            probe.run(self)
+        elif argument == "--astromecha-cumulative-smoke":
             var probe: Node = load("res://tests/astromecha/arms/cumulative_probe.gd").new()
             add_child(probe)
             probe.run(self)
@@ -163,6 +172,10 @@ func _spawn_player(profile_id: String) -> void:
     arm_controls.name = "ArmControls"
     add_child(arm_controls)
     arm_controls.setup(self, physical_arms, physical_grips)
+    harpoon = TETHER.new()
+    harpoon.name = "TraversalTether"
+    add_child(harpoon)
+    harpoon.configure(self, ship, rig)
     arm_controls.selected_course = str(arm_course.get("scenario", selected_ordinary_arm_course))
     arm_controls.laboratory_reset_requested.connect(request_arm_lab)
     rig.arm_laboratory_requested.connect(request_arm_lab)
@@ -207,6 +220,10 @@ func _respawn_deferred(profile_id: String, reset_field: bool, density: String) -
     _restart_pending = false
 
 func _retire_arms() -> void:
+    if is_instance_valid(harpoon):
+        remove_child(harpoon)
+        harpoon.queue_free()
+    harpoon = null
     # Remove attachments before physical links or hulls. Each reset has a fresh
     # generation and object identity; no old constraint may act on a replacement.
     if is_instance_valid(arm_controls):
