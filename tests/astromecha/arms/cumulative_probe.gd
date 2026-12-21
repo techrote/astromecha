@@ -170,8 +170,17 @@ func _exercise() -> void:
         if bool(grip.candidate.get("available", false)) and contact_seen:
             for code in [KEY_S, KEY_F, KEY_Z, KEY_SPACE]:
                 key(code, false)
-            tap(KEY_TAB) # Acro -> Manual, preserving unpowered grip/coast semantics.
-            await ticks(3)
+            # A candidate observed in Acro is not permission to grip later.
+            # Enter Manual for the unpowered mechanical phase, advance one real
+            # fixed tick so that mode/input admission is current, then require
+            # the physical contact candidate to still exist before ordinary O.
+            # If contact was transient, continue the same bounded approach; do
+            # not convert stale evidence into a remote or synthetic acquisition.
+            if app.rig.mode != "manual":
+                tap(KEY_TAB) # Acro -> Manual.
+                await ticks(1)
+            if app.rig.mode != "manual" or not bool(grip.candidate.get("available", false)):
+                continue
             tap(KEY_O)
             await ticks(6)
             acquired = grip.active
