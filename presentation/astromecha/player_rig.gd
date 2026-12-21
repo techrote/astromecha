@@ -265,6 +265,7 @@ func start_flight_routine(kind: String, options: Dictionary, reference: Variant 
 	if focus is LineEdit: focus.release_focus()
 	# Clear prior manual pulses without cutting the just-admitted routine.
 	_latched_keys.clear()
+	tool.cancel_timing("ROUTINE STARTED")
 	var tether := _tether()
 	if is_instance_valid(tether):
 		tether.clear_panel_controls()
@@ -432,6 +433,10 @@ func _mouse_panel_request(action: String) -> void:
 				engine_management.toggle(false, false)
 		"less", "more":
 			engine_management.tap_adjust(1 if action == "more" else -1)
+		"time_shot":
+			var tether: Node = _tether()
+			if is_instance_valid(tether) and _tether_panel_live():
+				tool.toggle_timing(tether.timing_subject(), _aim_screen())
 		"fire":
 			_pending_fire = true
 		"align":
@@ -566,6 +571,7 @@ func _finish_setup() -> void:
 	add_child(tool)
 	tool.setup(ship, field, artwork)
 	tool.fired.connect(_on_tool_fired)
+	tool.timing_changed.connect(func(reason: String): notify("CHUNK TIMING: " + reason, 4.0))
 	machinery_audio = AUDIO.new()
 	add_child(machinery_audio)
 	machinery_audio.master_level = float(settings.audio_level)
@@ -680,7 +686,12 @@ func _physics_process(delta: float) -> void:
 	_pending_fire = false
 	var retained_target: Variant = _alignment_target_world if _alignment_target_retained and _alignment_target_valid else null
 	var target_off_view: bool = retained_target != null and not _retained_target_visible()
-	tool.tick(delta, fire, camera, _aim_screen(), _freelook or target_off_view, retained_target)
+	var subject: Dictionary = {}
+	var timing_armed: bool = tool.timing_is_armed()
+	if timing_armed:
+		var tether: Node = _tether()
+		subject = tether.timing_subject() if is_instance_valid(tether) else {}
+	tool.tick(delta, fire, camera, _aim_screen(), _freelook or target_off_view, retained_target, subject, timing_armed and _tether_panel_live())
 	if _routine_lock_pending:
 		_refresh_routine_reference()
 
@@ -706,7 +717,7 @@ func _process(delta: float) -> void:
 			and _side_boost_request_left_s <= 0.0 and float(ship.side_boost.rearm_in_s) <= 0.000001)
 		var tether: Node = _tether()
 		var rope: Dictionary = tether.snapshot() if is_instance_valid(tether) else {}
-		mouse_flight_panel.update_status(_mouse_panel_armed, engine_management.engaged, engine_management.setpoint, _mechanical_grip_active(), rope, is_instance_valid(tether) and _tether_panel_live())
+		mouse_flight_panel.update_status(_mouse_panel_armed, engine_management.engaged, engine_management.setpoint, _mechanical_grip_active(), rope, is_instance_valid(tether) and _tether_panel_live(), tool.timing_snapshot())
 		if mouse_flight_panel.routines.visible:
 			var ref_body := _routine_selected_reference()
 			var data := {"world_speed_m_s":ship.linear_velocity.length()}
@@ -1472,6 +1483,8 @@ func _esdf_safe_command() -> Dictionary:
 
 func _cut_esdf(reason: String) -> void:
 	_latched_keys.clear()
+	if is_instance_valid(tool):
+		tool.cancel_timing("SAFE")
 	var tether: Node = _tether()
 	if is_instance_valid(tether):
 		tether.clear_panel_controls()

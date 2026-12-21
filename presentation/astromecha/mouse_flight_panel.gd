@@ -51,7 +51,7 @@ func _ready() -> void:
 	_boost_row.hide()
 	_row(_manual, [["Yaw ←", "yaw_left"], ["Yaw →", "yaw_right"], ["Nose ↑", "pitch_up"], ["Nose ↓", "pitch_down"]])
 	_row(_manual, [["Roll ←", "roll_left"], ["Roll →", "roll_right"], ["Align", "align"]])
-	_row(_manual, [["Aim centre", "center"], ["Tool", "tool"], ["FIRE", "fire"]])
+	_row(_manual, [["Aim centre", "center"], ["Tool", "tool"], ["FIRE", "fire"], ["Time 1 shot", "time_shot"]])
 	_row(_manual, [["Lock aim", "rope_aim"], ["Hook/Drop", "rope_hook"], ["Reel", "rope_reel"], ["Pay out", "rope_pay"]])
 	_row(_manual, [["Autopilot routines", "routine_open"], ["Return to keyboard", "off"]])
 	var help := Label.new()
@@ -93,7 +93,7 @@ func _clicked(id: String) -> void:
 func duration() -> float:
 	return DURATIONS[duration_index]
 
-func update_status(armed: bool, main: bool, setpoint: float, gripped: bool, rope: Dictionary = {}, rope_live: bool = true) -> void:
+func update_status(armed: bool, main: bool, setpoint: float, gripped: bool, rope: Dictionary = {}, rope_live: bool = true, timing: Dictionary = {}) -> void:
 	if not is_instance_valid(status):
 		return
 	status.text = "%s   ·   %s   ·   SET %.1f%%" % [
@@ -109,6 +109,9 @@ func update_status(armed: bool, main: bool, setpoint: float, gripped: bool, rope
 	buttons.rope_hook.disabled = not rope_live or (gripped and not attached)
 	buttons.rope_reel.disabled = not rope_live or not attached
 	buttons.rope_pay.disabled = not rope_live or not attached
+	var timing_armed := bool(timing.get("armed", false))
+	buttons.time_shot.text = "Cancel %.1f s" % float(timing.get("seconds", 0.0)) if timing_armed else "Time 1 shot"
+	buttons.time_shot.disabled = not rope_live or (not attached and not timing_armed)
 
 func update_boosts(enabled: bool, ready: bool) -> void:
 	if not is_instance_valid(_boost_row):

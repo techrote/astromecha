@@ -4,6 +4,7 @@ extends Node3D
 ## impulse and fracture; this node owns the equal shooter reaction exactly once.
 
 signal fired(receipt: Dictionary)
+signal timing_changed(reason: String)
 
 const MODES: Dictionary = {
 	"impact": {"label": "IMPACT DRIVER", "impulse_ns": 1200.0, "energy_j": 4000000.0, "radius_m": 4.0, "cadence_s": 1.35, "range_m": 600.0},
@@ -34,6 +35,19 @@ var _shot_flash: float = 0.0
 var _effect_rng := RandomNumberGenerator.new()
 var _muzzle_flash: MeshInstance3D
 var _suppressed: bool = false
+const TIMING_WINDOW_S := 8.0
+const TIMING_DROP_WINDOW_S := 2.5
+var _timing_ref: WeakRef
+var _timing_id := 0
+var _timing_generation := -1
+var _timing_cell := -1
+var _timing_mode := ""
+var _timing_seconds := 0.0
+var _timing_released := false
+var _timing_screen := Vector2.ZERO
+var _timing_reason := "SAFE"
+var _timing_wait := ""
+var _view_hit: Dictionary = {}
 
 # Research observer only. These values never participate in game authority.
 var lab_requested_fire: bool = false
@@ -72,12 +86,132 @@ func setup(body: RigidBody3D, asteroid_field: Node3D, craft_artwork: Node3D) -> 
 
 func set_mode(new_mode: String) -> void:
 	if MODES.has(new_mode):
+		if mode != new_mode:
+			cancel_timing("TOOL CHANGED")
 		mode = new_mode
 
 func cycle_mode() -> void:
 	set_mode("chip" if mode == "impact" else "impact")
 
-func tick(delta: float, requested_fire: bool, camera: Camera3D, aim_screen: Vector2, suppressed: bool = false, retained_target: Variant = null) -> void:
+func toggle_timing(subject: Dictionary, aim_screen: Vector2) -> void:
+	if _timing_ref != null:
+		cancel_timing("CANCELLED")
+		return
+	var body = subject.get("body")
+	var cell: int = int(subject.get("cell_id", -1))
+	if not _timing_valid(body, int(subject.get("generation", -1)), cell):
+		_timing_report("HOOK A DETACHED CHUNK")
+		return
+	_timing_ref = weakref(body)
+	_timing_id = body.get_instance_id()
+	_timing_generation = int(subject.generation)
+	_timing_cell = cell
+	_timing_mode = mode
+	_timing_seconds = TIMING_WINDOW_S
+	_timing_released = false
+	_timing_screen = aim_screen
+	_timing_wait = "CROSSING"
+	_timing_report("ARMED")
+
+func _timing_valid(body: Variant, generation: int, cell: int) -> bool:
+	return is_instance_valid(body) and body is RigidBody3D and body.is_inside_tree() and not body.freeze \
+		and body.has_method("get_cell") and bool(body.get("is_fragment")) and int(body.get("generation")) == generation \
+		and cell >= 0 and not body.get_cell(cell).is_empty()
+
+func _timing_report(reason: String) -> void:
+	_timing_reason = reason
+	timing_changed.emit(reason)
+
+func cancel_timing(reason: String = "SAFE") -> void:
+	if _timing_ref == null:
+		return
+	_timing_ref = null
+	_timing_seconds = 0.0
+	_timing_wait = ""
+	_timing_report(reason)
+
+func timing_is_armed() -> bool:
+	return _timing_ref != null
+
+func timing_snapshot() -> Dictionary:
+	return {"armed": _timing_ref != null, "target_id": _timing_id, "cell_id": _timing_cell,
+		"seconds": _timing_seconds, "reason": _timing_reason, "released": _timing_released, "waiting_for": _timing_wait}
+
+func _live_hit_cell(hit: Dictionary, body: RigidBody3D) -> int:
+	var shape: int = int(hit.get("shape", -1))
+	var owners: Array = body.get("_shape_cell_ids")
+	if shape < 0 or shape >= owners.size():
+		return -1
+	var id: int = int(owners[shape])
+	return id if not body.get_cell(id).is_empty() else -1
+
+func _timing_foreign_hit(origin: Vector3, direction: Vector3, target: RigidBody3D) -> bool:
+	var range_m: float = float(MODES[mode].range_m)
+	var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * range_m)
+	query.exclude = [ship.get_rid(), target.get_rid()]
+	query.hit_from_inside = true
+	return not ship.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+func _step_timing(delta: float, aim_screen: Vector2, suppressed: bool, retained_target: Variant,
+		tether: Dictionary, allowed: bool) -> void:
+	if _timing_ref == null:
+		return
+	var body = _timing_ref.get_ref()
+	if not _timing_valid(body, _timing_generation, _timing_cell):
+		cancel_timing("CHUNK CHANGED")
+		return
+	if not allowed:
+		cancel_timing("SAFE")
+		return
+	if mode != _timing_mode or aim_screen.distance_squared_to(_timing_screen) > 1.0 or retained_target != null or aim_override_enabled:
+		cancel_timing("AIM OR TOOL CHANGED")
+		return
+	var current = tether.get("body")
+	if is_instance_valid(current):
+		if current != body or _timing_released:
+			cancel_timing("TETHER CHANGED")
+			return
+	elif str(tether.get("reason", "")) == "RELEASED":
+		if not _timing_released:
+			_timing_released = true
+			_timing_seconds = minf(_timing_seconds, TIMING_DROP_WINDOW_S)
+			_timing_report("COAST WINDOW")
+	else:
+		cancel_timing("TETHER LOST")
+		return
+	_timing_seconds = maxf(0.0, _timing_seconds - delta)
+	if _timing_seconds <= 0.0:
+		cancel_timing("EXPIRED")
+		return
+	if suppressed:
+		_timing_wait = "UNSUPPRESSED AIM"
+		return
+	var camera_body = _view_hit.get("collider")
+	var muzzle_body = current_hit.get("collider")
+	if (is_instance_valid(camera_body) and camera_body != body) or (is_instance_valid(muzzle_body) and muzzle_body != body):
+		cancel_timing("OTHER BODY ON LINE")
+		return
+	if aim_limited or cooldown_s > 0.0 or camera_body != body or muzzle_body != body:
+		_timing_wait = "NORMAL ARC" if aim_limited else ("COOLDOWN" if cooldown_s > 0.0 else "CROSSING")
+		return
+	var view_cell := _live_hit_cell(_view_hit, body)
+	if view_cell < 0 or _live_hit_cell(current_hit, body) != view_cell:
+		_timing_wait = "BOTH RAYS ON MATERIAL"
+		return
+	if _timing_foreign_hit(lab_view_origin, lab_view_direction, body) or _timing_foreign_hit(lab_muzzle_origin, aim_direction_world, body):
+		cancel_timing("OTHER BODY BEHIND")
+		return
+	# Disarm before the stock shot: native fracture can retire this body
+	# synchronously and no signal/re-entry may request a follow-up.
+	_timing_ref = null
+	_timing_seconds = 0.0
+	_timing_wait = ""
+	lab_requested_fire = true
+	_fire(true)
+	_timing_report("HIT" if bool(last_receipt.get("hit", false)) else "SHOT")
+
+func tick(delta: float, requested_fire: bool, camera: Camera3D, aim_screen: Vector2, suppressed: bool = false,
+		retained_target: Variant = null, tether: Dictionary = {}, timing_allowed: bool = false) -> void:
 	cooldown_s = maxf(0.0, cooldown_s - delta)
 	_suppressed = suppressed
 	lab_requested_fire = requested_fire
@@ -86,8 +220,12 @@ func tick(delta: float, requested_fire: bool, camera: Camera3D, aim_screen: Vect
 		return
 	_update_aim(camera, aim_screen, retained_target)
 	lab_fire_eligible = not suppressed and not aim_limited and cooldown_s <= 0.0
-	if requested_fire and not suppressed and not aim_limited and cooldown_s <= 0.0:
-		_fire()
+	if requested_fire:
+		cancel_timing("MANUAL FIRE")
+		if not suppressed and not aim_limited and cooldown_s <= 0.0:
+			_fire()
+	else:
+		_step_timing(delta, aim_screen, suppressed, retained_target, tether, timing_allowed)
 
 func _update_aim(camera: Camera3D, aim_screen: Vector2, retained_target: Variant = null) -> void:
 	var range_m: float = float(MODES[mode].range_m)
@@ -102,6 +240,7 @@ func _update_aim(camera: Camera3D, aim_screen: Vector2, retained_target: Variant
 	view_query.exclude = [ship.get_rid()]
 	view_query.hit_from_inside = false
 	var view_hit: Dictionary = world.intersect_ray(view_query)
+	_view_hit = view_hit
 	var view_target: Vector3 = view_hit.get("position", view_origin + view_direction * range_m)
 	var lab_view_body: Object = view_hit.get("collider", null)
 	lab_view_hit_id = lab_view_body.get_instance_id() if is_instance_valid(lab_view_body) else 0
@@ -144,7 +283,7 @@ func _update_aim(camera: Camera3D, aim_screen: Vector2, retained_target: Variant
 	lab_muzzle_origin = origin
 	aim_point_world = current_hit.get("position", origin + aim_direction_world * range_m)
 
-func _fire() -> void:
+func _fire(timed: bool = false) -> void:
 	var spec: Dictionary = MODES[mode]
 	var muzzle: Node3D = artwork.get_hardpoint("tool_muzzle")
 	var origin: Vector3 = muzzle.global_position if is_instance_valid(muzzle) else ship.global_position
@@ -169,6 +308,9 @@ func _fire() -> void:
 	# material a second time. Keep first removal and subsequent work distinct.
 	total_detached_mass_kg += float(receipt.get("newly_excavated_mass_kg", receipt.get("detached_mass_kg", 0.0)))
 	total_reworked_mass_kg += float(receipt.get("reworked_mass_kg", 0.0))
+	if timed:
+		receipt["timing_assist"] = true
+		receipt["timing_target_id"] = _timing_id
 	receipt["shot_id"] = shots_fired
 	receipt["tool_mode"] = mode
 	receipt["shooter_recoil_ns"] = -impulse

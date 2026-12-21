@@ -77,6 +77,11 @@ func _ready() -> void:
             var probe: Node = load("res://tests/astromecha/harpoon_traversal_probe.gd").new()
             add_child(probe)
             probe.run(self)
+        elif argument == "--astromecha-fragment-timing-smoke" and not get_tree().has_meta("fragment_timing_smoke_started"):
+            get_tree().set_meta("fragment_timing_smoke_started", true)
+            var probe: Node = load("res://tests/astromecha/fragment_timing_probe.gd").new()
+            add_child(probe)
+            probe.run(self)
         elif argument == "--astromecha-harpoon-wrap-smoke" and not get_tree().has_meta("traversal_wrap_smoke_started"):
             get_tree().set_meta("traversal_wrap_smoke_started", true)
             var probe: Node = load("res://tests/astromecha/harpoon_wrap_probe.gd").new()

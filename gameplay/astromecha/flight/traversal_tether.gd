@@ -522,6 +522,10 @@ func _draw_path() -> void:
 		segment.global_transform = Transform3D(Basis(x, d, z), a + d * 0.5)
 		segment.show()
 
+func timing_subject() -> Dictionary:
+	return {"body": _target if is_instance_valid(_target) else null, "cell_id": _cell,
+		"generation": _generation, "reason": _reason}
+
 func snapshot() -> Dictionary:
 	return {"attached": is_instance_valid(_target), "target_id": _target.get_instance_id() if is_instance_valid(_target) else 0, "cell_id": _cell,
 		"length_m": _length, "distance_m": _distance, "tension_n": _tension, "reason": _reason,
