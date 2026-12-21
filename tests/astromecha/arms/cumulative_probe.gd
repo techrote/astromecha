@@ -152,6 +152,30 @@ func _exercise() -> void:
     key(KEY_Q, false)
     await ticks(120)
     check("explicit Q restores a contact operating direction", -app.ship.global_basis.z.dot(Vector3.FORWARD) > 0.90, -app.ship.global_basis.z)
+    phase = "orient_port_arm"
+    var roll_ready := false
+    var roll_error := 0.0
+    var roll_rate := 0.0
+    for _roll_index in range(1900):
+        var frame: Basis = app.ship.global_basis.orthonormalized()
+        var deck_up := (Vector3.UP - frame.z * Vector3.UP.dot(frame.z)).normalized()
+        roll_error = atan2(frame.z.dot(frame.y.cross(deck_up)), frame.y.dot(deck_up))
+        roll_rate = app.ship.angular_velocity.dot(frame.z)
+        if absf(roll_error) < 0.055 and absf(roll_rate) < 0.022:
+            roll_ready = true
+            break
+        var demand := clampf(roll_error * 0.40, -0.16, 0.16) - roll_rate
+        key(KEY_W, demand > 0.012)
+        key(KEY_R, demand < -0.012)
+        await ticks(1)
+    key(KEY_W, false)
+    key(KEY_R, false)
+    metrics["port_arm_roll_alignment"] = {"ready":roll_ready,"roll_error_rad":roll_error,"roll_rate_rad_s":roll_rate}
+    print("NATIVE_PORT_ORIENTATION ", JSON.stringify(metrics.port_arm_roll_alignment))
+    check("ordinary W/R brings the port arm to the contact side without release propulsion", roll_ready and not app.rig.engine_management.engaged, metrics.port_arm_roll_alignment)
+    if not roll_ready:
+        finish()
+        return
     phase = "reach_and_trim"
     tap(KEY_U)
     await ticks(3)
