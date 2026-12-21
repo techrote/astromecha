@@ -53,7 +53,7 @@ func _ready() -> void:
 	_row(_manual, [["Roll ←", "roll_left"], ["Roll →", "roll_right"], ["Align", "align"]])
 	_row(_manual, [["Aim centre", "center"], ["Tool", "tool"], ["FIRE", "fire"], ["Time 1 shot", "time_shot"]])
 	_row(_manual, [["Lock aim", "rope_aim"], ["Hook/Drop", "rope_hook"], ["Reel", "rope_reel"], ["Pay out", "rope_pay"]])
-	_row(_manual, [["Autopilot routines", "routine_open"], ["Return to keyboard", "off"]])
+	_row(_manual, [["Ghost lead", "ghost_lead"], ["Autopilot routines", "routine_open"], ["Return to keyboard", "off"]])
 	var help := Label.new()
 	help.text = "Click scene to aim. Reel uses Pulse time."
 	help.add_theme_color_override("font_color", Color("9dbac4"))
@@ -93,7 +93,7 @@ func _clicked(id: String) -> void:
 func duration() -> float:
 	return DURATIONS[duration_index]
 
-func update_status(armed: bool, main: bool, setpoint: float, gripped: bool, rope: Dictionary = {}, rope_live: bool = true, timing: Dictionary = {}) -> void:
+func update_status(armed: bool, main: bool, setpoint: float, gripped: bool, rope: Dictionary = {}, rope_live: bool = true, timing: Dictionary = {}, ghost: bool = false) -> void:
 	if not is_instance_valid(status):
 		return
 	status.text = "%s   ·   %s   ·   SET %.1f%%" % [
@@ -112,6 +112,8 @@ func update_status(armed: bool, main: bool, setpoint: float, gripped: bool, rope
 	var timing_armed := bool(timing.get("armed", false))
 	buttons.time_shot.text = "Cancel %.1f s" % float(timing.get("seconds", 0.0)) if timing_armed else "Time 1 shot"
 	buttons.time_shot.disabled = not rope_live or (not attached and not timing_armed)
+	buttons.ghost_lead.text = "Ghost on" if ghost else "Ghost lead"
+	buttons.ghost_lead.disabled = not rope_live
 
 func update_boosts(enabled: bool, ready: bool) -> void:
 	if not is_instance_valid(_boost_row):

@@ -11,6 +11,7 @@ signal arm_laboratory_requested(scenario: String)
 const VISUAL = preload("res://presentation/astromecha/mecha_visual.gd")
 const HUD = preload("res://presentation/astromecha/flight_hud.gd")
 const TOOL = preload("res://presentation/astromecha/blast_tool.gd")
+const GHOST_LEAD = preload("res://presentation/astromecha/fragment_lead_guide.gd")
 const AUDIO = preload("res://presentation/astromecha/flight_audio.gd")
 const CAMERA_CONTROLLER = preload("res://presentation/astromecha/camera_controller.gd")
 const ESDF = preload("res://gameplay/astromecha/flight/propulsion_management.gd")
@@ -32,6 +33,8 @@ var field: Node3D
 var artwork: Node3D
 var tool: Node3D
 var hud: Control
+var _ghost_lead: Control
+var _ghost_lead_enabled: bool = false
 var camera: Camera3D
 var camera_controller: RefCounted
 var machinery_audio: AudioStreamPlayer
@@ -322,6 +325,10 @@ func _refresh_routine_reference() -> void:
 
 
 func _mouse_panel_set_enabled(enabled: bool) -> void:
+	if not enabled:
+		_ghost_lead_enabled = false
+		if is_instance_valid(_ghost_lead):
+			_ghost_lead.reset()
 	_latched_keys.clear()
 	_cancel_side_boost()
 	_mouse_panel_stop("MOUSE PANEL CHANGED — RE-ARM")
@@ -354,6 +361,23 @@ func _mouse_panel_live() -> bool:
 
 func _tether() -> Node:
 	return get_parent().get_node_or_null("TraversalTether") if get_parent() != null else null
+
+func _update_ghost_lead(delta: float) -> void:
+	if not _ghost_lead_enabled or not is_instance_valid(_ghost_lead):
+		return
+	var subject: Dictionary = {}
+	var live := _tether_panel_live() and not _freelook and is_instance_valid(camera)
+	if live:
+		var tether: Node = _tether()
+		if is_instance_valid(tether):
+			subject = tether.timing_subject()
+	var body = subject.get("body")
+	var cell: int = int(subject.get("cell_id", -1))
+	if not is_instance_valid(body) or not body.is_inside_tree() or not bool(body.get("is_fragment")) or int(body.get("generation")) != int(subject.get("generation", -1)) or cell < 0 or body.get_cell(cell).is_empty():
+		_ghost_lead.reset()
+		return
+	# Centre tracks chunk translation rather than a point spun by its angular velocity.
+	_ghost_lead.sample(camera, body.get_instance_id(), body.center_world(), delta, true)
 
 func _tether_panel_live() -> bool:
 	return _mouse_panel_live() and _mouse_panel_armed and ship.generation == _mouse_panel_generation and not _routine.active
@@ -433,6 +457,10 @@ func _mouse_panel_request(action: String) -> void:
 				engine_management.toggle(false, false)
 		"less", "more":
 			engine_management.tap_adjust(1 if action == "more" else -1)
+		"ghost_lead":
+			_ghost_lead_enabled = not _ghost_lead_enabled
+			_ghost_lead.reset()
+			notify("GHOST LEAD " + ("ON / HOOK A CHUNK" if _ghost_lead_enabled else "OFF"), 3.0)
 		"time_shot":
 			var tether: Node = _tether()
 			if is_instance_valid(tether) and _tether_panel_live():
@@ -581,6 +609,9 @@ func _finish_setup() -> void:
 	add_child(canvas)
 	hud = HUD.new()
 	canvas.add_child(hud)
+	_ghost_lead = GHOST_LEAD.new()
+	canvas.add_child(_ghost_lead)
+	_ghost_lead.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hud.action_requested.connect(_on_console_action)
 	mouse_flight_panel = MOUSE_FLIGHT_PANEL.new()
 	mouse_flight_panel.visible = false
@@ -707,6 +738,7 @@ func _process(delta: float) -> void:
 	_frame_ms = lerpf(_frame_ms, delta * 1000.0, 0.12)
 	if not menu_open:
 		_update_camera(delta)
+	_update_ghost_lead(delta)
 	var telemetry: Dictionary = ship.get_telemetry()
 	artwork.update_visuals(telemetry, delta if not menu_open else 0.0)
 	machinery_audio.update_thrust(telemetry)
@@ -717,7 +749,7 @@ func _process(delta: float) -> void:
 			and _side_boost_request_left_s <= 0.0 and float(ship.side_boost.rearm_in_s) <= 0.000001)
 		var tether: Node = _tether()
 		var rope: Dictionary = tether.snapshot() if is_instance_valid(tether) else {}
-		mouse_flight_panel.update_status(_mouse_panel_armed, engine_management.engaged, engine_management.setpoint, _mechanical_grip_active(), rope, is_instance_valid(tether) and _tether_panel_live(), tool.timing_snapshot())
+		mouse_flight_panel.update_status(_mouse_panel_armed, engine_management.engaged, engine_management.setpoint, _mechanical_grip_active(), rope, is_instance_valid(tether) and _tether_panel_live(), tool.timing_snapshot(), _ghost_lead_enabled)
 		if mouse_flight_panel.routines.visible:
 			var ref_body := _routine_selected_reference()
 			var data := {"world_speed_m_s":ship.linear_velocity.length()}
@@ -1483,6 +1515,9 @@ func _esdf_safe_command() -> Dictionary:
 
 func _cut_esdf(reason: String) -> void:
 	_latched_keys.clear()
+	if is_instance_valid(_ghost_lead):
+		_ghost_lead.reset()
+
 	if is_instance_valid(tool):
 		tool.cancel_timing("SAFE")
 	var tether: Node = _tether()
