@@ -66,8 +66,8 @@ func configure(app: Node3D, ship: RigidBody3D, rig: Node3D) -> void:
 	_status.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	_status.offset_left = -350.0
 	_status.offset_right = 350.0
-	_status.offset_top = -119.0
-	_status.offset_bottom = -89.0
+	_status.offset_top = -175.0
+	_status.offset_bottom = -145.0
 	_status.hide()
 
 func _notification(what: int) -> void:
