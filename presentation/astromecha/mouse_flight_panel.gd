@@ -52,9 +52,10 @@ func _ready() -> void:
 	_row(_manual, [["Yaw ←", "yaw_left"], ["Yaw →", "yaw_right"], ["Nose ↑", "pitch_up"], ["Nose ↓", "pitch_down"]])
 	_row(_manual, [["Roll ←", "roll_left"], ["Roll →", "roll_right"], ["Align", "align"]])
 	_row(_manual, [["Aim centre", "center"], ["Tool", "tool"], ["FIRE", "fire"]])
+	_row(_manual, [["Lock aim", "rope_aim"], ["Hook/Drop", "rope_hook"], ["Reel", "rope_reel"], ["Pay out", "rope_pay"]])
 	_row(_manual, [["Autopilot routines", "routine_open"], ["Return to keyboard", "off"]])
 	var help := Label.new()
-	help.text = "Click the scene to aim. FIRE is separate."
+	help.text = "Click scene to aim. Reel uses Pulse time."
 	help.add_theme_color_override("font_color", Color("9dbac4"))
 	_manual.add_child(help)
 
@@ -92,7 +93,7 @@ func _clicked(id: String) -> void:
 func duration() -> float:
 	return DURATIONS[duration_index]
 
-func update_status(armed: bool, main: bool, setpoint: float, gripped: bool) -> void:
+func update_status(armed: bool, main: bool, setpoint: float, gripped: bool, rope: Dictionary = {}, rope_live: bool = true) -> void:
 	if not is_instance_valid(status):
 		return
 	status.text = "%s   ·   %s   ·   SET %.1f%%" % [
@@ -101,6 +102,13 @@ func update_status(armed: bool, main: bool, setpoint: float, gripped: bool) -> v
 			"yaw_left", "yaw_right", "pitch_up", "pitch_down", "roll_left", "roll_right", "align", "fire"]:
 		buttons[id].disabled = not armed or (gripped and id in ["toggle", "align"])
 	buttons.arm.disabled = armed
+	var attached := bool(rope.get("attached", false))
+	buttons.rope_aim.text = "Aim set" if bool(rope.get("panel_aim_locked", false)) else "Lock aim"
+	buttons.rope_hook.text = "Drop" if attached else "Hook"
+	buttons.rope_aim.disabled = not rope_live or gripped
+	buttons.rope_hook.disabled = not rope_live or (gripped and not attached)
+	buttons.rope_reel.disabled = not rope_live or not attached
+	buttons.rope_pay.disabled = not rope_live or not attached
 
 func update_boosts(enabled: bool, ready: bool) -> void:
 	if not is_instance_valid(_boost_row):

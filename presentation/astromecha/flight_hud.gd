@@ -337,6 +337,7 @@ func _build_menu() -> void:
 	_option(column, "Flight mode", "mode", ["Manual inertial", "Assisted manoeuvring", "Precision operation", "Acro rate / inertial translation"], ["manual", "assisted", "precision", "acro"])
 	_option(column, "Trim reference", "translation_frame", ["Spacecraft axes", "Camera axes"], ["hull", "camera"])
 	_option(column, "Attitude reference (ESDF)", "rotation_frame", ["Spacecraft axes", "Camera axes"], ["hull", "camera"])
+	_toggle(column, "Tap to latch held flight / tether inputs (keyboard)", "keyboard_toggle_hold")
 	_toggle(column, "Allow Ctrl descent on Web (Z is browser-safe)", "ctrl_descent")
 	_toggle(column, "Experimental side / vertical boosts (ESDF)", "side_boost_enabled")
 	_label(column, "Hold S/F/Space/Z and tap B, or use Boost arrows in the mouse flight panel.", 13, MUTED)

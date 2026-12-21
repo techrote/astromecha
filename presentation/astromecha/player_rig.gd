@@ -15,7 +15,7 @@ const AUDIO = preload("res://presentation/astromecha/flight_audio.gd")
 const CAMERA_CONTROLLER = preload("res://presentation/astromecha/camera_controller.gd")
 const ESDF = preload("res://gameplay/astromecha/flight/propulsion_management.gd")
 const DEFAULTS: Dictionary = {
-	"control_preset": "esdf", "rotation_frame": "hull", "ctrl_descent": false,
+	"keyboard_toggle_hold": false, "control_preset": "esdf", "rotation_frame": "hull", "ctrl_descent": false,
 	"invert_y": false, "mouse_sensitivity": 1.0, "follow_hull": false,
 	"controller_deadzone": 0.14, "controller_curve": 1.55, "controller_invert_y": false,
 	"translation_assist": false, "rotation_assist": true,
@@ -96,6 +96,9 @@ var _side_boost_request_left_s: float = 0.0
 
 const MOUSE_FLIGHT_PANEL = preload("res://presentation/astromecha/mouse_flight_panel.gd")
 var mouse_flight_panel: Control
+const ESDF_HELD := [KEY_E, KEY_D, KEY_F, KEY_S, KEY_SPACE, KEY_Z, KEY_CTRL, KEY_V, KEY_C, KEY_A, KEY_G, KEY_W, KEY_R]
+const LEGACY_HELD := [KEY_W, KEY_SHIFT, KEY_Z, KEY_S, KEY_A, KEY_D, KEY_SPACE, KEY_CTRL, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_Q, KEY_E, KEY_V]
+var _latched_keys: Dictionary = {}
 var _mouse_panel_enabled: bool = false
 var _mouse_panel_armed: bool = false
 var _mouse_panel_translation: Vector3 = Vector3.ZERO
@@ -261,6 +264,10 @@ func start_flight_routine(kind: String, options: Dictionary, reference: Variant 
 	var focus := get_viewport().gui_get_focus_owner()
 	if focus is LineEdit: focus.release_focus()
 	# Clear prior manual pulses without cutting the just-admitted routine.
+	_latched_keys.clear()
+	var tether := _tether()
+	if is_instance_valid(tether):
+		tether.clear_panel_controls()
 	_mouse_panel_armed=false
 	_mouse_panel_translation=Vector3.ZERO
 	_mouse_panel_rotation=Vector3.ZERO
@@ -314,6 +321,7 @@ func _refresh_routine_reference() -> void:
 
 
 func _mouse_panel_set_enabled(enabled: bool) -> void:
+	_latched_keys.clear()
 	_cancel_side_boost()
 	_mouse_panel_stop("MOUSE PANEL CHANGED — RE-ARM")
 	_mouse_panel_enabled = enabled and _is_esdf() and not automation_enabled
@@ -342,6 +350,12 @@ func _mouse_panel_live() -> bool:
 	return (_mouse_panel_enabled and _is_esdf() and not automation_enabled and _initialized
 		and is_instance_valid(ship) and not menu_open and not get_tree().paused
 		and (DisplayServer.get_name() == "headless" or get_window().has_focus()))
+
+func _tether() -> Node:
+	return get_parent().get_node_or_null("TraversalTether") if get_parent() != null else null
+
+func _tether_panel_live() -> bool:
+	return _mouse_panel_live() and _mouse_panel_armed and ship.generation == _mouse_panel_generation and not _routine.active
 
 func _mouse_panel_request(action: String) -> void:
 	match action:
@@ -403,6 +417,10 @@ func _mouse_panel_request(action: String) -> void:
 		return
 	var seconds: float = mouse_flight_panel.duration()
 	match action:
+		"rope_aim", "rope_hook", "rope_reel", "rope_pay":
+			var tether: Node = _tether()
+			if is_instance_valid(tether) and _tether_panel_live():
+				tether.queue_panel(action, seconds)
 		"boost_port", "boost_starboard", "boost_up", "boost_down":
 			var directions: Dictionary = {
 				"boost_port": Vector3.LEFT, "boost_starboard": Vector3.RIGHT,
@@ -686,7 +704,9 @@ func _process(delta: float) -> void:
 	if _mouse_panel_enabled and is_instance_valid(mouse_flight_panel):
 		mouse_flight_panel.update_boosts(_side_boost_enabled, _side_boost_live(true)
 			and _side_boost_request_left_s <= 0.0 and float(ship.side_boost.rearm_in_s) <= 0.000001)
-		mouse_flight_panel.update_status(_mouse_panel_armed, engine_management.engaged, engine_management.setpoint, _mechanical_grip_active())
+		var tether: Node = _tether()
+		var rope: Dictionary = tether.snapshot() if is_instance_valid(tether) else {}
+		mouse_flight_panel.update_status(_mouse_panel_armed, engine_management.engaged, engine_management.setpoint, _mechanical_grip_active(), rope, is_instance_valid(tether) and _tether_panel_live())
 		if mouse_flight_panel.routines.visible:
 			var ref_body := _routine_selected_reference()
 			var data := {"world_speed_m_s":ship.linear_velocity.length()}
@@ -700,6 +720,20 @@ func _process(delta: float) -> void:
 		_save_due -= delta
 		if _save_due < 0.0:
 			_save_settings()
+
+func _toggle_eligible(key: int) -> bool:
+	if key in [KEY_PERIOD, KEY_SLASH]:
+		return true
+	if key == KEY_CTRL and OS.has_feature("web") and _is_esdf() and not bool(settings.ctrl_descent):
+		return false
+	if key == KEY_V and not _is_esdf() and not OS.has_feature("web"):
+		return false
+	return key in (ESDF_HELD if _is_esdf() else LEGACY_HELD)
+
+func hold_input(key: int) -> bool:
+	if bool(settings.keyboard_toggle_hold) and _toggle_eligible(key):
+		return bool(_latched_keys.get(key, false))
+	return Input.is_physical_key_pressed(key)
 
 func _input(event: InputEvent) -> void:
 	if not _initialized:
@@ -725,6 +759,16 @@ func _input(event: InputEvent) -> void:
 			if not (input_focus is LineEdit and input_focus.editable): _director.disarm("manual_override")
 		if menu_open or _mouse_panel_enabled:
 			return
+		if key == KEY_X:
+			_latched_keys.clear()
+		if bool(settings.keyboard_toggle_hold) and _input_armed and not automation_enabled and not _freelook and _toggle_eligible(key):
+			if _latched_keys.erase(key):
+				get_viewport().set_input_as_handled()
+				return
+			_latched_keys[key] = true
+			if key not in [KEY_E, KEY_D] or not _is_esdf():
+				get_viewport().set_input_as_handled()
+				return
 		if _is_esdf():
 			_esdf_key_press(key)
 			return
@@ -827,6 +871,7 @@ func _read_command(delta: float = 1.0 / 60.0) -> Dictionary:
 	if _is_esdf() and OS.has_feature("web") and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		if engine_management.engaged:
 			engine_management.cut("POINTER NOT CAPTURED — RE-ENGAGE")
+		_latched_keys.clear()
 		_input_armed = false
 		return _esdf_safe_command()
 	if not _input_armed:
@@ -850,14 +895,14 @@ func _read_command(delta: float = 1.0 / 60.0) -> Dictionary:
 		_input_armed = true
 	if _is_esdf():
 		return _read_esdf_command(delta)
-	var descend: bool = Input.is_physical_key_pressed(KEY_CTRL) or (OS.has_feature("web") and Input.is_physical_key_pressed(KEY_V))
-	var translation := Vector3(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
-		float(Input.is_physical_key_pressed(KEY_SPACE)) - float(descend),
-		float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_Z)))
-	var rotation := Vector3(float(Input.is_physical_key_pressed(KEY_UP)) - float(Input.is_physical_key_pressed(KEY_DOWN)),
-		float(Input.is_physical_key_pressed(KEY_LEFT)) - float(Input.is_physical_key_pressed(KEY_RIGHT)),
-		0.0 if _freelook else float(Input.is_physical_key_pressed(KEY_Q)) - float(Input.is_physical_key_pressed(KEY_E)))
-	var main_key: bool = Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_SHIFT)
+	var descend: bool = hold_input(KEY_CTRL) or (OS.has_feature("web") and hold_input(KEY_V))
+	var translation := Vector3(float(hold_input(KEY_D)) - float(hold_input(KEY_A)),
+		float(hold_input(KEY_SPACE)) - float(descend),
+		float(hold_input(KEY_S)) - float(hold_input(KEY_Z)))
+	var rotation := Vector3(float(hold_input(KEY_UP)) - float(hold_input(KEY_DOWN)),
+		float(hold_input(KEY_LEFT)) - float(hold_input(KEY_RIGHT)),
+		0.0 if _freelook else float(hold_input(KEY_Q)) - float(hold_input(KEY_E)))
+	var main_key: bool = hold_input(KEY_W) or hold_input(KEY_SHIFT)
 	var throttle: float = maxf(main_throttle, 1.0 if main_key else 0.0)
 	var brake: bool = Input.is_physical_key_pressed(KEY_B)
 	var pad: int = _controller()
@@ -1197,6 +1242,8 @@ func _cycle_mode() -> void:
 func _set_mode(next_mode: String) -> void:
 	if not ["manual", "assisted", "precision", "acro"].has(next_mode):
 		return
+	if next_mode != mode:
+		_latched_keys.clear()
 	mode = next_mode
 	if _is_esdf():
 		settings.translation_assist = mode in ["assisted", "precision"]
@@ -1255,6 +1302,11 @@ func _on_console_action(action: String, value: Variant) -> void:
 			_set_mode(str(value))
 		"control_preset":
 			_set_control_preset(str(value))
+		"keyboard_toggle_hold":
+			_latched_keys.clear()
+			settings.keyboard_toggle_hold = bool(value)
+			_input_armed = false
+			_save_due = 0.4
 		"tool_mode":
 			tool.cycle_mode()
 			notify(str(tool.get_status().label), 2.0)
@@ -1419,6 +1471,10 @@ func _esdf_safe_command() -> Dictionary:
 		"responsive_rotation": bool(settings.responsive_rotation)}
 
 func _cut_esdf(reason: String) -> void:
+	_latched_keys.clear()
+	var tether: Node = _tether()
+	if is_instance_valid(tether):
+		tether.clear_panel_controls()
 	_cancel_side_boost()
 	_director.disarm(reason.to_lower())
 	if _routine.active:
@@ -1539,17 +1595,17 @@ func _esdf_key_press(key: int) -> void:
 
 func _read_esdf_command(delta: float, panel: bool = false, panel_t: Vector3 = Vector3.ZERO,
 		panel_r: Vector3 = Vector3.ZERO, panel_align: bool = false) -> Dictionary:
-	engine_management.hold_adjust(0 if panel else int(Input.is_physical_key_pressed(KEY_E)) - int(Input.is_physical_key_pressed(KEY_D)), delta)
+	engine_management.hold_adjust(0 if panel else int(hold_input(KEY_E)) - int(hold_input(KEY_D)), delta)
 	var mechanically_constrained: bool = _mechanical_grip_active()
 	if mechanically_constrained and engine_management.engaged:
 		engine_management.cut("GRIP ACTIVE — RELEASE THEN RE-ENGAGE")
 		notify("Grip established; main engine inhibited, existing spool decays physically")
-	var descend: bool = Input.is_physical_key_pressed(KEY_Z) or ((not OS.has_feature("web") or bool(settings.ctrl_descent)) and Input.is_physical_key_pressed(KEY_CTRL))
-	var translation := Vector3(float(Input.is_physical_key_pressed(KEY_F)) - float(Input.is_physical_key_pressed(KEY_S)),
-		float(Input.is_physical_key_pressed(KEY_SPACE)) - float(descend), 0.0)
-	var rotation := Vector3(float(Input.is_physical_key_pressed(KEY_V)) - float(Input.is_physical_key_pressed(KEY_C)),
-		float(Input.is_physical_key_pressed(KEY_A)) - float(Input.is_physical_key_pressed(KEY_G)),
-		0.0 if _freelook else float(Input.is_physical_key_pressed(KEY_W)) - float(Input.is_physical_key_pressed(KEY_R)))
+	var descend: bool = hold_input(KEY_Z) or ((not OS.has_feature("web") or bool(settings.ctrl_descent)) and hold_input(KEY_CTRL))
+	var translation := Vector3(float(hold_input(KEY_F)) - float(hold_input(KEY_S)),
+		float(hold_input(KEY_SPACE)) - float(descend), 0.0)
+	var rotation := Vector3(float(hold_input(KEY_V)) - float(hold_input(KEY_C)),
+		float(hold_input(KEY_A)) - float(hold_input(KEY_G)),
+		0.0 if _freelook else float(hold_input(KEY_W)) - float(hold_input(KEY_R)))
 	if panel:
 		translation = panel_t
 		rotation = panel_r

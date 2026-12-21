@@ -17,6 +17,10 @@ var _generation := -1
 var _cell := -1
 var _point_material := Vector3.ZERO
 var _pending := false
+var _panel_pending := ""
+var _panel_winch := 0
+var _panel_winch_left := 0.0
+var _panel_ray: Dictionary = {}
 var _suspend_until_clear := false
 var _length := 0.0
 var _distance := 0.0
@@ -62,12 +66,13 @@ func configure(app: Node3D, ship: RigidBody3D, rig: Node3D) -> void:
 	_status.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	_status.offset_left = -350.0
 	_status.offset_right = 350.0
-	_status.offset_top = -75.0
-	_status.offset_bottom = -40.0
+	_status.offset_top = -119.0
+	_status.offset_bottom = -89.0
 	_status.hide()
 
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_PAUSED]:
+		clear_panel_controls()
 		_pending = false
 		_suspend_until_clear = true
 
@@ -81,8 +86,26 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	_pending = true
 	get_viewport().set_input_as_handled()
 
+func _panel_live() -> bool:
+	return is_instance_valid(_rig) and _rig._tether_panel_live()
+
+func clear_panel_controls() -> void:
+	_panel_pending = ""
+	_panel_winch = 0
+	_panel_winch_left = 0.0
+	_panel_ray.clear()
+
+func queue_panel(action: String, seconds: float) -> void:
+	if not _panel_live():
+		return
+	if action in ["rope_aim", "rope_hook"]:
+		_panel_pending = action
+	elif action in ["rope_reel", "rope_pay"] and is_instance_valid(_target):
+		_panel_winch = -1 if action == "rope_reel" else 1
+		_panel_winch_left = clampf(seconds, 0.0, 3.0)
+
 func _controls_live() -> bool:
-	return is_instance_valid(_rig) and bool(_rig.get("_input_armed")) and not bool(_rig.get("menu_open")) and not bool(_rig.get("_freelook")) and not bool(_rig.get_flight_routine().get("active", false))
+	return is_instance_valid(_rig) and bool(_rig.get("_input_armed")) and not bool(_rig.get("_mouse_panel_enabled")) and not bool(_rig.get("menu_open")) and not bool(_rig.get("_freelook")) and not bool(_rig.get_flight_routine().get("active", false))
 
 func _excluded() -> Array[RID]:
 	var result: Array[RID] = [_ship.get_rid()]
@@ -95,11 +118,15 @@ func _excluded() -> Array[RID]:
 func _ray(from: Vector3, to: Vector3, excluded: Array[RID]) -> Dictionary:
 	return _ship.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 3, excluded))
 
-func _attempt() -> void:
+func _capture_aim() -> Dictionary:
 	var camera: Camera3D = _rig.get_camera()
 	var screen: Vector2 = _rig._aim_screen()
-	var origin := camera.project_ray_origin(screen)
-	var direction := camera.project_ray_normal(screen)
+	return {"origin": camera.project_ray_origin(screen), "direction": camera.project_ray_normal(screen)}
+
+func _attempt(nominated: Dictionary = {}) -> void:
+	var ray: Dictionary = _capture_aim() if nominated.is_empty() else nominated
+	var origin: Vector3 = ray.origin
+	var direction: Vector3 = ray.direction
 	var excluded := _excluded()
 	var cursor_hit := _ray(origin, origin + direction * (MAX_RANGE + 70.0), excluded)
 	if cursor_hit.is_empty():
@@ -138,6 +165,8 @@ func _drop(reason: String) -> void:
 	_cell = -1
 	_generation = -1
 	_tension = 0.0
+	_panel_winch = 0
+	_panel_winch_left = 0.0
 	_distance = 0.0
 	_length = 0.0
 	_note(reason)
@@ -152,11 +181,35 @@ func _velocity(body: RigidBody3D, point: Vector3) -> Vector3:
 	return body.linear_velocity + body.angular_velocity.cross(point - body.to_global(body.center_of_mass))
 
 func _physics_process(dt: float) -> void:
-	if not is_instance_valid(_ship) or (_cell < 0 and not _pending and _show_for <= 0.0):
+	if not is_instance_valid(_ship) or (_cell < 0 and not _pending and _panel_pending.is_empty() and _panel_ray.is_empty() and _show_for <= 0.0):
 		return
-	var reel := Input.is_physical_key_pressed(KEY_PERIOD)
-	var pay := Input.is_physical_key_pressed(KEY_SLASH)
-	var live := _controls_live()
+	var panel_live := _panel_live()
+	if not panel_live:
+		clear_panel_controls()
+	var keyboard_live := _controls_live()
+	var reel: bool = keyboard_live and _rig.hold_input(KEY_PERIOD)
+	var pay: bool = keyboard_live and _rig.hold_input(KEY_SLASH)
+	var live := keyboard_live
+	if panel_live:
+		if not _panel_pending.is_empty():
+			var action := _panel_pending
+			_panel_pending = ""
+			if action == "rope_aim":
+				_panel_ray = _capture_aim()
+				if not is_instance_valid(_target):
+					_note("AIM LOCKED")
+			elif is_instance_valid(_target):
+				_drop("RELEASED")
+			elif _arm_braced():
+				_note("RELEASE ARM GRIP FIRST")
+			else:
+				_attempt(_panel_ray)
+			if action == "rope_hook":
+				_panel_ray.clear()
+		if _panel_winch_left > 0.0:
+			reel = _panel_winch < 0
+			pay = _panel_winch > 0
+			_panel_winch_left = maxf(0.0, _panel_winch_left - dt)
 	if not live:
 		_pending = false
 		_suspend_until_clear = true
@@ -181,7 +234,7 @@ func _physics_process(dt: float) -> void:
 		if _distance > MAX_RANGE * 1.05:
 			_drop("LINE LIMIT")
 		else:
-			if live and not _suspend_until_clear:
+			if panel_live or (live and not _suspend_until_clear):
 				if reel and not pay:
 					# Let load slow the finite motor, rather than moving the hull.
 					var under_load := lerpf(1.0, 0.25, clampf(_tension / MAX_TENSION, 0.0, 1.0))
@@ -205,7 +258,7 @@ func _physics_process(dt: float) -> void:
 	if is_instance_valid(_target):
 		var line_state := "TAUT" if _tension > 0.0 else "SLACK"
 		_status.modulate = Color("#ffd685") if _tension > 0.0 else Color("#78e7e2")
-		_status.text = "TETHER   %s    %.1f m / %.1f m    %.0f kN\n, release    . reel    / pay out" % [line_state, _distance, _length, _tension / 1000.0]
+		_status.text = "TETHER   %s    %.1f m / %.1f m    %.0f kN" % [line_state, _distance, _length, _tension / 1000.0]
 	elif _show_for > 0.0:
 		_status.modulate = Color("#78e7e2")
 		_status.text = "TETHER   " + _reason
@@ -225,4 +278,5 @@ func _draw_rope(a: Vector3, b: Vector3) -> void:
 
 func snapshot() -> Dictionary:
 	return {"attached": is_instance_valid(_target), "target_id": _target.get_instance_id() if is_instance_valid(_target) else 0, "cell_id": _cell,
-		"length_m": _length, "distance_m": _distance, "tension_n": _tension, "reason": _reason}
+		"length_m": _length, "distance_m": _distance, "tension_n": _tension, "reason": _reason,
+		"panel_aim_locked": not _panel_ray.is_empty(), "panel_reel_seconds": _panel_winch_left}
