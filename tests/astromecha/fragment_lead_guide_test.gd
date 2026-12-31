@@ -76,5 +76,5 @@ func _run() -> void:
 	check("outside viewport clears", guide.projected_marker() == null)
 	guide.reset()
 	check("explicit reset suppresses", guide.projected_marker() == null)
-	print("FRAGMENT_LEAD_GUIDE_CHECKS ", checks, " failures ", failures)
+	print("FRAGMENT_LEAD_GUIDE_RESULT ", JSON.stringify({"backend": PhysicsServer3D.get_class(), "checks": checks, "failures": failures}))
 	quit(0 if failures == 0 else 1)

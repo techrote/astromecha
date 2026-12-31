@@ -142,5 +142,5 @@ func _exercise() -> void:
 
 func _finish() -> void:
 	print("HARPOON_GAME_RESULT ", checks - failures, "/", checks)
-	print("HARPOON_GAME_SUMMARY ", JSON.stringify({"completed": checks, "failed": failures, "passed": checks - failures}))
+	print("HARPOON_GAME_SUMMARY ", JSON.stringify({"backend": PhysicsServer3D.get_class(), "completed": checks, "failed": failures, "passed": checks - failures}))
 	get_tree().quit(int(failures > 0))

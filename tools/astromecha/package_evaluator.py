@@ -44,6 +44,23 @@ def verify_payload(directory: Path, manifest: dict) -> None:
             raise RuntimeError("Extracted payload changed: " + relative)
 
 
+TRAVERSAL_SMOKES = (
+    ("traversal-tether", "--astromecha-harpoon-smoke", "HARPOON_GAME_SUMMARY ", 11),
+    ("traversal-panel", "--astromecha-harpoon-panel-smoke", "HARPOON_PANEL_RESULT ", 18),
+    ("traversal-wrap", "--astromecha-harpoon-wrap-smoke", "HARPOON_WRAP_RESULT ", 9),
+    ("fragment-timing", "--astromecha-fragment-timing-smoke", "FRAGMENT_TIMING_RESULT ", 17),
+)
+
+
+def validate_traversal_smoke(result: dict, minimum: int) -> bool:
+    """Reject missing, incomplete or contradictory ordinary-app receipts."""
+    return bool(isinstance(result, dict)
+                and all(type(result.get(key)) is int for key in ("completed", "passed", "failed"))
+                and result["completed"] >= minimum and result["failed"] == 0
+                and result["passed"] == result["completed"]
+                and result.get("failures", []) == [])
+
+
 def validate_smoke(result: dict) -> bool:
     return bool(result and result.get("failures") == 0 and result.get("checks", 0) >= 26
                 and isinstance(result.get("cases"), list) and len(result["cases"]) == result["checks"]
@@ -283,6 +300,22 @@ def main() -> int:
         report["extracted_cumulative_application"] = cumulative_result
         if cumulative_row["returncode"] or cumulative_row["script_errors"] or not validate_cumulative_smoke(cumulative_result):
             raise RuntimeError("Extracted cumulative flight and articulation qualification failed")
+        # Qualify the recovered traversal and timing increments through the same
+        # extracted release executable, not the editor or an unpublished script.
+        report["extracted_traversal"] = {}
+        for name, flag, marker, minimum in TRAVERSAL_SMOKES:
+            step = "extracted-" + name
+            log = args.output / (step + ".log")
+            run = run_logged([str(test_executable), "--headless", "--fixed-fps", "60", "--",
+                              "--esdf-controls", flag], log, timeout=320, cwd=extracted,
+                             abort_on_script_error=True)
+            report["checks"].append({"step": step, **run})
+            found = [line.split(marker, 1)[1] for line in log.read_text(
+                encoding="utf-8", errors="replace").splitlines() if marker in line]
+            result = json.loads(found[0]) if len(found) == 1 else None
+            report["extracted_traversal"][name] = result
+            if run["returncode"] or run["script_errors"] or not validate_traversal_smoke(result, minimum):
+                raise RuntimeError("Extracted " + name + " qualification failed")
         # Measure the full native debris budget with the actual release binary.
         # Source/editor timings are a different workload and are not substituted
         # for this run; neither one is owner-machine rendering acceptance.

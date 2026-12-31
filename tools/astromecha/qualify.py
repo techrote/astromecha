@@ -39,6 +39,12 @@ SUITES = [
     ("arms-reach-controller", "res://tests/astromecha/arms/arm_reach_controller_test.gd", "ASTROMECHA_ARM_REACH_CONTROLLER_RESULT "),
     ("arms-application", "res://tests/astromecha/arms/application_test.gd", "ASTROMECHA_ARM_APPLICATION_RESULT "),
     ("arms-recoil-lifecycle", "res://tests/astromecha/arms/recoil_test.gd", "ASTROMECHA_ARM_RECOIL_RESULT "),
+    ("traversal-tether", "res://tests/astromecha/harpoon_traversal_test.gd", "HARPOON_GAME_SUMMARY "),
+    ("traversal-panel", "res://tests/astromecha/harpoon_panel_test.gd", "HARPOON_PANEL_RESULT "),
+    ("traversal-wrap", "res://tests/astromecha/harpoon_wrap_test.gd", "HARPOON_WRAP_RESULT "),
+    ("fragment-timing", "res://tests/astromecha/fragment_timing_test.gd", "FRAGMENT_TIMING_RESULT "),
+    ("held-toggle", "res://tests/astromecha/toggle_hold_test.gd", "HELD_TOGGLE_RESULT "),
+    ("fragment-lead-guide", "res://tests/astromecha/fragment_lead_guide_test.gd", "FRAGMENT_LEAD_GUIDE_RESULT "),
 ]
 
 MINIMUM_ARM_CHECKS = {
@@ -58,6 +64,12 @@ MINIMUM_ARM_CHECKS = {
     "arms-reach-controller": 10,
     "arms-application": 23,
     "arms-recoil-lifecycle": 66,
+    "traversal-tether": 11,
+    "traversal-panel": 18,
+    "traversal-wrap": 9,
+    "fragment-timing": 17,
+    "held-toggle": 15,
+    "fragment-lead-guide": 14,
 }
 
 
@@ -72,7 +84,7 @@ def run(stage: Path, output: Path) -> dict:
         evidence_flags = ["--", "--report=" + str((output / (name + "-trace.json")).resolve())] if name.startswith("arms-") or name == "esdf-articulation" else []
         # Startup qualification must exercise the real unforced default, even
         # after persisted mode flags exist.  A preset override masks that path.
-        preset_flags = [] if name == "esdf-startup" else ["--esdf-controls" if name.startswith("esdf-") else "--legacy-controls"]
+        preset_flags = [] if name == "esdf-startup" else ["--esdf-controls" if name.startswith(("esdf-", "traversal-", "fragment-", "held-")) else "--legacy-controls"]
         feature_flags = {"cinematic-flight-view": ["--cinematic-camera", "--flight-readout"], "esdf-side-boost": ["--side-boosts"]}.get(name, [])
         row = run_logged([staged["engine"], "--headless", "--path", str(stage),
                           "--fixed-fps", "60", "--script", script, "--",
@@ -83,9 +95,10 @@ def run(stage: Path, output: Path) -> dict:
         found = [line.split(marker, 1)[1] for line in text.splitlines() if marker in line]
         result = json.loads(found[0]) if len(found) == 1 else None
         row.update(suite=name, result=result)
-        assertions = result.get("checks", 0) if result else 0
+        traversal_receipt = name in {"traversal-tether", "traversal-panel", "traversal-wrap", "fragment-timing"}
+        assertions = result.get("completed" if traversal_receipt else "checks", 0) if result else 0
         check_count = len(assertions) if isinstance(assertions, list) else int(assertions)
-        failed_assertions = result.get("failures", -1) if result else -1
+        failed_assertions = result.get("failed" if traversal_receipt else "failures", -1) if result else -1
         failure_count = len(failed_assertions) if isinstance(failed_assertions, list) else int(failed_assertions)
         backend = result.get("backend_3d", result.get("backend")) if result else None
         row["check_count"] = check_count
@@ -93,7 +106,10 @@ def run(stage: Path, output: Path) -> dict:
         row["minimum_check_count"] = MINIMUM_ARM_CHECKS.get(name, 1)
         row["coverage_complete"] = check_count >= row["minimum_check_count"]
         row["pass"] = bool(row["returncode"] == 0 and not row["script_errors"] and result
-                           and failure_count == 0 and row["coverage_complete"]
+                           and failure_count == 0
+                           and (not traversal_receipt or (result.get("failures", []) == []
+                                and result.get("passed") == result.get("completed")))
+                           and row["coverage_complete"]
                            and backend == "RapierPhysicsServer3D")
         if not row["pass"]:
             report["status"] = "FAIL"

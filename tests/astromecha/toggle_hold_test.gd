@@ -102,5 +102,5 @@ func run() -> void:
 	tap(KEY_COMMA)
 	await ticks(3)
 	check("comma remains one-shot release", not app.harpoon.snapshot().attached)
-	print("HELD_TOGGLE_RESULT ", JSON.stringify({"checks": checks, "failures": failed}))
+	print("HELD_TOGGLE_RESULT ", JSON.stringify({"backend": PhysicsServer3D.get_class(), "checks": checks, "failures": failed}))
 	quit(int(failed > 0))

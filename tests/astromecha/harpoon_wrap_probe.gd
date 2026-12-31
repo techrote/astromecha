@@ -87,7 +87,7 @@ func momentum() -> Vector3:
 	return assembly.linear_momentum_ns
 
 func finish() -> void:
-	print("HARPOON_WRAP_RESULT ", JSON.stringify({"completed": checks, "failed": failures.size(), "passed": checks - failures.size(), "failures": failures}))
+	print("HARPOON_WRAP_RESULT ", JSON.stringify({"backend": PhysicsServer3D.get_class(), "completed": checks, "failed": failures.size(), "passed": checks - failures.size(), "failures": failures}))
 	get_tree().quit(int(not failures.is_empty()))
 
 func _exercise() -> void:

@@ -70,7 +70,7 @@ func nominate() -> Vector2:
 	return view_point
 
 func finish() -> void:
-	print("HARPOON_PANEL_RESULT ", JSON.stringify({"completed": checks, "failed": failures.size(), "passed": checks - failures.size(), "failures": failures}))
+	print("HARPOON_PANEL_RESULT ", JSON.stringify({"backend": PhysicsServer3D.get_class(), "completed": checks, "failed": failures.size(), "passed": checks - failures.size(), "failures": failures}))
 	get_tree().quit(int(not failures.is_empty()))
 
 func _exercise() -> void:

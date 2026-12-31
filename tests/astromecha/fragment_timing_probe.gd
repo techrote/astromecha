@@ -141,5 +141,5 @@ func exercise() -> void:
 	target.remove_material_cells(removed)
 	await ticks(4)
 	expect(not rig.tool.timing_is_armed() and rig.tool.timing_snapshot().reason == "CHUNK CHANGED" and rig.tool.shots_fired == 0, "native shape mutation invalidates pending exact target")
-	print("FRAGMENT_TIMING_RESULT ", JSON.stringify({"completed": checks, "failed": failures.size(), "passed": checks - failures.size(), "failures": failures}))
+	print("FRAGMENT_TIMING_RESULT ", JSON.stringify({"backend": PhysicsServer3D.get_class(), "completed": checks, "failed": failures.size(), "passed": checks - failures.size(), "failures": failures}))
 	get_tree().quit(int(not failures.is_empty()))
