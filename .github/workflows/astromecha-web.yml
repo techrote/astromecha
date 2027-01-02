@@ -5,20 +5,23 @@ on:
     branches: ["platform/web-evaluation-foundation-001", "integration/camera-and-rendering-003", "renaissance/esdf-propulsion-inertial-controls-001", "renaissance/articulated-contact-grapple-locomotion-001", "integration/cumulative-flight-and-articulation-001"]
     paths-ignore: ["docs/**", "README.md"]
   pull_request:
-    branches: ["renaissance/inertial-mecha-flight-001"]
+    branches: ["renaissance/inertial-mecha-flight-001", main]
     types: [opened, synchronize, reopened]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+env:
+  ASTROMECHA_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+
 concurrency:
-  group: astromecha-web-${{ github.ref }}-${{ github.sha }}
+  group: astromecha-web-${{ github.ref }}-${{ github.event.pull_request.head.sha || github.sha }}
   cancel-in-progress: false
 
 jobs:
   export:
-    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'platform/web-evaluation-foundation-001')
+    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'platform/web-evaluation-foundation-001' && github.event.pull_request.base.ref == 'renaissance/inertial-mecha-flight-001') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'integration/devrig-reconciliation-20261231')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -94,7 +97,7 @@ jobs:
           retention-days: 30
 
   articulated-gameplay:
-    if: github.ref == 'refs/heads/renaissance/articulated-contact-grapple-locomotion-001' || github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001'
+    if: github.ref == 'refs/heads/renaissance/articulated-contact-grapple-locomotion-001' || github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'integration/devrig-reconciliation-20261231') || github.ref == 'refs/heads/integration/devrig-reconciliation-20261231'
     needs: export
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -121,12 +124,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.sha }}
+          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/specimen
       - name: Provision pinned real browser and recording
         run: |
@@ -136,17 +140,17 @@ jobs:
           sudo apt-get install -y ffmpeg
           python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
       - name: Record ordinary arm input against exact source export
-        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/arm_pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --scenario "$SCENARIO" --control-preset "$CONTROL_PRESET" --render-profile "$PROFILE" --render-scale "$SCALE" --max-wall 1200 --output "$RUNNER_TEMP/arms/evidence" --video "$RUNNER_TEMP/arms/video"
+        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/arm_pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$ASTROMECHA_SOURCE_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --scenario "$SCENARIO" --control-preset "$CONTROL_PRESET" --render-profile "$PROFILE" --render-scale "$SCALE" --max-wall 1200 --output "$RUNNER_TEMP/arms/evidence" --video "$RUNNER_TEMP/arms/video"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ASTROMECHA-ARMS-001-${{ matrix.id }}-${{ github.sha }}
+          name: ASTROMECHA-ARMS-001-${{ matrix.id }}-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/arms/
           if-no-files-found: warn
           retention-days: 30
 
   integration-canary:
-    if: github.ref == 'refs/heads/integration/camera-and-rendering-003' || github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001'
+    if: github.ref == 'refs/heads/integration/camera-and-rendering-003' || github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'integration/devrig-reconciliation-20261231') || github.ref == 'refs/heads/integration/devrig-reconciliation-20261231'
     needs: export
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -161,12 +165,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.sha }}
+          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/specimen
       - name: Provision pinned actual browser and analysis
         run: |
@@ -176,16 +181,16 @@ jobs:
           sudo apt-get install -y ffmpeg
           python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
       - name: Qualify ordinary visible controls before broader gameplay
-        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/characterisation-002.json --binding-profile candidate --control-preset legacy --instrumentation true --sync-marker true --record true --scenario integrated_settings_canary --max-wall 900 --output "$RUNNER_TEMP/canary/evidence" --video "$RUNNER_TEMP/canary/video"
+        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$ASTROMECHA_SOURCE_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/characterisation-002.json --binding-profile candidate --control-preset legacy --instrumentation true --sync-marker true --record true --scenario integrated_settings_canary --max-wall 900 --output "$RUNNER_TEMP/canary/evidence" --video "$RUNNER_TEMP/canary/video"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ASTROMECHA-003-canary-${{ matrix.browser }}-${{ github.sha }}
+          name: ASTROMECHA-003-canary-${{ matrix.browser }}-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/canary/
           if-no-files-found: warn
           retention-days: 30
   integration-gameplay:
-    if: github.ref == 'refs/heads/integration/camera-and-rendering-003' || github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001'
+    if: github.ref == 'refs/heads/integration/camera-and-rendering-003' || github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'integration/devrig-reconciliation-20261231') || github.ref == 'refs/heads/integration/devrig-reconciliation-20261231'
     needs: export
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -211,12 +216,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.sha }}
+          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/specimen
       - name: Provision pinned actual browser and analysis
         run: |
@@ -226,7 +232,7 @@ jobs:
           sudo apt-get install -y ffmpeg
           python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
       - name: Replay ordinary input on exact integrated source
-        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/characterisation-002.json --binding-profile candidate --control-preset legacy --instrumentation true --sync-marker true --record true --scenario "$SCENARIO" --render-profile "$PROFILE" --max-wall 1500 --output "$RUNNER_TEMP/gameplay/evidence" --video "$RUNNER_TEMP/gameplay/video"
+        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$ASTROMECHA_SOURCE_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/characterisation-002.json --binding-profile candidate --control-preset legacy --instrumentation true --sync-marker true --record true --scenario "$SCENARIO" --render-profile "$PROFILE" --max-wall 1500 --output "$RUNNER_TEMP/gameplay/evidence" --video "$RUNNER_TEMP/gameplay/video"
       - name: Analyse preserved camera and input streams
         if: always()
         run: |
@@ -236,12 +242,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ASTROMECHA-003-${{ matrix.id }}-${{ github.sha }}
+          name: ASTROMECHA-003-${{ matrix.id }}-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/gameplay/
           if-no-files-found: warn
           retention-days: 30
   integration-performance:
-    if: github.ref == 'refs/heads/integration/camera-and-rendering-003' || github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001'
+    if: github.ref == 'refs/heads/integration/camera-and-rendering-003' || github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'integration/devrig-reconciliation-20261231') || github.ref == 'refs/heads/integration/devrig-reconciliation-20261231'
     needs: export
     runs-on: ubuntu-24.04
     timeout-minutes: 55
@@ -261,12 +267,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.sha }}
+          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/specimen
       - name: Provision pinned actual browser and analysis
         run: |
@@ -284,7 +291,7 @@ jobs:
           failed=0
           for profile in standard "$CANDIDATE"; do
             mkdir -p "$base/$profile/evidence" "$base/$profile/video"
-            xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/characterisation-002.json --binding-profile candidate --control-preset legacy --instrumentation true --sync-marker true --record true --scenario "$SCENARIO" --render-profile "$profile" --render-telemetry normal --max-wall 1350 --output "$base/$profile/evidence" --video "$base/$profile/video" || failed=1
+            xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$ASTROMECHA_SOURCE_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/characterisation-002.json --binding-profile candidate --control-preset legacy --instrumentation true --sync-marker true --record true --scenario "$SCENARIO" --render-profile "$profile" --render-telemetry normal --max-wall 1350 --output "$base/$profile/evidence" --video "$base/$profile/video" || failed=1
             python tools/astromecha/gameplay_lab/render_metrics.py "$base/$profile/evidence" || failed=1
           done
           python tools/astromecha/gameplay_lab/render_metrics.py "$base/standard/evidence" "$base/$CANDIDATE/evidence" "$base" || failed=1
@@ -292,13 +299,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ASTROMECHA-003-performance-${{ matrix.id }}-${{ github.sha }}
+          name: ASTROMECHA-003-performance-${{ matrix.id }}-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/comparison/
           if-no-files-found: warn
           retention-days: 30
 
   esdf-gameplay:
-    if: github.ref == 'refs/heads/renaissance/esdf-propulsion-inertial-controls-001' || github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001'
+    if: github.ref == 'refs/heads/renaissance/esdf-propulsion-inertial-controls-001' || github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'integration/devrig-reconciliation-20261231') || github.ref == 'refs/heads/integration/devrig-reconciliation-20261231'
     needs: export
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -322,12 +329,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.sha }}
+          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/specimen
       - name: Provision pinned browser and analysis
         run: |
@@ -337,7 +345,7 @@ jobs:
           sudo apt-get install -y ffmpeg
           python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
       - name: Actual ordinary input on exact exported application
-        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/esdf-001.json --binding-profile candidate --control-preset esdf --instrumentation true --sync-marker true --record true --scenario "$SCENARIO" --render-profile "$PROFILE" --max-wall 1600 --output "$RUNNER_TEMP/esdf/evidence" --video "$RUNNER_TEMP/esdf/video"
+        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$ASTROMECHA_SOURCE_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --definitions tests/astromecha/gameplay_scenarios/esdf-001.json --binding-profile candidate --control-preset esdf --instrumentation true --sync-marker true --record true --scenario "$SCENARIO" --render-profile "$PROFILE" --max-wall 1600 --output "$RUNNER_TEMP/esdf/evidence" --video "$RUNNER_TEMP/esdf/video"
       - name: Measure propulsion and preserve adverse evidence
         if: always()
         run: |
@@ -356,13 +364,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ASTROMECHA-ESDF-${{ matrix.browser }}-${{ matrix.scenario }}-${{ github.sha }}
+          name: ASTROMECHA-ESDF-${{ matrix.browser }}-${{ matrix.scenario }}-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/esdf/
           if-no-files-found: warn
           retention-days: 30
 
   cumulative-gameplay:
-    if: github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001'
+    if: github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'integration/devrig-reconciliation-20261231') || github.ref == 'refs/heads/integration/devrig-reconciliation-20261231'
     needs: export
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -382,12 +390,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.sha }}
+          name: ASTROMECHA-Web-export-UNQUALIFIED-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/specimen
       - name: Provision actual browser and synchronized recording
         run: |
@@ -397,7 +406,7 @@ jobs:
           sudo apt-get install -y ffmpeg
           python -m unittest discover -s tools/astromecha/gameplay_lab -p 'test_*.py'
       - name: Continuous ordinary ESDF, arm, reacquisition and excavation session
-        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/cumulative_pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$GITHUB_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --render-profile "$PROFILE" --render-scale "$SCALE" --max-wall 1600 --output "$RUNNER_TEMP/cumulative/evidence" --video "$RUNNER_TEMP/cumulative/video"
+        run: xvfb-run -a -s '-screen 0 1920x1200x24' python tools/astromecha/gameplay_lab/cumulative_pilot.py --site "$RUNNER_TEMP/specimen/site" --source "$ASTROMECHA_SOURCE_SHA" --export-run "$GITHUB_RUN_ID" --browser "$BROWSER" --render-profile "$PROFILE" --render-scale "$SCALE" --max-wall 1600 --output "$RUNNER_TEMP/cumulative/evidence" --video "$RUNNER_TEMP/cumulative/video"
       - name: Preserve mixed gameplay timing and recording metadata
         if: always()
         run: |
@@ -410,13 +419,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ASTROMECHA-CUMULATIVE-001-${{ matrix.id }}-${{ github.sha }}
+          name: ASTROMECHA-CUMULATIVE-001-${{ matrix.id }}-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/cumulative/
           if-no-files-found: warn
           retention-days: 30
 
   donor-input-evidence:
-    if: github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001'
+    if: github.ref == 'refs/heads/integration/cumulative-flight-and-articulation-001' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'integration/devrig-reconciliation-20261231') || github.ref == 'refs/heads/integration/devrig-reconciliation-20261231'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
@@ -460,7 +469,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ASTROMECHA-CUMULATIVE-donor-input-${{ github.sha }}
+          name: ASTROMECHA-CUMULATIVE-donor-input-${{ github.event.pull_request.head.sha || github.sha }}
           path: ${{ runner.temp }}/donor-input/
           if-no-files-found: error
           retention-days: 30
