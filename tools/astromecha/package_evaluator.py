@@ -52,6 +52,38 @@ TRAVERSAL_SMOKES = (
 )
 
 
+def run_isolated_extracted(command: list[str], output: Path, **kwargs) -> dict:
+    """Keep ordinary user preferences independent in every extracted probe.
+
+    Source qualification intentionally exercises preference writes (including
+    toggle-to-hold). An extracted flight probe must start from its own clean
+    user-data namespace rather than inherit those test-side settings.
+    """
+    profile = output.parent / "extracted-user-profiles" / output.stem
+    profile.mkdir(parents=True, exist_ok=False)
+    locations = {
+        "APPDATA": profile / "roaming",
+        "LOCALAPPDATA": profile / "local",
+        "XDG_DATA_HOME": profile / "data",
+        "XDG_CONFIG_HOME": profile / "config",
+        "XDG_CACHE_HOME": profile / "cache",
+    }
+    for path in locations.values():
+        path.mkdir()
+    previous = {key: os.environ.get(key) for key in locations}
+    try:
+        os.environ.update({key: str(path) for key, path in locations.items()})
+        # run_logged is synchronous and inherits the process environment.
+        row = run_logged(command, output, **kwargs)
+    finally:
+        for key, value in previous.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+    return {**row, "isolated_user_profile": str(profile.relative_to(output.parent))}
+
+
 def validate_traversal_smoke(result: dict, minimum: int) -> bool:
     """Reject missing, incomplete or contradictory ordinary-app receipts."""
     return bool(isinstance(result, dict)
@@ -251,7 +283,7 @@ def main() -> int:
             test_executable.chmod(0o755)
         # Run the actual unmodified main scene from the extracted product,
         # including physical tool/destruction and native backend assertions.
-        row = run_logged([str(test_executable), "--headless", "--fixed-fps", "60", "--", "--astromecha-smoke"],
+        row = run_isolated_extracted([str(test_executable), "--headless", "--fixed-fps", "60", "--", "--legacy-controls", "--astromecha-smoke"],
                          args.output / "extracted-main.log", timeout=180, cwd=extracted, abort_on_script_error=True)
         report["checks"].append({"step": "extracted-product", **row})
         log = (args.output / "extracted-main.log").read_text(encoding="utf-8", errors="replace")
@@ -262,7 +294,7 @@ def main() -> int:
         if row["returncode"] or row["script_errors"] or not validate_smoke(result):
             raise RuntimeError("Actual extracted application failed qualification")
         arm_log = args.output / "extracted-arm-application.log"
-        arm_row = run_logged(
+        arm_row = run_isolated_extracted(
             [str(test_executable), "--headless", "--fixed-fps", "60", "--", "--legacy-controls", "--astromecha-arms-smoke",
              "--report=" + str(args.output / "extracted-arm-application-trace.json")],
             arm_log, timeout=300, cwd=extracted, abort_on_script_error=True)
@@ -275,7 +307,7 @@ def main() -> int:
         if arm_row["returncode"] or arm_row["script_errors"] or not validate_arms_smoke(arm_result):
             raise RuntimeError("Extracted articulated-contact application qualification failed")
         recoil_log = args.output / "extracted-arm-recoil.log"
-        recoil_row = run_logged(
+        recoil_row = run_isolated_extracted(
             [str(test_executable), "--headless", "--fixed-fps", "60", "--", "--legacy-controls", "--astromecha-arms-recoil-smoke",
              "--report=" + str(args.output / "extracted-arm-recoil-trace.json")],
             recoil_log, timeout=300, cwd=extracted, abort_on_script_error=True)
@@ -287,9 +319,10 @@ def main() -> int:
         report["extracted_arm_recoil_lifecycle"] = recoil_result
         if recoil_row["returncode"] or recoil_row["script_errors"] or not validate_arms_recoil(recoil_result):
             raise RuntimeError("Extracted arm recoil and material lifecycle qualification failed")
+        # No preset override: verify the extracted product's actual fresh ESDF default.
         cumulative_log = args.output / "extracted-cumulative-application.log"
-        cumulative_row = run_logged(
-            [str(test_executable), "--headless", "--fixed-fps", "60", "--", "--esdf-controls", "--astromecha-cumulative-smoke",
+        cumulative_row = run_isolated_extracted(
+            [str(test_executable), "--headless", "--fixed-fps", "60", "--", "--astromecha-cumulative-smoke",
              "--report=" + str(args.output / "extracted-cumulative-application-trace.json")],
             cumulative_log, timeout=300, cwd=extracted, abort_on_script_error=True)
         report["checks"].append({"step": "extracted-cumulative-application", **cumulative_row})
@@ -306,7 +339,7 @@ def main() -> int:
         for name, flag, marker, minimum in TRAVERSAL_SMOKES:
             step = "extracted-" + name
             log = args.output / (step + ".log")
-            run = run_logged([str(test_executable), "--headless", "--fixed-fps", "60", "--",
+            run = run_isolated_extracted([str(test_executable), "--headless", "--fixed-fps", "60", "--",
                               "--esdf-controls", flag], log, timeout=320, cwd=extracted,
                              abort_on_script_error=True)
             report["checks"].append({"step": step, **run})
@@ -322,7 +355,7 @@ def main() -> int:
         # The release template ignores --script and launches its ordinary scene.
         # Enter the shared stress probe through that scene's explicit user flag.
         stress_log = args.output / "extracted-release-debris-stress.log"
-        stress_row = run_logged(
+        stress_row = run_isolated_extracted(
             [str(test_executable), "--headless", "--fixed-fps", "60", "--", "--astromecha-stress"],
             stress_log, timeout=300, cwd=extracted, abort_on_script_error=True)
         report["checks"].append({"step": "extracted-release-debris-stress", **stress_row})
