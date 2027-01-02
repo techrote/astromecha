@@ -1,0 +1,292 @@
+{
+  "source": {
+    "checkout_rechecked_after_copy": true,
+    "commit": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+    "content_sha256": "02bf3fa7a558b27405d8e9ababda8b5193ec8382912a51a0960ab20b5128a9dd",
+    "dirty": false,
+    "file_count": 433,
+    "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "repository": "https://github.com/techrote/astromecha",
+    "status_porcelain": "",
+    "tree": "70ee3df14a852c760a7836a8d82d4140be400ff3"
+  },
+  "engine": "/workspace/scratch/db9bd5c0137d/toolchain/engine-4.7.2-stable-linux/Godot_v4.7.2-stable_linux.x86_64",
+  "engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "runtime_files": [
+    {
+      "bytes": 1077,
+      "path": "addons/godot-rapier3d/icons/Fluid3D.svg.import",
+      "sha256": "c7c5259a3b74f72a920c2daf18c37ede2e9643fc21126a3e30d5ed49be852d15"
+    },
+    {
+      "bytes": 1070,
+      "path": "addons/godot-rapier3d/icons/StateManager3D.svg.import",
+      "sha256": "a7bb62d10838735ae12b6a9186ec071bcec6076a3dac8440da8c810b3721b9d9"
+    },
+    {
+      "bytes": 555,
+      "path": "addons/godot-rapier3d/icons/Fluid3D.svg",
+      "sha256": "a0a3aef0abdadc649d066f8152274801b4e9a610e1e5716922110c4eb78aa71d"
+    },
+    {
+      "bytes": 3381,
+      "path": "addons/godot-rapier3d/icons/StateManager3D.svg",
+      "sha256": "556beb8fe516803d408fdda9fc8e4f7785c474ed65284ad36a9e79955eca9b49"
+    },
+    {
+      "bytes": 200,
+      "path": "addons/godot-rapier3d/fluid_3d_sphere.gd",
+      "sha256": "b0d64e0c06f327d4d7123ee4e343ac0f87d928356be319a01fc2dd9e620fff0d"
+    },
+    {
+      "bytes": 798,
+      "path": "addons/godot-rapier3d/logo_square_3d.png.import",
+      "sha256": "c59966fb066ceb0842fe5802e7da628c81d1d8708cde969da6d59dcd86b5f4e1"
+    },
+    {
+      "bytes": 12738048,
+      "path": "addons/godot-rapier3d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "sha256": "3285559bedaed8932e4b8f8df3f317a9fae467a35d4b06a600c2bf0d95c83ffd"
+    },
+    {
+      "bytes": 12814336,
+      "path": "addons/godot-rapier3d/bin/editor/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "sha256": "5e865d9cb5f7c49550a78554d840b4edc1bb8fd729b95737896e594c9a17bc87"
+    },
+    {
+      "bytes": 11108112,
+      "path": "addons/godot-rapier3d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "6a15133604f0aec2b3771c1e2ba951d95289ab901a11ecabe41cec9c65f63914"
+    },
+    {
+      "bytes": 11041256,
+      "path": "addons/godot-rapier3d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "d6e52548e65b27a2d34752de885a46e7ba1525f84172ae053f6c25e0a8475809"
+    },
+    {
+      "bytes": 876,
+      "path": "addons/godot-rapier3d/faucet_3d.gd",
+      "sha256": "5991af620292360be053a3522700ce2622b1f09163270ce8ba45d09679b469b1"
+    },
+    {
+      "bytes": 20,
+      "path": "addons/godot-rapier3d/faucet_3d.gd.uid",
+      "sha256": "3576747e3c2b797ac514baf4bd39f1cb07a7bbe8b42713c63cfed3730ab53d3f"
+    },
+    {
+      "bytes": 38023,
+      "path": "addons/godot-rapier3d/logo_square_3d.png",
+      "sha256": "55924380ad6c5d6bc62913833b53f71c1efecb909e6b94a959d1ce003f6ee830"
+    },
+    {
+      "bytes": 212,
+      "path": "addons/godot-rapier3d/plugin.info.cfg",
+      "sha256": "73da2ad9d21a4a57f4dc2bdd9c2e3290e6d68394c86a3610044605b56913bb7d"
+    },
+    {
+      "bytes": 475,
+      "path": "addons/godot-rapier3d/fluid_3d_box.gd",
+      "sha256": "5c3ff3a1a011bb69538da6f330121b2d67b4d443cf54823bf35ec8b45501162d"
+    },
+    {
+      "bytes": 15824,
+      "path": "addons/godot-rapier3d/THIRDPARTY.txt",
+      "sha256": "63405a03af6a0a85dace7cc08001b34f28e8792dd2b7fb4de09137a6b58392df"
+    },
+    {
+      "bytes": 987,
+      "path": "addons/godot-rapier3d/fluid_3d_renderer.gd",
+      "sha256": "a0bb527a0e4971845825c95b46d6391f97a13697000497d00f675fa98e711138"
+    },
+    {
+      "bytes": 20,
+      "path": "addons/godot-rapier3d/godot-rapier3d.gdextension.uid",
+      "sha256": "547d3f4842ca6c2d001179c1ec573957783d583f5eb82b6d40d93b34939397f3"
+    },
+    {
+      "bytes": 3849,
+      "path": "addons/godot-rapier3d/godot-rapier3d.gdextension",
+      "sha256": "f3b4df61f4f43fe96f2c93ecbbface6c584f65993761446b92baf8243f6b7c58"
+    },
+    {
+      "bytes": 19,
+      "path": "addons/godot-rapier3d/fluid_3d_sphere.gd.uid",
+      "sha256": "c77a4cb6dd17ebadf18cd5bd08d13e618dea0f41698ab53c41fe959bc1ac376c"
+    },
+    {
+      "bytes": 19,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_animatable_body_3d.gd.uid",
+      "sha256": "a7850823f2b6a1d958b5007217bad027d316a24e25eae267f8d11d112a723e8e"
+    },
+    {
+      "bytes": 487,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_character_body_3d.gd",
+      "sha256": "fb2bef1259f41b53566440a9f9d583bedf8414bb843556c8241d09269d0ae066"
+    },
+    {
+      "bytes": 20,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_area_3d.gd.uid",
+      "sha256": "490e7a4443e30f447ddeb253dd38529147e65523c980bce922a778cd20fb6409"
+    },
+    {
+      "bytes": 1146,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_fixed_joint_3d.gd",
+      "sha256": "a416ef17367b8fa4af9ce0b86e55e9ab7e2a964ba4146cbd9270c9c86b6c4186"
+    },
+    {
+      "bytes": 20,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_character_body_3d.gd.uid",
+      "sha256": "62ed400f90241ac56d1d3dc06059b6456bd830c28cc4a24c965fa61eaf54cc65"
+    },
+    {
+      "bytes": 19,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_rope_joint_3d.gd.uid",
+      "sha256": "6ed3fd0d18f1b4301dd231e785a794dfeb540d2bf7aba19c9ef55884f6323e5b"
+    },
+    {
+      "bytes": 20,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_rigid_body_3d.gd.uid",
+      "sha256": "584079e8ad633375d29b630efbb7442b954cbc56ec185a970d0905c9cf307cda"
+    },
+    {
+      "bytes": 3437,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_cone_twist_joint_3d.gd",
+      "sha256": "e38daddd7ad20f988cd7c279cec099f38a6cef122185e7017088fbeb96ad1b56"
+    },
+    {
+      "bytes": 481,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_static_body_3d.gd",
+      "sha256": "bd79a53c8da10914f3e3e84674a00c544e8023ffbbfbb562d0a7d0a16f4b93c6"
+    },
+    {
+      "bytes": 19,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_static_body_3d.gd.uid",
+      "sha256": "2d8a35a6a8aece6a9be704ddeb063e37861553f157906341334a44cf43bc470c"
+    },
+    {
+      "bytes": 469,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_area_3d.gd",
+      "sha256": "7c099dc64ff761401340e40856ab296ea7cfe30eef93f623ec78362d7d3e4d32"
+    },
+    {
+      "bytes": 4864,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_hinge_joint_3d.gd",
+      "sha256": "9bd88222a4747fab97dc6ba9d6abc9343d081b2e23e004b50bc4b6b41a57b323"
+    },
+    {
+      "bytes": 19,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_pin_joint_3d.gd.uid",
+      "sha256": "680d86c805769c61bb4eb5a076240a585d72e108aaf34ff63acf3fbe3d260260"
+    },
+    {
+      "bytes": 3441,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_generic_6dof_joint_3d.gd",
+      "sha256": "76b3622ef763eefdc953cc381d1590bb325ef956d832cbad33f74a94abeb0c99"
+    },
+    {
+      "bytes": 20,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_physical_bone_3d.gd.uid",
+      "sha256": "8b4254a01e808b97aac6557a4c97fadf4870a7e7e4da791cdd391a879e9c0a42"
+    },
+    {
+      "bytes": 20,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_generic_6dof_joint_3d.gd.uid",
+      "sha256": "bfaf36eaddf4cf1774e5cc0a525b63d8d99f4451d5427287fea8bc7ca539643a"
+    },
+    {
+      "bytes": 19,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_slider_joint_3d.gd.uid",
+      "sha256": "7175cdc99451e257a13d4376f7559ca19be97a29ea187beba8d62b99190a75b2"
+    },
+    {
+      "bytes": 19,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_hinge_joint_3d.gd.uid",
+      "sha256": "5237559eb712610f0becc75fea215a0fa2962fe02fb2447e826e3096598d7dcf"
+    },
+    {
+      "bytes": 1617,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_vehicle_body_3d.gd",
+      "sha256": "ec43f547c4cac96ddb3904f38c7f7081b244a94c4c9fa71381aa04721373f6df"
+    },
+    {
+      "bytes": 1619,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_physical_bone_3d.gd",
+      "sha256": "477a1efd0b46e2326d0a2bba9e5d13648d8c8fc0e6a86ad91fe619f902cc2277"
+    },
+    {
+      "bytes": 3431,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_slider_joint_3d.gd",
+      "sha256": "a2e6fa3e65b96ee50b0fe0b361e1423d75992e030bd428be4e38cb4c20a25247"
+    },
+    {
+      "bytes": 489,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_animatable_body_3d.gd",
+      "sha256": "ed2995ae03d6e42b0c91b83ef8f325ef8c106b4fd95ff80d16a139499e4f3bcb"
+    },
+    {
+      "bytes": 20,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_cone_twist_joint_3d.gd.uid",
+      "sha256": "1f0ecb4adbca12244e8ea444633d90a53691664eb9987427ed4783f6d046c8e5"
+    },
+    {
+      "bytes": 1420,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_rope_joint_3d.gd",
+      "sha256": "6dce15175360b8b8bbebd4b46b8a6e88db67bfe22ce8c601457d0f1d35e288f0"
+    },
+    {
+      "bytes": 2192,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_rigid_body_3d.gd",
+      "sha256": "510f6c9268eefdefdfb2a493306efc22ca3e4d41651b85538ea5a18c3c67d675"
+    },
+    {
+      "bytes": 3425,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_pin_joint_3d.gd",
+      "sha256": "cee546440831596c853adfe546f1ff7c9ce833627d64fd670ef3d437c3edd26e"
+    },
+    {
+      "bytes": 20,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_fixed_joint_3d.gd.uid",
+      "sha256": "30aaab007e9e67592289e65b638af0b6b750ffc48134f3a0a39acc2b65d21c1f"
+    },
+    {
+      "bytes": 20,
+      "path": "addons/godot-rapier3d/custom_nodes/rapier_vehicle_body_3d.gd.uid",
+      "sha256": "f567d51ce89477e88a4c08458a3a2cf66fc79d506433fd212162ab29a542dcf8"
+    },
+    {
+      "bytes": 20,
+      "path": "addons/godot-rapier3d/fluid_3d_renderer.gd.uid",
+      "sha256": "e5e65081f032268866e966e8ac4787f40a055fe85261f3a35cea3973cd23dd93"
+    },
+    {
+      "bytes": 1102,
+      "path": "addons/godot-rapier3d/LICENSE",
+      "sha256": "b876a61b43cc648b56428d56a484784a88d4231809e4d7f4fd8dbdb6772400e8"
+    },
+    {
+      "bytes": 20,
+      "path": "addons/godot-rapier3d/fluid_3d_box.gd.uid",
+      "sha256": "a325d48ff7361cb3acb77bbf6890ed171bff77fa6a92dbab322db143195abe2c"
+    }
+  ],
+  "runtime_dimensions": [
+    "3d"
+  ],
+  "source_integrity": {
+    "source_bytes_unchanged": true,
+    "verified_files": 433
+  },
+  "overlay": [
+    {
+      "path": "supplemental_probe/grip_modes_probe.gd",
+      "sha256": "9f710e054728f8a8730f9d1c86485789cf49c96105635a506d94ff5ae90ec22c",
+      "bytes": 5850
+    },
+    {
+      "path": "supplemental_probe/grip_modes_test.gd",
+      "sha256": "d6a513cb21c015f41d90fd5e0753b993743306d52d87392e18db77a9bcb25499",
+      "bytes": 327
+    }
+  ],
+  "scope": "Unmodified authenticated production source plus separately hashed supplemental native test harness; source runtime, not extracted release."
+}

@@ -1,0 +1,182 @@
+{
+  "schema": "astromecha-native-platform-source-comparison-1",
+  "application_commit": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+  "canonical_tree": "70ee3df14a852c760a7836a8d82d4140be400ff3",
+  "canonical_blob_source_local_commit": "5aa09b13d42c06e8e165645f9230890077b8e256",
+  "file_count": 433,
+  "same_paths": true,
+  "linux_canonical_matches": 433,
+  "cross_platform_identical": 418,
+  "exact_lf_to_crlf_checkout_conversions": [
+    {
+      "path": ".gitattributes",
+      "linux": {
+        "bytes": 206,
+        "sha256": "7122ff83246a1ac9857045871e3e77ce524ac31d97db9342d6b13eb3aa90dbd0"
+      },
+      "windows": {
+        "bytes": 219,
+        "sha256": "51b423ea36ff9a9005000e53b6b827ec2bba275d338f61165fb6bec1030119b5"
+      }
+    },
+    {
+      "path": ".gitignore",
+      "linux": {
+        "bytes": 424,
+        "sha256": "1545827deb7187bff1a17fe6fdbccaa969567d36e8786c6e637b399a197c4f15"
+      },
+      "windows": {
+        "bytes": 454,
+        "sha256": "e23541aa2515f017fe18bb662cc2066f88f6203e89bfd664ece07c0ccc0a895c"
+      }
+    },
+    {
+      "path": "000PLAY.bat",
+      "linux": {
+        "bytes": 234,
+        "sha256": "f4de508762aaf3760c6aafcad04ad15fb115bbe103ec2246b61df439e7802ecd"
+      },
+      "windows": {
+        "bytes": 244,
+        "sha256": "b7aff2ecd49979de971b44cc8917d51c93649ad3d914722acddb67291c3163b3"
+      }
+    },
+    {
+      "path": "000PLAY.sh",
+      "linux": {
+        "bytes": 107,
+        "sha256": "067af9fb34bce447c05228780f2dff91a617d284a2ac9bb1a9d2726c746fc6ac"
+      },
+      "windows": {
+        "bytes": 111,
+        "sha256": "5f1d999dfac30295ed554170a0144eda48710e735dc1ec3c474d93fa1112c18a"
+      }
+    },
+    {
+      "path": "addons/rapier/LICENSE.Rapier.txt",
+      "linux": {
+        "bytes": 1102,
+        "sha256": "b876a61b43cc648b56428d56a484784a88d4231809e4d7f4fd8dbdb6772400e8"
+      },
+      "windows": {
+        "bytes": 1123,
+        "sha256": "e4ef4fcabb96d2ec7908d3ce798f847a0bbfe65d5ed2fcf489a0d9dedcce54f5"
+      }
+    },
+    {
+      "path": "docs/astromecha/aiming-camera-002/analysis/camera/camera-angular-acquisition-on-c.patch",
+      "linux": {
+        "bytes": 8846,
+        "sha256": "9498bba3faa96f27473b909eb76e1f4a70dcdca49a8031b1c2077980b6b43bd1"
+      },
+      "windows": {
+        "bytes": 8989,
+        "sha256": "95b78301006dedf48a450b843558266164827c7349ab3dfc977133835fd41fab"
+      }
+    },
+    {
+      "path": "docs/astromecha/aiming-camera-002/analysis/camera/camera-fixture-rate-isolation.patch",
+      "linux": {
+        "bytes": 3841,
+        "sha256": "83c75f50aa572c63a5a95454b36561d01e88cc132ecd52c42432194fecd428a9"
+      },
+      "windows": {
+        "bytes": 3888,
+        "sha256": "9edf615aad1d6c9cde5a624942eed41df6dfd0a99b795d6cb3d541edaf9059c0"
+      }
+    },
+    {
+      "path": "docs/astromecha/aiming-camera-002/analysis/camera/camera-obstruction-recovery-and-slide.patch",
+      "linux": {
+        "bytes": 7693,
+        "sha256": "be88bc77db7b1dd2c70746e794b096f692f4e58adad0f6565e54e3767259eea8"
+      },
+      "windows": {
+        "bytes": 7841,
+        "sha256": "60d0ad5adbcb102912ee33269ff3d4222f96f8e3e280ac0a5727231fa55730f9"
+      }
+    },
+    {
+      "path": "docs/astromecha/aiming-camera-002/camera-analytical-sweep.csv",
+      "linux": {
+        "bytes": 8858,
+        "sha256": "b400758c6a63307129d5e511ecc59c6a9e12ba0b508435e1153224371d50d937"
+      },
+      "windows": {
+        "bytes": 8940,
+        "sha256": "fd3b10dfee63ada6fc0ea195b66bdec41d7351ad8189b438798fecb56f6fc904"
+      }
+    },
+    {
+      "path": "docs/provenance/upstream/project.godot",
+      "linux": {
+        "bytes": 585,
+        "sha256": "172097557243725072b0a1e8dd6ab01150fb3aaf970e85d5efdc8aaeec5696e1"
+      },
+      "windows": {
+        "bytes": 606,
+        "sha256": "784d25e22f8a4aa84f7dc1d0adf56301d967f3d4b0e6776772c9928290d2bf67"
+      }
+    },
+    {
+      "path": "docs/provenance/upstream/recovered.gitignore",
+      "linux": {
+        "bytes": 371,
+        "sha256": "fee0726de842d0a9d431d4d90385f4b4cec6d97c865a004f903e521392218a9c"
+      },
+      "windows": {
+        "bytes": 398,
+        "sha256": "e82e6f7b3534ab6e63e21873e815457404165cdae893c7b5b2a2ec27ea8226de"
+      }
+    },
+    {
+      "path": "project.godot",
+      "linux": {
+        "bytes": 1209,
+        "sha256": "99e1b3a916f162002e32cf9465325790ec6978bd96e2e0429d71d4c135d400b6"
+      },
+      "windows": {
+        "bytes": 1248,
+        "sha256": "e42e03d527753357b76a09e262aea368b667f9d3fefb4681d8f5c54c790cc217"
+      }
+    },
+    {
+      "path": "tests/fixtures/layer.svg",
+      "linux": {
+        "bytes": 166,
+        "sha256": "b65e23610173621d78885a934c32dad98a8ba64786b5f5b6156b74c451a10cb7"
+      },
+      "windows": {
+        "bytes": 167,
+        "sha256": "9a4e8b0827dc4bb21a0d609279f757c590480c7a9c6ce3acdbce972e24ec10e2"
+      }
+    },
+    {
+      "path": "tests/physical/fixtures/rapier_logo_square_3d_import.txt",
+      "linux": {
+        "bytes": 798,
+        "sha256": "c59966fb066ceb0842fe5802e7da628c81d1d8708cde969da6d59dcd86b5f4e1"
+      },
+      "windows": {
+        "bytes": 832,
+        "sha256": "1e5c60082b218b8bb466ac29897de3bfc39b6d383b5c4a030b09cb2a8cb1f4e9"
+      }
+    },
+    {
+      "path": "tools/astromecha/web/shell.html",
+      "linux": {
+        "bytes": 13099,
+        "sha256": "df87084eec41bdf7148c3333b2f94930975092733086039c37a596c32630a6fd"
+      },
+      "windows": {
+        "bytes": 13311,
+        "sha256": "c9d3991924a08d6714c29cefd95da59c82acdf6218dd3c9035648627df7f2f82"
+      }
+    }
+  ],
+  "unexplained_differences": [],
+  "source_content_sha256": {
+    "linux": "02bf3fa7a558b27405d8e9ababda8b5193ec8382912a51a0960ab20b5128a9dd",
+    "windows": "9df926bd4704d9bd43975b8810e767ae1d196d858b25e0c9ea13633a497fe7a5"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schema": 2,
+  "status": "operational_experimental_draft_hold",
+  "application": {
+    "commit": "a00f12ead806594a924a041309519d0175f00865",
+    "tree": "daf1df79c5fc4e35c578b319a3876f22b6d2a4e4",
+    "run": 49010184552,
+    "artifact": 16632181732,
+    "sha256": "395154925f8c4ca2fb80ac12a990998e0dc605d5bc58ae044f38f57f1064c6f7"
+  },
+  "full": {
+    "commit": "860fc3b0789de562acfc7b716c0e12a68e4225e1",
+    "tree": "fd79483b9c75c0571f4f575f23482e21e5911e15",
+    "run": 49020445466,
+    "runner_seconds": 1249,
+    "artifact_bytes": 193111029,
+    "scenarios": [
+      {
+        "scenario": "smoke",
+        "reports": 16636676938,
+        "footage": 16636741695,
+        "simulated_s": 30.1333,
+        "video_s": 47.16,
+        "shots": 3,
+        "hits": 3,
+        "detached_mass_kg": 668433.375,
+        "fragments": 5
+      },
+      {
+        "scenario": "flight",
+        "reports": 16636621458,
+        "footage": 16636402318,
+        "simulated_s": 90.6333,
+        "video_s": 120.96,
+        "shots": 0,
+        "hits": 0,
+        "detached_mass_kg": 0,
+        "fragments": 0
+      },
+      {
+        "scenario": "aim",
+        "reports": 16637000078,
+        "footage": 16635999054,
+        "simulated_s": 81.7333,
+        "video_s": 89.84,
+        "shots": 27,
+        "hits": 22,
+        "detached_mass_kg": 2874040.6875,
+        "fragments": 20
+      },
+      {
+        "scenario": "camera",
+        "reports": 16636920942,
+        "footage": 16636044533,
+        "simulated_s": 90.3833,
+        "video_s": 138.44,
+        "shots": 0,
+        "hits": 0,
+        "detached_mass_kg": 0,
+        "fragments": 0
+      },
+      {
+        "scenario": "excavation",
+        "reports": 16636198321,
+        "footage": 16635624642,
+        "simulated_s": 149.0333,
+        "video_s": 155.84,
+        "shots": 28,
+        "hits": 28,
+        "detached_mass_kg": 1881925.1875,
+        "fragments": 16
+      },
+      {
+        "scenario": "combined",
+        "reports": 16636378079,
+        "footage": 16636268260,
+        "simulated_s": 236.9833,
+        "video_s": 245.16,
+        "shots": 47,
+        "hits": 38,
+        "detached_mass_kg": 3579713.890625,
+        "fragments": 27
+      }
+    ]
+  },
+  "repeat": {
+    "commit": "12758598f1a0156e3df2aab5898bd82ca27fd1f2",
+    "tree": "ff7a740a297a4a7dfa361635d288a09ecf9232fc",
+    "run": 49021663051,
+    "runner_seconds": 524,
+    "scenarios": [
+      {
+        "scenario": "smoke-repeat-recorded",
+        "reports": 16636812579,
+        "footage": 16637325854
+      },
+      {
+        "scenario": "smoke-repeat-unrecorded",
+        "reports": 16636694439,
+        "footage": null
+      },
+      {
+        "scenario": "aim-repeat-recorded",
+        "reports": 16637630268,
+        "footage": 16637630281
+      },
+      {
+        "scenario": "smoke-firefox",
+        "reports": 16637191598,
+        "footage": 16636684585
+      }
+    ]
+  },
+  "instrumented": {
+    "branch": "research/playwright-gameplay-laboratory-001-instrumented",
+    "pr": 5,
+    "commit": "6411963e37bcfe6dccbb51a844449921f3b35374",
+    "tree": "8b260d8ee3ff92d9039c06cd511304e2c122327b",
+    "run": 49022423688,
+    "export": 16637940328,
+    "sha256": "233823769c55801490988aff0a3fec9db858af167119138d6ddd827d3c191d11",
+    "scenarios": [
+      {
+        "scenario": "aim",
+        "reports": 16638090272,
+        "footage": 16637327371,
+        "samples": 1662,
+        "shots": 26,
+        "hits": 21,
+        "observer_drops": 0,
+        "browser_drops": 0,
+        "automation_samples": 0
+      },
+      {
+        "scenario": "camera",
+        "reports": 16637531737,
+        "footage": 16637173084,
+        "samples": 1894,
+        "shots": 0,
+        "hits": 0,
+        "observer_drops": 0,
+        "browser_drops": 0,
+        "automation_samples": 0
+      }
+    ]
+  },
+  "adverse": {
+    "newer_web_run": 49012670554,
+    "local": "ERR_BLOCKED_BY_ADMINISTRATOR",
+    "first_setup_run": 49020319095,
+    "first_instrumented_run": 49022011122,
+    "first_instrumented_reports": [
+      16637655602,
+      16637426619
+    ]
+  },
+  "unresolved": [
+    "Firefox first locked movement vertical +43 px error",
+    "same-seed input timing and physical outcomes differ",
+    "feedback burn overshoot and obstacle-safe navigation",
+    "geometry-aware closed-loop targeting",
+    "exact video PTS/input/physics synchronization",
+    "camera recoil and avoidance qualification",
+    "render-specific timing and observer total overhead",
+    "actual collision receipts and recovery qualification"
+  ],
+  "next": "ASTROMECHA — AIMING-AND-CAMERA-CHARACTERISATION-002"
+}

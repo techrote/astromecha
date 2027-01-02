@@ -1,0 +1,60 @@
+{
+  "campaign": "002-first-comparative-camera-characterisation",
+  "specimens": {
+    "historical": {
+      "source": "a00f12ead806594a924a041309519d0175f00865",
+      "export": false,
+      "export_run": 49010184552,
+      "artifact": "ASTROMECHA-Web-export-UNQUALIFIED-a00f12ead806594a924a041309519d0175f00865",
+      "binding_profile": "reference"
+    },
+    "instrumented-reference": {
+      "source": "816b75099bdc54089ccfd51d8979886b6f2e4904",
+      "export": true,
+      "binding_profile": "reference"
+    }
+  },
+  "jobs": [
+    {
+      "id": "historical-baseline",
+      "specimen": "historical",
+      "scenario": "matched_baseline",
+      "instrumentation": false,
+      "sync_marker": false
+    },
+    {
+      "id": "instrumented-baseline",
+      "specimen": "instrumented-reference",
+      "scenario": "matched_baseline"
+    },
+    {
+      "id": "candidate-baseline",
+      "scenario": "matched_baseline"
+    },
+    {
+      "id": "sphere",
+      "scenario": "sphere"
+    },
+    {
+      "id": "lock",
+      "scenario": "lock"
+    },
+    {
+      "id": "rigid",
+      "scenario": "tether_rigid"
+    },
+    {
+      "id": "radial",
+      "scenario": "tether_radial"
+    },
+    {
+      "id": "elastic3d",
+      "scenario": "tether_elastic_3d"
+    },
+    {
+      "id": "independence-chromium",
+      "scenario": "independence",
+      "browser": "chromium"
+    }
+  ]
+}

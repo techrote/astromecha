@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "status": "RETAINED_PILOT_FAILURE_WITH_CORRECTIVE_INPUT_ADMISSION_FENCE",
+  "source": {
+    "commit": "59e52cccefd0983c01743b976744fe1a20760fac",
+    "tree": "db1b0d1f929db58948ee29773cdb34c03dab14a5"
+  },
+  "workflow_run": 49076865145,
+  "job_id": 150963047078,
+  "artifact": {
+    "id": 16660209849,
+    "bytes": 92345765,
+    "sha256": "dff499432b87f18a54f3a16458534d96e05e63e1d132d06615c8476b862fca2a",
+    "url": "https://github.com/techrote/astromecha/actions/runs/49076865145/artifacts/16660209849"
+  },
+  "completed_phases": {
+    "initial_grip_tick": 7645,
+    "unpowered_hold_tick": 7981,
+    "mechanical_pull_tick": 8412,
+    "push_and_release_tick": 8650,
+    "contact_free_coast_tick": 9031,
+    "stowed_clearance_tick": 10108,
+    "normal_attitude_tick": 10489
+  },
+  "failure": "Timeout waiting20s for actual main output below.005 in outward-arrest cut_engine",
+  "native_engine_transitions": [
+    {
+      "tick": 10515,
+      "input_sequence": 164,
+      "engaged": true
+    },
+    {
+      "tick": 10575,
+      "input_sequence": 166,
+      "engaged": false,
+      "actual_output": 0.02167
+    },
+    {
+      "tick": 10583,
+      "input_sequence": 168,
+      "engaged": true,
+      "actual_output": 0.011095
+    }
+  ],
+  "terminal": {
+    "tick": 11808,
+    "engaged": true,
+    "setpoint": 0.025,
+    "actual_output": 0.025,
+    "delivered_main_force_n": 1400
+  },
+  "diagnosis": "The ordinary pilot issued a raw Shift cut, then immediately called generic cut_engine. The observer still published the previous engaged state, so the helper sent a second genuine Shift press eight native ticks later. The application correctly interpreted this second fresh press as deliberate engagement. This was an input-admission race in the qualification pilot, not silent application engine reactivation.",
+  "correction": "After one ordinary cut, require a newly published fixed-tick state reporting disengaged before observing physical spool-down. Never issue a second toggle in this path. Initial engagement is also explicitly observed before the burn feedback loop.",
+  "unchanged": [
+    "Application source and finite propulsion",
+    "Engine engagement/repeat semantics",
+    "Physical hold onset",
+    "Native contact and speed qualification gates",
+    "Geometry-derived staging budgets"
+  ],
+  "validation": {
+    "python_compile": "PASS",
+    "diff_check": "PASS",
+    "native_adjacent_tick_review": "Independent specialist B inspected241 actual native rows",
+    "exact_source_browser": "pending successor campaign"
+  }
+}

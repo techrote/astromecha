@@ -1,0 +1,224 @@
+{
+  "checks": [
+    {
+      "check": "three complete vertical revolutions without poles",
+      "detail": [
+        18.8495569691303,
+        -1.0,
+        1.0
+      ],
+      "pass": true
+    },
+    {
+      "check": "local orbit angular steps are continuous",
+      "detail": 0.0261800591879662,
+      "pass": true
+    },
+    {
+      "check": "quaternion returns after complete orbits",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "complete horizontal revolution",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "orbit release preserves orientation",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "independent camera roll has measured rate",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "camera operations never alter fixture hull",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "lock acquisition is angular-rate bounded",
+      "detail": 0.0250000915609002,
+      "pass": true
+    },
+    {
+      "check": "acquisition enters exact full attitude lock",
+      "detail": "locked",
+      "pass": true
+    },
+    {
+      "check": "locked orientation follows complete tumbling basis exactly",
+      "detail": 2.83122062683104e-07,
+      "pass": true
+    },
+    {
+      "check": "locked camera remains directly astern",
+      "detail": 7.57330917622312e-06,
+      "pass": true
+    },
+    {
+      "check": "unlock retains exact view quaternion",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "deliberate orbit visibly disengages lock",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "analytic spring rate invariance w=2.0 z=0.7",
+      "detail": 5.69379949411086e-07,
+      "pass": true
+    },
+    {
+      "check": "relative damping removes coasting lag w=2.0 z=0.7",
+      "detail": 3.94627974742434e-08,
+      "pass": true
+    },
+    {
+      "check": "analytic spring rate invariance w=3.5 z=0.7",
+      "detail": 9.62959152417397e-08,
+      "pass": true
+    },
+    {
+      "check": "relative damping removes coasting lag w=3.5 z=0.7",
+      "detail": 2.58461278773584e-14,
+      "pass": true
+    },
+    {
+      "check": "analytic spring rate invariance w=6.0 z=0.7",
+      "detail": 6.07426073884199e-08,
+      "pass": true
+    },
+    {
+      "check": "relative damping removes coasting lag w=6.0 z=0.7",
+      "detail": 0.0,
+      "pass": true
+    },
+    {
+      "check": "analytic spring rate invariance w=2.0 z=1.0",
+      "detail": 1.03596195799582e-06,
+      "pass": true
+    },
+    {
+      "check": "relative damping removes coasting lag w=2.0 z=1.0",
+      "detail": 5.40627820289075e-10,
+      "pass": true
+    },
+    {
+      "check": "analytic spring rate invariance w=3.5 z=1.0",
+      "detail": 9.09558366402052e-08,
+      "pass": true
+    },
+    {
+      "check": "relative damping removes coasting lag w=3.5 z=1.0",
+      "detail": 4.83917987777354e-18,
+      "pass": true
+    },
+    {
+      "check": "analytic spring rate invariance w=6.0 z=1.0",
+      "detail": 3.06657890192241e-08,
+      "pass": true
+    },
+    {
+      "check": "relative damping removes coasting lag w=6.0 z=1.0",
+      "detail": 0.0,
+      "pass": true
+    },
+    {
+      "check": "analytic spring rate invariance w=2.0 z=1.3",
+      "detail": 6.62510410620598e-06,
+      "pass": true
+    },
+    {
+      "check": "relative damping removes coasting lag w=2.0 z=1.3",
+      "detail": 6.35905507806456e-06,
+      "pass": true
+    },
+    {
+      "check": "analytic spring rate invariance w=3.5 z=1.3",
+      "detail": 7.00340393677834e-07,
+      "pass": true
+    },
+    {
+      "check": "relative damping removes coasting lag w=3.5 z=1.3",
+      "detail": 5.60293311746562e-10,
+      "pass": true
+    },
+    {
+      "check": "analytic spring rate invariance w=6.0 z=1.3",
+      "detail": 5.95882525544766e-08,
+      "pass": true
+    },
+    {
+      "check": "relative damping removes coasting lag w=6.0 z=1.3",
+      "detail": 1.72562343044754e-16,
+      "pass": true
+    },
+    {
+      "check": "camera clearance volume shortens obstructed arm",
+      "detail": {
+        "actual_position": "(0.0, 1.29768, 10.38144)",
+        "actual_velocity": "(0.0, 0.0, 0.0)",
+        "blocked": true,
+        "clearance_failed": false,
+        "clearance_radius_m": 0.55,
+        "discontinuity_resets": 0,
+        "effective_follow_model": "rigid",
+        "follow_model": "rigid",
+        "hull_relative_orientation": "(0, 0, 0, 1)",
+        "lock_angle_error_rad": 0.0,
+        "lock_requested": false,
+        "lock_state": "free",
+        "model_bounds": null,
+        "nominal_position": "(0.0, 3.0, 24.0)",
+        "obstruction_fraction": 0.432560119266594,
+        "orbit_input_active": false,
+        "orientation": "(0, 0, 0, 1)",
+        "path_blocked": false,
+        "projected_ship_center": "(32.0, 37.2129)",
+        "projected_ship_visible": true,
+        "relative_velocity": "(0.0, 0.0, 0.0)",
+        "requested_orientation": "(0, 0, 0, 1)",
+        "rest_distance": 24.0,
+        "separation": 10.462233543396,
+        "spring_displacement": "(0.0, 0.0, 0.0)",
+        "spring_relative_velocity": "(0.0, 0.0, 0.0)",
+        "target_velocity": "(0.0, 0.0, 0.0)",
+        "tether_displacement": "(0.0, -1.70232, -13.61856)"
+      },
+      "pass": true
+    },
+    {
+      "check": "obstruction release avoids distance snap",
+      "detail": 0.604670524597168,
+      "pass": true
+    },
+    {
+      "check": "obstruction recovery restores nominal distance",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "large frame interval resets bounded spring",
+      "detail": null,
+      "pass": true
+    }
+  ],
+  "failures": 0,
+  "qualification_boundary": "prescribed geometry and spring math; actual ordinary-input Rapier/browser campaign is separate",
+  "suite": "camera presentation geometry and analytical dynamics",
+  "source_commit": "fff0021",
+  "engine": "Godot 4.7.2 stable official",
+  "command": "godot --headless --path camera-math-stage --script res://tests/astromecha/camera_characterisation_test.gd",
+  "backend_boundary": "Built-in physics used only for synthetic presentation fixture geometry; no Rapier gameplay claim.",
+  "source_hashes": {
+    "presentation/astromecha/camera_controller.gd": "3e14ede4be760de2be9cccebfee63962278adc9376084fa225127d5a74fa1cda",
+    "presentation/astromecha/camera_spring.gd": "9c614ebf0adc14836b7841901226da2e07ba42ae23fa29210b44c94e2c68e0f4",
+    "tests/astromecha/camera_characterisation_test.gd": "ad272fa9b9baec36998d2463d2062b832ed73b9492bec36fd3434daad0395f64"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "mission": "ASTROMECHA-CUMULATIVE-EXECUTION-RECOVERY-003",
+  "issue": "Windows native application_route timeout on full renewal attempt 1",
+  "full_native_run": 49195333155,
+  "attempt": 1,
+  "failed_job": 151339833696,
+  "source": {
+    "commit": "29cce47864c10870b4764346a352a766e5e3f36a",
+    "tree": "2c75fcc08ea41848cb6764a16c0274790f18cdd7"
+  },
+  "observation": {
+    "suite": "application",
+    "script": "res://tests/astromecha/application_route.gd",
+    "elapsed_s": 900.125,
+    "timed_out": true,
+    "returncode": 124,
+    "checks": 0,
+    "last_progress_tick": 10800,
+    "last_position_m": [
+      99.8519821166992,
+      3.84839057922363,
+      -175.369491577148
+    ],
+    "last_speed_m_s": 5.96109342575073,
+    "all_other_source_suites_after_timeout": "PASS"
+  },
+  "comparison": {
+    "historical_windows": {
+      "source": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+      "artifact": 16661757505,
+      "application_suite": "PASS",
+      "elapsed_s": 22.265,
+      "checks": 26
+    },
+    "same_source_linux": {
+      "run": 49195333155,
+      "artifact": 16709274380,
+      "application_suite": "PASS",
+      "elapsed_s": 13.727811285999962,
+      "checks": 26
+    },
+    "exact_common_route_prefix": {
+      "events_compared": 14,
+      "progress_position_max_delta_m": 0,
+      "progress_speed_max_delta_m_s": 0,
+      "progress_angular_rate_max_delta_rad_s": 0,
+      "six_quarry_shots_same_cell_mass_and_physics_tick": true,
+      "latest_common_progress_tick": 10800
+    }
+  },
+  "source_delta_scope": "No Godot application/runtime source changed between c7fd714 and 29cce478; renewal delta is documentation, CI/recovery workflow and Python gameplay-lab harness.",
+  "diagnosis": "The first Windows attempt is a runtime-throughput/reproducibility anomaly: deterministic application behaviour is identical through the complete retained prefix, Linux passes the same source, and the previously qualified Windows source passed the identical route. It is not evidence of a changed physical predicate or application-code regression.",
+  "corrective_action": {
+    "kind": "single targeted reproducibility rerun; no source or acceptance change",
+    "native_run": 49195333155,
+    "run_attempt": 2,
+    "windows_job": 151347647867,
+    "status": "QUEUED"
+  },
+  "admission": "HOLD until the targeted Windows rerun succeeds; do not compose the failed attempt into a native PASS."
+}

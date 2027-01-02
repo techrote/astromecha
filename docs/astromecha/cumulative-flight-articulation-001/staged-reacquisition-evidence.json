@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "status": "RETAINED_ADVERSE_CUMULATIVE_REACQUISITION_AND_PENDING_CORRECTIVE_EXPERIMENT",
+  "source": {
+    "commit": "8aadd15c976bac7cf299ba9993379666a88b33d7",
+    "tree": "012e2fa48ad25679bda66734047a698fc2ea7938"
+  },
+  "workflow_run": 49067947063,
+  "job_id": 150935039977,
+  "artifact": {
+    "id": 16657072648,
+    "url": "https://github.com/techrote/astromecha/actions/runs/49067947063/artifacts/16657072648",
+    "sha256": "6a8805d17e40f237acdbd223c4adf035ca7063e64cd0097c88985f5f33ff8acc",
+    "bytes": 226739870
+  },
+  "failed_phase": "Second physical contact reacquisition after successful initial contact, unpowered hold, camera orbit, pull, push, explicit release and contact-free coast",
+  "recorded_reacquisition": {
+    "start_tick": 9399,
+    "failure_tick": 13032,
+    "retained_fixed_ticks": 3634,
+    "available_candidate_count": 0,
+    "initial_pad_normal_gap_m": 1.7227189034309118,
+    "initial_tangential_shoulder_error_m": [
+      -0.8517882971577329,
+      5.062606580663727,
+      -0.19145654638566256
+    ],
+    "old_tangential_speed_cap_m_s": 0.04,
+    "old_simulation_budget_s": 60,
+    "final_pad_normal_gap_m": 0.5576986820789502,
+    "grip_admission_distance_m": 0.3,
+    "first_fresh_pad_force_tick": 10144,
+    "first_native_material_point_closing_m_s": 0.434902638196945,
+    "retained_point_speed_bound_m_s": 0.251,
+    "current_contacts_at_failure": [
+      "PortForearm",
+      "PortContactPad"
+    ],
+    "persistent_first_receipt_tick": 6622,
+    "current_contact_became_false_again_at_ticks": [
+      12075,
+      12126,
+      12164
+    ]
+  },
+  "tangential_projection_diagnosis": {
+    "source_commit": "8aadd15c976bac7cf299ba9993379666a88b33d7",
+    "artifact_id": 16657072648,
+    "scope": "Read-only algebraic diagnosis of retained native telemetry; not live qualification of the corrective pilot",
+    "masked_upward_trim_examples": [
+      {
+        "tick": 9600,
+        "old_up_command_error_m_s": -0.026772981301931814,
+        "tangent_only_up_command_error_m_s": -0.049137997364604315,
+        "shoulder_tangent_error_m": 5.384687548825911,
+        "new_axial_error_component_m_s": 4.4020252648515473e-07
+      },
+      {
+        "tick": 9660,
+        "old_up_command_error_m_s": -0.018196956487841056,
+        "tangent_only_up_command_error_m_s": -0.04088173147355688,
+        "shoulder_tangent_error_m": 5.267113326362395,
+        "new_axial_error_component_m_s": 3.938158904021223e-07
+      },
+      {
+        "tick": 10680,
+        "old_up_command_error_m_s": 0.02471768638735105,
+        "tangent_only_up_command_error_m_s": 0.04797325103346967,
+        "shoulder_tangent_error_m": 4.4983110321310384,
+        "new_axial_error_component_m_s": 2.094294112669993e-08
+      },
+      {
+        "tick": 10740,
+        "old_up_command_error_m_s": 0.017418736908539876,
+        "tangent_only_up_command_error_m_s": 0.04624959158683078,
+        "shoulder_tangent_error_m": 4.515057644108533,
+        "new_axial_error_component_m_s": -2.1808265094182613e-08
+      },
+      {
+        "tick": 10980,
+        "old_up_command_error_m_s": 0.002217693248797035,
+        "tangent_only_up_command_error_m_s": 0.04113815558218722,
+        "shoulder_tangent_error_m": 4.604123578207287,
+        "new_axial_error_component_m_s": -9.122804874050518e-08
+      },
+      {
+        "tick": 11040,
+        "old_up_command_error_m_s": 0.0003940317486387842,
+        "tangent_only_up_command_error_m_s": 0.04179661642709894,
+        "shoulder_tangent_error_m": 4.632122958683521,
+        "new_axial_error_component_m_s": -1.1188881089219463e-07
+      },
+      {
+        "tick": 11100,
+        "old_up_command_error_m_s": -0.0016352392456032028,
+        "tangent_only_up_command_error_m_s": 0.04222366676455713,
+        "shoulder_tangent_error_m": 4.661517625984853,
+        "new_axial_error_component_m_s": -1.2296905726625826e-07
+      },
+      {
+        "tick": 11160,
+        "old_up_command_error_m_s": -0.004400215730606649,
+        "tangent_only_up_command_error_m_s": 0.04195641467533044,
+        "shoulder_tangent_error_m": 4.691732451121213,
+        "new_axial_error_component_m_s": -1.4560141317035598e-07
+      }
+    ],
+    "masking_samples": 20,
+    "first_native_reacquisition_point_closing_m_s": 0.434902638196945,
+    "admitted_RCS_pulse_ticks": [
+      5,
+      11,
+      1,
+      11,
+      2,
+      1,
+      9,
+      2,
+      11,
+      12,
+      7,
+      9,
+      10,
+      10,
+      10,
+      12,
+      11,
+      10
+    ]
+  },
+  "corrective_pilot": {
+    "commit": "cde8d77",
+    "application_candidate": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+    "tree": "70ee3df14a852c760a7836a8d82d4140be400ff3",
+    "live_status": "PENDING_EXACT_SOURCE_QUALIFICATION",
+    "controls": "Ordinary I stow, existing outward coast, Acro A/G C/V finite attitude, explicit Tab Precision S/F Space/Z transverse positioning/arrest, fresh I reach, deliberately managed Shift main approach",
+    "entry_gate": {
+      "hull_normal_clearance_before_slew_m": 7,
+      "measured_stowed_pad_radius_max_m": 6,
+      "native_constraint_error_max_m": 0.15,
+      "native_environment_contacts": 0,
+      "tangential_position_error_max_m": 0.45,
+      "tangential_speed_max_m_s": 0.035,
+      "normal_attitude_error_max_deg": 5
+    },
+    "preserved": "All native contact-point/hull speed predicates, grip reach/range/speed checks, physical force limits, real collisions, finite joints, generation fencing and actual-input recording remain unchanged"
+  },
+  "limits": [
+    "Algebraic replay diagnoses recorded observations; it does not qualify the corrective live pilot",
+    "Original adverse scenario remains FAIL",
+    "No product controller or physics force was changed by this corrective pilot"
+  ]
+}

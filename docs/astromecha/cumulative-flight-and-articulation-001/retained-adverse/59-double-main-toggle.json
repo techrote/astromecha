@@ -1,0 +1,2478 @@
+{
+  "schema": 1,
+  "source": {
+    "checkout_rechecked_after_copy": true,
+    "commit": "59e52cccefd0983c01743b976744fe1a20760fac",
+    "content_sha256": "1e61340ae053803b463202fd28b1bdf9baf51d34f1e613c974a9a53c24d3b018",
+    "dirty": false,
+    "file_count": 474,
+    "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "repository": "https://github.com/techrote/astromecha",
+    "status_porcelain": "",
+    "tree": "db1b0d1f929db58948ee29773cdb34c03dab14a5"
+  },
+  "run": 49076865145,
+  "job": 150963047078,
+  "artifact": 16660209849,
+  "artifact_url": "https://github.com/techrote/astromecha/actions/runs/49076865145/artifacts/16660209849",
+  "archive_sha256": "dff499432b87f18a54f3a16458534d96e05e63e1d132d06615c8476b862fca2a",
+  "archive_bytes": 92345765,
+  "original_status": "FAIL",
+  "original_error": "TimeoutError('Page.wait_for_function: Timeout 20000ms exceeded.')",
+  "original_traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/astromecha/astromecha/tools/astromecha/gameplay_lab/cumulative_pilot.py\", line 242, in main\n    pilot.run_combined()\n  File \"/home/runner/work/astromecha/astromecha/tools/astromecha/gameplay_lab/cumulative_pilot.py\", line 106, in run_combined\n    self.reacquire_contact()\n  File \"/home/runner/work/astromecha/astromecha/tools/astromecha/gameplay_lab/esdf_arm_pilot.py\", line 668, in reacquire_contact\n    self._staged_reacquisition()\n  File \"/home/runner/work/astromecha/astromecha/tools/astromecha/gameplay_lab/esdf_arm_pilot.py\", line 471, in _staged_reacquisition\n    self._arrest_outward_drift()\n  File \"/home/runner/work/astromecha/astromecha/tools/astromecha/gameplay_lab/esdf_arm_pilot.py\", line 360, in _arrest_outward_drift\n    self.cut_engine()\n  File \"/home/runner/work/astromecha/astromecha/tools/astromecha/gameplay_lab/esdf_arm_pilot.py\", line 191, in cut_engine\n    self.wait(\"astromechaState.propulsion_management.actual_output < .005\", 20)\n  File \"/home/runner/work/astromecha/astromecha/tools/astromecha/gameplay_lab/pilot.py\", line 175, in wait\n    self.page.wait_for_function(\"window.astromechaState && (\"+expression+\")\", timeout=remaining*1000)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 21502, in wait_for_function\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 125, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/page.py\", line 1611, in wait_for_function\n    return await self._main_frame.wait_for_function(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/frame.py\", line 1197, in wait_for_function\n    result = await self._channel.waitForFunction(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 410, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 394, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 353, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 20000ms exceeded.\n",
+  "interpretation": "Ordinary main-engine toggle was issued twice while attempting one cut. Native engine state changes on10515,off10575,on10583 with distinct input sequences164,166,168. The latter fresh ordinary input legitimately re-engaged the retained.025setpoint, so spooloutput never decayed below.005. This is a pilot duplicate-command and stale-observation race, not spontaneous engine re-engagement. First grip, hold, orbit, pull, push, release and native coast occurred before the failed outward-arrest cut. Original run remainsFAIL.",
+  "events": [
+    {
+      "tick": 10460,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 162,
+      "hull_speed_m_s": 0.11238808394813245
+    },
+    {
+      "tick": 10515,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.000489535059247698,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 27.4139633178711,
+      "latest_input_sequence": 164,
+      "hull_speed_m_s": 0.11004356355001907
+    },
+    {
+      "tick": 10575,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0.0216697300502232,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 1213.5048828125,
+      "latest_input_sequence": 166,
+      "hull_speed_m_s": 0.08763564027683371
+    },
+    {
+      "tick": 10583,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0110946786063058,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 621.302001953125,
+      "latest_input_sequence": 168,
+      "hull_speed_m_s": 0.08894531168868641
+    }
+  ],
+  "compact_rows": [
+    {
+      "tick": 10460,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 162,
+      "hull_speed_m_s": 0.11238808394813245
+    },
+    {
+      "tick": 10461,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 162,
+      "hull_speed_m_s": 0.11130191247648209
+    },
+    {
+      "tick": 10462,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.11009079148479062
+    },
+    {
+      "tick": 10463,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10908341302952702
+    },
+    {
+      "tick": 10464,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10825483195838967
+    },
+    {
+      "tick": 10465,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10753429900771586
+    },
+    {
+      "tick": 10466,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10688693436747577
+    },
+    {
+      "tick": 10467,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10633955551243486
+    },
+    {
+      "tick": 10468,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10583383505367457
+    },
+    {
+      "tick": 10469,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10536920336299861
+    },
+    {
+      "tick": 10470,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.1049448175194961
+    },
+    {
+      "tick": 10471,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10454655967256969
+    },
+    {
+      "tick": 10472,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10420737991842205
+    },
+    {
+      "tick": 10473,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10389705570102402
+    },
+    {
+      "tick": 10474,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10362234161583482
+    },
+    {
+      "tick": 10475,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10339694065070916
+    },
+    {
+      "tick": 10476,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10322652951420598
+    },
+    {
+      "tick": 10477,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10305802844867135
+    },
+    {
+      "tick": 10478,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10293720097659079
+    },
+    {
+      "tick": 10479,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10285903937673863
+    },
+    {
+      "tick": 10480,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10281268142580763
+    },
+    {
+      "tick": 10481,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10283240820644715
+    },
+    {
+      "tick": 10482,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10287811692204644
+    },
+    {
+      "tick": 10483,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10292781987417039
+    },
+    {
+      "tick": 10484,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10300596525171103
+    },
+    {
+      "tick": 10485,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10308426183283367
+    },
+    {
+      "tick": 10486,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10318439572229876
+    },
+    {
+      "tick": 10487,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10329973157715158
+    },
+    {
+      "tick": 10488,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10342304845170376
+    },
+    {
+      "tick": 10489,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10355176843006064
+    },
+    {
+      "tick": 10490,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10370050989183342
+    },
+    {
+      "tick": 10491,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10384993382999515
+    },
+    {
+      "tick": 10492,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10400663401152356
+    },
+    {
+      "tick": 10493,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10417515453397619
+    },
+    {
+      "tick": 10494,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10434891066070338
+    },
+    {
+      "tick": 10495,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10453118183610437
+    },
+    {
+      "tick": 10496,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10477444112281124
+    },
+    {
+      "tick": 10497,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10501729288804204
+    },
+    {
+      "tick": 10498,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10527316668006173
+    },
+    {
+      "tick": 10499,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10553378027404635
+    },
+    {
+      "tick": 10500,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10579748884214721
+    },
+    {
+      "tick": 10501,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10607393511531583
+    },
+    {
+      "tick": 10502,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10634589948997607
+    },
+    {
+      "tick": 10503,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10661801764608726
+    },
+    {
+      "tick": 10504,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.1069141669081403
+    },
+    {
+      "tick": 10505,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10718305740660738
+    },
+    {
+      "tick": 10506,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10748481155200777
+    },
+    {
+      "tick": 10507,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10776238748652968
+    },
+    {
+      "tick": 10508,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10804468981494095
+    },
+    {
+      "tick": 10509,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10833063265362043
+    },
+    {
+      "tick": 10510,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10862359127699736
+    },
+    {
+      "tick": 10511,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10890327303336506
+    },
+    {
+      "tick": 10512,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10919411035134623
+    },
+    {
+      "tick": 10513,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.1094759727424923
+    },
+    {
+      "tick": 10514,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 0,
+      "latest_input_sequence": 163,
+      "hull_speed_m_s": 0.10976609526256854
+    },
+    {
+      "tick": 10515,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.000489535059247698,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 27.4139633178711,
+      "latest_input_sequence": 164,
+      "hull_speed_m_s": 0.11004356355001907
+    },
+    {
+      "tick": 10516,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.00144312695094517,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 80.8151092529297,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.11030599604747292
+    },
+    {
+      "tick": 10517,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.00235961886814662,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 132.138656616211,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.110499456926301
+    },
+    {
+      "tick": 10518,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.00324045426504953,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 181.465438842773,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.11062167882022912
+    },
+    {
+      "tick": 10519,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.00408702005658831,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 228.873123168945,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.11069931260601269
+    },
+    {
+      "tick": 10520,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.00490065002441406,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 274.436401367188,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.11067819167403005
+    },
+    {
+      "tick": 10521,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.00568262536185128,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 318.227020263672,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.11063190832161193
+    },
+    {
+      "tick": 10522,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.00643417739868164,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 360.313934326172,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.11050369271150215
+    },
+    {
+      "tick": 10523,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.00715649032592773,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 400.763458251953,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.11035534707811251
+    },
+    {
+      "tick": 10524,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.00785070092337472,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 439.639251708984,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.11016879912386507
+    },
+    {
+      "tick": 10525,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.00851790346418108,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 477.002593994141,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10995011466790239
+    },
+    {
+      "tick": 10526,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.00915914699009487,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 512.912231445312,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10969260631368054
+    },
+    {
+      "tick": 10527,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.00977544294084821,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 547.4248046875,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10939915924720871
+    },
+    {
+      "tick": 10528,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0103677618844169,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 580.594665527344,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10910586817974989
+    },
+    {
+      "tick": 10529,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0109370367867606,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 612.474060058594,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10874839988605835
+    },
+    {
+      "tick": 10530,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0114841635567801,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 643.113159179688,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10837593614641845
+    },
+    {
+      "tick": 10531,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.012010003226144,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 672.560180664062,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10798322720218871
+    },
+    {
+      "tick": 10532,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0125153863089425,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 700.861633300781,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10756774321547435
+    },
+    {
+      "tick": 10533,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.013001106262207,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 728.061950683594,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10712467938424768
+    },
+    {
+      "tick": 10534,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0134679292951311,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 754.204040527344,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10667689184663141
+    },
+    {
+      "tick": 10535,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0139165900094169,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 779.329040527344,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10619926318474521
+    },
+    {
+      "tick": 10536,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0143477957589286,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 803.4765625,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10566455310609764
+    },
+    {
+      "tick": 10537,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0147622255597796,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 826.684631347656,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10511599391493684
+    },
+    {
+      "tick": 10538,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0151605311802455,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 848.98974609375,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10457236130028824
+    },
+    {
+      "tick": 10539,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.015543340410505,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 870.427062988281,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10399011459097636
+    },
+    {
+      "tick": 10540,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0159112570626395,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 891.030395507812,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10340570435286081
+    },
+    {
+      "tick": 10541,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0162648577008929,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 910.83203125,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.1028082114069263
+    },
+    {
+      "tick": 10542,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0166047025408064,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 929.863342285156,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10221472212744363
+    },
+    {
+      "tick": 10543,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0169313267299107,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 948.154296875,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10161294002153905
+    },
+    {
+      "tick": 10544,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.017245242527553,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 965.733581542969,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10100069616773454
+    },
+    {
+      "tick": 10545,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0175469458443778,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 982.628967285156,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.10038998988680704
+    },
+    {
+      "tick": 10546,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.017836909702846,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 998.866943359375,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.09977494533967325
+    },
+    {
+      "tick": 10547,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.018115592956543,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1014.47320556641,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.09916546278404895
+    },
+    {
+      "tick": 10548,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0183834337506975,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1029.47229003906,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.09855913279501098
+    },
+    {
+      "tick": 10549,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0186408560616629,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1043.88793945312,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.09797432164070534
+    },
+    {
+      "tick": 10550,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0188882620675223,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1057.74267578125,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.09736811880027045
+    },
+    {
+      "tick": 10551,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0191260397774833,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1071.05822753906,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.09678016172708326
+    },
+    {
+      "tick": 10552,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0193545706612723,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1083.85595703125,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.0961999115761253
+    },
+    {
+      "tick": 10553,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.019574210030692,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1096.15576171875,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.09564984189754969
+    },
+    {
+      "tick": 10554,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0197853022984096,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1107.97692871094,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.09507978852619041
+    },
+    {
+      "tick": 10555,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0199881831577846,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1119.33825683594,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.09453124472855412
+    },
+    {
+      "tick": 10556,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0201831708635603,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1130.25756835938,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.0940024205073772
+    },
+    {
+      "tick": 10557,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0203705705915179,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1140.751953125,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.09348436720300174
+    },
+    {
+      "tick": 10558,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0205506809779576,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1150.83813476562,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.09297158862159312
+    },
+    {
+      "tick": 10559,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0207237854003906,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1160.53198242188,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.09249908521005938
+    },
+    {
+      "tick": 10560,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0208901519775391,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1169.84851074219,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.09203846807603713
+    },
+    {
+      "tick": 10561,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.021050048828125,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1178.802734375,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.09159006959969124
+    },
+    {
+      "tick": 10562,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0212037222726004,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1187.40844726562,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.09113398277754459
+    },
+    {
+      "tick": 10563,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0213514186314174,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1195.67944335938,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.0907534665732131
+    },
+    {
+      "tick": 10564,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0214933689662388,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1203.62866210938,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.09035803481422901
+    },
+    {
+      "tick": 10565,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0216297956194196,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1211.2685546875,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.08999581741490145
+    },
+    {
+      "tick": 10566,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0217609165736607,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1218.611328125,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.08965185055406887
+    },
+    {
+      "tick": 10567,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0218869345528739,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1225.66833496094,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.0893483033695665
+    },
+    {
+      "tick": 10568,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.022008050101144,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1232.45080566406,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.08902866556290459
+    },
+    {
+      "tick": 10569,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0221244528634208,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1238.96936035156,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.08876362550686284
+    },
+    {
+      "tick": 10570,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.022236325945173,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1245.23425292969,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.08849987740299448
+    },
+    {
+      "tick": 10571,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0223438502720424,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1251.25561523438,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.0882823966077879
+    },
+    {
+      "tick": 10572,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0224471871512277,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1257.04248046875,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.08807274817753676
+    },
+    {
+      "tick": 10573,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0225465066092355,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1262.60437011719,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.08790859913474516
+    },
+    {
+      "tick": 10574,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0226419612339565,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1267.94982910156,
+      "latest_input_sequence": 165,
+      "hull_speed_m_s": 0.08775848926771977
+    },
+    {
+      "tick": 10575,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0.0216697300502232,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 1213.5048828125,
+      "latest_input_sequence": 166,
+      "hull_speed_m_s": 0.08763564027683371
+    },
+    {
+      "tick": 10576,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0.0197533634730748,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 1106.18835449219,
+      "latest_input_sequence": 166,
+      "hull_speed_m_s": 0.08756713998152371
+    },
+    {
+      "tick": 10577,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0.0180064697265625,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 1008.3623046875,
+      "latest_input_sequence": 167,
+      "hull_speed_m_s": 0.08757999450672192
+    },
+    {
+      "tick": 10578,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0.016414064679827,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 919.187622070312,
+      "latest_input_sequence": 167,
+      "hull_speed_m_s": 0.08767502506806198
+    },
+    {
+      "tick": 10579,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0.0149624840872628,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 837.899108886719,
+      "latest_input_sequence": 167,
+      "hull_speed_m_s": 0.08784615445952382
+    },
+    {
+      "tick": 10580,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0.013639274597168,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 763.799377441406,
+      "latest_input_sequence": 167,
+      "hull_speed_m_s": 0.08805649172888197
+    },
+    {
+      "tick": 10581,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0.0124330814906529,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 696.252563476562,
+      "latest_input_sequence": 167,
+      "hull_speed_m_s": 0.08831280878279552
+    },
+    {
+      "tick": 10582,
+      "engaged": false,
+      "setpoint": 0.025,
+      "actual_output": 0.0113335593087333,
+      "requested_throttle": 0,
+      "delivered_main_force_n": 634.679321289062,
+      "latest_input_sequence": 167,
+      "hull_speed_m_s": 0.08859737110766266
+    },
+    {
+      "tick": 10583,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0110946786063058,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 621.302001953125,
+      "latest_input_sequence": 168,
+      "hull_speed_m_s": 0.08894531168868641
+    },
+    {
+      "tick": 10584,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0116356713431222,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 651.597595214844,
+      "latest_input_sequence": 168,
+      "hull_speed_m_s": 0.08929992795724497
+    },
+    {
+      "tick": 10585,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0121556178501674,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 680.714599609375,
+      "latest_input_sequence": 168,
+      "hull_speed_m_s": 0.08962056435140361
+    },
+    {
+      "tick": 10586,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0126553344726562,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 708.69873046875,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.08999092136583325
+    },
+    {
+      "tick": 10587,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.013135610307966,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 735.594177246094,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09029304717423668
+    },
+    {
+      "tick": 10588,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0135971995762416,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 761.443176269531,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09062219870890202
+    },
+    {
+      "tick": 10589,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0140408314296177,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 786.286560058594,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.0909011893215319
+    },
+    {
+      "tick": 10590,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0144672034127372,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 810.163391113281,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09122649222090583
+    },
+    {
+      "tick": 10591,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0148769869123186,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 833.111267089844,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09155405822363982
+    },
+    {
+      "tick": 10592,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0152708282470703,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 855.166381835938,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09179690795300147
+    },
+    {
+      "tick": 10593,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0156493464878627,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 876.363403320312,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.0920887132539461
+    },
+    {
+      "tick": 10594,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0160131378173828,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 896.735717773438,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09239490538077114
+    },
+    {
+      "tick": 10595,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0163627766200474,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 916.315490722656,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09269792535576646
+    },
+    {
+      "tick": 10596,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0166988111223493,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 935.133422851562,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.0929697711892782
+    },
+    {
+      "tick": 10597,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0170217732020787,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 953.219299316406,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09327700306337974
+    },
+    {
+      "tick": 10598,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0173321696690151,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 970.601501464844,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09355495804839264
+    },
+    {
+      "tick": 10599,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0176304909842355,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 987.307495117188,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09384687990986247
+    },
+    {
+      "tick": 10600,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0179172069004604,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1003.36358642578,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09414669299220398
+    },
+    {
+      "tick": 10601,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0181927664620536,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1018.794921875,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09443322550743469
+    },
+    {
+      "tick": 10602,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0184576045445033,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1033.62585449219,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09472382462097946
+    },
+    {
+      "tick": 10603,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0187121385846819,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1047.87976074219,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09502524904849229
+    },
+    {
+      "tick": 10604,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0189567718505859,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1061.57922363281,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.095355828358995
+    },
+    {
+      "tick": 10605,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.019191887991769,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1074.74572753906,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09565383949454373
+    },
+    {
+      "tick": 10606,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0194178532191685,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1087.39978027344,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09595658614124998
+    },
+    {
+      "tick": 10607,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0196350315638951,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1099.56176757812,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09628508944175271
+    },
+    {
+      "tick": 10608,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.019843756539481,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1111.25036621094,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09659798466521527
+    },
+    {
+      "tick": 10609,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0200443638392857,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1122.484375,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09696225977871327
+    },
+    {
+      "tick": 10610,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0202371651785714,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1133.28125,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09726852132078638
+    },
+    {
+      "tick": 10611,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0204224657331194,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1143.65808105469,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.0976074021359604
+    },
+    {
+      "tick": 10612,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0206005575997489,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1153.63122558594,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.0979436375803226
+    },
+    {
+      "tick": 10613,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.020771719796317,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1163.21630859375,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.0983221922628202
+    },
+    {
+      "tick": 10614,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0209362226213728,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1172.42846679688,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.0986975279506244
+    },
+    {
+      "tick": 10615,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0210943254743304,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1181.2822265625,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09906373479936237
+    },
+    {
+      "tick": 10616,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0212462790352958,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1189.79162597656,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09941661680592966
+    },
+    {
+      "tick": 10617,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0213923187255859,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1197.96984863281,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.09984112084176064
+    },
+    {
+      "tick": 10618,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0215326777866908,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1205.82995605469,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10022970038949418
+    },
+    {
+      "tick": 10619,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0216675763811384,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1213.38427734375,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10062166779280675
+    },
+    {
+      "tick": 10620,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0217972259521484,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1220.64465332031,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10104645831662995
+    },
+    {
+      "tick": 10621,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0219218292236328,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1227.62243652344,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10145487305426162
+    },
+    {
+      "tick": 10622,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0220415889195033,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1234.32897949219,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10189383172816505
+    },
+    {
+      "tick": 10623,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0221566881452288,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1240.77453613281,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10235511960741378
+    },
+    {
+      "tick": 10624,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0222673056466239,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1246.96911621094,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10279598018311945
+    },
+    {
+      "tick": 10625,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0223736245291574,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1252.92297363281,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10327078510319057
+    },
+    {
+      "tick": 10626,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0224758061000279,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1258.64514160156,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10371827815553583
+    },
+    {
+      "tick": 10627,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0225740094866071,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1264.14453125,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.1042076426661992
+    },
+    {
+      "tick": 10628,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0226683938162667,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1269.43005371094,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10466459888895811
+    },
+    {
+      "tick": 10629,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0227591051374163,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1274.50988769531,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10515502802534397
+    },
+    {
+      "tick": 10630,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0228462894984654,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1279.39221191406,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10570367387696317
+    },
+    {
+      "tick": 10631,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0229300798688616,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1284.08447265625,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10622058232067287
+    },
+    {
+      "tick": 10632,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0230106113978795,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1288.59423828125,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10675935827587345
+    },
+    {
+      "tick": 10633,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0230880105154855,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1292.92858886719,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.1072921797754778
+    },
+    {
+      "tick": 10634,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0231623971121652,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1297.09423828125,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10784343833997771
+    },
+    {
+      "tick": 10635,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.023233891078404,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1301.09790039062,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10839890514809172
+    },
+    {
+      "tick": 10636,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0233026014055525,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1304.94567871094,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10897494702732122
+    },
+    {
+      "tick": 10637,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0233686392647879,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1308.64379882812,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.10956672974736474
+    },
+    {
+      "tick": 10638,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0234321071079799,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1312.19799804688,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.11015198255297902
+    },
+    {
+      "tick": 10639,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0234931073869978,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1315.61401367188,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.11076921083932967
+    },
+    {
+      "tick": 10640,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0235517338344029,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1318.89709472656,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.11135172934953166
+    },
+    {
+      "tick": 10641,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0236080801827567,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1322.05249023438,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.1119989275834634
+    },
+    {
+      "tick": 10642,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0236622336251395,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1325.08508300781,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.11263071171123362
+    },
+    {
+      "tick": 10643,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0237142791748047,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1327.99963378906,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.1132805843700737
+    },
+    {
+      "tick": 10644,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0237643018450056,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1330.80090332031,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.11394627699125118
+    },
+    {
+      "tick": 10645,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0238123757498605,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1333.49304199219,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.11461661166848537
+    },
+    {
+      "tick": 10646,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0238585815429688,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1336.08056640625,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.11529981623173564
+    },
+    {
+      "tick": 10647,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0239029889787946,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1338.5673828125,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.11598402765850271
+    },
+    {
+      "tick": 10648,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0239456678118025,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1340.95739746094,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.11667847365400096
+    },
+    {
+      "tick": 10649,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0239866877964565,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1343.25451660156,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.11741226568936823
+    },
+    {
+      "tick": 10650,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0240261099679129,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1345.46215820312,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.11809931734047238
+    },
+    {
+      "tick": 10651,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0240639997209821,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1347.583984375,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.11881645008502602
+    },
+    {
+      "tick": 10652,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0241004180908203,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1349.62341308594,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.11953343702468087
+    },
+    {
+      "tick": 10653,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0241354152134487,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1351.58325195312,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.12026157116993358
+    },
+    {
+      "tick": 10654,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0241690521240234,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1353.46691894531,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.12101159654901923
+    },
+    {
+      "tick": 10655,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0242013811383929,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1355.27734375,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.12176462744224761
+    },
+    {
+      "tick": 10656,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0242324502127511,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1357.01721191406,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.12253827271078731
+    },
+    {
+      "tick": 10657,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0242623138427734,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1358.68957519531,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.12332625477880964
+    },
+    {
+      "tick": 10658,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.024291013445173,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1360.29675292969,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.12412968660373684
+    },
+    {
+      "tick": 10659,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.024318596976144,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1361.84143066406,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.12493134985353592
+    },
+    {
+      "tick": 10660,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0243451080322266,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1363.32604980469,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.12575574528239378
+    },
+    {
+      "tick": 10661,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0243705858503069,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1364.75280761719,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.12659729650825682
+    },
+    {
+      "tick": 10662,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0243950740269252,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1366.12414550781,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.12743922291633927
+    },
+    {
+      "tick": 10663,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0244186096191406,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1367.44213867188,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.12830208125658085
+    },
+    {
+      "tick": 10664,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0244412275041853,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1368.70874023438,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.12917500332921725
+    },
+    {
+      "tick": 10665,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0244629690987723,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1369.92626953125,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.1300597532825419
+    },
+    {
+      "tick": 10666,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0244838605608259,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1371.09619140625,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.13095410850526862
+    },
+    {
+      "tick": 10667,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0245039411272321,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1372.220703125,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.1318599646625159
+    },
+    {
+      "tick": 10668,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0245232413155692,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1373.30151367188,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.1327878538369375
+    },
+    {
+      "tick": 10669,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0245417894635882,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1374.34020996094,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.13371925447348737
+    },
+    {
+      "tick": 10670,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0245596160888672,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1375.33850097656,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.1346569900066805
+    },
+    {
+      "tick": 10671,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0245767495291574,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1376.29797363281,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.13562236434852784
+    },
+    {
+      "tick": 10672,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0245932181222098,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1377.22021484375,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.13658067856065864
+    },
+    {
+      "tick": 10673,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0246090414864676,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1378.10632324219,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.13755945131355263
+    },
+    {
+      "tick": 10674,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0246242523193359,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1378.95812988281,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.13855494679316008
+    },
+    {
+      "tick": 10675,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0246388724190848,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1379.77685546875,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.13956224711480994
+    },
+    {
+      "tick": 10676,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0246529214041574,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1380.56359863281,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.1405633160114768
+    },
+    {
+      "tick": 10677,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0246664254324777,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1381.31982421875,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.14158666709192883
+    },
+    {
+      "tick": 10678,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0246794019426618,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1382.04650878906,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.14260872277540054
+    },
+    {
+      "tick": 10679,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0246918770926339,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1382.7451171875,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.14366211933640782
+    },
+    {
+      "tick": 10680,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.024703863961356,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1383.41638183594,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.14470931980301055
+    },
+    {
+      "tick": 10681,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0247153843470982,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1384.0615234375,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.14576427226830618
+    },
+    {
+      "tick": 10682,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0247264578683036,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1384.681640625,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.14684312274561875
+    },
+    {
+      "tick": 10683,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0247371019635882,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1385.27770996094,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.14791540296237307
+    },
+    {
+      "tick": 10684,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0247473297119141,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1385.85046386719,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.1490163614152392
+    },
+    {
+      "tick": 10685,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0247571585518973,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1386.40087890625,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.1501136607022364
+    },
+    {
+      "tick": 10686,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.024766608101981,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1386.93005371094,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.15123190938209832
+    },
+    {
+      "tick": 10687,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0247756870814732,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1387.4384765625,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.15235078497203908
+    },
+    {
+      "tick": 10688,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.024784415108817,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1387.92724609375,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.15347395995589644
+    },
+    {
+      "tick": 10689,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0247928009033203,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1388.39685058594,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.15460605585427023
+    },
+    {
+      "tick": 10690,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0248008640834263,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1388.84838867188,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.15575659089869962
+    },
+    {
+      "tick": 10691,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0248086090087891,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1389.28210449219,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.1569095659067592
+    },
+    {
+      "tick": 10692,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0248160574776786,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1389.69921875,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.1580696654508389
+    },
+    {
+      "tick": 10693,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0248232138497489,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1390.09997558594,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.15924118723768296
+    },
+    {
+      "tick": 10694,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.024830089024135,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1390.48498535156,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.16041006765513982
+    },
+    {
+      "tick": 10695,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0248367004394531,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1390.85522460938,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.16161225261706227
+    },
+    {
+      "tick": 10696,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0248430546351842,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1391.21105957031,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.1628063267975249
+    },
+    {
+      "tick": 10697,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0248491603306362,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1391.55297851562,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.16400629487684584
+    },
+    {
+      "tick": 10698,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0248550284249442,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1391.88159179688,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.16521437287923826
+    },
+    {
+      "tick": 10699,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0248606698172433,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1392.19750976562,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.1664237767755571
+    },
+    {
+      "tick": 10700,
+      "engaged": true,
+      "setpoint": 0.025,
+      "actual_output": 0.0248660888671875,
+      "requested_throttle": 0.025,
+      "delivered_main_force_n": 1392.5009765625,
+      "latest_input_sequence": 169,
+      "hull_speed_m_s": 0.1676628246830644
+    }
+  ]
+}

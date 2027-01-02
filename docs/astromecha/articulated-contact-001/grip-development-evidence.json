@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "mission": "ARTICULATED-CONTACT-AND-GRAPPLE-LOCOMOTION-001",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "evidence_scope": "Specialist development runs. Final application native/browser qualification has separate source-matched receipts.",
+  "engine": "4.7.2-stable official ed1daf0bf",
+  "rapier": "0.36.1",
+  "original_explicit_damping_source": {
+    "base_commit": "fc909e320978ef01087cc509ad538dcf65bb42be",
+    "overlay_patch": "adverse-grip-explicit-damping-source.patch.gz",
+    "overlay_sha256": "1010227f5db450ebb5d491b9277347aa6d33b6f70ed375df667bd184d34950da",
+    "three_files_match_original_authenticated_stage_manifest": true
+  },
+  "corrected_mechanism_source": {
+    "arm_commit": "8b74d68",
+    "grip_commit": "fcc8d67",
+    "test_commit": "7805fcc"
+  },
+  "archives": [
+    {
+      "file": "adverse-grip-explicit-damping.json.gz",
+      "uncompressed_sha256": "29f17220fea0738e6ec3aa577399c4c81255044315cf8f35956e19b130b464e7",
+      "compressed_sha256": "d4e72f07f1c0c481180367cfa26099bcd4b293d359cc27f0290f1c76436c0ffa",
+      "checks": 260,
+      "failures": 1,
+      "scope": "analytical_and_native_grip_only_not_arm_or_player_acceptance",
+      "exact_final_product_qualification": false
+    },
+    {
+      "file": "adverse-arm-grip-first-loop.json.gz",
+      "uncompressed_sha256": "2171d2e980f7196b07b9278c27e44e8664eb975b486b68087f5af4b2f5269d4f",
+      "compressed_sha256": "73364a6d4d9747dea19d5c577205bd6269b2d9fe4e957c95fd9cff02a0062c81",
+      "checks": 44,
+      "failures": 4,
+      "scope": "Native physical mechanism only; browser controls and owner feel require separate evidence.",
+      "exact_final_product_qualification": false
+    },
+    {
+      "file": "development-grip-267.json.gz",
+      "uncompressed_sha256": "3b142417a2336a5b54665ea1f31be0bb621451b06437945d4821b3a90342c030",
+      "compressed_sha256": "33404b436ce32e01a3a306a58fa9eaf080f1c573f3a5e31e23cb366e45396b93",
+      "checks": 267,
+      "failures": 0,
+      "scope": "analytical_and_native_grip_only_not_arm_or_player_acceptance",
+      "exact_final_product_qualification": false
+    },
+    {
+      "file": "development-arm-grip-50.json.gz",
+      "uncompressed_sha256": "341629d2052ef36f4188bb4a4185f241ec0ef421aebb3cdf8fa52d2bb68d61aa",
+      "compressed_sha256": "4de93e851af068290ee3ac2c865ce0add658cf241ccdb440b3eac630f8b265f7",
+      "checks": 50,
+      "failures": 0,
+      "scope": "Native physical mechanism only; browser controls and owner feel require separate evidence.",
+      "exact_final_product_qualification": false
+    }
+  ],
+  "combined_cases": [
+    {
+      "actual_target_mass_kg": 400000.0,
+      "after_release_contact_exchange_changes_assembly_momentum_ns": 967.097106933594,
+      "angular_status": "MEASURED_NATIVE_BOUNDARY_NOT_EXACT_CONSERVATION_CLAIM",
+      "assembly_mass_kg": 14000.0,
+      "case": "massive_anchor",
+      "coast_assembly_momentum_residual_ns": 0.00685009174048901,
+      "final_contact_free_coast_s": 6.23333333333333,
+      "max_angular_momentum_residual_nms": 40.3547096252441,
+      "max_linear_momentum_residual_ns": 0.0246262308210135,
+      "maximum_grip_error_m": 0.124691531062126,
+      "maximum_joint_error_m": 0.000247590563958511,
+      "pull_hull_displacement_m": [
+        -0.0522820763289928,
+        -0.0637127086520195,
+        -0.413900166749954
+      ],
+      "push_hull_velocity_m_s": [
+        -0.0672891214489937,
+        -0.0786015093326569,
+        0.150429353117943
+      ],
+      "release_linear_discontinuity_m_s": 0.0,
+      "release_spin_discontinuity_rad_s": 0.0
+    },
+    {
+      "actual_target_mass_kg": 5200.0,
+      "after_release_contact_exchange_changes_assembly_momentum_ns": 13.8687915802002,
+      "angular_status": "MEASURED_NATIVE_BOUNDARY_NOT_EXACT_CONSERVATION_CLAIM",
+      "assembly_mass_kg": 14000.0,
+      "case": "fragment",
+      "coast_assembly_momentum_residual_ns": 0.00482139084488153,
+      "final_contact_free_coast_s": 7.58333333333333,
+      "max_angular_momentum_residual_nms": 15.961386680603,
+      "max_linear_momentum_residual_ns": 0.00965533405542374,
+      "maximum_grip_error_m": 0.124691545963287,
+      "maximum_joint_error_m": 0.000342602957971394,
+      "pull_hull_displacement_m": [
+        -0.0279522333294153,
+        -0.0167511440813541,
+        -0.308644711971283
+      ],
+      "push_hull_velocity_m_s": [
+        0.0822748988866806,
+        0.0211704336106777,
+        0.165891498327255
+      ],
+      "release_linear_discontinuity_m_s": 0.0,
+      "release_spin_discontinuity_rad_s": 0.0
+    },
+    {
+      "actual_target_mass_kg": 400000.0,
+      "after_release_contact_exchange_changes_assembly_momentum_ns": 751.519897460938,
+      "angular_status": "MEASURED_NATIVE_BOUNDARY_NOT_EXACT_CONSERVATION_CLAIM",
+      "assembly_mass_kg": 14000.0,
+      "case": "moving_anchor",
+      "coast_assembly_momentum_residual_ns": 0.0136327184736729,
+      "final_contact_free_coast_s": 6.21666666666667,
+      "max_angular_momentum_residual_nms": 51.1429328918457,
+      "max_linear_momentum_residual_ns": 0.0571879558265209,
+      "maximum_grip_error_m": 0.13538932800293,
+      "maximum_joint_error_m": 0.00043925570207648,
+      "pull_hull_displacement_m": [
+        0.045500610023737,
+        -0.0667407661676407,
+        -0.379271477460861
+      ],
+      "push_hull_velocity_m_s": [
+        0.160423070192337,
+        -0.0811278373003006,
+        0.318114668130875
+      ],
+      "release_linear_discontinuity_m_s": 0.0,
+      "release_spin_discontinuity_rad_s": 0.0
+    }
+  ],
+  "qualification_boundaries": [
+    "No owner hardware or subjective acceptance",
+    "Native world angular momentum residual is measured and retained, not declared exactly conserved",
+    "Standalone180kg spherical-pad fixture is separate from100kg articulated production pad",
+    "Old first-loop linear momentum mixed node and native velocity publication phases; later tests use native velocities for all participants",
+    "Removing automatic sleep from manipulated targets preserves acquired low-speed momentum after release",
+    "Post-latch-release contact is still physical; genuine inertial coast is measured only after contact clearance"
+  ]
+}

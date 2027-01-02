@@ -1,0 +1,1584 @@
+{
+  "schema": 1,
+  "mission": "ARTICULATED-CONTACT-AND-GRAPPLE-LOCOMOTION-001",
+  "specialist": "A physical articulation",
+  "source": {
+    "checkout_rechecked_after_copy": true,
+    "commit": "8b74d68892ba05bda3135d7f7981543c79c31aea",
+    "content_sha256": "8c15df8c822d12fd6707520672a672556f7225c1b2dd14f34233197013a903da",
+    "dirty": false,
+    "file_count": 346,
+    "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "repository": "https://github.com/techrote/astromecha",
+    "status_porcelain": "",
+    "tree": "219bb3f6e40e3030e984cb0e155f80d3f7189391"
+  },
+  "engine_binary_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "rapier": "0.36.1",
+  "backend": "RapierPhysicsServer3D",
+  "checks": 48,
+  "failures": 0,
+  "evidence_files": [
+    {
+      "file": "arm-initial-explicit-damping.json.gz",
+      "scope": "DEVELOPMENT_ADVERSE_EXPLICIT_DAMPING",
+      "sha256": "1db67b55c14a7a8f6417cbadec200a0f08164727529d4ffb114c7eb09bde256d",
+      "raw_sha256": "4849b04afd954097ef73a573d49d12cb281fabfbf41f126151e0217e0affc4d5",
+      "checks": 37,
+      "failed_checks": [
+        "actuator_work_and_dissipation_accounted"
+      ],
+      "backend": "RapierPhysicsServer3D",
+      "source_commit": null,
+      "source_status": "development working-tree trace; not an evaluator identity"
+    },
+    {
+      "file": "arm-implicit-pin-replay.json.gz",
+      "scope": "DEVELOPMENT_CORRECTION_REPLAY_NATIVE_PINS",
+      "sha256": "a1c5e2a9e208d0425f139ace3951449128f0096c59478730d2c43fa753677c2b",
+      "raw_sha256": "4a4ba155d3ba92838598c399724c87e185430b02572741782d967187bbf65df6",
+      "checks": 37,
+      "failed_checks": [],
+      "backend": "RapierPhysicsServer3D",
+      "source_commit": null,
+      "source_status": "development working-tree trace; not an evaluator identity"
+    },
+    {
+      "file": "arm-hard-stop-initial-adverse.json.gz",
+      "scope": "DEVELOPMENT_ADVERSE_LOADED_LIMIT_OVERSHOOT",
+      "sha256": "4453e06549d116b2b73e41aa18047a6401c2615312317ee35f2123b3855a8d16",
+      "raw_sha256": "c6d4d27f9dd29a69c20002402c8a61994088045b37e844b2f63319fa7fedd0c6",
+      "checks": 47,
+      "failed_checks": [
+        "physical_elbow_stop_within_30mrad_1.0"
+      ],
+      "backend": "RapierPhysicsServer3D",
+      "source_commit": null,
+      "source_status": "development working-tree trace; not an evaluator identity"
+    },
+    {
+      "file": "arm-native-8b74d68.json.gz",
+      "scope": "SOURCE_MATCHED_NATIVE_LIMITED_ARM",
+      "sha256": "0dcacaab9f634089931dc9f5a669864453f071027b745f010efffa39f1831668",
+      "raw_sha256": "53a1261341ef1ba2668cdf82a7cac17730c644697cf85c341ed03a606323c8ff",
+      "checks": 48,
+      "failed_checks": [],
+      "backend": "RapierPhysicsServer3D",
+      "source_commit": "8b74d68892ba05bda3135d7f7981543c79c31aea",
+      "source_status": "clean source-matched stage"
+    }
+  ],
+  "cases": [
+    {
+      "angular_momentum_residual_fraction": 0.000573865388530058,
+      "angular_momentum_scope": "THIS_FREE_ARTICULATION_ONLY_EXISTING_CONTACT_BACKEND_BOUNDARY_RETAINED",
+      "case": "free_articulation",
+      "final": {
+        "actuator_heat_j": 1830.97692287297,
+        "actuator_work_j": 1849.33604943721,
+        "actuators": [
+          {
+            "angular_error_rad": 0.0144847938790917,
+            "delivered_torque_nm": [
+              -146.018081665039,
+              195.444961547852,
+              -112.503921508789
+            ],
+            "joint": "shoulder",
+            "limit_nm": 9000.0,
+            "relative_angular_velocity_rad_s": [
+              0.0675853490829468,
+              -0.0409512892365456,
+              0.00909905880689621
+            ],
+            "requested_torque_nm": [
+              -177.230712890625,
+              340.822967529297,
+              -70.7494735717773
+            ],
+            "saturation": 0.0298508945041233,
+            "stable_requested_torque_nm": [
+              -146.018081665039,
+              195.444961547852,
+              -112.503921508789
+            ]
+          },
+          {
+            "angular_error_rad": 0.00345267029479146,
+            "delivered_torque_nm": [
+              -70.8024520874023,
+              0.227693438529968,
+              -0.546564757823944
+            ],
+            "joint": "elbow",
+            "limit_nm": 6500.0,
+            "relative_angular_velocity_rad_s": [
+              0.0292347781360149,
+              -0.000109396874904633,
+              0.000233580358326435
+            ],
+            "requested_torque_nm": [
+              -99.3319320678711,
+              0.371787220239639,
+              -0.793671309947968
+            ],
+            "saturation": 0.01089306640625,
+            "stable_requested_torque_nm": [
+              -70.8024520874023,
+              0.227693438529968,
+              -0.546564757823944
+            ]
+          },
+          {
+            "angular_error_rad": 0.0121384980157018,
+            "delivered_torque_nm": [
+              -4.83072757720947,
+              6.64576435089111,
+              -2.11277604103088
+            ],
+            "joint": "wrist",
+            "limit_nm": 380.0,
+            "relative_angular_velocity_rad_s": [
+              0.0510270595550537,
+              -0.0298776924610138,
+              0.0111570646986365
+            ],
+            "requested_torque_nm": [
+              -5.73395490646362,
+              7.62511968612671,
+              -2.61699461936951
+            ],
+            "saturation": 0.0223244039635909,
+            "stable_requested_torque_nm": [
+              -4.83072757720947,
+              6.64576435089111,
+              -2.11277604103088
+            ]
+          }
+        ],
+        "arm_id": "port",
+        "body_count": 3,
+        "constraint_error_m": 5.12460428581107e-05,
+        "contact_body_ids": [],
+        "contact_count": 0,
+        "contact_force_measurement": "sum_of_native_contact_impulse_magnitudes_per_link_per_step_divided_by_dt",
+        "contacts": [],
+        "enabled": true,
+        "fixed_ticks": 963,
+        "generation": 0,
+        "gripped": false,
+        "joint_architecture": "native_generic6dof_hard_limits_with_explicit_finite_torque_motors",
+        "last_cost_us": 69,
+        "last_reason": "outside_forward_shoulder_envelope",
+        "max_constraint_error_m": 5.22839291079435e-05,
+        "max_reach_m": 5.42,
+        "mean_cost_us": 75.4205607476636,
+        "mechanical_limits": [
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "shoulder",
+            "limits_about_initial_frame_rad": [
+              1.70000004768372,
+              1.39999997615814,
+              0.649999976158142
+            ],
+            "reference_relative_basis": [
+              [
+                0.999931454658508,
+                0.00210095173679292,
+                0.0115248877555132
+              ],
+              [
+                -0.00200249208137393,
+                0.99996155500412,
+                -0.00854805111885071
+              ],
+              [
+                -0.011542403139174,
+                0.00852450728416443,
+                0.999897062778473
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              -0.00852461066097021,
+              -0.0115430783480406,
+              0.0021010295022279
+            ]
+          },
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "elbow",
+            "limits_about_initial_frame_rad": [
+              1.35000002384186,
+              0.0,
+              0.0
+            ],
+            "reference_relative_basis": [
+              [
+                1.0,
+                1.3597309589386e-07,
+                1.3178214430809e-07
+              ],
+              [
+                -1.35472006945747e-07,
+                0.999993979930878,
+                -0.00349198281764984
+              ],
+              [
+                -1.32426038135236e-07,
+                0.00349205732345581,
+                0.999994039535522
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              -0.00349206430837512,
+              -1.324268339431e-07,
+              1.35973920123433e-07
+            ]
+          },
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "wrist",
+            "limits_about_initial_frame_rad": [
+              1.5,
+              0.5,
+              0.5
+            ],
+            "reference_relative_basis": [
+              [
+                0.99992835521698,
+                0.0079886494204402,
+                0.00892032589763403
+              ],
+              [
+                -0.0080079585313797,
+                0.999965667724609,
+                0.00213098526000977
+              ],
+              [
+                -0.00890299398452044,
+                -0.00220230221748352,
+                0.999957919120789
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              0.00220230408012867,
+              -0.00890313368290663,
+              0.00798875372856855
+            ]
+          }
+        ],
+        "min_reach_m": 2.05,
+        "pad_world_m": [
+          -3.00981020927429,
+          -0.319019675254822,
+          -4.1800537109375
+        ],
+        "peak_contact_force_n": 0.0,
+        "physical_joint_count": 3,
+        "physics_backend": "RapierPhysicsServer3D",
+        "reach_m": 4.4218316078186,
+        "saturation": 0.0298508945041233,
+        "shoulder_world_m": [
+          -3.04650855064392,
+          0.966098546981812,
+          0.050752155482769
+        ],
+        "state": "reaching",
+        "target_reach_m": 4.41616344451904,
+        "target_world_m": [
+          -3.06875848770142,
+          -0.273907333612442,
+          -4.18760108947754
+        ]
+      },
+      "max_angular_momentum_error_kg_m2_s": 3.72237420082092,
+      "max_com_drift_m": 1.09860695829411e-06,
+      "max_constraint_error_m": 5.22839291079435e-05,
+      "max_hull_angular_velocity_rad_s": 0.0529869869351387,
+      "max_linear_momentum_error_ns": 0.00241034850478172,
+      "peak_angular_momentum_activity_scale_kg_m2_s": 6486.49365377426
+    },
+    {
+      "case": "compliant_landing",
+      "contact_frames": 339,
+      "final": {
+        "actuator_heat_j": 203.83341484577,
+        "actuator_work_j": 60.1566557424127,
+        "actuators": [
+          {
+            "angular_error_rad": 0.0179672185331583,
+            "delivered_torque_nm": [
+              -40.4356460571289,
+              180.757522583008,
+              -114.462959289551
+            ],
+            "joint": "shoulder",
+            "limit_nm": 9000.0,
+            "relative_angular_velocity_rad_s": [
+              0.0113623980432749,
+              -0.0206731408834457,
+              0.00162264052778482
+            ],
+            "requested_torque_nm": [
+              -29.0223903656006,
+              328.758544921875,
+              -86.3702926635742
+            ],
+            "saturation": 0.0241931762695312,
+            "stable_requested_torque_nm": [
+              -40.4356460571289,
+              180.757522583008,
+              -114.462959289551
+            ]
+          },
+          {
+            "angular_error_rad": 0.00848542992025614,
+            "delivered_torque_nm": [
+              2.93406915664673,
+              0.241932466626167,
+              -1.87311482429504
+            ],
+            "joint": "elbow",
+            "limit_nm": 6500.0,
+            "relative_angular_velocity_rad_s": [
+              -0.00100642826873809,
+              -0.000139590352773666,
+              0.000921226106584072
+            ],
+            "requested_torque_nm": [
+              3.77965879440308,
+              0.492291152477264,
+              -3.30590581893921
+            ],
+            "saturation": 0.000536829471588135,
+            "stable_requested_torque_nm": [
+              2.93406915664673,
+              0.241932466626167,
+              -1.87311482429504
+            ]
+          },
+          {
+            "angular_error_rad": 0.0141517650336027,
+            "delivered_torque_nm": [
+              -1.47147011756897,
+              5.68753242492676,
+              -1.84886121749878
+            ],
+            "joint": "wrist",
+            "limit_nm": 380.0,
+            "relative_angular_velocity_rad_s": [
+              0.0139032416045666,
+              -0.0112457014620304,
+              -0.00121309049427509
+            ],
+            "requested_torque_nm": [
+              -1.76898312568665,
+              6.5068473815918,
+              -2.26587176322937
+            ],
+            "saturation": 0.0162075230949803,
+            "stable_requested_torque_nm": [
+              -1.47147011756897,
+              5.68753242492676,
+              -1.84886121749878
+            ]
+          }
+        ],
+        "arm_id": "port",
+        "body_count": 3,
+        "constraint_error_m": 1.72607688000426e-05,
+        "contact_body_ids": [],
+        "contact_count": 0,
+        "contact_force_measurement": "sum_of_native_contact_impulse_magnitudes_per_link_per_step_divided_by_dt",
+        "contacts": [],
+        "enabled": true,
+        "fixed_ticks": 648,
+        "generation": 0,
+        "gripped": false,
+        "joint_architecture": "native_generic6dof_hard_limits_with_explicit_finite_torque_motors",
+        "last_cost_us": 71,
+        "last_reason": "physical_assembly_created",
+        "max_constraint_error_m": 0.000253072881605476,
+        "max_reach_m": 5.42,
+        "mean_cost_us": 88.8904320987654,
+        "mechanical_limits": [
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "shoulder",
+            "limits_about_initial_frame_rad": [
+              1.70000004768372,
+              1.39999997615814,
+              0.649999976158142
+            ],
+            "reference_relative_basis": [
+              [
+                0.999849081039429,
+                0.00259550660848618,
+                0.0171791613101959
+              ],
+              [
+                -0.00251693930476904,
+                0.999986350536346,
+                -0.00459307432174683
+              ],
+              [
+                -0.0171907860785723,
+                0.00454908609390259,
+                0.9998419880867
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              -0.00454910192638636,
+              -0.0171918086707592,
+              0.00259553617797792
+            ]
+          },
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "elbow",
+            "limits_about_initial_frame_rad": [
+              1.35000002384186,
+              0.0,
+              0.0
+            ],
+            "reference_relative_basis": [
+              [
+                0.999999940395355,
+                1.13248825073242e-06,
+                5.81145286560059e-07
+              ],
+              [
+                -1.16707190045418e-06,
+                0.999963760375977,
+                -0.00853106379508972
+              ],
+              [
+                -5.8662948276833e-07,
+                0.00853107869625092,
+                0.999963700771332
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              -0.0085311820730567,
+              -5.86650799050403e-07,
+              1.13252929168084e-06
+            ]
+          },
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "wrist",
+            "limits_about_initial_frame_rad": [
+              1.5,
+              0.5,
+              0.5
+            ],
+            "reference_relative_basis": [
+              [
+                0.999901652336121,
+                0.00934743881225586,
+                0.01044961810112
+              ],
+              [
+                -0.00932561885565519,
+                0.999954164028168,
+                -0.00213947892189026
+              ],
+              [
+                -0.0104691600427032,
+                0.00204172730445862,
+                0.999943196773529
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              -0.00204172870144248,
+              -0.0104693723842502,
+              0.00934759527444839
+            ]
+          }
+        ],
+        "min_reach_m": 2.05,
+        "pad_world_m": [
+          -4.28885126113892,
+          -0.948795795440674,
+          -4.13021421432495
+        ],
+        "peak_contact_force_n": 11473.0142211914,
+        "physical_joint_count": 3,
+        "physics_backend": "RapierPhysicsServer3D",
+        "reach_m": 4.43003940582275,
+        "saturation": 0.0241931762695312,
+        "shoulder_world_m": [
+          -2.57594084739685,
+          0.737232625484467,
+          -0.408857822418213
+        ],
+        "state": "stowed",
+        "target_reach_m": 4.41616344451904,
+        "target_world_m": [
+          -4.36833190917969,
+          -0.90726375579834,
+          -4.09467935562134
+        ]
+      },
+      "final_hull_velocity_m_s": [
+        0.0270172115415335,
+        -0.012911643832922,
+        -0.109489068388939
+      ],
+      "final_rock_velocity_m_s": [
+        -0.00104901404120028,
+        0.000499875517562032,
+        -0.00554106058552861
+      ],
+      "first_contact_s": 2.28333333333333,
+      "hull_contact_frames": 0,
+      "initial_speed_m_s": 0.25,
+      "max_constraint_error_m": 0.000253072881605476,
+      "max_hull_angular_velocity_rad_s": 0.0740605518221855,
+      "max_linear_momentum_error_ns": 0.0114056663587689,
+      "minimum_reach_m": 4.23923063278198,
+      "operating_envelope": "EXPLORATORY_NOT_OWNER_ACCEPTANCE",
+      "peak_hull_acceleration_m_s2": 0.14620381873101
+    },
+    {
+      "case": "compliant_landing",
+      "contact_frames": 269,
+      "final": {
+        "actuator_heat_j": 865.256771629837,
+        "actuator_work_j": 231.540198955052,
+        "actuators": [
+          {
+            "angular_error_rad": 0.0486679263412952,
+            "delivered_torque_nm": [
+              -234.050018310547,
+              526.721862792969,
+              -197.263916015625
+            ],
+            "joint": "shoulder",
+            "limit_nm": 9000.0,
+            "relative_angular_velocity_rad_s": [
+              0.0314604826271534,
+              -0.0596779882907867,
+              -0.0130484253168106
+            ],
+            "requested_torque_nm": [
+              -163.697799682617,
+              922.646911621094,
+              -109.631355285645
+            ],
+            "saturation": 0.0676892293294271,
+            "stable_requested_torque_nm": [
+              -234.050018310547,
+              526.721862792969,
+              -197.263916015625
+            ]
+          },
+          {
+            "angular_error_rad": 0.00605941331014037,
+            "delivered_torque_nm": [
+              -13.0448112487793,
+              -0.718911647796631,
+              13.0878753662109
+            ],
+            "joint": "elbow",
+            "limit_nm": 6500.0,
+            "relative_angular_velocity_rad_s": [
+              0.00545493513345718,
+              0.000343278050422668,
+              -0.00541096180677414
+            ],
+            "requested_torque_nm": [
+              -18.4050369262695,
+              -1.16141867637634,
+              18.2533092498779
+            ],
+            "saturation": 0.00284501589261569,
+            "stable_requested_torque_nm": [
+              -13.0448112487793,
+              -0.718911647796631,
+              13.0878753662109
+            ]
+          },
+          {
+            "angular_error_rad": 0.0370391644537449,
+            "delivered_torque_nm": [
+              -5.06243705749512,
+              15.178050994873,
+              -1.97253751754761
+            ],
+            "joint": "wrist",
+            "limit_nm": 380.0,
+            "relative_angular_velocity_rad_s": [
+              0.0308055728673935,
+              -0.0287312101572752,
+              -0.0155698545277119
+            ],
+            "requested_torque_nm": [
+              -6.16754531860352,
+              17.4094295501709,
+              -2.52255916595459
+            ],
+            "saturation": 0.042424151771947,
+            "stable_requested_torque_nm": [
+              -5.06243705749512,
+              15.178050994873,
+              -1.97253751754761
+            ]
+          }
+        ],
+        "arm_id": "port",
+        "body_count": 3,
+        "constraint_error_m": 1.4019134141563e-05,
+        "contact_body_ids": [],
+        "contact_count": 0,
+        "contact_force_measurement": "sum_of_native_contact_impulse_magnitudes_per_link_per_step_divided_by_dt",
+        "contacts": [],
+        "enabled": true,
+        "fixed_ticks": 564,
+        "generation": 0,
+        "gripped": false,
+        "joint_architecture": "native_generic6dof_hard_limits_with_explicit_finite_torque_motors",
+        "last_cost_us": 66,
+        "last_reason": "physical_assembly_created",
+        "max_constraint_error_m": 0.000497975153848529,
+        "max_reach_m": 5.42,
+        "mean_cost_us": 85.7109929078014,
+        "mechanical_limits": [
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "shoulder",
+            "limits_about_initial_frame_rad": [
+              1.70000004768372,
+              1.39999997615814,
+              0.649999976158142
+            ],
+            "reference_relative_basis": [
+              [
+                0.998852610588074,
+                0.0086323069408536,
+                0.0471050143241882
+              ],
+              [
+                -0.0082282405346632,
+                0.999927878379822,
+                -0.00876563787460327
+              ],
+              [
+                -0.0471772775053978,
+                0.00836807489395142,
+                0.998851537704468
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              -0.00836817268282175,
+              -0.0471964478492737,
+              0.00863271486014128
+            ]
+          },
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "elbow",
+            "limits_about_initial_frame_rad": [
+              1.35000002384186,
+              0.0,
+              0.0
+            ],
+            "reference_relative_basis": [
+              [
+                1.0,
+                2.38418579101562e-07,
+                8.94069671630859e-08
+              ],
+              [
+                -2.27513268669099e-07,
+                0.999981760978699,
+                -0.00606444478034973
+              ],
+              [
+                -1.18164834361778e-07,
+                0.00606445968151093,
+                0.999981701374054
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              -0.00606449693441391,
+              -1.18166994411695e-07,
+              2.38422927623105e-07
+            ]
+          },
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "wrist",
+            "limits_about_initial_frame_rad": [
+              1.5,
+              0.5,
+              0.5
+            ],
+            "reference_relative_basis": [
+              [
+                0.999316811561584,
+                0.0250445902347565,
+                0.0271781980991364
+              ],
+              [
+                -0.0249802246689796,
+                0.99968433380127,
+                -0.00270572304725647
+              ],
+              [
+                -0.0272374786436558,
+                0.00202494859695435,
+                0.99962705373764
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              -0.00202494999393821,
+              -0.0272409003227949,
+              0.0250472594052553
+            ]
+          }
+        ],
+        "min_reach_m": 2.05,
+        "pad_world_m": [
+          -4.51101636886597,
+          -0.671666741371155,
+          -3.14494156837463
+        ],
+        "peak_contact_force_n": 26007.2332763672,
+        "physical_joint_count": 3,
+        "physics_backend": "RapierPhysicsServer3D",
+        "reach_m": 4.42569828033447,
+        "saturation": 0.0676892293294271,
+        "shoulder_world_m": [
+          -1.54616665840149,
+          0.656224846839905,
+          -0.139417886734009
+        ],
+        "state": "stowed",
+        "target_reach_m": 4.41616344451904,
+        "target_world_m": [
+          -4.6778883934021,
+          -0.622235298156738,
+          -2.97848296165466
+        ]
+      },
+      "final_hull_velocity_m_s": [
+        0.110809803009033,
+        -0.0752230733633041,
+        -0.0395903326570988
+      ],
+      "final_rock_velocity_m_s": [
+        -0.004323058295995,
+        0.00231378432363272,
+        -0.0166223403066397
+      ],
+      "first_contact_s": 1.15,
+      "hull_contact_frames": 61,
+      "initial_speed_m_s": 0.5,
+      "max_constraint_error_m": 0.000497975153848529,
+      "max_hull_angular_velocity_rad_s": 0.15570256114006,
+      "max_linear_momentum_error_ns": 0.0177377238869667,
+      "minimum_reach_m": 4.00737905502319,
+      "operating_envelope": "EXPLORATORY_NOT_OWNER_ACCEPTANCE",
+      "peak_hull_acceleration_m_s2": 11.9703680276871
+    },
+    {
+      "case": "compliant_landing",
+      "contact_frames": 294,
+      "final": {
+        "actuator_heat_j": 2699.68482598102,
+        "actuator_work_j": 844.043140882791,
+        "actuators": [
+          {
+            "angular_error_rad": 0.0148906111717224,
+            "delivered_torque_nm": [
+              53.2791519165039,
+              248.791687011719,
+              -154.122619628906
+            ],
+            "joint": "shoulder",
+            "limit_nm": 9000.0,
+            "relative_angular_velocity_rad_s": [
+              0.00269434228539467,
+              -0.110564731061459,
+              -0.00438183499500155
+            ],
+            "requested_torque_nm": [
+              124.984893798828,
+              400.268280029297,
+              -112.190139770508
+            ],
+            "saturation": 0.0330524732801649,
+            "stable_requested_torque_nm": [
+              53.2791519165039,
+              248.791687011719,
+              -154.122619628906
+            ]
+          },
+          {
+            "angular_error_rad": 0.0114512257277966,
+            "delivered_torque_nm": [
+              68.7262573242188,
+              14.4053440093994,
+              -74.6959686279297
+            ],
+            "joint": "elbow",
+            "limit_nm": 6500.0,
+            "relative_angular_velocity_rad_s": [
+              -0.00351770594716072,
+              -0.0007224315777421,
+              0.00380340265110135
+            ],
+            "requested_torque_nm": [
+              96.442268371582,
+              20.1877250671387,
+              -104.778007507324
+            ],
+            "saturation": 0.0157722707895132,
+            "stable_requested_torque_nm": [
+              68.7262573242188,
+              14.4053440093994,
+              -74.6959686279297
+            ]
+          },
+          {
+            "angular_error_rad": 0.01250612270087,
+            "delivered_torque_nm": [
+              2.68324422836304,
+              7.91319036483765,
+              -4.10657930374146
+            ],
+            "joint": "wrist",
+            "limit_nm": 380.0,
+            "relative_angular_velocity_rad_s": [
+              -0.000562570989131927,
+              -0.073750875890255,
+              0.0134509578347206
+            ],
+            "requested_torque_nm": [
+              3.09167551994324,
+              9.14922523498535,
+              -5.00781965255737
+            ],
+            "saturation": 0.024500887017501,
+            "stable_requested_torque_nm": [
+              2.68324422836304,
+              7.91319036483765,
+              -4.10657930374146
+            ]
+          }
+        ],
+        "arm_id": "port",
+        "body_count": 3,
+        "constraint_error_m": 8.64416324475314e-06,
+        "contact_body_ids": [],
+        "contact_count": 0,
+        "contact_force_measurement": "sum_of_native_contact_impulse_magnitudes_per_link_per_step_divided_by_dt",
+        "contacts": [],
+        "enabled": true,
+        "fixed_ticks": 522,
+        "generation": 0,
+        "gripped": false,
+        "joint_architecture": "native_generic6dof_hard_limits_with_explicit_finite_torque_motors",
+        "last_cost_us": 68,
+        "last_reason": "physical_assembly_created",
+        "max_constraint_error_m": 0.000468869955511764,
+        "max_reach_m": 5.42,
+        "mean_cost_us": 83.2605363984674,
+        "mechanical_limits": [
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "shoulder",
+            "limits_about_initial_frame_rad": [
+              1.70000004768372,
+              1.39999997615814,
+              0.649999976158142
+            ],
+            "reference_relative_basis": [
+              [
+                0.999967694282532,
+                -0.00230325758457184,
+                -0.00770679116249084
+              ],
+              [
+                0.00220650201663375,
+                0.999919056892395,
+                -0.0125361084938049
+              ],
+              [
+                0.00773501861840487,
+                0.0125186443328857,
+                0.999891877174377
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              -0.0125189712271094,
+              0.00773570081219077,
+              -0.00230343989096582
+            ]
+          },
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "elbow",
+            "limits_about_initial_frame_rad": [
+              1.35000002384186,
+              0.0,
+              0.0
+            ],
+            "reference_relative_basis": [
+              [
+                1.0,
+                -2.98023223876953e-08,
+                1.49011611938477e-07
+              ],
+              [
+                6.75430982255421e-08,
+                0.999934554100037,
+                -0.0114584267139435
+              ],
+              [
+                -1.60112449520966e-07,
+                0.0114584267139435,
+                0.999934434890747
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              -0.0114586772397161,
+              -1.60122951342601e-07,
+              -2.9804272827505e-08
+            ]
+          },
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "wrist",
+            "limits_about_initial_frame_rad": [
+              1.5,
+              0.5,
+              0.5
+            ],
+            "reference_relative_basis": [
+              [
+                0.999993801116943,
+                0.00254657864570618,
+                0.00241732597351074
+              ],
+              [
+                -0.00251727947033942,
+                0.999924421310425,
+                -0.0120403468608856
+              ],
+              [
+                -0.00244778324849904,
+                0.0120342075824738,
+                0.999924659729004
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              -0.012034498155117,
+              -0.00244796276092529,
+              0.00254676560871303
+            ]
+          }
+        ],
+        "min_reach_m": 2.05,
+        "pad_world_m": [
+          -3.85533308982849,
+          -0.525615870952606,
+          -2.55751132965088
+        ],
+        "peak_contact_force_n": 46577.0910644531,
+        "physical_joint_count": 3,
+        "physics_backend": "RapierPhysicsServer3D",
+        "reach_m": 4.43478584289551,
+        "saturation": 0.0330524732801649,
+        "shoulder_world_m": [
+          -0.653977751731873,
+          -0.0723342895507812,
+          0.477811217308044
+        ],
+        "state": "stowed",
+        "target_reach_m": 4.41616344451904,
+        "target_world_m": [
+          -3.83448028564453,
+          -0.428376436233521,
+          -2.56523180007935
+        ]
+      },
+      "final_hull_velocity_m_s": [
+        0.224604442715645,
+        -0.0760490074753761,
+        0.17522457242012
+      ],
+      "final_rock_velocity_m_s": [
+        -0.00860536191612482,
+        0.00273125804960728,
+        -0.0415659137070179
+      ],
+      "first_contact_s": 0.583333333333333,
+      "hull_contact_frames": 47,
+      "initial_speed_m_s": 1.0,
+      "max_constraint_error_m": 0.000468869955511764,
+      "max_hull_angular_velocity_rad_s": 0.248305678367615,
+      "max_linear_momentum_error_ns": 0.0356453657150269,
+      "minimum_reach_m": 3.39057278633118,
+      "operating_envelope": "EXPLORATORY_NOT_OWNER_ACCEPTANCE",
+      "peak_hull_acceleration_m_s2": 28.222496509552
+    },
+    {
+      "case": "compliant_landing",
+      "contact_frames": 341,
+      "final": {
+        "actuator_heat_j": 7763.91622937107,
+        "actuator_work_j": 2013.21457051897,
+        "actuators": [
+          {
+            "angular_error_rad": 0.168006792664528,
+            "delivered_torque_nm": [
+              634.941162109375,
+              -1335.21557617188,
+              -76.0156860351562
+            ],
+            "joint": "shoulder",
+            "limit_nm": 9000.0,
+            "relative_angular_velocity_rad_s": [
+              -0.0216196291148663,
+              -0.0284632369875908,
+              0.00885568745434284
+            ],
+            "requested_torque_nm": [
+              565.349731445312,
+              -2082.96362304688,
+              -698.575866699219
+            ],
+            "saturation": 0.164494344075521,
+            "stable_requested_torque_nm": [
+              634.941162109375,
+              -1335.21557617188,
+              -76.0156860351562
+            ]
+          },
+          {
+            "angular_error_rad": 0.0145176770165563,
+            "delivered_torque_nm": [
+              77.4312133789062,
+              31.0501441955566,
+              -51.5032424926758
+            ],
+            "joint": "elbow",
+            "limit_nm": 6500.0,
+            "relative_angular_velocity_rad_s": [
+              0.0056188590824604,
+              0.00237995386123657,
+              -0.00255813077092171
+            ],
+            "requested_torque_nm": [
+              107.863494873047,
+              43.4245986938477,
+              -73.5292205810547
+            ],
+            "saturation": 0.0150834268423227,
+            "stable_requested_torque_nm": [
+              77.4312133789062,
+              31.0501441955566,
+              -51.5032424926758
+            ]
+          },
+          {
+            "angular_error_rad": 0.107165805995464,
+            "delivered_torque_nm": [
+              13.3741264343262,
+              -33.4052963256836,
+              -10.3923311233521
+            ],
+            "joint": "wrist",
+            "limit_nm": 380.0,
+            "relative_angular_velocity_rad_s": [
+              0.00018465518951416,
+              -0.020961681380868,
+              0.00268261134624481
+            ],
+            "requested_torque_nm": [
+              16.0954971313477,
+              -38.5538902282715,
+              -11.3166046142578
+            ],
+            "saturation": 0.0985624413741262,
+            "stable_requested_torque_nm": [
+              13.3741264343262,
+              -33.4052963256836,
+              -10.3923311233521
+            ]
+          }
+        ],
+        "arm_id": "port",
+        "body_count": 3,
+        "constraint_error_m": 2.24380419240333e-05,
+        "contact_body_ids": [],
+        "contact_count": 0,
+        "contact_force_measurement": "sum_of_native_contact_impulse_magnitudes_per_link_per_step_divided_by_dt",
+        "contacts": [],
+        "enabled": true,
+        "fixed_ticks": 501,
+        "generation": 0,
+        "gripped": false,
+        "joint_architecture": "native_generic6dof_hard_limits_with_explicit_finite_torque_motors",
+        "last_cost_us": 69,
+        "last_reason": "physical_assembly_created",
+        "max_constraint_error_m": 0.0049388911575079,
+        "max_reach_m": 5.42,
+        "mean_cost_us": 85.8443113772455,
+        "mechanical_limits": [
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "shoulder",
+            "limits_about_initial_frame_rad": [
+              1.70000004768372,
+              1.39999997615814,
+              0.649999976158142
+            ],
+            "reference_relative_basis": [
+              [
+                0.985920071601868,
+                -0.0320872664451599,
+                -0.164109736680984
+              ],
+              [
+                0.0320716053247452,
+                0.999481916427612,
+                -0.00274583697319031
+              ],
+              [
+                0.16411280632019,
+                -0.00255608558654785,
+                0.986438393592834
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              0.00255608838051558,
+              0.16485907137394,
+              -0.0320928767323494
+            ]
+          },
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "elbow",
+            "limits_about_initial_frame_rad": [
+              1.35000002384186,
+              0.0,
+              0.0
+            ],
+            "reference_relative_basis": [
+              [
+                1.0,
+                -6.25848770141602e-07,
+                1.10268592834473e-06
+              ],
+              [
+                5.9921376305283e-07,
+                0.999894618988037,
+                -0.014526903629303
+              ],
+              [
+                -1.07855498754361e-06,
+                0.0145268738269806,
+                0.999894499778748
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              -0.0145273851230741,
+              -1.07866878806817e-06,
+              -6.2591470850748e-07
+            ]
+          },
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "wrist",
+            "limits_about_initial_frame_rad": [
+              1.5,
+              0.5,
+              0.5
+            ],
+            "reference_relative_basis": [
+              [
+                0.994346618652344,
+                -0.0715869665145874,
+                -0.0784230828285217
+              ],
+              [
+                0.0705667063593864,
+                0.99738335609436,
+                -0.0157085359096527
+              ],
+              [
+                0.079342432320118,
+                0.0100857019424438,
+                0.996796488761902
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              -0.0100858733057976,
+              0.07942995429039,
+              -0.0716519057750702
+            ]
+          }
+        ],
+        "min_reach_m": 2.05,
+        "pad_world_m": [
+          -5.24342107772827,
+          -1.35855948925018,
+          -3.05185389518738
+        ],
+        "peak_contact_force_n": 86500.9680175781,
+        "physical_joint_count": 3,
+        "physics_backend": "RapierPhysicsServer3D",
+        "reach_m": 4.43665981292725,
+        "saturation": 0.164494344075521,
+        "shoulder_world_m": [
+          -2.73781275749207,
+          -1.48259806632996,
+          0.607447922229767
+        ],
+        "state": "stowed",
+        "target_reach_m": 4.41616344451904,
+        "target_world_m": [
+          -4.56929492950439,
+          -1.06474685668945,
+          -3.38922524452209
+        ]
+      },
+      "final_hull_velocity_m_s": [
+        0.019634211435914,
+        -0.208957269787788,
+        0.385818690061569
+      ],
+      "final_rock_velocity_m_s": [
+        -0.000887895177584141,
+        0.00774432439357042,
+        -0.0841452106833458
+      ],
+      "first_contact_s": 0.3,
+      "hull_contact_frames": 18,
+      "initial_speed_m_s": 2.0,
+      "max_constraint_error_m": 0.0049388911575079,
+      "max_hull_angular_velocity_rad_s": 0.311091184616089,
+      "max_linear_momentum_error_ns": 0.0878977701067924,
+      "minimum_reach_m": 2.48572468757629,
+      "operating_envelope": "EXPLORATORY_NOT_OWNER_ACCEPTANCE",
+      "peak_hull_acceleration_m_s2": 65.8062529563904
+    },
+    {
+      "applied_internal_torque_nm": 10000,
+      "case": "mechanical_stop",
+      "elbow_limit_rad": 1.35,
+      "final": {
+        "actuator_heat_j": 0.0,
+        "actuator_work_j": 0.0,
+        "actuators": [],
+        "arm_id": "port",
+        "body_count": 3,
+        "constraint_error_m": 5.03067785757594e-05,
+        "contact_body_ids": [],
+        "contact_count": 0,
+        "contact_force_measurement": "sum_of_native_contact_impulse_magnitudes_per_link_per_step_divided_by_dt",
+        "contacts": [],
+        "enabled": false,
+        "fixed_ticks": 243,
+        "generation": 0,
+        "gripped": false,
+        "joint_architecture": "native_generic6dof_hard_limits_with_explicit_finite_torque_motors",
+        "last_cost_us": 17,
+        "last_reason": "physical_assembly_created",
+        "max_constraint_error_m": 0.00454618642106652,
+        "max_reach_m": 5.42,
+        "mean_cost_us": 19.2139917695473,
+        "mechanical_limits": [
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "shoulder",
+            "limits_about_initial_frame_rad": [
+              1.70000004768372,
+              1.39999997615814,
+              0.649999976158142
+            ],
+            "reference_relative_basis": [
+              [
+                0.999593675136566,
+                0.0248110760003328,
+                0.0140365092083812
+              ],
+              [
+                -0.0284482836723328,
+                0.899660766124725,
+                0.435662150382996
+              ],
+              [
+                -0.00181885063648224,
+                -0.435884386301041,
+                0.900000929832458
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              0.451020687818527,
+              -0.00202094041742384,
+              0.0275712683796883
+            ]
+          },
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "elbow",
+            "limits_about_initial_frame_rad": [
+              1.35000002384186,
+              0.0,
+              0.0
+            ],
+            "reference_relative_basis": [
+              [
+                1.00000011920929,
+                -1.2153759598732e-06,
+                6.97746872901917e-06
+              ],
+              [
+                7.07267463440076e-06,
+                0.219669282436371,
+                -0.975574553012848
+              ],
+              [
+                -3.4655766967262e-07,
+                0.975574553012848,
+                0.219669342041016
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              -1.34932160377502,
+              -1.57763327024441e-06,
+              -5.53275322090485e-06
+            ]
+          },
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "wrist",
+            "limits_about_initial_frame_rad": [
+              1.5,
+              0.5,
+              0.5
+            ],
+            "reference_relative_basis": [
+              [
+                0.996408879756927,
+                0.0844490453600883,
+                -0.00615826994180679
+              ],
+              [
+                -0.0589219965040684,
+                0.743771314620972,
+                0.665832221508026
+              ],
+              [
+                0.0608092322945595,
+                -0.663078188896179,
+                0.746076166629791
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              0.724923491477966,
+              0.0813256278634071,
+              0.113057501614094
+            ]
+          }
+        ],
+        "min_reach_m": 2.05,
+        "pad_world_m": [
+          -3.05018997192383,
+          -1.66952085494995,
+          -4.80880737304688
+        ],
+        "peak_contact_force_n": 0.0,
+        "physical_joint_count": 3,
+        "physics_backend": "RapierPhysicsServer3D",
+        "reach_m": 5.63520431518555,
+        "saturation": 0.0,
+        "shoulder_world_m": [
+          -3.04844808578491,
+          0.945616722106934,
+          0.182843565940857
+        ],
+        "state": "stowed",
+        "target_reach_m": 4.41616344451904,
+        "target_world_m": [
+          -3.16279458999634,
+          -0.212378114461899,
+          -4.07724571228027
+        ]
+      },
+      "max_constraint_error_m": 0.00454618642106652,
+      "max_elbow_angle_rad": 1.35281058277929,
+      "max_linear_momentum_error_ns": 0.00210726074874401,
+      "motor_enabled": false,
+      "torque_sign": -1.0
+    },
+    {
+      "applied_internal_torque_nm": 10000,
+      "case": "mechanical_stop",
+      "elbow_limit_rad": 1.35,
+      "final": {
+        "actuator_heat_j": 0.0,
+        "actuator_work_j": 0.0,
+        "actuators": [],
+        "arm_id": "port",
+        "body_count": 3,
+        "constraint_error_m": 0.000275192898698151,
+        "contact_body_ids": [],
+        "contact_count": 0,
+        "contact_force_measurement": "sum_of_native_contact_impulse_magnitudes_per_link_per_step_divided_by_dt",
+        "contacts": [],
+        "enabled": false,
+        "fixed_ticks": 243,
+        "generation": 0,
+        "gripped": false,
+        "joint_architecture": "native_generic6dof_hard_limits_with_explicit_finite_torque_motors",
+        "last_cost_us": 24,
+        "last_reason": "physical_assembly_created",
+        "max_constraint_error_m": 0.00458073709160089,
+        "max_reach_m": 5.42,
+        "mean_cost_us": 17.7572016460905,
+        "mechanical_limits": [
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "shoulder",
+            "limits_about_initial_frame_rad": [
+              1.70000004768372,
+              1.39999997615814,
+              0.649999976158142
+            ],
+            "reference_relative_basis": [
+              [
+                0.996025621891022,
+                -0.0434502698481083,
+                0.0777503326535225
+              ],
+              [
+                0.0599893480539322,
+                0.972506046295166,
+                -0.225018560886383
+              ],
+              [
+                -0.0658355504274368,
+                0.228788435459137,
+                0.971247434616089
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              -0.230832919478416,
+              -0.0676809996366501,
+              -0.0446489714086056
+            ]
+          },
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "elbow",
+            "limits_about_initial_frame_rad": [
+              1.35000002384186,
+              0.0,
+              0.0
+            ],
+            "reference_relative_basis": [
+              [
+                0.999999940395355,
+                2.17556953430176e-06,
+                5.94183802604675e-06
+              ],
+              [
+                -6.26649989499128e-06,
+                0.218565538525581,
+                0.975822389125824
+              ],
+              [
+                8.08116226380662e-07,
+                -0.975822389125824,
+                0.218565568327904
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              1.35045266151428,
+              3.69736289940192e-06,
+              9.9538547146949e-06
+            ]
+          },
+          {
+            "constraint": "native_generic6dof_angular_limit",
+            "joint": "wrist",
+            "limits_about_initial_frame_rad": [
+              1.5,
+              0.5,
+              0.5
+            ],
+            "reference_relative_basis": [
+              [
+                0.985334694385529,
+                0.00389519333839417,
+                0.17058852314949
+              ],
+              [
+                -0.134636014699936,
+                0.631931364536285,
+                0.763240456581116
+              ],
+              [
+                -0.104827284812927,
+                -0.775014698505402,
+                0.623188376426697
+              ]
+            ],
+            "relative_euler_yxz_rad": [
+              0.886738359928131,
+              -0.166651114821434,
+              0.00616387184709311
+            ]
+          }
+        ],
+        "min_reach_m": 2.05,
+        "pad_world_m": [
+          -2.8312292098999,
+          1.66027879714966,
+          -0.957469344139099
+        ],
+        "peak_contact_force_n": 0.0,
+        "physical_joint_count": 3,
+        "physics_backend": "RapierPhysicsServer3D",
+        "reach_m": 1.10652947425842,
+        "saturation": 0.0,
+        "shoulder_world_m": [
+          -3.0615828037262,
+          0.90191775560379,
+          -0.185308009386063
+        ],
+        "state": "stowed",
+        "target_reach_m": 4.41616344451904,
+        "target_world_m": [
+          -2.84626793861389,
+          -0.364796936511993,
+          -4.41040420532227
+        ]
+      },
+      "max_constraint_error_m": 0.00458073709160089,
+      "max_elbow_angle_rad": 1.37568753420905,
+      "max_linear_momentum_error_ns": 0.00615785736590624,
+      "motor_enabled": false,
+      "torque_sign": 1.0
+    }
+  ],
+  "acceptance_scope": "bounded Linux native articulation and contact experiments; browser/Windows/gameplay have separate integration receipts",
+  "owner_acceptance": "NOT_RUN"
+}

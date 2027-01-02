@@ -1,0 +1,566 @@
+{
+  "backend_3d": "RapierPhysicsServer3D",
+  "checks": 176,
+  "evidence_kind": "headless_actual_Rapier_functional_not_owner_performance",
+  "failures": [
+    "native_world_inertia_after_steps_fixture",
+    "native_world_inertia_after_steps_fixture/chunk_0003",
+    "native_world_inertia_after_steps_fixture/chunk_0004",
+    "native_world_inertia_after_steps_fixture/chunk_0005",
+    "native_world_inertia_after_steps_fixture/chunk_0007",
+    "native_world_inertia_after_steps_fixture/chunk_0008",
+    "native_world_inertia_after_steps_fixture/chunk_0009",
+    "native_world_inertia_after_steps_fixture/chunk_0010",
+    "native_world_inertia_after_steps_fixture/chunk_0011",
+    "native_world_inertia_after_steps_fixture/chunk_0012",
+    "native_world_inertia_after_steps_fixture/chunk_0013",
+    "native_world_inertia_after_steps_fixture/chunk_0014",
+    "native_world_inertia_after_steps_fixture/chunk_0015"
+  ],
+  "metrics": {
+    "backend": "RapierPhysicsServer3D",
+    "engine": {
+      "build": "official",
+      "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "hex": 263938,
+      "major": 4,
+      "minor": 7,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.7.2-stable (official)",
+      "timestamp": 0
+    },
+    "first_split": {
+      "asteroid_id": "fixture",
+      "cell_id": 16,
+      "damage_fraction": 1.0,
+      "damage_work_j": 3680000.0,
+      "detached_cell_count": 3,
+      "detached_count": 3,
+      "detached_mass_kg": 76162.4208984375,
+      "dissipated_energy_j": 3680000.12614583,
+      "event_cost_ms": 3.312,
+      "final_angular_error_nms": [
+        0.09661865234375,
+        0.0113525390625,
+        0.125
+      ],
+      "final_linear_error_ns": [
+        -0.125,
+        -0.03125,
+        -0.0625
+      ],
+      "fracture_release_budget_j": 320000.0,
+      "fracture_release_j": 319999.873854169,
+      "fragments": [
+        {
+          "body": "RigidBody3D",
+          "cells": 1,
+          "center_world_m": [
+            0.228829741477966,
+            -2.12942504882812,
+            4.89625358581543
+          ],
+          "id": "fixture/chunk_0001",
+          "mass_kg": 28541.892578125
+        },
+        {
+          "body": "RigidBody3D",
+          "cells": 1,
+          "center_world_m": [
+            0.0391954258084297,
+            1.10195302963257,
+            4.92524003982544
+          ],
+          "id": "fixture/chunk_0002",
+          "mass_kg": 16172.0439453125
+        },
+        {
+          "body": "RigidBody3D",
+          "cells": 1,
+          "center_world_m": [
+            -3.80422234535217,
+            -0.644433796405792,
+            2.73247647285461
+          ],
+          "id": "fixture/chunk_0003",
+          "mass_kg": 31448.484375
+        }
+      ],
+      "hit": true,
+      "impact_position": [
+        -0.0733309611678123,
+        0.0508757159113884,
+        5.98486709594727
+      ],
+      "impact_position_m": [
+        -0.0733309611678123,
+        0.0508757159113884,
+        5.98486709594727
+      ],
+      "physics_tick": 3,
+      "reason": "material_detached",
+      "split_angular_error_nms": [
+        0.125,
+        -0.0625,
+        0.0625
+      ],
+      "split_linear_error_ns": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "split_mass_error_kg": -0.0166015625,
+      "supplied_energy_j": 4000000.0,
+      "supplied_impulse_ns": [
+        0.0,
+        0.0,
+        -4000.0
+      ],
+      "tool_impulse_ns": [
+        0.0,
+        0.0,
+        -4000.0
+      ]
+    },
+    "fixture_final_stats": {
+      "active_bodies": 16,
+      "asteroid_count": 1,
+      "asteroids": 1,
+      "collision_shapes": 28,
+      "density": "standard",
+      "detached_cells": 15,
+      "detached_mass_kg": 430382.854492188,
+      "fracture_release_j": 1599999.90104386,
+      "fragment_count": 15,
+      "fragment_limit": 15,
+      "fragments": 15,
+      "generation_ms": 0.0,
+      "hit_count": 6,
+      "initial_mass_kg": 772247.5625,
+      "last_destruction_ms": 0.31,
+      "mass_error_kg": -0.0205078125,
+      "material_cells": 28,
+      "maximum_destruction_ms": 3.312,
+      "represented_mass_kg": 772247.541992188,
+      "rigid_bodies": 16,
+      "seed": 1701,
+      "sleeping_bodies": 0,
+      "split_angular_relative_error": 0.000000446190803495923,
+      "split_linear_relative_error": 0.0000000657311180085613
+    },
+    "mesh_all_cell_vertices": 3240,
+    "mesh_attached_vertices": 900,
+    "native_inertia_diagnostic": [
+      {
+        "declared_impulse_response_error": 0.00000000102305497406974,
+        "declared_principal": [
+          3145405.25,
+          6385689.0,
+          6161257.0
+        ],
+        "direct_frame_tensor_error": 0.035342395895823,
+        "direct_impulse_response_error": 0.00000249912341132585,
+        "id": "fixture",
+        "native_inverse_principal": [
+          0.000000317924047976703,
+          0.00000015660016572383,
+          0.00000016230454491506
+        ],
+        "node_direct_frame_error": 0.0,
+        "node_tensor_error": 0.0353423197611051,
+        "spin": [
+          0.0104252956807613,
+          0.0396801009774208,
+          -0.0415551364421844
+        ]
+      },
+      {
+        "declared_impulse_response_error": 0.0000000294003434930801,
+        "declared_principal": [
+          39905.046875,
+          81768.3359375,
+          92252.3828125
+        ],
+        "direct_frame_tensor_error": 0.0000103016078962381,
+        "direct_impulse_response_error": 0.000000023340037458297,
+        "id": "fixture/chunk_0001",
+        "native_inverse_principal": [
+          0.0000250594875979004,
+          0.0000122296733024996,
+          0.0000108398280644906
+        ],
+        "node_direct_frame_error": 0.0,
+        "node_tensor_error": 0.0000102025162083123,
+        "spin": [
+          -0.156399726867676,
+          0.340982645750046,
+          0.0717104002833366
+        ]
+      },
+      {
+        "declared_impulse_response_error": 0.00000000878607941956489,
+        "declared_principal": [
+          17753.068359375,
+          31749.810546875,
+          39060.2265625
+        ],
+        "direct_frame_tensor_error": 0.00000217923571269166,
+        "direct_impulse_response_error": 0.0000000273751812329692,
+        "id": "fixture/chunk_0002",
+        "native_inverse_principal": [
+          0.0000563282919756602,
+          0.0000314962526317686,
+          0.0000256014900514856
+        ],
+        "node_direct_frame_error": 0.0,
+        "node_tensor_error": 0.00000217339308737548,
+        "spin": [
+          0.00856221187859774,
+          0.025671798735857,
+          -0.000125578604638577
+        ]
+      },
+      {
+        "declared_impulse_response_error": 0.00000000312375081357175,
+        "declared_principal": [
+          68722.609375,
+          101004.4375,
+          64395.6875
+        ],
+        "direct_frame_tensor_error": 0.369541894530486,
+        "direct_impulse_response_error": 0.00241580489091575,
+        "id": "fixture/chunk_0003",
+        "native_inverse_principal": [
+          0.0000145512522067293,
+          0.0000099005546871922,
+          0.0000155289908434497
+        ],
+        "node_direct_frame_error": 0.0,
+        "node_tensor_error": 0.369541925268868,
+        "spin": [
+          -0.00741466693580151,
+          0.0665675401687622,
+          0.0275282841175795
+        ]
+      },
+      {
+        "declared_impulse_response_error": 0.0000000139407045907092,
+        "declared_principal": [
+          128399.6328125,
+          183462.640625,
+          114043.15625
+        ],
+        "direct_frame_tensor_error": 0.377346914457098,
+        "direct_impulse_response_error": 0.00130062643438578,
+        "id": "fixture/chunk_0004",
+        "native_inverse_principal": [
+          0.00000778818412072724,
+          0.00000545070088264765,
+          0.00000876861031429144
+        ],
+        "node_direct_frame_error": 0.0,
+        "node_tensor_error": 0.377346967796761,
+        "spin": [
+          -0.0272994711995125,
+          0.0281232334673405,
+          -0.0523634850978851
+        ]
+      },
+      {
+        "declared_impulse_response_error": 0.00000000525289856057043,
+        "declared_principal": [
+          191531.65625,
+          88072.734375,
+          213836.828125
+        ],
+        "direct_frame_tensor_error": 0.553579125568727,
+        "direct_impulse_response_error": 0.00128866801969707,
+        "id": "fixture/chunk_0005",
+        "native_inverse_principal": [
+          0.00000522106893185992,
+          0.0000113542519102339,
+          0.00000467646304969094
+        ],
+        "node_direct_frame_error": 0.0,
+        "node_tensor_error": 0.553579125568727,
+        "spin": [
+          0.0818252861499786,
+          0.0791704207658768,
+          -0.0376738607883453
+        ]
+      },
+      {
+        "declared_impulse_response_error": 0.00000000181099735208079,
+        "declared_principal": [
+          92896.6796875,
+          119167.203125,
+          144763.953125
+        ],
+        "direct_frame_tensor_error": 0.00000116944012596591,
+        "direct_impulse_response_error": 0.000000000780937703392937,
+        "id": "fixture/chunk_0006",
+        "native_inverse_principal": [
+          0.0000107646474134526,
+          0.00000839157019072445,
+          0.00000690779688738985
+        ],
+        "node_direct_frame_error": 0.0,
+        "node_tensor_error": 0.00000105536109840818,
+        "spin": [
+          0.025168776512146,
+          0.0100096510723233,
+          -0.0295311734080315
+        ]
+      },
+      {
+        "declared_impulse_response_error": 0.0000000395126704688664,
+        "declared_principal": [
+          13268.8388671875,
+          37673.84765625,
+          32276.94921875
+        ],
+        "direct_frame_tensor_error": 0.147592884978324,
+        "direct_impulse_response_error": 0.00194810540415347,
+        "id": "fixture/chunk_0007",
+        "native_inverse_principal": [
+          0.0000753645435906947,
+          0.0000265436119661899,
+          0.0000309818606183399
+        ],
+        "node_direct_frame_error": 0.0,
+        "node_tensor_error": 0.147592949374412,
+        "spin": [
+          0.171630352735519,
+          0.145515859127045,
+          0.111248806118965
+        ]
+      },
+      {
+        "declared_impulse_response_error": 0.0000000389182517324116,
+        "declared_principal": [
+          21767.75390625,
+          68547.1953125,
+          55398.61328125
+        ],
+        "direct_frame_tensor_error": 0.21006695517906,
+        "direct_impulse_response_error": 0.00112353207077831,
+        "id": "fixture/chunk_0008",
+        "native_inverse_principal": [
+          0.000045939512347104,
+          0.0000145884887388092,
+          0.0000180509941856144
+        ],
+        "node_direct_frame_error": 0.0,
+        "node_tensor_error": 0.21006693933648,
+        "spin": [
+          0.0312987640500069,
+          0.0419058427214622,
+          -0.0268742628395557
+        ]
+      },
+      {
+        "declared_impulse_response_error": 0.00000000289871815439824,
+        "declared_principal": [
+          119179.34375,
+          70684.03125,
+          109738.9140625
+        ],
+        "direct_frame_tensor_error": 0.378245056522569,
+        "direct_impulse_response_error": 0.00197489443235099,
+        "id": "fixture/chunk_0009",
+        "native_inverse_principal": [
+          0.00000839071617519949,
+          0.0000141474665724672,
+          0.00000911253755475627
+        ],
+        "node_direct_frame_error": 0.0,
+        "node_tensor_error": 0.378244930285801,
+        "spin": [
+          0.0264192540198565,
+          -0.04737189412117,
+          -0.0429932400584221
+        ]
+      },
+      {
+        "declared_impulse_response_error": 0.00000000671586253275791,
+        "declared_principal": [
+          12984.6064453125,
+          36961.1171875,
+          28122.783203125
+        ],
+        "direct_frame_tensor_error": 0.247144121124875,
+        "direct_impulse_response_error": 0.00375744956545532,
+        "id": "fixture/chunk_0010",
+        "native_inverse_principal": [
+          0.0000770142723922618,
+          0.0000270554592134431,
+          0.0000355583579221275
+        ],
+        "node_direct_frame_error": 0.0,
+        "node_tensor_error": 0.247144066305333,
+        "spin": [
+          0.0295500308275223,
+          0.0468339622020721,
+          -0.0305902305990458
+        ]
+      },
+      {
+        "declared_impulse_response_error": 0.0000000302644025396148,
+        "declared_principal": [
+          8198.0595703125,
+          22684.12890625,
+          17781.76171875
+        ],
+        "direct_frame_tensor_error": 0.257301770626098,
+        "direct_impulse_response_error": 0.00314727961085737,
+        "id": "fixture/chunk_0011",
+        "native_inverse_principal": [
+          0.000121980083349627,
+          0.0000440836847701576,
+          0.0000562373970751651
+        ],
+        "node_direct_frame_error": 0.0,
+        "node_tensor_error": 0.2573015343364,
+        "spin": [
+          -0.197562217712402,
+          0.261268824338913,
+          0.0442420914769173
+        ]
+      },
+      {
+        "declared_impulse_response_error": 0.0000000207467643065229,
+        "declared_principal": [
+          59196.40234375,
+          109839.90625,
+          95998.4765625
+        ],
+        "direct_frame_tensor_error": 0.126446643959018,
+        "direct_impulse_response_error": 0.000518471468240023,
+        "id": "fixture/chunk_0012",
+        "native_inverse_principal": [
+          0.0000168929182109423,
+          0.00000910415928956354,
+          0.0000104168320831377
+        ],
+        "node_direct_frame_error": 0.0,
+        "node_tensor_error": 0.126446768857269,
+        "spin": [
+          -0.034401997923851,
+          0.057152483612299,
+          -0.055947620421648
+        ]
+      },
+      {
+        "declared_impulse_response_error": 0.0000000380049236525792,
+        "declared_principal": [
+          22635.37109375,
+          45255.80859375,
+          34863.88671875
+        ],
+        "direct_frame_tensor_error": 0.230428442682862,
+        "direct_impulse_response_error": 0.00242222030647099,
+        "id": "fixture/chunk_0013",
+        "native_inverse_principal": [
+          0.0000441786432929803,
+          0.0000220966103370301,
+          0.0000286829745164141
+        ],
+        "node_direct_frame_error": 0.0,
+        "node_tensor_error": 0.230428576418522,
+        "spin": [
+          0.0242989398539066,
+          0.043970625847578,
+          -0.0233718119561672
+        ]
+      },
+      {
+        "declared_impulse_response_error": 0.00000000143997802570794,
+        "declared_principal": [
+          36680.21875,
+          73878.546875,
+          66438.7421875
+        ],
+        "direct_frame_tensor_error": 0.10168040437132,
+        "direct_impulse_response_error": 0.000674758455716074,
+        "id": "fixture/chunk_0014",
+        "native_inverse_principal": [
+          0.000027262651201454,
+          0.0000135357295221183,
+          0.0000150514588312944
+        ],
+        "node_direct_frame_error": 0.0,
+        "node_tensor_error": 0.101680595160068,
+        "spin": [
+          0.0263896808028221,
+          0.0439704284071922,
+          -0.0212444514036179
+        ]
+      },
+      {
+        "declared_impulse_response_error": 0.0000000160450550623636,
+        "declared_principal": [
+          160598.59375,
+          219276.296875,
+          121971.625
+        ],
+        "direct_frame_tensor_error": 0.438764139167853,
+        "direct_impulse_response_error": 0.00105141184758395,
+        "id": "fixture/chunk_0015",
+        "native_inverse_principal": [
+          0.00000622670449956786,
+          0.00000456045654573245,
+          0.00000819862816570094
+        ],
+        "node_direct_frame_error": 0.0,
+        "node_tensor_error": 0.438764130010113,
+        "spin": [
+          0.060287207365036,
+          0.0306664071977139,
+          -0.0218047313392162
+        ]
+      }
+    ],
+    "partition_relative_inertia_error": 0.000000061865853327107,
+    "partition_relative_mass_error": 0.0000000094134503801875,
+    "standard_field": {
+      "active_bodies": 26,
+      "asteroid_count": 26,
+      "asteroids": 26,
+      "collision_shapes": 514,
+      "density": "standard",
+      "detached_cells": 0,
+      "detached_mass_kg": 0.0,
+      "fracture_release_j": 0.0,
+      "fragment_count": 0,
+      "fragment_limit": 96,
+      "fragments": 0,
+      "generation_ms": 1599.238,
+      "hit_count": 0,
+      "initial_mass_kg": 646293429.6875,
+      "last_destruction_ms": 0.0,
+      "mass_error_kg": 0.0,
+      "material_cells": 514,
+      "maximum_destruction_ms": 0.0,
+      "represented_mass_kg": 646293429.6875,
+      "rigid_bodies": 26,
+      "seed": 1701,
+      "sleeping_bodies": 0,
+      "split_angular_relative_error": 0.0,
+      "split_linear_relative_error": 0.0
+    },
+    "sustained_native_angular_error_nms": [
+      190.353515625,
+      495.4375,
+      217.6875
+    ],
+    "sustained_native_angular_relative_error": 0.000822255537230929,
+    "sustained_native_linear_error_ns": [
+      0.625,
+      0.40625,
+      -0.125
+    ]
+  },
+  "passed": false,
+  "suite": "ASTROMECHA asteroid material qualification"
+}

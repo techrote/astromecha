@@ -1,0 +1,1589 @@
+{
+  "schema_version": 1,
+  "source_commit": "f396a3e10cb2918039cc95e67dd8db8dfaa44ffd",
+  "source_tree": "8310c83ac71f6fd4a052d585419db4a0554dc1d6",
+  "browser": "firefox",
+  "rendering": "standard",
+  "status": "FAIL_RETAINED",
+  "artifact_provenance": {
+    "artifact_id": 16660801327,
+    "run_id": 49076563140,
+    "archive_bytes": 161062463,
+    "archive_sha256": "495b90505de1edc9bf9d4191a40523ee90c6615d5ccfd7e81bf52d56c6a85271",
+    "source_verified_from_export_summary": true
+  },
+  "error": "TimeoutError('Page.wait_for_function: Timeout 15000ms exceeded.')",
+  "cause": "After successful real transverse staging, both ordinary I requests repeated a camera aim that missed actual material. The actual arm admission reported reach_refused/no_surface; the arm remained physically stowed, rather than acquiring a material reference.",
+  "staged": {
+    "physics_tick": 18530,
+    "speed_m_s": 0.0279677100479603,
+    "arms": {
+      "arms": [
+        {
+          "arm": {
+            "actuator_heat_j": 5768.60614933068,
+            "actuator_work_j": 11524.5235215597,
+            "actuators": [
+              {
+                "angular_error_rad": 0.00762720173224807,
+                "delivered_pair_work_j": -0.275536378224691,
+                "delivered_torque_nm": [
+                  -201.72282409668,
+                  72.5081176757812,
+                  -113.625335693359
+                ],
+                "joint": "shoulder",
+                "limit_nm": 9000,
+                "native_final_relative_angular_velocity_rad_s": [
+                  0.0475106537342072,
+                  -0.0170789863914251,
+                  0.0252480451017618
+                ],
+                "native_initial_relative_angular_velocity_rad_s": [
+                  0.0779818296432495,
+                  -0.0273748897016048,
+                  0.0145881492644548
+                ],
+                "relative_angular_velocity_rad_s": [
+                  0.077995166182518,
+                  -0.0273884907364845,
+                  0.0146149666979909
+                ],
+                "requested_torque_nm": [
+                  -342.905883789062,
+                  120.212425231934,
+                  -64.234489440918
+                ],
+                "saturation": 0.0269568108452691,
+                "stable_requested_torque_nm": [
+                  -201.72282409668,
+                  72.5081176757812,
+                  -113.625335693359
+                ],
+                "work_measurement": "immediate_native_torque_pair_boundary_at_fixed_dt"
+              },
+              {
+                "angular_error_rad": 0.00859708525240421,
+                "delivered_pair_work_j": -5.39994177718957e-05,
+                "delivered_torque_nm": [
+                  0.125293865799904,
+                  0.90696769952774,
+                  -0.252696573734283
+                ],
+                "joint": "elbow",
+                "limit_nm": 6500,
+                "native_final_relative_angular_velocity_rad_s": [
+                  0.0303629040718079,
+                  -0.0106593426316977,
+                  -0.0105825401842594
+                ],
+                "native_initial_relative_angular_velocity_rad_s": [
+                  0.0303466990590096,
+                  -0.0107604376971722,
+                  -0.0105518056079745
+                ],
+                "relative_angular_velocity_rad_s": [
+                  -6.847083568573e-05,
+                  -0.000487998127937317,
+                  0.000137699767947197
+                ],
+                "requested_torque_nm": [
+                  0.183359324932098,
+                  1.2692254781723,
+                  -0.362826317548752
+                ],
+                "saturation": 0.000146125059861403,
+                "stable_requested_torque_nm": [
+                  0.125293865799904,
+                  0.90696769952774,
+                  -0.252696573734283
+                ],
+                "work_measurement": "immediate_native_torque_pair_boundary_at_fixed_dt"
+              },
+              {
+                "angular_error_rad": 0.001381067908369,
+                "delivered_pair_work_j": -0.00278150538603465,
+                "delivered_torque_nm": [
+                  -3.6691951751709,
+                  0.717771530151367,
+                  -0.813154697418213
+                ],
+                "joint": "wrist",
+                "limit_nm": 380,
+                "native_final_relative_angular_velocity_rad_s": [
+                  0.0390136390924454,
+                  -0.00769058987498283,
+                  0.00873922556638718
+                ],
+                "native_initial_relative_angular_velocity_rad_s": [
+                  0.0444003716111183,
+                  -0.00864908657968044,
+                  0.0109251756221056
+                ],
+                "relative_angular_velocity_rad_s": [
+                  0.044408455491066,
+                  -0.00858842581510544,
+                  0.0109077384695411
+                ],
+                "requested_torque_nm": [
+                  -4.21864223480225,
+                  0.815538346767426,
+                  -1.03612160682678
+                ],
+                "saturation": 0.0100688112409491,
+                "stable_requested_torque_nm": [
+                  -3.6691951751709,
+                  0.717771530151367,
+                  -0.813154697418213
+                ],
+                "work_measurement": "immediate_native_torque_pair_boundary_at_fixed_dt"
+              }
+            ],
+            "arm_id": "port",
+            "body_count": 3,
+            "constraint_error_m": 0.00117165106348693,
+            "contact_body_ids": [],
+            "contact_count": 0,
+            "contact_force_measurement": "sum_of_native_contact_impulse_magnitudes_per_link_per_step_divided_by_dt",
+            "contacts": [],
+            "enabled": true,
+            "first_force_bearing_contact_receipt": {
+              "arm_generation": 2,
+              "arm_id": "port",
+              "contacts": [
+                {
+                  "collider_id": 101317611195,
+                  "collider_world_position_m": [
+                    -3.49593806266785,
+                    -0.817597508430481,
+                    4.76837158203125e-07
+                  ],
+                  "impulse_ns": [
+                    -2.9257249479997e-05,
+                    -5.35512162969098e-06,
+                    -8.76527118682861
+                  ],
+                  "link": "PortContactPad",
+                  "link_id": 118749139604,
+                  "link_world_position_m": [
+                    -3.49589085578918,
+                    -0.817789614200592,
+                    3.27825546264648e-07
+                  ],
+                  "native_contact_coordinate_frame": "world_Rapier0.36.1",
+                  "native_contact_velocity_phase": "post_solver_contact_callback",
+                  "normal_world": [
+                    3.33786010742188e-06,
+                    6.10947608947754e-07,
+                    1
+                  ],
+                  "observation_physics_tick": 7340,
+                  "post_solver_collider_point_velocity_m_s": [
+                    -4.67233303425019e-06,
+                    -8.61698390508536e-06,
+                    -1.17579111247323e-05
+                  ],
+                  "post_solver_link_point_velocity_m_s": [
+                    -0.0421378314495087,
+                    -0.0953130349516869,
+                    0.012430340051651
+                  ],
+                  "post_solver_normal_closing_speed_m_s": 0,
+                  "post_solver_relative_point_speed_m_s": 0.104942552745342,
+                  "post_solver_relative_point_velocity_m_s": [
+                    -0.0421331599354744,
+                    -0.0953044146299362,
+                    0.0124420979991555
+                  ],
+                  "post_solver_signed_normal_speed_m_s": 0.0124418986961246,
+                  "previous_tick_estimate": {
+                    "available": true,
+                    "collider_point_velocity_m_s": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "collider_point_world_m": [
+                      -3.49593782424927,
+                      -0.817597508430481,
+                      4.76837158203125e-07
+                    ],
+                    "link_point_velocity_m_s": [
+                      0.00228799763135612,
+                      0.00210334826260805,
+                      -0.154813468456268
+                    ],
+                    "link_point_world_m": [
+                      -3.49567985534668,
+                      -0.817327618598938,
+                      0.00159728527069092
+                    ],
+                    "method": "same_material_points_reconstructed_from_previous_native_rigid_state_not_exact_TOI",
+                    "normal_closing_speed_m_s": 0.154813453555107,
+                    "normal_world": [
+                      3.33786033479555e-06,
+                      6.18398246388097e-07,
+                      1
+                    ],
+                    "observation_tick": 7340,
+                    "relative_point_speed_m_s": 0.154844656586647,
+                    "relative_point_velocity_m_s": [
+                      0.00228799763135612,
+                      0.00210334826260805,
+                      -0.154813468456268
+                    ],
+                    "sample_interval_s": 0.0166666666666667,
+                    "sample_tick": 7339,
+                    "signed_normal_speed_m_s": -0.154813453555107
+                  },
+                  "reported_local_normal": [
+                    3.33786010742188e-06,
+                    6.10947608947754e-07,
+                    1
+                  ],
+                  "reported_local_position_m": [
+                    -3.49589085578918,
+                    -0.817789614200592,
+                    3.27825546264648e-07
+                  ],
+                  "step_mean_force_n": 525.916271209717
+                }
+              ],
+              "gripped_at_observation": false,
+              "hull_native_at_observation": {
+                "angular_velocity_rad_s": [
+                  -2.11839960684301e-06,
+                  1.17750169010833e-05,
+                  -3.73134571418632e-05
+                ],
+                "linear_velocity_m_s": [
+                  -0.00104995397850871,
+                  0.00395137118175626,
+                  -0.154662847518921
+                ],
+                "phase": "current_native_state_at_arm_observation_not_contact_TOI"
+              },
+              "impulse_epsilon_ns": 1e-06,
+              "native_velocity_phase": "post_solver_contact_callback",
+              "observation_physics_tick": 7340
+            },
+            "first_native_contact_receipt": {
+              "arm_generation": 2,
+              "arm_id": "port",
+              "contacts": [
+                {
+                  "collider_id": 101317611195,
+                  "collider_world_position_m": [
+                    -3.49593806266785,
+                    -0.817597508430481,
+                    4.76837158203125e-07
+                  ],
+                  "impulse_ns": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "link": "PortContactPad",
+                  "link_id": 118749139604,
+                  "link_world_position_m": [
+                    -3.49590229988098,
+                    -0.817555963993073,
+                    0.0170845985412598
+                  ],
+                  "native_contact_coordinate_frame": "world_Rapier0.36.1",
+                  "native_contact_velocity_phase": "post_solver_contact_callback",
+                  "normal_world": [
+                    3.33786010742188e-06,
+                    6.10947608947754e-07,
+                    1
+                  ],
+                  "observation_physics_tick": 7333,
+                  "post_solver_collider_point_velocity_m_s": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "post_solver_link_point_velocity_m_s": [
+                    0.00213643978349864,
+                    0.00249318964779377,
+                    -0.15485343337059
+                  ],
+                  "post_solver_normal_closing_speed_m_s": 0.154853418469429,
+                  "post_solver_relative_point_speed_m_s": 0.154888242483139,
+                  "post_solver_relative_point_velocity_m_s": [
+                    0.00213643978349864,
+                    0.00249318964779377,
+                    -0.15485343337059
+                  ],
+                  "post_solver_signed_normal_speed_m_s": -0.154853418469429,
+                  "previous_tick_estimate": {
+                    "available": true,
+                    "collider_point_velocity_m_s": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "collider_point_world_m": [
+                      -3.49593782424927,
+                      -0.817597508430481,
+                      4.76837158203125e-07
+                    ],
+                    "link_point_velocity_m_s": [
+                      0.00213865470141172,
+                      0.00248770951293409,
+                      -0.154776066541672
+                    ],
+                    "link_point_world_m": [
+                      -3.49593806266785,
+                      -0.817597508430481,
+                      0.0196662247180939
+                    ],
+                    "method": "same_material_points_reconstructed_from_previous_native_rigid_state_not_exact_TOI",
+                    "normal_closing_speed_m_s": 0.154776051640511,
+                    "normal_world": [
+                      3.33786033479555e-06,
+                      6.18398246388097e-07,
+                      1
+                    ],
+                    "observation_tick": 7333,
+                    "relative_point_speed_m_s": 0.154810830950737,
+                    "relative_point_velocity_m_s": [
+                      0.00213865470141172,
+                      0.00248770951293409,
+                      -0.154776066541672
+                    ],
+                    "sample_interval_s": 0.0166666666666667,
+                    "sample_tick": 7332,
+                    "signed_normal_speed_m_s": -0.154776051640511
+                  },
+                  "reported_local_normal": [
+                    3.33786010742188e-06,
+                    6.10947608947754e-07,
+                    1
+                  ],
+                  "reported_local_position_m": [
+                    -3.49590229988098,
+                    -0.817555963993073,
+                    0.0170845985412598
+                  ],
+                  "step_mean_force_n": 0
+                },
+                {
+                  "collider_id": 101317611195,
+                  "collider_world_position_m": [
+                    -3.49593782424927,
+                    -0.817597508430481,
+                    4.76837158203125e-07
+                  ],
+                  "impulse_ns": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "link": "PortContactPad",
+                  "link_id": 118749139604,
+                  "link_world_position_m": [
+                    -3.49590229988098,
+                    -0.817556083202362,
+                    0.017085075378418
+                  ],
+                  "native_contact_coordinate_frame": "world_Rapier0.36.1",
+                  "native_contact_velocity_phase": "post_solver_contact_callback",
+                  "normal_world": [
+                    3.33786010742188e-06,
+                    6.10947608947754e-07,
+                    1
+                  ],
+                  "observation_physics_tick": 7333,
+                  "post_solver_collider_point_velocity_m_s": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "post_solver_link_point_velocity_m_s": [
+                    0.00213644001632929,
+                    0.00249318918213248,
+                    -0.15485343337059
+                  ],
+                  "post_solver_normal_closing_speed_m_s": 0.154853418469429,
+                  "post_solver_relative_point_speed_m_s": 0.154888242483139,
+                  "post_solver_relative_point_velocity_m_s": [
+                    0.00213644001632929,
+                    0.00249318918213248,
+                    -0.15485343337059
+                  ],
+                  "post_solver_signed_normal_speed_m_s": -0.154853418469429,
+                  "previous_tick_estimate": {
+                    "available": true,
+                    "collider_point_velocity_m_s": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "collider_point_world_m": [
+                      -3.49593782424927,
+                      -0.817597627639771,
+                      4.76837158203125e-07
+                    ],
+                    "link_point_velocity_m_s": [
+                      0.00213865493424237,
+                      0.0024877090472728,
+                      -0.154776066541672
+                    ],
+                    "link_point_world_m": [
+                      -3.49593806266785,
+                      -0.817597627639771,
+                      0.0196667015552521
+                    ],
+                    "method": "same_material_points_reconstructed_from_previous_native_rigid_state_not_exact_TOI",
+                    "normal_closing_speed_m_s": 0.154776051640511,
+                    "normal_world": [
+                      3.33786033479555e-06,
+                      6.18398246388097e-07,
+                      1
+                    ],
+                    "observation_tick": 7333,
+                    "relative_point_speed_m_s": 0.154810830950737,
+                    "relative_point_velocity_m_s": [
+                      0.00213865493424237,
+                      0.0024877090472728,
+                      -0.154776066541672
+                    ],
+                    "sample_interval_s": 0.0166666666666667,
+                    "sample_tick": 7332,
+                    "signed_normal_speed_m_s": -0.154776051640511
+                  },
+                  "reported_local_normal": [
+                    3.33786010742188e-06,
+                    6.10947608947754e-07,
+                    1
+                  ],
+                  "reported_local_position_m": [
+                    -3.49590229988098,
+                    -0.817556083202362,
+                    0.017085075378418
+                  ],
+                  "step_mean_force_n": 0
+                }
+              ],
+              "gripped_at_observation": false,
+              "hull_native_at_observation": {
+                "angular_velocity_rad_s": [
+                  1.38180766953155e-05,
+                  2.9290402380866e-05,
+                  -2.07307925847999e-06
+                ],
+                "linear_velocity_m_s": [
+                  -0.00101418176200241,
+                  0.00390605325810611,
+                  -0.154672354459763
+                ],
+                "phase": "current_native_state_at_arm_observation_not_contact_TOI"
+              },
+              "native_velocity_phase": "post_solver_contact_callback",
+              "observation_physics_tick": 7333
+            },
+            "fixed_ticks": 17672,
+            "generation": 2,
+            "gripped": false,
+            "joint_architecture": "native_generic6dof_hard_limits_with_explicit_finite_torque_motors",
+            "last_cost_us": 0,
+            "last_reason": "physical_reach_requested",
+            "max_constraint_error_m": 0.00118010223377496,
+            "max_reach_m": 5.42,
+            "mean_cost_us": 183.227704843821,
+            "mechanical_limits": [
+              {
+                "constraint": "native_generic6dof_angular_limit",
+                "joint": "shoulder",
+                "limits_about_initial_frame_rad": [
+                  1.70000004768372,
+                  1.39999997615814,
+                  0.649999976158142
+                ],
+                "reference_relative_basis": [
+                  [
+                    0.999990224838257,
+                    -0.000131441280245781,
+                    -0.00443491339683533
+                  ],
+                  [
+                    0.000152379972860217,
+                    0.999989032745361,
+                    0.00471729040145874
+                  ],
+                  [
+                    0.00443425821140409,
+                    -0.00471794605255127,
+                    0.999979078769684
+                  ]
+                ],
+                "relative_euler_yxz_rad": [
+                  0.00471796374768019,
+                  0.00443432200700045,
+                  -0.000131442720885389
+                ]
+              },
+              {
+                "constraint": "native_generic6dof_angular_limit",
+                "joint": "elbow",
+                "limits_about_initial_frame_rad": [
+                  1.35000002384186,
+                  0,
+                  0
+                ],
+                "reference_relative_basis": [
+                  [
+                    1.00000011920929,
+                    1.49011611938477e-07,
+                    -1.49011611938477e-07
+                  ],
+                  [
+                    -1.39209802796358e-07,
+                    0.999963223934174,
+                    0.00859372317790985
+                  ],
+                  [
+                    1.85352192261234e-07,
+                    -0.00859375298023224,
+                    0.999963223934174
+                  ]
+                ],
+                "relative_euler_yxz_rad": [
+                  0.00859385915100574,
+                  1.85359013471498e-07,
+                  1.49017097328397e-07
+                ]
+              },
+              {
+                "constraint": "native_generic6dof_angular_limit",
+                "joint": "wrist",
+                "limits_about_initial_frame_rad": [
+                  1.5,
+                  0.5,
+                  0.5
+                ],
+                "reference_relative_basis": [
+                  [
+                    1.00000011920929,
+                    0.000113658607006073,
+                    1.79111957550049e-05
+                  ],
+                  [
+                    -0.000113696325570345,
+                    0.999999284744263,
+                    0.00113403797149658
+                  ],
+                  [
+                    -1.77938891283702e-05,
+                    -0.00113391876220703,
+                    0.999999403953552
+                  ]
+                ],
+                "relative_euler_yxz_rad": [
+                  0.00113391899503767,
+                  -1.77939000423066e-05,
+                  0.000113658687041607
+                ]
+              }
+            ],
+            "min_reach_m": 2.05,
+            "pad_world_m": [
+              -1.6809276342392,
+              4.43872499465942,
+              12.5888738632202
+            ],
+            "peak_contact_force_n": 7291.94083213806,
+            "physical_joint_count": 3,
+            "physics_backend": "RapierPhysicsServer3D",
+            "reach_m": 4.40204954147339,
+            "saturation": 0.0269568108452691,
+            "shoulder_world_m": [
+              -2.44874215126038,
+              5.65278005599976,
+              16.7499523162842
+            ],
+            "state": "stowed",
+            "target_reach_m": 4.41616344451904,
+            "target_world_m": [
+              -1.63404810428619,
+              4.44884490966797,
+              12.579553604126
+            ],
+            "tracked_contact_motion_bodies": 1
+          },
+          "grip": {
+            "acquisition_count": 1,
+            "active": false,
+            "anchor_material_m": [
+              2.63378715515137,
+              1.83148634433746,
+              4.56048965454102
+            ],
+            "anchor_world_m": [
+              0,
+              0,
+              0
+            ],
+            "body_id": "",
+            "body_instance_id": 0,
+            "candidate": {
+              "acquisition_distance_m": 0.3,
+              "available": false,
+              "end_effector_world_m": [
+                -1.6809276342392,
+                4.43872499465942,
+                12.5888738632202
+              ],
+              "reason": "no_contact"
+            },
+            "cell_id": -1,
+            "compression_limit_n": 26000,
+            "compression_n": 0,
+            "constraint_error_m": 0.0405871979892254,
+            "constraint_kind": "bounded_compliant_point_grip",
+            "cooldown_s": 0,
+            "end_effector_world_m": [
+              -1.6809276342392,
+              4.43872499465942,
+              12.5888738632202
+            ],
+            "engagement_fraction": 1,
+            "force_limit_n": 26000,
+            "generation": -1,
+            "last_event": {
+              "anchor_world_m": [
+                -3.11427140235901,
+                -0.235156536102295,
+                -0.0400552749633789
+              ],
+              "body_id": "arm_course_transit",
+              "body_instance_id": 101317611195,
+              "cell_id": 12,
+              "constraint_error_m": 0.0405871979892254,
+              "end_effector_world_m": [
+                -3.12747240066528,
+                -0.196776241064072,
+                -0.0401395261287689
+              ],
+              "generation": 0,
+              "kind": "released",
+              "load_ratio": 0.0399918375651042,
+              "physics_tick": 8573,
+              "reason": "operator",
+              "serial": 2
+            },
+            "last_reason": "operator",
+            "last_wrench": {},
+            "latch_power_limit_w": 9000,
+            "latch_work_j": 0.000298777168931489,
+            "load_ratio": 0,
+            "maximum_constraint_error_m": 0.75,
+            "mean_step_cost_us": 199.828473413379,
+            "normal_world": [
+              0,
+              0,
+              0
+            ],
+            "overload_time_s": 0,
+            "peak_force_n": 2568.1640625,
+            "peak_load_ratio": 0.11239443137429,
+            "release_count": 1,
+            "released_elastic_energy_j": 24.7098096092487,
+            "rotational_lock": false,
+            "shear_limit_n": 15000,
+            "shear_n": 0,
+            "state": "released",
+            "tension_limit_n": 22000,
+            "tension_n": 0,
+            "torsional_capacity_nm": 0,
+            "total_clamp_work_j": 0,
+            "total_damping_work_j": -1123.62303957743,
+            "total_pair_work_j": 1054.38114608601
+          },
+          "index": 0,
+          "reach_reference": {
+            "body_instance_id": 0,
+            "cell_id": -1,
+            "generation": -1,
+            "kind": "material_relative_actuator_reference",
+            "material_point_m": [
+              0,
+              0,
+              0
+            ],
+            "tracking": false,
+            "world_m": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "count": 1,
+      "course": "transit",
+      "event_drops": 0,
+      "extension_request": 0,
+      "focus_rearm": false,
+      "last_reason": "Stowing through finite actuators",
+      "latest_event": {
+        "data": {},
+        "kind": "stow_request",
+        "selected_index": 0,
+        "sequence": 13,
+        "tick": 9168
+      },
+      "operation_mode": true,
+      "request_sequence": 13,
+      "schema": 1,
+      "selected_index": 0
+    },
+    "arm_course": {
+      "arm_count": 1,
+      "asteroid_id": "arm_course_transit",
+      "initial_condition": "explicit_operator_reset",
+      "normal_local": [
+        0.190689042210579,
+        0.132154703140259,
+        0.972714185714722
+      ],
+      "normal_world": [
+        0.0798375308513641,
+        0.232518911361694,
+        0.969308257102966
+      ],
+      "scenario": "transit",
+      "schema": 1,
+      "seed": 120131,
+      "ship_initial_velocity_m_s": [
+        0,
+        0,
+        0
+      ],
+      "ship_position_m": [
+        0,
+        0,
+        32
+      ],
+      "support_cell_id": 12,
+      "support_exists": true,
+      "surface_local_m": [
+        2.67732191085815,
+        1.84027934074402,
+        4.55075645446777
+      ],
+      "surface_world_m": [
+        -2.71900129318237,
+        1.32177400588989,
+        -1.51102781295776
+      ],
+      "target_angular_velocity_rad_s": [
+        -0.00139640329871327,
+        0.000489080091938376,
+        0.000112556474050507
+      ],
+      "target_body_id": 101317611195,
+      "target_generation": 0,
+      "target_mass_kg": 700858.5625,
+      "target_velocity_m_s": [
+        -0.000166276964591816,
+        0.0025082181673497,
+        -0.00560842361301184
+      ],
+      "title": "Compliant contact"
+    }
+  },
+  "failure": {
+    "physics_tick": 19589,
+    "speed_m_s": 0.0115972654893994,
+    "arms": {
+      "arms": [
+        {
+          "arm": {
+            "actuator_heat_j": 5784.48509630163,
+            "actuator_work_j": 11541.1044243356,
+            "actuators": [
+              {
+                "angular_error_rad": 0.00790352746844292,
+                "delivered_pair_work_j": -5.20942497435802e-07,
+                "delivered_torque_nm": [
+                  0.179776892066002,
+                  0.371713697910309,
+                  0.096303716301918
+                ],
+                "joint": "shoulder",
+                "limit_nm": 9000,
+                "native_final_relative_angular_velocity_rad_s": [
+                  5.69335315958597e-05,
+                  -9.72286725300364e-05,
+                  -1.27313833218068e-05
+                ],
+                "native_initial_relative_angular_velocity_rad_s": [
+                  5.05971074744593e-05,
+                  -0.000114856447908096,
+                  -1.85205390152987e-05
+                ],
+                "relative_angular_velocity_rad_s": [
+                  5.06288306496572e-05,
+                  -0.000114876580482814,
+                  -1.8572827684693e-05
+                ],
+                "requested_torque_nm": [
+                  0.209135621786118,
+                  0.453389018774033,
+                  0.123126789927483
+                ],
+                "saturation": 4.71096966001723e-05,
+                "stable_requested_torque_nm": [
+                  0.179776892066002,
+                  0.371713697910309,
+                  0.096303716301918
+                ],
+                "work_measurement": "immediate_native_torque_pair_boundary_at_fixed_dt"
+              },
+              {
+                "angular_error_rad": 0.00239207991398871,
+                "delivered_pair_work_j": -3.20486378768692e-08,
+                "delivered_torque_nm": [
+                  -0.00576650537550449,
+                  -0.0519312843680382,
+                  -0.0486393049359322
+                ],
+                "joint": "elbow",
+                "limit_nm": 6500,
+                "native_final_relative_angular_velocity_rad_s": [
+                  -3.08032394968905e-06,
+                  7.39336246624589e-06,
+                  7.94061543274438e-06
+                ],
+                "native_initial_relative_angular_velocity_rad_s": [
+                  3.87701584259048e-06,
+                  2.0073217456229e-05,
+                  4.17078626924194e-05
+                ],
+                "relative_angular_velocity_rad_s": [
+                  1.01620389614254e-05,
+                  3.75865274691023e-05,
+                  4.74782536912244e-05
+                ],
+                "requested_torque_nm": [
+                  -0.0306969657540321,
+                  -0.0973674282431602,
+                  -0.169638589024544
+                ],
+                "saturation": 1.09823873409858e-05,
+                "stable_requested_torque_nm": [
+                  -0.00576650537550449,
+                  -0.0519312843680382,
+                  -0.0486393049359322
+                ],
+                "work_measurement": "immediate_native_torque_pair_boundary_at_fixed_dt"
+              },
+              {
+                "angular_error_rad": 0.00665927166119218,
+                "delivered_pair_work_j": -2.23887241190823e-08,
+                "delivered_torque_nm": [
+                  0.00593157717958093,
+                  -0.010722785256803,
+                  0.00624252948909998
+                ],
+                "joint": "wrist",
+                "limit_nm": 380,
+                "native_final_relative_angular_velocity_rad_s": [
+                  4.64861514046788e-05,
+                  0.000124745944049209,
+                  -1.83667198143667e-05
+                ],
+                "native_initial_relative_angular_velocity_rad_s": [
+                  3.77811302314512e-05,
+                  0.000143937097163871,
+                  -3.05644534819294e-05
+                ],
+                "relative_angular_velocity_rad_s": [
+                  2.39233559113927e-05,
+                  0.000135952213895507,
+                  -5.68371360714082e-05
+                ],
+                "requested_torque_nm": [
+                  0.00681948848068714,
+                  -0.0126802837476134,
+                  0.0074866977520287
+                ],
+                "saturation": 3.61907565476079e-05,
+                "stable_requested_torque_nm": [
+                  0.00593157717958093,
+                  -0.010722785256803,
+                  0.00624252948909998
+                ],
+                "work_measurement": "immediate_native_torque_pair_boundary_at_fixed_dt"
+              }
+            ],
+            "arm_id": "port",
+            "body_count": 3,
+            "constraint_error_m": 0.00132845970802009,
+            "contact_body_ids": [],
+            "contact_count": 0,
+            "contact_force_measurement": "sum_of_native_contact_impulse_magnitudes_per_link_per_step_divided_by_dt",
+            "contacts": [],
+            "enabled": true,
+            "first_force_bearing_contact_receipt": {
+              "arm_generation": 2,
+              "arm_id": "port",
+              "contacts": [
+                {
+                  "collider_id": 101317611195,
+                  "collider_world_position_m": [
+                    -3.49593806266785,
+                    -0.817597508430481,
+                    4.76837158203125e-07
+                  ],
+                  "impulse_ns": [
+                    -2.9257249479997e-05,
+                    -5.35512162969098e-06,
+                    -8.76527118682861
+                  ],
+                  "link": "PortContactPad",
+                  "link_id": 118749139604,
+                  "link_world_position_m": [
+                    -3.49589085578918,
+                    -0.817789614200592,
+                    3.27825546264648e-07
+                  ],
+                  "native_contact_coordinate_frame": "world_Rapier0.36.1",
+                  "native_contact_velocity_phase": "post_solver_contact_callback",
+                  "normal_world": [
+                    3.33786010742188e-06,
+                    6.10947608947754e-07,
+                    1
+                  ],
+                  "observation_physics_tick": 7340,
+                  "post_solver_collider_point_velocity_m_s": [
+                    -4.67233303425019e-06,
+                    -8.61698390508536e-06,
+                    -1.17579111247323e-05
+                  ],
+                  "post_solver_link_point_velocity_m_s": [
+                    -0.0421378314495087,
+                    -0.0953130349516869,
+                    0.012430340051651
+                  ],
+                  "post_solver_normal_closing_speed_m_s": 0,
+                  "post_solver_relative_point_speed_m_s": 0.104942552745342,
+                  "post_solver_relative_point_velocity_m_s": [
+                    -0.0421331599354744,
+                    -0.0953044146299362,
+                    0.0124420979991555
+                  ],
+                  "post_solver_signed_normal_speed_m_s": 0.0124418986961246,
+                  "previous_tick_estimate": {
+                    "available": true,
+                    "collider_point_velocity_m_s": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "collider_point_world_m": [
+                      -3.49593782424927,
+                      -0.817597508430481,
+                      4.76837158203125e-07
+                    ],
+                    "link_point_velocity_m_s": [
+                      0.00228799763135612,
+                      0.00210334826260805,
+                      -0.154813468456268
+                    ],
+                    "link_point_world_m": [
+                      -3.49567985534668,
+                      -0.817327618598938,
+                      0.00159728527069092
+                    ],
+                    "method": "same_material_points_reconstructed_from_previous_native_rigid_state_not_exact_TOI",
+                    "normal_closing_speed_m_s": 0.154813453555107,
+                    "normal_world": [
+                      3.33786033479555e-06,
+                      6.18398246388097e-07,
+                      1
+                    ],
+                    "observation_tick": 7340,
+                    "relative_point_speed_m_s": 0.154844656586647,
+                    "relative_point_velocity_m_s": [
+                      0.00228799763135612,
+                      0.00210334826260805,
+                      -0.154813468456268
+                    ],
+                    "sample_interval_s": 0.0166666666666667,
+                    "sample_tick": 7339,
+                    "signed_normal_speed_m_s": -0.154813453555107
+                  },
+                  "reported_local_normal": [
+                    3.33786010742188e-06,
+                    6.10947608947754e-07,
+                    1
+                  ],
+                  "reported_local_position_m": [
+                    -3.49589085578918,
+                    -0.817789614200592,
+                    3.27825546264648e-07
+                  ],
+                  "step_mean_force_n": 525.916271209717
+                }
+              ],
+              "gripped_at_observation": false,
+              "hull_native_at_observation": {
+                "angular_velocity_rad_s": [
+                  -2.11839960684301e-06,
+                  1.17750169010833e-05,
+                  -3.73134571418632e-05
+                ],
+                "linear_velocity_m_s": [
+                  -0.00104995397850871,
+                  0.00395137118175626,
+                  -0.154662847518921
+                ],
+                "phase": "current_native_state_at_arm_observation_not_contact_TOI"
+              },
+              "impulse_epsilon_ns": 1e-06,
+              "native_velocity_phase": "post_solver_contact_callback",
+              "observation_physics_tick": 7340
+            },
+            "first_native_contact_receipt": {
+              "arm_generation": 2,
+              "arm_id": "port",
+              "contacts": [
+                {
+                  "collider_id": 101317611195,
+                  "collider_world_position_m": [
+                    -3.49593806266785,
+                    -0.817597508430481,
+                    4.76837158203125e-07
+                  ],
+                  "impulse_ns": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "link": "PortContactPad",
+                  "link_id": 118749139604,
+                  "link_world_position_m": [
+                    -3.49590229988098,
+                    -0.817555963993073,
+                    0.0170845985412598
+                  ],
+                  "native_contact_coordinate_frame": "world_Rapier0.36.1",
+                  "native_contact_velocity_phase": "post_solver_contact_callback",
+                  "normal_world": [
+                    3.33786010742188e-06,
+                    6.10947608947754e-07,
+                    1
+                  ],
+                  "observation_physics_tick": 7333,
+                  "post_solver_collider_point_velocity_m_s": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "post_solver_link_point_velocity_m_s": [
+                    0.00213643978349864,
+                    0.00249318964779377,
+                    -0.15485343337059
+                  ],
+                  "post_solver_normal_closing_speed_m_s": 0.154853418469429,
+                  "post_solver_relative_point_speed_m_s": 0.154888242483139,
+                  "post_solver_relative_point_velocity_m_s": [
+                    0.00213643978349864,
+                    0.00249318964779377,
+                    -0.15485343337059
+                  ],
+                  "post_solver_signed_normal_speed_m_s": -0.154853418469429,
+                  "previous_tick_estimate": {
+                    "available": true,
+                    "collider_point_velocity_m_s": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "collider_point_world_m": [
+                      -3.49593782424927,
+                      -0.817597508430481,
+                      4.76837158203125e-07
+                    ],
+                    "link_point_velocity_m_s": [
+                      0.00213865470141172,
+                      0.00248770951293409,
+                      -0.154776066541672
+                    ],
+                    "link_point_world_m": [
+                      -3.49593806266785,
+                      -0.817597508430481,
+                      0.0196662247180939
+                    ],
+                    "method": "same_material_points_reconstructed_from_previous_native_rigid_state_not_exact_TOI",
+                    "normal_closing_speed_m_s": 0.154776051640511,
+                    "normal_world": [
+                      3.33786033479555e-06,
+                      6.18398246388097e-07,
+                      1
+                    ],
+                    "observation_tick": 7333,
+                    "relative_point_speed_m_s": 0.154810830950737,
+                    "relative_point_velocity_m_s": [
+                      0.00213865470141172,
+                      0.00248770951293409,
+                      -0.154776066541672
+                    ],
+                    "sample_interval_s": 0.0166666666666667,
+                    "sample_tick": 7332,
+                    "signed_normal_speed_m_s": -0.154776051640511
+                  },
+                  "reported_local_normal": [
+                    3.33786010742188e-06,
+                    6.10947608947754e-07,
+                    1
+                  ],
+                  "reported_local_position_m": [
+                    -3.49590229988098,
+                    -0.817555963993073,
+                    0.0170845985412598
+                  ],
+                  "step_mean_force_n": 0
+                },
+                {
+                  "collider_id": 101317611195,
+                  "collider_world_position_m": [
+                    -3.49593782424927,
+                    -0.817597508430481,
+                    4.76837158203125e-07
+                  ],
+                  "impulse_ns": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "link": "PortContactPad",
+                  "link_id": 118749139604,
+                  "link_world_position_m": [
+                    -3.49590229988098,
+                    -0.817556083202362,
+                    0.017085075378418
+                  ],
+                  "native_contact_coordinate_frame": "world_Rapier0.36.1",
+                  "native_contact_velocity_phase": "post_solver_contact_callback",
+                  "normal_world": [
+                    3.33786010742188e-06,
+                    6.10947608947754e-07,
+                    1
+                  ],
+                  "observation_physics_tick": 7333,
+                  "post_solver_collider_point_velocity_m_s": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "post_solver_link_point_velocity_m_s": [
+                    0.00213644001632929,
+                    0.00249318918213248,
+                    -0.15485343337059
+                  ],
+                  "post_solver_normal_closing_speed_m_s": 0.154853418469429,
+                  "post_solver_relative_point_speed_m_s": 0.154888242483139,
+                  "post_solver_relative_point_velocity_m_s": [
+                    0.00213644001632929,
+                    0.00249318918213248,
+                    -0.15485343337059
+                  ],
+                  "post_solver_signed_normal_speed_m_s": -0.154853418469429,
+                  "previous_tick_estimate": {
+                    "available": true,
+                    "collider_point_velocity_m_s": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "collider_point_world_m": [
+                      -3.49593782424927,
+                      -0.817597627639771,
+                      4.76837158203125e-07
+                    ],
+                    "link_point_velocity_m_s": [
+                      0.00213865493424237,
+                      0.0024877090472728,
+                      -0.154776066541672
+                    ],
+                    "link_point_world_m": [
+                      -3.49593806266785,
+                      -0.817597627639771,
+                      0.0196667015552521
+                    ],
+                    "method": "same_material_points_reconstructed_from_previous_native_rigid_state_not_exact_TOI",
+                    "normal_closing_speed_m_s": 0.154776051640511,
+                    "normal_world": [
+                      3.33786033479555e-06,
+                      6.18398246388097e-07,
+                      1
+                    ],
+                    "observation_tick": 7333,
+                    "relative_point_speed_m_s": 0.154810830950737,
+                    "relative_point_velocity_m_s": [
+                      0.00213865493424237,
+                      0.0024877090472728,
+                      -0.154776066541672
+                    ],
+                    "sample_interval_s": 0.0166666666666667,
+                    "sample_tick": 7332,
+                    "signed_normal_speed_m_s": -0.154776051640511
+                  },
+                  "reported_local_normal": [
+                    3.33786010742188e-06,
+                    6.10947608947754e-07,
+                    1
+                  ],
+                  "reported_local_position_m": [
+                    -3.49590229988098,
+                    -0.817556083202362,
+                    0.017085075378418
+                  ],
+                  "step_mean_force_n": 0
+                }
+              ],
+              "gripped_at_observation": false,
+              "hull_native_at_observation": {
+                "angular_velocity_rad_s": [
+                  1.38180766953155e-05,
+                  2.9290402380866e-05,
+                  -2.07307925847999e-06
+                ],
+                "linear_velocity_m_s": [
+                  -0.00101418176200241,
+                  0.00390605325810611,
+                  -0.154672354459763
+                ],
+                "phase": "current_native_state_at_arm_observation_not_contact_TOI"
+              },
+              "native_velocity_phase": "post_solver_contact_callback",
+              "observation_physics_tick": 7333
+            },
+            "fixed_ticks": 18731,
+            "generation": 2,
+            "gripped": false,
+            "joint_architecture": "native_generic6dof_hard_limits_with_explicit_finite_torque_motors",
+            "last_cost_us": 0,
+            "last_reason": "physical_reach_requested",
+            "max_constraint_error_m": 0.00132862583268434,
+            "max_reach_m": 5.42,
+            "mean_cost_us": 181.730820564839,
+            "mechanical_limits": [
+              {
+                "constraint": "native_generic6dof_angular_limit",
+                "joint": "shoulder",
+                "limits_about_initial_frame_rad": [
+                  1.70000004768372,
+                  1.39999997615814,
+                  0.649999976158142
+                ],
+                "reference_relative_basis": [
+                  [
+                    0.999968826770782,
+                    -0.00117157492786646,
+                    -0.00780905783176422
+                  ],
+                  [
+                    0.00117274676449597,
+                    0.999999463558197,
+                    0.000141620635986328
+                  ],
+                  [
+                    0.00780893070623279,
+                    -0.000150799751281738,
+                    0.999969661235809
+                  ]
+                ],
+                "relative_euler_yxz_rad": [
+                  0.000150799751281738,
+                  0.00780900893732905,
+                  -0.00117157492786646
+                ]
+              },
+              {
+                "constraint": "native_generic6dof_angular_limit",
+                "joint": "elbow",
+                "limits_about_initial_frame_rad": [
+                  1.35000002384186,
+                  0,
+                  0
+                ],
+                "reference_relative_basis": [
+                  [
+                    0.999999940395355,
+                    -1.19209289550781e-07,
+                    -1.04308128356934e-07
+                  ],
+                  [
+                    1.22146161629644e-07,
+                    0.99999725818634,
+                    -0.00241144001483917
+                  ],
+                  [
+                    1.18093687717646e-07,
+                    0.00241130590438843,
+                    0.999997138977051
+                  ]
+                ],
+                "relative_euler_yxz_rad": [
+                  -0.00241130823269486,
+                  1.1809402877816e-07,
+                  -1.1920961640044e-07
+                ]
+              },
+              {
+                "constraint": "native_generic6dof_angular_limit",
+                "joint": "wrist",
+                "limits_about_initial_frame_rad": [
+                  1.5,
+                  0.5,
+                  0.5
+                ],
+                "reference_relative_basis": [
+                  [
+                    0.999977886676788,
+                    -0.00453665107488632,
+                    -0.00485783815383911
+                  ],
+                  [
+                    0.00453388504683971,
+                    0.99998950958252,
+                    -0.000577270984649658
+                  ],
+                  [
+                    0.00486038951203227,
+                    0.000555217266082764,
+                    0.999988079071045
+                  ]
+                ],
+                "relative_euler_yxz_rad": [
+                  -0.000555217266082764,
+                  0.00486040906980634,
+                  -0.00453666737303138
+                ]
+              }
+            ],
+            "min_reach_m": 2.05,
+            "pad_world_m": [
+              -1.60868406295776,
+              4.55471467971802,
+              12.7527265548706
+            ],
+            "peak_contact_force_n": 7291.94083213806,
+            "physical_joint_count": 3,
+            "physics_backend": "RapierPhysicsServer3D",
+            "reach_m": 4.42011022567749,
+            "saturation": 4.71096966001723e-05,
+            "shoulder_world_m": [
+              -2.4289391040802,
+              5.78620433807373,
+              16.917818069458
+            ],
+            "state": "stowed",
+            "target_reach_m": 4.41616344451904,
+            "target_world_m": [
+              -1.61053967475891,
+              4.59211158752441,
+              12.7453136444092
+            ],
+            "tracked_contact_motion_bodies": 1
+          },
+          "grip": {
+            "acquisition_count": 1,
+            "active": false,
+            "anchor_material_m": [
+              2.63378715515137,
+              1.83148634433746,
+              4.56048965454102
+            ],
+            "anchor_world_m": [
+              0,
+              0,
+              0
+            ],
+            "body_id": "",
+            "body_instance_id": 0,
+            "candidate": {
+              "acquisition_distance_m": 0.3,
+              "available": false,
+              "end_effector_world_m": [
+                -1.60868406295776,
+                4.55471467971802,
+                12.7527265548706
+              ],
+              "reason": "no_contact"
+            },
+            "cell_id": -1,
+            "compression_limit_n": 26000,
+            "compression_n": 0,
+            "constraint_error_m": 0.0405871979892254,
+            "constraint_kind": "bounded_compliant_point_grip",
+            "cooldown_s": 0,
+            "end_effector_world_m": [
+              -1.60868406295776,
+              4.55471467971802,
+              12.7527265548706
+            ],
+            "engagement_fraction": 1,
+            "force_limit_n": 26000,
+            "generation": -1,
+            "last_event": {
+              "anchor_world_m": [
+                -3.11427140235901,
+                -0.235156536102295,
+                -0.0400552749633789
+              ],
+              "body_id": "arm_course_transit",
+              "body_instance_id": 101317611195,
+              "cell_id": 12,
+              "constraint_error_m": 0.0405871979892254,
+              "end_effector_world_m": [
+                -3.12747240066528,
+                -0.196776241064072,
+                -0.0401395261287689
+              ],
+              "generation": 0,
+              "kind": "released",
+              "load_ratio": 0.0399918375651042,
+              "physics_tick": 8573,
+              "reason": "operator",
+              "serial": 2
+            },
+            "last_reason": "operator",
+            "last_wrench": {},
+            "latch_power_limit_w": 9000,
+            "latch_work_j": 0.000298777168931489,
+            "load_ratio": 0,
+            "maximum_constraint_error_m": 0.75,
+            "mean_step_cost_us": 199.828473413379,
+            "normal_world": [
+              0,
+              0,
+              0
+            ],
+            "overload_time_s": 0,
+            "peak_force_n": 2568.1640625,
+            "peak_load_ratio": 0.11239443137429,
+            "release_count": 1,
+            "released_elastic_energy_j": 24.7098096092487,
+            "rotational_lock": false,
+            "shear_limit_n": 15000,
+            "shear_n": 0,
+            "state": "released",
+            "tension_limit_n": 22000,
+            "tension_n": 0,
+            "torsional_capacity_nm": 0,
+            "total_clamp_work_j": 0,
+            "total_damping_work_j": -1123.62303957743,
+            "total_pair_work_j": 1054.38114608601
+          },
+          "index": 0,
+          "reach_reference": {
+            "body_instance_id": 0,
+            "cell_id": -1,
+            "generation": -1,
+            "kind": "material_relative_actuator_reference",
+            "material_point_m": [
+              0,
+              0,
+              0
+            ],
+            "tracking": false,
+            "world_m": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "count": 1,
+      "course": "transit",
+      "event_drops": 0,
+      "extension_request": 0,
+      "focus_rearm": false,
+      "last_reason": "No surface under aim; point at physical material",
+      "latest_event": {
+        "data": {
+          "reason": "no_surface"
+        },
+        "kind": "reach_refused",
+        "selected_index": 0,
+        "sequence": 15,
+        "tick": 18670
+      },
+      "operation_mode": true,
+      "request_sequence": 15,
+      "schema": 1,
+      "selected_index": 0
+    },
+    "arm_course": {
+      "arm_count": 1,
+      "asteroid_id": "arm_course_transit",
+      "initial_condition": "explicit_operator_reset",
+      "normal_local": [
+        0.190689042210579,
+        0.132154703140259,
+        0.972714185714722
+      ],
+      "normal_world": [
+        0.0876548141241074,
+        0.256511062383652,
+        0.962557315826416
+      ],
+      "scenario": "transit",
+      "schema": 1,
+      "seed": 120131,
+      "ship_initial_velocity_m_s": [
+        0,
+        0,
+        0
+      ],
+      "ship_position_m": [
+        0,
+        0,
+        32
+      ],
+      "support_cell_id": 12,
+      "support_exists": true,
+      "surface_local_m": [
+        2.67732191085815,
+        1.84027934074402,
+        4.55075645446777
+      ],
+      "surface_world_m": [
+        -2.68744301795959,
+        1.47932708263397,
+        -1.68399381637573
+      ],
+      "target_angular_velocity_rad_s": [
+        -0.00139837909955531,
+        0.000485520722577348,
+        0.000113810208858922
+      ],
+      "target_body_id": 101317611195,
+      "target_generation": 0,
+      "target_mass_kg": 700858.5625,
+      "target_velocity_m_s": [
+        -0.000166276964591816,
+        0.0025082181673497,
+        -0.00560842361301184
+      ],
+      "title": "Compliant contact"
+    }
+  },
+  "request_ticks": [
+    18634,
+    18660
+  ],
+  "latest_arm_event_tick": 18670,
+  "latest_arm_event_sequence": 15,
+  "corrective_specialist_commit": "40f16e8",
+  "correction": "Refresh the current moving surface before each ordinary aim, require read-only actual camera-ray target body identity before issuing fresh I, observe real reach tracking, and retain a 15 second total reach budget. No material/grip/contact bound or physical force changed.",
+  "correction_qualification": "Pending exact-source final browser campaign; this adverse record remains failed.",
+  "limits": "The latest failed arm event and checkpoints establish real no-surface admission. This compact record does not reconstruct the first request ray at every physics tick. The complete original synchronized recording and telemetry remain in the authenticated Actions artifact."
+}

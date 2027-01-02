@@ -1,0 +1,148 @@
+--- a/presentation/astromecha/camera_controller.gd
++++ b/presentation/astromecha/camera_controller.gd
+@@ -10,6 +10,8 @@
+ const CLEARANCE_RADIUS_M: float = 0.55
+ const MAX_STEP_S: float = 0.25
+ const LOCK_POSITION_TRANSITION_S: float = 0.5
++# Explicit presentation recovery speed, independent of the physical spring.
++const OBSTRUCTION_RETURN_SPEED_M_S: float = 6.0
+ 
+ var camera: Camera3D
+ var ship: RigidBody3D
+@@ -30,6 +32,8 @@
+ var separation: float = 24.0
+ var blocked: bool = false
+ var path_blocked: bool = false
++var path_slide_count: int = 0
++var path_contact_normal := Vector3.ZERO
+ var path_sweep_skip_reason: String = ""
+ var craft_teleport_reset: bool = false
+ var _craft_teleport_pending: bool = false
+@@ -37,6 +41,9 @@
+ var endpoint_recovered: bool = false
+ var model_bounds: Dictionary = {}
+ var obstruction_fraction: float = 1.0
++var obstruction_recovering: bool = false
++var obstruction_displacement := Vector3.ZERO
++var _previous_nominal_position := Vector3.ZERO
+ var projected_ship_center := Vector2.ZERO
+ var projected_ship_visible: bool = false
+ var follow_model: String = "rigid"
+@@ -77,6 +84,8 @@
+ 	orbit_input_active = false
+ 	_height = FREE_HEIGHT_M
+ 	_recovery_fraction = 1.0
++	obstruction_recovering = false
++	obstruction_displacement = Vector3.ZERO
+ 	_clear_position_acquisition()
+ 	spring_displacement = Vector3.ZERO
+ 	spring_relative_velocity = Vector3.ZERO
+@@ -246,6 +255,8 @@
+ 	var desired: Vector3 = nominal_position + elastic_offset
+ 	blocked = false
+ 	path_blocked = false
++	path_slide_count = 0
++	path_contact_normal = Vector3.ZERO
+ 	clearance_failed = false
+ 	endpoint_recovered = false
+ 	obstruction_fraction = 1.0
+@@ -257,12 +268,19 @@
+ 	else:
+ 		_recovery_fraction = move_toward(_recovery_fraction, arm_fraction, minf(dt, MAX_STEP_S) * 1.5)
+ 	var constrained: Vector3 = pose.origin.lerp(desired, _recovery_fraction)
++	if _initialized and obstruction_recovering and not craft_teleport_reset:
++		# Transport deliberate orbit and nominal craft motion without adding lag.
++		# Only restoration of the previously obstructed displacement is limited.
++		var carried_position: Vector3 = previous_position + (nominal_position - _previous_nominal_position)
++		constrained = carried_position.move_toward(constrained, OBSTRUCTION_RETURN_SPEED_M_S * minf(dt, MAX_STEP_S))
++		# This off-axis recovery has its own arm; the desired arm alone is insufficient.
++		var recovered_arm_fraction: float = _sweep_fraction(space, pose.origin, constrained)
++		if recovered_arm_fraction < 0.99999:
++			constrained = pose.origin.lerp(constrained, recovered_arm_fraction)
++			blocked = true
+ 	path_sweep_skip_reason = "initialization" if not _initialized else ("explicit_craft_teleport" if craft_teleport_reset else "")
+ 	if _initialized and not craft_teleport_reset:
+-		var path_fraction: float = _sweep_fraction(space, previous_position, constrained)
+-		path_blocked = path_fraction < 0.99999
+-		if path_blocked:
+-			constrained = previous_position.lerp(constrained, path_fraction)
++		constrained = _sweep_and_slide(space, previous_position, constrained)
+ 	blocked = blocked or path_blocked
+ 	# cast_motion ignores an already intersecting start; explicitly check the end.
+ 	if _overlaps(space, constrained):
+@@ -281,12 +299,14 @@
+ 					break
+ 		clearance_failed = _overlaps(space, constrained)
+ 	if blocked:
+-		# Discard hidden spring energy while contact constrains the view. Smooth arm
+-		# recovery then restores framing without firing the camera out of a wall.
++		# Discard hidden spring energy while contact constrains the view.
++		# The separately bounded restoration also covers lateral path blockers.
+ 		spring_displacement = Vector3.ZERO
+ 		spring_relative_velocity = Vector3.ZERO
+ 		_clear_position_acquisition()
+ 	actual_position = constrained
++	obstruction_displacement = actual_position - desired
++	obstruction_recovering = blocked or ((_initialized and obstruction_recovering and not craft_teleport_reset) and obstruction_displacement.length_squared() > 0.00000001)
+ 	camera.global_position = actual_position
+ 	camera.global_basis = frame
+ 	actual_velocity = (actual_position - previous_position) / dt if _initialized and dt > 0.000001 else ship.linear_velocity
+@@ -308,6 +328,7 @@
+ 	_project_model_bounds(pose)
+ 	_previous_target_velocity = ship.linear_velocity
+ 	_previous_body_position = pose.origin
++	_previous_nominal_position = nominal_position
+ 	_last_follow_model = effective_follow_model
+ 	state_process_frame = Engine.get_process_frames()
+ 	state_engine_us = Time.get_ticks_usec()
+@@ -413,6 +434,39 @@
+ 	var safe: float = clampf(float(result[0]), 0.0, 1.0)
+ 	return maxf(0.0, safe - 0.025 / motion.length()) if safe < 0.99999 else 1.0
+ 
++func _sweep_and_slide(space: PhysicsDirectSpaceState3D, start: Vector3, finish: Vector3) -> Vector3:
++	var current: Vector3 = start
++	var motion: Vector3 = finish - start
++	# A stopped chord can otherwise trap the view while the independent orbit
++	# keeps rotating. Follow the measured contact tangent, with bounded work.
++	for iteration in range(3):
++		var length: float = motion.length()
++		if length < 0.0001:
++			break
++		_path_query.transform = Transform3D(Basis.IDENTITY, current)
++		_path_query.motion = motion
++		var result: PackedFloat32Array = space.cast_motion(_path_query)
++		if result.size() < 2 or result[0] >= 0.99999:
++			current += motion
++			break
++		path_blocked = true
++		var safe: float = maxf(0.0, float(result[0]) - 0.025 / length)
++		var contact_position: Vector3 = current + motion * minf(1.0, float(result[1]) + 0.002 / length)
++		current += motion * safe
++		# get_rest_info ignores motion: query the unsafe contact position itself.
++		_path_query.transform = Transform3D(Basis.IDENTITY, contact_position)
++		_path_query.motion = Vector3.ZERO
++		var contact: Dictionary = space.get_rest_info(_path_query)
++		if contact.is_empty():
++			break
++		var normal: Vector3 = (contact.normal as Vector3).normalized()
++		if not normal.is_finite() or normal.length_squared() < 0.99:
++			break
++		path_contact_normal = normal
++		path_slide_count += 1
++		motion = (motion * (1.0 - safe)).slide(normal)
++	return current
++
+ func _overlaps(space: PhysicsDirectSpaceState3D, point: Vector3) -> bool:
+ 	_path_query.transform = Transform3D(Basis.IDENTITY, point)
+ 	_path_query.motion = Vector3.ZERO
+@@ -437,8 +491,9 @@
+ 		"acquisition_relative_velocity": acquisition_relative_velocity, "acquisition_elapsed_s": acquisition_elapsed_s,
+ 		"acquisition_duration_s": LOCK_POSITION_TRANSITION_S, "acquisition_model": "quintic_pose_transition_not_spring",
+ 		"spring_relative_velocity": spring_relative_velocity, "rest_distance": rest_distance,
+-		"separation": separation, "blocked": blocked, "path_blocked": path_blocked, "path_sweep_skip_reason": path_sweep_skip_reason, "craft_teleport_reset": craft_teleport_reset,
++		"separation": separation, "blocked": blocked, "path_blocked": path_blocked, "path_slide_count": path_slide_count, "path_contact_normal": path_contact_normal, "path_sweep_skip_reason": path_sweep_skip_reason, "craft_teleport_reset": craft_teleport_reset,
+ 		"clearance_failed": clearance_failed, "endpoint_recovered": endpoint_recovered, "obstruction_fraction": obstruction_fraction,
++		"obstruction_recovering": obstruction_recovering, "obstruction_displacement": obstruction_displacement, "obstruction_return_speed_m_s": OBSTRUCTION_RETURN_SPEED_M_S,
+ 		"projected_ship_center": projected_ship_center, "projected_ship_visible": projected_ship_visible,
+ 		"model_bounds": model_bounds if _model_bounds_available else null, "follow_model": follow_model, "effective_follow_model": effective_follow_model,
+ 		"discontinuity_resets": discontinuity_resets, "clearance_radius_m": CLEARANCE_RADIUS_M}

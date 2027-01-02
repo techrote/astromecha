@@ -1,0 +1,21 @@
+{
+  "mission": "ASTROMECHA-001",
+  "recovered_commit": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+  "donor_implementation_files_changed": 0,
+  "historical_tests_changed": 0,
+  "inherited_overlay_changes": [
+    {
+      "path": ".gitignore",
+      "reason": "Ignore authenticated staged native plugin links and generated Godot script UIDs",
+      "preserved_original": "docs/provenance/upstream/recovered.gitignore",
+      "original_git_blob": "9834838bb47c0552300db5a8e1df1a0ea1174cc1"
+    }
+  ],
+  "new_native_gameplay_roots": [
+    "gameplay/astromecha",
+    "presentation/astromecha",
+    "scenes/astromecha",
+    "tests/astromecha",
+    "tools/astromecha"
+  ]
+}

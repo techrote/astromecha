@@ -1,0 +1,672 @@
+{
+  "schema": 1,
+  "status": "RETAINED_ADVERSE_WITH_BOUNDED_ORDINARY_PILOT_CORRECTION",
+  "source": {
+    "commit": "f396a3e10cb2918039cc95e67dd8db8dfaa44ffd",
+    "tree": "8310c83ac71f6fd4a052d585419db4a0554dc1d6"
+  },
+  "workflow_run": 49076563140,
+  "job_id": 150962153907,
+  "artifact": {
+    "sha256": "c7b02707226cd81350d470bdc1fa2d2df8e36332b0fec129405c0acd7a521392",
+    "bytes": 208293864,
+    "artifact": 16660529791
+  },
+  "phase": "Second work-face normal acquisition after transverse staging",
+  "initial_error_deg": 21.04964212959899,
+  "best_error_with_excess_rate": {
+    "angular_speed_rad_s": 0.232236623764038,
+    "error_rad": 0.00853358791406708,
+    "keys": [],
+    "tick": 25373
+  },
+  "largest_late_error_deg": 31.42496761721655,
+  "retained_trace": [
+    {
+      "angular_speed_rad_s": 0.000130671527585946,
+      "error_rad": 0.3673855615280133,
+      "keys": [
+        "KeyA",
+        "KeyC"
+      ],
+      "tick": 24779
+    },
+    {
+      "angular_speed_rad_s": 0.259471356868744,
+      "error_rad": 0.2661192354346767,
+      "keys": [
+        "KeyA"
+      ],
+      "tick": 24865
+    },
+    {
+      "angular_speed_rad_s": 0.391559839248657,
+      "error_rad": 0.10585386577658844,
+      "keys": [
+        "KeyV"
+      ],
+      "tick": 24909
+    },
+    {
+      "angular_speed_rad_s": 0.231178313493729,
+      "error_rad": 0.2838520048404554,
+      "keys": [
+        "KeyG",
+        "KeyV"
+      ],
+      "tick": 24967
+    },
+    {
+      "angular_speed_rad_s": 0.320046633481979,
+      "error_rad": 0.3726855962034714,
+      "keys": [
+        "KeyC",
+        "KeyG"
+      ],
+      "tick": 25025
+    },
+    {
+      "angular_speed_rad_s": 0.33619350194931,
+      "error_rad": 0.5022785143931485,
+      "keys": [
+        "KeyC",
+        "KeyG"
+      ],
+      "tick": 25083
+    },
+    {
+      "angular_speed_rad_s": 0.228723630309105,
+      "error_rad": 0.5552943337442897,
+      "keys": [
+        "KeyA",
+        "KeyC"
+      ],
+      "tick": 25155
+    },
+    {
+      "angular_speed_rad_s": 0.282812714576721,
+      "error_rad": 0.34191578425540675,
+      "keys": [
+        "KeyA"
+      ],
+      "tick": 25217
+    },
+    {
+      "angular_speed_rad_s": 0.307984948158264,
+      "error_rad": 0.18246564764505807,
+      "keys": [],
+      "tick": 25259
+    },
+    {
+      "angular_speed_rad_s": 0.131812795996666,
+      "error_rad": 0.06498801246900864,
+      "keys": [
+        "KeyC",
+        "KeyG"
+      ],
+      "tick": 25301
+    },
+    {
+      "angular_speed_rad_s": 0.232236623764038,
+      "error_rad": 0.00853358791406708,
+      "keys": [],
+      "tick": 25373
+    },
+    {
+      "angular_speed_rad_s": 0.162657126784325,
+      "error_rad": 0.19089422344674717,
+      "keys": [
+        "KeyA",
+        "KeyV"
+      ],
+      "tick": 25417
+    },
+    {
+      "angular_speed_rad_s": 0.220327496528625,
+      "error_rad": 0.1708545743458126,
+      "keys": [
+        "KeyV"
+      ],
+      "tick": 25490
+    },
+    {
+      "angular_speed_rad_s": 0.292110949754715,
+      "error_rad": 0.31197498820706865,
+      "keys": [
+        "KeyC"
+      ],
+      "tick": 25592
+    },
+    {
+      "angular_speed_rad_s": 0.0337011516094208,
+      "error_rad": 0.453520879335228,
+      "keys": [
+        "KeyA",
+        "KeyC"
+      ],
+      "tick": 25651
+    },
+    {
+      "angular_speed_rad_s": 0.225400894880295,
+      "error_rad": 0.31395108115164694,
+      "keys": [
+        "KeyC"
+      ],
+      "tick": 25708
+    },
+    {
+      "angular_speed_rad_s": 0.379685580730438,
+      "error_rad": 0.15102578182776444,
+      "keys": [
+        "KeyG"
+      ],
+      "tick": 25766
+    },
+    {
+      "angular_speed_rad_s": 0.394655525684357,
+      "error_rad": 0.3431962416182787,
+      "keys": [
+        "KeyV"
+      ],
+      "tick": 25824
+    },
+    {
+      "angular_speed_rad_s": 0.164596900343895,
+      "error_rad": 0.566913517862603,
+      "keys": [
+        "KeyV"
+      ],
+      "tick": 25883
+    },
+    {
+      "angular_speed_rad_s": 0.0872633680701256,
+      "error_rad": 0.5894188136587097,
+      "keys": [
+        "KeyV"
+      ],
+      "tick": 25955
+    },
+    {
+      "angular_speed_rad_s": 0.194582790136337,
+      "error_rad": 0.5125723614188674,
+      "keys": [
+        "KeyV"
+      ],
+      "tick": 25985
+    },
+    {
+      "angular_speed_rad_s": 0.353022664785385,
+      "error_rad": 0.2982226298497143,
+      "keys": [],
+      "tick": 26028
+    },
+    {
+      "angular_speed_rad_s": 0.287514537572861,
+      "error_rad": 0.056004940310914776,
+      "keys": [],
+      "tick": 26071
+    },
+    {
+      "angular_speed_rad_s": 0.015569026581943,
+      "error_rad": 0.1092723953799089,
+      "keys": [
+        "KeyC"
+      ],
+      "tick": 26154
+    },
+    {
+      "angular_speed_rad_s": 0.0530772060155869,
+      "error_rad": 0.020336215139930346,
+      "keys": [
+        "KeyA"
+      ],
+      "tick": 26226
+    },
+    {
+      "angular_speed_rad_s": 0.133564800024033,
+      "error_rad": 0.03308173555369226,
+      "keys": [
+        "KeyG"
+      ],
+      "tick": 26282
+    },
+    {
+      "angular_speed_rad_s": 0.00728548085317016,
+      "error_rad": 0.11542234548148951,
+      "keys": [
+        "KeyG",
+        "KeyV"
+      ],
+      "tick": 26338
+    },
+    {
+      "angular_speed_rad_s": 0.252670019865036,
+      "error_rad": 0.025890747984604837,
+      "keys": [
+        "KeyC"
+      ],
+      "tick": 26396
+    },
+    {
+      "angular_speed_rad_s": 0.105645835399628,
+      "error_rad": 0.23822964388500767,
+      "keys": [
+        "KeyA",
+        "KeyC"
+      ],
+      "tick": 26453
+    },
+    {
+      "angular_speed_rad_s": 0.165241584181786,
+      "error_rad": 0.19866902388572194,
+      "keys": [
+        "KeyA",
+        "KeyC"
+      ],
+      "tick": 26512
+    },
+    {
+      "angular_speed_rad_s": 0.263557195663452,
+      "error_rad": 0.16776570244958372,
+      "keys": [
+        "KeyG",
+        "KeyV"
+      ],
+      "tick": 26582
+    },
+    {
+      "angular_speed_rad_s": 0.173645153641701,
+      "error_rad": 0.2066287828643753,
+      "keys": [
+        "KeyV"
+      ],
+      "tick": 26653
+    },
+    {
+      "angular_speed_rad_s": 0.221652090549469,
+      "error_rad": 0.12815351332400957,
+      "keys": [
+        "KeyA"
+      ],
+      "tick": 26697
+    },
+    {
+      "angular_speed_rad_s": 0.247420519590378,
+      "error_rad": 0.13995256660609562,
+      "keys": [
+        "KeyC"
+      ],
+      "tick": 26753
+    },
+    {
+      "angular_speed_rad_s": 0.040946789085865,
+      "error_rad": 0.19409348019375575,
+      "keys": [
+        "KeyC",
+        "KeyG"
+      ],
+      "tick": 26810
+    },
+    {
+      "angular_speed_rad_s": 0.251850992441177,
+      "error_rad": 0.05970154233697797,
+      "keys": [],
+      "tick": 26867
+    },
+    {
+      "angular_speed_rad_s": 0.165463775396347,
+      "error_rad": 0.1306182793061058,
+      "keys": [
+        "KeyA",
+        "KeyV"
+      ],
+      "tick": 26909
+    },
+    {
+      "angular_speed_rad_s": 0.219294786453247,
+      "error_rad": 0.11647515974064482,
+      "keys": [
+        "KeyV"
+      ],
+      "tick": 26995
+    },
+    {
+      "angular_speed_rad_s": 0.271490544080734,
+      "error_rad": 0.09205988041794384,
+      "keys": [
+        "KeyG"
+      ],
+      "tick": 27038
+    },
+    {
+      "angular_speed_rad_s": 0.251214116811752,
+      "error_rad": 0.3058753777690396,
+      "keys": [
+        "KeyC",
+        "KeyG"
+      ],
+      "tick": 27094
+    },
+    {
+      "angular_speed_rad_s": 0.313141584396362,
+      "error_rad": 0.40773167421389694,
+      "keys": [
+        "KeyA",
+        "KeyC"
+      ],
+      "tick": 27150
+    },
+    {
+      "angular_speed_rad_s": 0.30006355047226,
+      "error_rad": 0.4733962812984352,
+      "keys": [
+        "KeyA",
+        "KeyC"
+      ],
+      "tick": 27206
+    },
+    {
+      "angular_speed_rad_s": 0.252648085355759,
+      "error_rad": 0.4350216137707124,
+      "keys": [
+        "KeyA"
+      ],
+      "tick": 27277
+    },
+    {
+      "angular_speed_rad_s": 0.357271373271942,
+      "error_rad": 0.19599261917990837,
+      "keys": [
+        "KeyV"
+      ],
+      "tick": 27362
+    },
+    {
+      "angular_speed_rad_s": 0.341759830713272,
+      "error_rad": 0.06653758400689076,
+      "keys": [
+        "KeyG"
+      ],
+      "tick": 27405
+    },
+    {
+      "angular_speed_rad_s": 0.220811888575554,
+      "error_rad": 0.3460018657832173,
+      "keys": [
+        "KeyC",
+        "KeyG"
+      ],
+      "tick": 27461
+    },
+    {
+      "angular_speed_rad_s": 0.171293139457703,
+      "error_rad": 0.41588751111498706,
+      "keys": [
+        "KeyC",
+        "KeyG"
+      ],
+      "tick": 27518
+    },
+    {
+      "angular_speed_rad_s": 0.342476457357407,
+      "error_rad": 0.2535398493833873,
+      "keys": [
+        "KeyA"
+      ],
+      "tick": 27590
+    },
+    {
+      "angular_speed_rad_s": 0.280830055475235,
+      "error_rad": 0.22667112594910963,
+      "keys": [
+        "KeyA",
+        "KeyV"
+      ],
+      "tick": 27647
+    },
+    {
+      "angular_speed_rad_s": 0.21148219704628,
+      "error_rad": 0.26890557149958483,
+      "keys": [
+        "KeyV"
+      ],
+      "tick": 27704
+    },
+    {
+      "angular_speed_rad_s": 0.161416232585907,
+      "error_rad": 0.2216661411436316,
+      "keys": [
+        "KeyV"
+      ],
+      "tick": 27746
+    },
+    {
+      "angular_speed_rad_s": 0.264625519514084,
+      "error_rad": 0.1733622578433571,
+      "keys": [
+        "KeyC"
+      ],
+      "tick": 27831
+    },
+    {
+      "angular_speed_rad_s": 0.0210025683045387,
+      "error_rad": 0.25166768199799555,
+      "keys": [
+        "KeyA",
+        "KeyC"
+      ],
+      "tick": 27887
+    },
+    {
+      "angular_speed_rad_s": 0.260094940662384,
+      "error_rad": 0.1512673925942415,
+      "keys": [],
+      "tick": 27943
+    },
+    {
+      "angular_speed_rad_s": 0.1673673838377,
+      "error_rad": 0.06689170588529757,
+      "keys": [
+        "KeyG",
+        "KeyV"
+      ],
+      "tick": 27986
+    },
+    {
+      "angular_speed_rad_s": 0.23827913403511,
+      "error_rad": 0.06061871441976411,
+      "keys": [],
+      "tick": 28057
+    },
+    {
+      "angular_speed_rad_s": 0.138880848884583,
+      "error_rad": 0.1475233812055463,
+      "keys": [
+        "KeyA",
+        "KeyC"
+      ],
+      "tick": 28100
+    },
+    {
+      "angular_speed_rad_s": 0.221408903598785,
+      "error_rad": 0.1359063268172653,
+      "keys": [
+        "KeyA"
+      ],
+      "tick": 28171
+    },
+    {
+      "angular_speed_rad_s": 0.341289430856705,
+      "error_rad": 0.07226678955747985,
+      "keys": [
+        "KeyG",
+        "KeyV"
+      ],
+      "tick": 28213
+    },
+    {
+      "angular_speed_rad_s": 0.15029701590538,
+      "error_rad": 0.3810014637302329,
+      "keys": [
+        "KeyG"
+      ],
+      "tick": 28284
+    },
+    {
+      "angular_speed_rad_s": 0.103851921856403,
+      "error_rad": 0.3824110111358599,
+      "keys": [
+        "KeyC",
+        "KeyG"
+      ],
+      "tick": 28326
+    },
+    {
+      "angular_speed_rad_s": 0.289562970399857,
+      "error_rad": 0.2435828947436505,
+      "keys": [
+        "KeyG"
+      ],
+      "tick": 28383
+    },
+    {
+      "angular_speed_rad_s": 0.403413265943527,
+      "error_rad": 0.06591049053364038,
+      "keys": [
+        "KeyV"
+      ],
+      "tick": 28425
+    },
+    {
+      "angular_speed_rad_s": 0.224763348698616,
+      "error_rad": 0.3115228258287531,
+      "keys": [
+        "KeyA",
+        "KeyV"
+      ],
+      "tick": 28481
+    },
+    {
+      "angular_speed_rad_s": 0.303849637508392,
+      "error_rad": 0.4199539678736747,
+      "keys": [
+        "KeyA",
+        "KeyC"
+      ],
+      "tick": 28538
+    },
+    {
+      "angular_speed_rad_s": 0.330240249633789,
+      "error_rad": 0.5191163645626281,
+      "keys": [
+        "KeyA",
+        "KeyC"
+      ],
+      "tick": 28594
+    },
+    {
+      "angular_speed_rad_s": 0.254119753837585,
+      "error_rad": 0.5484691522530258,
+      "keys": [
+        "KeyC"
+      ],
+      "tick": 28666
+    },
+    {
+      "angular_speed_rad_s": 0.340319514274597,
+      "error_rad": 0.31214024313849165,
+      "keys": [],
+      "tick": 28764
+    },
+    {
+      "angular_speed_rad_s": 0.294007331132889,
+      "error_rad": 0.07693480072069152,
+      "keys": [
+        "KeyA"
+      ],
+      "tick": 28807
+    },
+    {
+      "angular_speed_rad_s": 0.150140032172203,
+      "error_rad": 0.1100711611727154,
+      "keys": [
+        "KeyV"
+      ],
+      "tick": 28850
+    },
+    {
+      "angular_speed_rad_s": 0.0977679118514061,
+      "error_rad": 0.11553283213294288,
+      "keys": [
+        "KeyG",
+        "KeyV"
+      ],
+      "tick": 28921
+    },
+    {
+      "angular_speed_rad_s": 0.329178243875504,
+      "error_rad": 0.08320183209822232,
+      "keys": [
+        "KeyC"
+      ],
+      "tick": 28977
+    },
+    {
+      "angular_speed_rad_s": 0.262241750955582,
+      "error_rad": 0.41287264391950484,
+      "keys": [
+        "KeyA",
+        "KeyC"
+      ],
+      "tick": 29034
+    },
+    {
+      "angular_speed_rad_s": 0.111037366092205,
+      "error_rad": 0.5428611963987511,
+      "keys": [
+        "KeyA",
+        "KeyC"
+      ],
+      "tick": 29090
+    },
+    {
+      "angular_speed_rad_s": 0.250307381153107,
+      "error_rad": 0.468006512011164,
+      "keys": [
+        "KeyC",
+        "KeyG"
+      ],
+      "tick": 29161
+    },
+    {
+      "angular_speed_rad_s": 0.366629362106323,
+      "error_rad": 0.2600228675207994,
+      "keys": [
+        "KeyG"
+      ],
+      "tick": 29218
+    },
+    {
+      "angular_speed_rad_s": 0.40131813287735,
+      "error_rad": 0.06728271291949468,
+      "keys": [
+        "KeyV"
+      ],
+      "tick": 29261
+    }
+  ],
+  "diagnosis": "Full Acro commands remained held across asynchronous browser observations. The controller repeatedly crossed the normal with excessive angular velocity and overshot; a narrow angle alone did not satisfy the unchanged stopped-attitude predicate.",
+  "correction": "Explicitly select existing Precision authority, scale stopping-distance estimate by its0.24 authority, pulse the dominant actual pitch/yaw key for a finite planned duration<=0.8s plus measured admission, release before observer reads, and allow existing selected-mode angular damping to act. Use angle and rate from the same native sample.",
+  "unchanged": {
+    "budget_simulation_s": 75,
+    "angle_limit_deg": 2.5,
+    "angular_speed_limit_rad_s": 0.035,
+    "physical_force_and_torque_limits": true,
+    "ordinary_controls_only": true
+  },
+  "validation": {
+    "python_compile": "PASS",
+    "diff_check": "PASS",
+    "actual_exact_source_browser": "pending successor campaign"
+  }
+}

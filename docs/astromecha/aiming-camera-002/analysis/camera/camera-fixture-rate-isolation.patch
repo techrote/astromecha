@@ -1,0 +1,47 @@
+--- a/tests/astromecha/camera_obstruction_recovery_test.gd
++++ b/tests/astromecha/camera_obstruction_recovery_test.gd
+@@ -47,6 +47,10 @@
+ 	var nominal_delta:Vector3=c.nominal_position-nominal_before
+ 	check("orbit transports nominal movement without recovery-rate lag",nominal_delta.length()>6.0 and ((c.actual_position-before)-nominal_delta).length()<=0.1001,[(c.actual_position-before).length(),nominal_delta.length()])
+ 	check("orbit quaternion stays independent of recovery",CAMERA.quaternion_angle(c.orientation,Quaternion(Vector3.UP,-0.3))<0.000001)
++	# One ordinary no-orbit frame establishes released angular rate zero.
++	# This isolates positional recovery; immediate R after the prescribed100px
++	# one-frame orbit is a separate18rad/s angular-overspeed experiment.
++	c.step(1.0/60.0,f.settings)
+ 	c.set_lock(true);c.step(1.0/60.0,f.settings)
+ 	check("off-axis recovery cannot claim exact locked geometry",c.lock_state!="locked",c.lock_state)
+ 	for i in range(240):c.step(1.0/60.0,f.settings)
+--- a/tests/astromecha/camera_attitude_acquisition_test.gd
++++ b/tests/astromecha/camera_attitude_acquisition_test.gd
+@@ -74,17 +74,26 @@
+ 	await process_frame
+ 	var c=CAMERA.new();c.initialize(view,body)
+ 	var settings:Dictionary={"camera_follow":"rigid","camera_distance":24.0}
+-	c.step(0.0,settings);c.orbit(Vector2(0,60));c.step(1.0/60.0,settings)
++	c.step(0.0,settings);c.orbit(Vector2(100,0));c.step(1.0/60.0,settings)
+ 	var initial:Vector3=c._measured_camera_angular_velocity
+ 	c.set_lock(true);c.step(1.0/60.0,settings)
+-	check("fast free orbit enters above acquisition cap",initial.length()>10.0,initial.length())
+-	check("overspeed entry decelerates without instantaneous clipping",c._acquisition_angular_velocity.length()>10.0 and c._acquisition_angular_velocity.distance_to(initial)<=3.0/60.0+0.0001,c._acquisition_angular_velocity)
++	check("fast free orbit enters above acquisition cap",initial.length()>17.9,initial.length())
++	check("overspeed entry decelerates without instantaneous clipping",c._acquisition_angular_velocity.length()>17.9 and c._acquisition_angular_velocity.distance_to(initial)<=3.0/60.0+0.0001,c._acquisition_angular_velocity)
+ 	check("overspeed state is explicitly observable",c.get_observation().acquisition_overspeed_decelerating)
+ 	var max_change:float=0.0;var before:Vector3=c._acquisition_angular_velocity
+-	for i in range(180):
+-		c.step(1.0/60.0,settings)
++	var braking_to_cap_s:float=(initial.length()-CAMERA.ACQUISITION_MAX_SPEED)/CAMERA.ACQUISITION_MAX_ACCELERATION
++	var elapsed:float=1.0/60.0
++	for i in range(int(ceil(braking_to_cap_s*60.0))+2):
++		c.step(1.0/60.0,settings);elapsed+=1.0/60.0
+ 		max_change=maxf(max_change,c._acquisition_angular_velocity.distance_to(before)*60.0);before=c._acquisition_angular_velocity
+ 	check("overspeed entry reaches cap with bounded angular acceleration",c._acquisition_angular_velocity.length()<=2.5001 and max_change<=3.001,[c._acquisition_angular_velocity.length(),max_change])
++	# A declared characterization deadline, not a mathematical worst-case proof:
++	# full initial-rate braking time + one full turn at the cap +12/omega settling.
++	var capture_deadline_s:float=initial.length()/CAMERA.ACQUISITION_MAX_ACCELERATION+TAU/CAMERA.ACQUISITION_MAX_SPEED+12.0/CAMERA.ACQUISITION_OMEGA
++	while elapsed<capture_deadline_s and c.lock_state!="locked":
++		c.step(1.0/60.0,settings);elapsed+=1.0/60.0
++	check("immediate R after18rad/s orbit eventually captures within declared deadline",c.lock_state=="locked" and elapsed<capture_deadline_s,[elapsed,capture_deadline_s])
++	check("overspeed eventual capture reaches exact astern geometry",CAMERA.quaternion_angle(c.orientation,body.quaternion)<0.000001 and Vector2(c.actual_position.x,c.actual_position.y).length()<0.005,c.actual_position)
+ 	world.queue_free();await process_frame
+ 
+ func _run() -> void:

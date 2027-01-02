@@ -1,0 +1,39 @@
+{
+  "scope": "offline native real-Rapier response; repository unchanged during isolated correction test",
+  "backend": "RapierPhysicsServer3D",
+  "unchanged_nonmanual_response": true,
+  "trials": [
+    {
+      "mode": "manual",
+      "antipode": false,
+      "old_final_error_deg": 15.534346606750614,
+      "new_final_error_deg": 0.005973660769730669,
+      "old_final_angular_speed": 0.378369778394699,
+      "new_final_angular_speed": 0.000229611367103644
+    },
+    {
+      "mode": "assisted",
+      "antipode": false,
+      "old_final_error_deg": 0.09093986668315387,
+      "new_final_error_deg": 0.09093986668315387,
+      "old_final_angular_speed": 5.03678376784222e-10,
+      "new_final_angular_speed": 5.03678376784222e-10
+    },
+    {
+      "mode": "precision",
+      "antipode": false,
+      "old_final_error_deg": 0.13333337676786158,
+      "new_final_error_deg": 0.13333337676786158,
+      "old_final_angular_speed": 6.24389817627247e-10,
+      "new_final_angular_speed": 6.24389817627247e-10
+    },
+    {
+      "mode": "assisted",
+      "antipode": true,
+      "old_final_error_deg": 0.059734566644683566,
+      "new_final_error_deg": 0.059734566644683566,
+      "old_final_angular_speed": 4.19528051187612e-10,
+      "new_final_angular_speed": 4.19528051187612e-10
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "kind": "actual_Rapier_prescribed_presentation_causal_probe",
+  "source_before": "0d7805f0cce7bf6e66636f949ca3e6e4ccf55f26",
+  "controller_before_sha256": "87520d2db6a3e8ba5c69c929f7a155888ad0126d71e62c8da21bf78af5ac8acf",
+  "source_after_local": "2c161ca353ac773da9a176f2ff01fe8208d082e9",
+  "source_after_hashes": {
+    "presentation/astromecha/camera_controller.gd": "98a5cea8ea443d28bf6c102e384a710729ec91dd468ef9aa3ad75161874a9eef",
+    "tests/astromecha/camera_lock_transition_test.gd": "600eb35be02f90c0aa196846a36e5c863cb4669b73756095f4b4de342343d813"
+  },
+  "prescribed_profile": {
+    "lateral_acceleration_m_s2": 2.0,
+    "duration_s": 2.0,
+    "follow_model": "elastic_3d",
+    "omega_rad_s": 2.0,
+    "damping_ratio": 1.0,
+    "rest_distance_m": 24.0,
+    "step_s": 0.016666666666666666
+  },
+  "before": {
+    "initial_lateral_offset_m": 0.454210966825485,
+    "first_total_step_m": 0.465088784694672,
+    "angular_step_rad": 0.0,
+    "reason": "switching effective model reset spring displacement in one frame"
+  },
+  "after": {
+    "angular_step_rad": 0.0,
+    "backend": "RapierPhysicsServer3D",
+    "checks": [
+      {
+        "check": "actual Rapier3D fixture backend",
+        "detail": "RapierPhysicsServer3D",
+        "pass": true
+      },
+      {
+        "check": "fixture reaches a meaningful lateral elastic offset",
+        "detail": -0.454210966825485,
+        "pass": true
+      },
+      {
+        "check": "R no longer erases existing lateral lag in one frame",
+        "detail": 0.0010533332824707,
+        "pass": true
+      },
+      {
+        "check": "first total step contains bounded ordinary height transition",
+        "detail": 0.100005455315113,
+        "pass": true
+      },
+      {
+        "check": "position acquisition remains explicitly distinguishable from lock",
+        "detail": null,
+        "pass": true
+      },
+      {
+        "check": "positional acquisition does not invent angular movement",
+        "detail": 0.0,
+        "pass": true
+      },
+      {
+        "check": "lock label waits for remaining lateral acquisition",
+        "detail": null,
+        "pass": true
+      },
+      {
+        "check": "lateral acquisition has a bounded continuous trajectory",
+        "detail": 0.0288655161857605,
+        "pass": true
+      },
+      {
+        "check": "finite acquisition reaches exact axial lock",
+        "detail": null,
+        "pass": true
+      },
+      {
+        "check": "mid-acquisition unlock preserves residual lateral state",
+        "detail": 0.0257321894168854,
+        "pass": true
+      },
+      {
+        "check": "unlock returns to actual 3D elastic following",
+        "detail": null,
+        "pass": true
+      },
+      {
+        "check": "real obstruction clears stored acquisition energy",
+        "detail": null,
+        "pass": true
+      }
+    ],
+    "failures": 0,
+    "first_lateral_step_m": 0.0010533332824707,
+    "first_step_m": 0.100005455315113,
+    "maximum_lateral_step_m": 0.0288655161857605,
+    "mid_acquisition_unlock_lateral_step_m": 0.0257321894168854,
+    "scope": "prescribed camera geometry on actual Rapier; ordinary-input paired browser recordings are separate"
+  },
+  "correction": "Preserve axial spring state, carry lateral position and velocity through an explicit 0.5 s quintic acquisition transition, delay exact lock state until that transition completes. Fold residual state back on mid-acquisition unlock; clear it on obstruction/reset. This finite pose transition is explicitly separate from the physical spring kernel.",
+  "ordinary_input_browser_comparison": "PENDING paired phase2 campaign; this receipt alone is not browser evidence or comfort acceptance."
+}

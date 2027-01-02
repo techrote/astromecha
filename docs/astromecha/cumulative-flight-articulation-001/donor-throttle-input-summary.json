@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "donor_source": {
+    "checkout_rechecked_after_copy": true,
+    "commit": "5301fcd6856866bf6803ff8c7e3e237ef520de6c",
+    "content_sha256": "0522cad83b70902795f396fa53a06a96222fba9d177198b543b59a187a1e7312",
+    "dirty": false,
+    "file_count": 347,
+    "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "repository": "https://github.com/techrote/astromecha",
+    "status_porcelain": "",
+    "tree": "047461c5c480551b78d447e98331a6af3eec45e6"
+  },
+  "donor_run": 49059383641,
+  "donor_artifact": 16652749781,
+  "donor_artifact_sha256": "dac00f3a7318b3fa345cec11954ddd8e8971010487d18e1626af049ec2a3a355",
+  "recovery_run": 49066198627,
+  "recovery_job": 150928980064,
+  "status": "ORIGINAL_FAIL_RETAINED",
+  "error": "AssertionError('D reduces setpoint')",
+  "actions": [
+    {
+      "action": "down",
+      "args": [
+        "KeyE"
+      ],
+      "end": {
+        "browser_ms": 12790,
+        "host_monotonic_s": 83.0076616145,
+        "roundtrip_ms": 27.45359300000416
+      },
+      "start": {
+        "browser_ms": 12708,
+        "host_monotonic_s": 82.9014753435,
+        "roundtrip_ms": 77.20605500000488
+      },
+      "tick": 278
+    },
+    {
+      "action": "up",
+      "args": [
+        "KeyE"
+      ],
+      "end": {
+        "browser_ms": 13632,
+        "host_monotonic_s": 83.8468662185,
+        "roundtrip_ms": 29.80954099999167
+      },
+      "start": {
+        "browser_ms": 13546,
+        "host_monotonic_s": 83.76416147500001,
+        "roundtrip_ms": 24.73246999998935
+      },
+      "tick": 330
+    },
+    {
+      "action": "down",
+      "args": [
+        "KeyD"
+      ],
+      "end": {
+        "browser_ms": 13861,
+        "host_monotonic_s": 84.08018978300001,
+        "roundtrip_ms": 26.27082200000075
+      },
+      "start": {
+        "browser_ms": 13774,
+        "host_monotonic_s": 83.9944266895,
+        "roundtrip_ms": 23.817417000003616
+      },
+      "tick": 344
+    },
+    {
+      "action": "up",
+      "args": [
+        "KeyD"
+      ],
+      "end": {
+        "browser_ms": 14504,
+        "host_monotonic_s": 84.7227079665,
+        "roundtrip_ms": 25.19805100000383
+      },
+      "start": {
+        "browser_ms": 14423,
+        "host_monotonic_s": 84.6436744255,
+        "roundtrip_ms": 23.736772999995992
+      },
+      "tick": 384
+    }
+  ],
+  "checks": [
+    {
+      "case": "E adjusts in standby",
+      "pass": true,
+      "clock": {
+        "browser_ms": 13714,
+        "host_monotonic_s": 83.9207070645,
+        "roundtrip_ms": 51.99585900000159
+      },
+      "tick": 344,
+      "setpoint": 0.816666666666668
+    },
+    {
+      "case": "D reduces setpoint",
+      "pass": false,
+      "clock": {
+        "browser_ms": 14568,
+        "host_monotonic_s": 84.7812373325,
+        "roundtrip_ms": 36.24183700000572
+      },
+      "tick": 398,
+      "setpoint": 0.564166666666667
+    }
+  ],
+  "selected_physics_samples": [
+    {
+      "tick": 288,
+      "setpoint": 0.5
+    },
+    {
+      "tick": 289,
+      "setpoint": 0.530833333333333
+    },
+    {
+      "tick": 338,
+      "setpoint": 0.816666666666668
+    },
+    {
+      "tick": 339,
+      "setpoint": 0.816666666666668
+    },
+    {
+      "tick": 352,
+      "setpoint": 0.816666666666668
+    },
+    {
+      "tick": 353,
+      "setpoint": 0.785833333333334
+    },
+    {
+      "tick": 384,
+      "setpoint": 0.605
+    },
+    {
+      "tick": 385,
+      "setpoint": 0.599166666666667
+    },
+    {
+      "tick": 391,
+      "setpoint": 0.564166666666667
+    },
+    {
+      "tick": 392,
+      "setpoint": 0.564166666666667
+    },
+    {
+      "tick": 398,
+      "setpoint": 0.564166666666667
+    }
+  ],
+  "measured_semantics": {
+    "tap_step": 0.025,
+    "held_rate_per_second": 0.35,
+    "physics_hz": 60,
+    "e_held_ticks": 50,
+    "d_held_ticks": 39,
+    "e_final_setpoint": 0.816666666666668,
+    "d_final_setpoint": 0.564166666666667
+  },
+  "diagnosis": "E and D changed setpoint by the exact tap step plus held physical time. The failed Boolean and its stored diagnostic state were separate reads; the stored tick398 state passes the unchanged .35<setpoint<.60 predicate. The old checker could evaluate the stale low-frequency observation before the newly admitted D-release state arrived. The old 30-requested-tick helper also held E for50 actual ticks and D for39 due asynchronous input/observation/protocol overhead.",
+  "correction": "Wait for admitted throttle physical ticks and confirmed released axis, retain original setpoint predicate, additionally verify exact tap+physical-time arithmetic, and capture each predicate/state atomically."
+}

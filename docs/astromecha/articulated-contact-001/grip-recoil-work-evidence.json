@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "mission": "ARTICULATED-CONTACT-AND-GRAPPLE-LOCOMOTION-001",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "evidence_scope": "Specialist development audit. Final exact-source native and browser product qualification is separate.",
+  "engine": "4.7.2-stable official ed1daf0bf",
+  "rapier": "0.36.1",
+  "source_compositions": {
+    "standalone_core_14fe492": {
+      "grip_core_and_test_commit": "14fe492"
+    },
+    "old_core_fb6a0e7_new_tests_14fe492": {
+      "grip_core_commit": "fb6a0e7",
+      "new_test_commit": "14fe492"
+    },
+    "integrated_754f462_plus_14fe492_plus_1b8f0fd": {
+      "integrated_application_commit": "754f4624cd2a07d60850de74a8dbe832909de2a6",
+      "grip_core_correction_commit": "14fe492",
+      "recoil_harness_commit": "1b8f0fd"
+    },
+    "preliminary_synthetic_LMB_harness": {
+      "integrated_application_commit": "754f4624cd2a07d60850de74a8dbe832909de2a6",
+      "exact_instrumentation_source_retained": false,
+      "scope": "Retained failed instrumentation attempt, not application input qualification."
+    }
+  },
+  "tested_source_file_sha256": {
+    "gameplay/astromecha/arms/physical_grip.gd": "7730c5cb287ba8968e24d60fc36011925317d6ba6169fa1f07d5366f82973b07",
+    "tests/astromecha/arms/grip_test.gd": "840420f1416ee041b3a7b7918c1806c1bacb8d573eb3cf5bf3d058c6216511e4",
+    "tests/astromecha/arms/recoil_probe.gd": "49673b9458e112d94694c92cb444edf45a83638490e621b628b2f25a04b37b96",
+    "tests/astromecha/arms/recoil_test.gd": "a33be4bfe851e96b88059ba86031c75e89c958e2ba54595fb9ba71d51b16d27f"
+  },
+  "archives": [
+    {
+      "file": "development-grip-285-immediate-work.json.gz",
+      "uncompressed_sha256": "b7dfe87653dcedbb148330449f6cce04e6fce0f823e852e9d7560114f59e075a",
+      "compressed_sha256": "9e9b7887b0432bd69a9c6a9ca5c4929ccdef7c2b17d81d6ef4ef0d5f8593ba7b",
+      "checks": 285,
+      "failures": 0,
+      "source_composition": "standalone_core_14fe492",
+      "test_source_reconstructable_from_commits": true,
+      "exact_final_product_qualification": false
+    },
+    {
+      "file": "adverse-grip-deferred-work.json.gz",
+      "uncompressed_sha256": "eaf5c541f1d58da05cf5e6db14b680d358af5874ef93b51d725c8a1c6b53c977",
+      "compressed_sha256": "581c6c13ade360ac4ba4f88cff3ef7625bc3851485664c7493c8b8d1e24e152b",
+      "checks": 285,
+      "failures": 3,
+      "source_composition": "old_core_fb6a0e7_new_tests_14fe492",
+      "test_source_reconstructable_from_commits": true,
+      "exact_final_product_qualification": false
+    },
+    {
+      "file": "development-recoil-support-64.json.gz",
+      "uncompressed_sha256": "6645a54a9c9b35c966a8d6adf041c034aa81eaf7134719ce396457a11119881c",
+      "compressed_sha256": "c9762bc8217f2c81b9631b1d8e124de724c9f2a96fc28c3f868e4861d16c6b1a",
+      "checks": 64,
+      "failures": 0,
+      "source_composition": "integrated_754f462_plus_14fe492_plus_1b8f0fd",
+      "test_source_reconstructable_from_commits": true,
+      "exact_final_product_qualification": false
+    },
+    {
+      "file": "adverse-recoil-headless-lmb.json.gz",
+      "uncompressed_sha256": "ebdbbfec31d5347e3d9554a58eab7c4432a339b0289df88b053beb839c07bf25",
+      "compressed_sha256": "d9e07dacd589caaa089bad66375dd27457581f2df682ec04ce0c412b6da7015f",
+      "checks": 38,
+      "failures": 8,
+      "source_composition": "preliminary_synthetic_LMB_harness",
+      "test_source_reconstructable_from_commits": false,
+      "exact_final_product_qualification": false
+    }
+  ],
+  "immediate_native_transactions": [
+    {
+      "accumulated_absolute_work_j": 59.8558545139929,
+      "maximum_angular_residual_nms": 0.00346041331067681,
+      "maximum_linear_residual_ns": 0.0,
+      "maximum_work_residual_j": 0.000493846337001003,
+      "target_mass_kg": 180.0
+    },
+    {
+      "accumulated_absolute_work_j": 114.179002806211,
+      "maximum_angular_residual_nms": 0.00279198959469795,
+      "maximum_linear_residual_ns": 1.52589054778218e-05,
+      "maximum_work_residual_j": 3.97327045220663e-06,
+      "target_mass_kg": 5200.0
+    },
+    {
+      "accumulated_absolute_work_j": 115.764739194658,
+      "maximum_angular_residual_nms": 0.00299098575487733,
+      "maximum_linear_residual_ns": 1.52592547237873e-05,
+      "maximum_work_residual_j": 1.93603643623419e-05,
+      "target_mass_kg": 400000.0
+    }
+  ],
+  "recoil_lifecycle": {
+    "checks": 64,
+    "failures": 0,
+    "actual_mounted_shots": 8,
+    "shot_transactions_with_detachment": 5,
+    "maximum_mounted_shot_linear_residual_ns": 0.005844096290813391,
+    "maximum_mounted_shot_angular_residual_nms": 0.06964117346049725,
+    "support_cell_id": 12,
+    "support_fracture_linear_residual_ns": 0.003393905950795372,
+    "support_fracture_angular_residual_nms": 0.03733994979356477,
+    "support_release_linear_velocity_change_m_s": 0.0,
+    "support_release_angular_velocity_change_rad_s": 0.0,
+    "release_reason": "support_removed"
+  },
+  "boundaries": [
+    "Headless native mouse-delta and fire-intent adapters are explicitly labelled; browser trusted input is separate.",
+    "The support-removal transaction is a direct finite-energy zero-external-impulse material fixture, not a mounted player shot.",
+    "All field fragments remain in the closed momentum ledger.",
+    "Small instantaneous angular residuals do not erase larger accumulated native joint/contact residuals.",
+    "Work correction changes telemetry only, not requested or delivered forces.",
+    "No owner control-feel or owner-hardware acceptance."
+  ]
+}

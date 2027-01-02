@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "retained_adverse",
+  "application_commit": "b8f9eae20bf0f713706fdc558ed804354b5a6c0b",
+  "application_tree": "4d1cb1126aa77dce76c6a0db85cf2f011ead31cc",
+  "run_id": 49074017637,
+  "job_id": 150954017232,
+  "url": "https://github.com/techrote/astromecha/actions/runs/49074017637/job/150954017232",
+  "scenario": "Chromium cumulative",
+  "failure": "ordinary adjustment admits the planned low-throttle window",
+  "requested_setpoint": 0.025,
+  "unchanged_accepted_window": [
+    0.015,
+    0.04
+  ],
+  "observations": {
+    "earlier_initial_transit_setpoint": 0.0483333333333333,
+    "fresh_tap_admitted_physics_ticks": [
+      3,
+      4,
+      5
+    ],
+    "resulting_upward_setpoints_from_zero": [
+      0.0425,
+      0.0483333333333333,
+      0.0541666666666667
+    ],
+    "repeated_behavior": "fresh E and D toggled between zero and a value above the requested contact window",
+    "final_setpoint": 0.0116666666666667,
+    "arithmetic": "All retained expected setpoints agreed with actual fresh taps (0.025) plus held physical time (0.35/s)."
+  },
+  "diagnosis": "Separate synchronous host keyboard.down/keyboad.up calls admitted 3–5 held ticks. This is actual input duration, not missing D input or incorrect application adjustment arithmetic.",
+  "correction": "Use keyboard.press(delay=0) for each fresh ordinary tap so browser down/up dispatch shares one host API call. Continue measuring actual admitted held time and enforce the original setpoint window and exact arithmetic. Keep deliberate zero-clamp D hold and fail-safe release.",
+  "validation": {
+    "python_compile": "PASS",
+    "diff_check": "PASS",
+    "actual_browser": "pending exact successor campaign"
+  },
+  "chromium_timeout_distinction": "This b8 run advanced through initial flight to the contact throttle selection; the earlier 66d early console-transition hang did not recur in this run."
+}

@@ -1,0 +1,510 @@
+{
+  "schema": 1,
+  "status": "RETAINED_ADVERSE_EVIDENCE",
+  "source": {
+    "checkout_rechecked_after_copy": true,
+    "commit": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+    "content_sha256": "02bf3fa7a558b27405d8e9ababda8b5193ec8382912a51a0960ab20b5128a9dd",
+    "dirty": false,
+    "file_count": 433,
+    "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "repository": "https://github.com/techrote/astromecha",
+    "status_porcelain": "",
+    "tree": "70ee3df14a852c760a7836a8d82d4140be400ff3"
+  },
+  "workflow_run": 49070744243,
+  "job_id": 150943824542,
+  "artifact": {
+    "id": 16658686366,
+    "url": "https://github.com/techrote/astromecha/actions/runs/49070744243/artifacts/16658686366",
+    "sha256": "87f8f71cb4e28194592595713c17899ba2c1d15a7e24dc1d1cc03966b6aca435"
+  },
+  "failure": "TimeoutError: ESDF material-relative approach did not establish bounded physical pad contact",
+  "phase": "initial contact; new staged reacquisition was never entered",
+  "causal_chain": [
+    "Independent ESDF arm pilot requested .05 for initial transit but released D through a logging helper; 80 admitted held ticks plus one .025 tap reduced .5 to .0083333333. Its loose lower bound accepted that setpoint.",
+    "Weak main propulsion spent excessive distance accelerating and retrograde braking. First native hull/environment contact occurred during the braking phase at tick4172, while every arm contact list was empty.",
+    "The apparent braking speed reduction therefore included material collision. The subsequent Q operating slew created further physical contact reaction and separation; main force had decayed to zero.",
+    "Initial approach then began with roughly6m transverse error and .64m/s outward motion. The retained timeout did not demonstrate any failure of the new second-contact staging."
+  ],
+  "requested_transit_setpoint": 0.05,
+  "actual_retained_setpoint": 0.00833333333333257,
+  "retrograde_before": {
+    "physics_tick": 2557,
+    "position": [
+      -0.0574523769319057,
+      -0.0056933774612844,
+      20.9418754577637
+    ],
+    "velocity": [
+      -0.00631968397647142,
+      -0.000725276302546263,
+      -0.812010765075684
+    ],
+    "speed": 0.8120356798172,
+    "hull_forward": [
+      -0.0164619460701942,
+      -0.00188019056804478,
+      -0.999833405017853
+    ],
+    "angular_speed": 1.21439543363522e-05,
+    "arm_assembly": {
+      "active_grips": 0,
+      "angular_momentum_world_nms": [
+        573.115051269531,
+        -5506.40380859375,
+        0.0518539696931839
+      ],
+      "body_ids": [
+        96921980695,
+        112893891214,
+        113044886167,
+        113195881120
+      ],
+      "center_of_mass_world_m": [
+        -0.321251094341278,
+        -0.0318606123328209,
+        20.7977085113525
+      ],
+      "contact_measurement": "native Rapier direct-state contact points on hull and all links; internal assembly identities excluded from environment count",
+      "environment_contact_count": 0,
+      "external_angular_impulse_world_nms": [
+        573.120422363281,
+        -5506.43212890625,
+        0.0496697165071964
+      ],
+      "external_impulse_scope": "mech assembly only: positioned thrusters and actual shooter recoil; arm joints and motors are internal; material contact/grip exchange is excluded and must be absent for free coast",
+      "external_linear_impulse_ns": [
+        -89.2668075561523,
+        -10.1429386138916,
+        -11367.8154296875
+      ],
+      "kinetic_energy_j": 4615.88895867847,
+      "linear_momentum_ns": [
+        -89.2673263549805,
+        -10.1429309844971,
+        -11368.2373046875
+      ],
+      "native_contact_count": 0,
+      "native_contacts_observed": true,
+      "physics_tick": 2557,
+      "sampling_phase": "native_physics_server_transform_and_velocity",
+      "total_mass_kg": 14000
+    },
+    "propulsion_management": {
+      "actual_output": 1.09767122194171e-06,
+      "adjustment": {
+        "down_s": 1.33333333333333,
+        "down_taps": 1,
+        "down_ticks": 80,
+        "held_axis": 0,
+        "last_direction": -1,
+        "sequence": 1,
+        "up_s": 0,
+        "up_taps": 0,
+        "up_ticks": 0
+      },
+      "assistance_policy": "selected_flight_mode",
+      "available_main_force_n": 56000,
+      "commanded_rcs_force_n": [
+        2.98023223876953e-08,
+        -3.72529029846191e-09,
+        0
+      ],
+      "delivered_main_force_n": 0.0614695884287357,
+      "delivered_rcs_force_n": [
+        0.00454633310437202,
+        0.000132937435409985,
+        -6.01788051426411e-05
+      ],
+      "effective": 0,
+      "engaged": false,
+      "ideal_burn_distance_m": 9.04322667834847,
+      "inhibition": "",
+      "mechanically_constrained": false,
+      "preset": "esdf",
+      "reorientation_estimate_m": 7.2198104117685,
+      "reorientation_estimate_s": 8.89100145623377,
+      "reorientation_floor_m": 5.08798191556247,
+      "retrograde": {
+        "blocked": false,
+        "cutoff_speed_m_s": 0.18,
+        "direction": [
+          0,
+          0,
+          0
+        ],
+        "error_rad": 3.14159265358979,
+        "held": false,
+        "ready": false,
+        "reference": "world",
+        "status": "INACTIVE"
+      },
+      "retrograde_burn": false,
+      "setpoint": 0.00833333333333257,
+      "spool_allowance_m": 0.341054985523224,
+      "spool_fraction": 1.0476371905117e-06
+    }
+  },
+  "retrograde_after": {
+    "physics_tick": 4190,
+    "position": [
+      -0.710737347602844,
+      -0.035682674497366,
+      3.78593063354492
+    ],
+    "velocity": [
+      0.0208857860416174,
+      0.0298080556094646,
+      0.00384334963746369
+    ],
+    "speed": 0.0365992859005928,
+    "hull_forward": [
+      0.055659506469965,
+      -0.041532002389431,
+      0.997709572315216
+    ],
+    "angular_speed": 0.011095373891294,
+    "arm_assembly": {
+      "active_grips": 0,
+      "angular_momentum_world_nms": [
+        -696.072265625,
+        2506.00463867188,
+        -734.308532714844
+      ],
+      "body_ids": [
+        96921980695,
+        112893891214,
+        113044886167,
+        113195881120
+      ],
+      "center_of_mass_world_m": [
+        -0.434010207653046,
+        -0.0386203974485397,
+        3.90036177635193
+      ],
+      "contact_measurement": "native Rapier direct-state contact points on hull and all links; internal assembly identities excluded from environment count",
+      "environment_contact_count": 3,
+      "external_angular_impulse_world_nms": [
+        2707.400390625,
+        -961.880920410156,
+        -712.892700195312
+      ],
+      "external_impulse_scope": "mech assembly only: positioned thrusters and actual shooter recoil; arm joints and motors are internal; material contact/grip exchange is excluded and must be absent for free coast",
+      "external_linear_impulse_ns": [
+        -11.247688293457,
+        -0.357480585575104,
+        -3233.00268554688
+      ],
+      "kinetic_energy_j": 62.5201614219695,
+      "linear_momentum_ns": [
+        346.036224365234,
+        204.550384521484,
+        -173.940399169922
+      ],
+      "native_contact_count": 3,
+      "native_contacts_observed": true,
+      "physics_tick": 4190,
+      "sampling_phase": "native_physics_server_transform_and_velocity",
+      "total_mass_kg": 14000
+    },
+    "propulsion_management": {
+      "actual_output": 0.00217717484065465,
+      "adjustment": {
+        "down_s": 1.33333333333333,
+        "down_taps": 1,
+        "down_ticks": 80,
+        "held_axis": 0,
+        "last_direction": -1,
+        "sequence": 1,
+        "up_s": 0,
+        "up_taps": 0,
+        "up_ticks": 0
+      },
+      "assistance_policy": "selected_flight_mode",
+      "available_main_force_n": 56000,
+      "commanded_rcs_force_n": [
+        -3.4332275390625e-05,
+        0,
+        1.76578760147095e-06
+      ],
+      "delivered_main_force_n": 121.92179107666,
+      "delivered_rcs_force_n": [
+        2.6373405456543,
+        -0.015380859375,
+        0.152351140975952
+      ],
+      "effective": 0,
+      "engaged": false,
+      "ideal_burn_distance_m": 0.0183703917042302,
+      "inhibition": "LOW SPEED CUTOFF \u2014 RE-ENGAGE",
+      "mechanically_constrained": false,
+      "preset": "esdf",
+      "reorientation_estimate_m": 0.206726418692274,
+      "reorientation_estimate_s": 5.64837301071291,
+      "reorientation_floor_m": 0.122510493181943,
+      "retrograde": {
+        "blocked": true,
+        "cutoff_speed_m_s": 0.18,
+        "direction": [
+          0.0378607995808125,
+          -0.0625416114926338,
+          0.997323930263519
+        ],
+        "error_rad": 0.0244404468685389,
+        "held": true,
+        "ready": false,
+        "reference": "world",
+        "status": "LOW SPEED \u2014 RELEASE X"
+      },
+      "retrograde_burn": false,
+      "setpoint": 0.00833333333333257,
+      "spool_allowance_m": 0.015371700078249,
+      "spool_fraction": 0.00207793507314394
+    }
+  },
+  "first_native_environment_contact": {
+    "tick": 4172,
+    "position": [
+      -0.715119004249573,
+      -0.0440800003707409,
+      3.79705929756165
+    ],
+    "velocity": [
+      -0.00922232307493687,
+      0.0144312856718898,
+      -0.227587133646011
+    ],
+    "requested_translation": [
+      0,
+      0,
+      0
+    ],
+    "propulsion_management": {
+      "actual_output": 0.00833333369663783,
+      "adjustment": {
+        "down_s": 1.33333333333333,
+        "down_taps": 1,
+        "down_ticks": 80,
+        "held_axis": 0,
+        "last_direction": -1,
+        "sequence": 1,
+        "up_s": 0,
+        "up_taps": 0,
+        "up_ticks": 0
+      },
+      "assistance_policy": "selected_flight_mode",
+      "available_main_force_n": 56000,
+      "commanded_rcs_force_n": [
+        6.4849853515625e-05,
+        -9.1552734375e-05,
+        3.814697265625e-06
+      ],
+      "delivered_main_force_n": 466.666687011719,
+      "delivered_rcs_force_n": [
+        0.0556182861328125,
+        0.000279540457995608,
+        -1.52587890625e-05
+      ],
+      "effective": 0.00833333333333257,
+      "engaged": true,
+      "ideal_burn_distance_m": 0.714366423310282,
+      "inhibition": "",
+      "mechanically_constrained": false,
+      "preset": "esdf",
+      "reorientation_estimate_m": 0,
+      "reorientation_estimate_s": 0,
+      "reorientation_floor_m": 0.0112347270812693,
+      "retrograde": {
+        "blocked": false,
+        "cutoff_speed_m_s": 0.18,
+        "direction": [
+          0.0404079109430313,
+          -0.0632311552762985,
+          0.99718052148819
+        ],
+        "error_rad": 0.0246126595884562,
+        "held": true,
+        "ready": true,
+        "reference": "world",
+        "status": "RETROGRADE BURN"
+      },
+      "retrograde_burn": true,
+      "setpoint": 0.00833333333333257,
+      "spool_allowance_m": 0.0958568626642227,
+      "spool_fraction": 0.00833333333333255
+    },
+    "assembly": {
+      "active_grips": 0,
+      "angular_momentum_world_nms": [
+        2493.1064453125,
+        -445.305297851562,
+        -667.2939453125
+      ],
+      "body_ids": [
+        96921980695,
+        112893891214,
+        113044886167,
+        113195881120
+      ],
+      "center_of_mass_world_m": [
+        -0.440400749444962,
+        -0.0424681231379509,
+        3.91733980178833
+      ],
+      "contact_measurement": "native Rapier direct-state contact points on hull and all links; internal assembly identities excluded from environment count",
+      "environment_contact_count": 2,
+      "external_angular_impulse_world_nms": [
+        2484.91455078125,
+        -454.152526855469,
+        -678.49609375
+      ],
+      "external_impulse_scope": "mech assembly only: positioned thrusters and actual shooter recoil; arm joints and motors are internal; material contact/grip exchange is excluded and must be absent for free coast",
+      "external_linear_impulse_ns": [
+        -15.7417764663696,
+        3.44327759742737,
+        -3318.8076171875
+      ],
+      "kinetic_energy_j": 471.967945285141,
+      "linear_momentum_ns": [
+        -15.7392654418945,
+        3.44454956054688,
+        -3319.15356445312
+      ],
+      "native_contact_count": 2,
+      "native_contacts_observed": true,
+      "physics_tick": 4172,
+      "sampling_phase": "native_physics_server_transform_and_velocity",
+      "total_mass_kg": 14000
+    },
+    "arm_contact_counts": [
+      0
+    ]
+  },
+  "operating_attitude_after_collision": {
+    "physics_tick": 5043,
+    "position": [
+      3.26790857315063,
+      -1.83652460575104,
+      10.149377822876
+    ],
+    "velocity": [
+      0.338982224464417,
+      -0.159410610795021,
+      0.535787880420685
+    ],
+    "speed": 0.653750240802765,
+    "hull_forward": [
+      0.0388006791472435,
+      -0.110169693827629,
+      -0.993309617042542
+    ],
+    "angular_speed": 0.00813512597233057,
+    "arm_assembly": {
+      "active_grips": 0,
+      "angular_momentum_world_nms": [
+        8521.9296875,
+        20777.380859375,
+        960.231018066406
+      ],
+      "body_ids": [
+        96921980695,
+        112893891214,
+        113044886167,
+        113195881120
+      ],
+      "center_of_mass_world_m": [
+        3.17019891738892,
+        -1.63888895511627,
+        9.98902130126953
+      ],
+      "contact_measurement": "native Rapier direct-state contact points on hull and all links; internal assembly identities excluded from environment count",
+      "environment_contact_count": 0,
+      "external_angular_impulse_world_nms": [
+        10208.4130859375,
+        15379.0654296875,
+        1709.0810546875
+      ],
+      "external_impulse_scope": "mech assembly only: positioned thrusters and actual shooter recoil; arm joints and motors are internal; material contact/grip exchange is excluded and must be absent for free coast",
+      "external_linear_impulse_ns": [
+        0.761139273643494,
+        -11.1118869781494,
+        -3220.07934570312
+      ],
+      "kinetic_energy_j": 2953.25367036462,
+      "linear_momentum_ns": [
+        4398.455078125,
+        -2052.73461914062,
+        7496.63427734375
+      ],
+      "native_contact_count": 0,
+      "native_contacts_observed": true,
+      "physics_tick": 5043,
+      "sampling_phase": "native_physics_server_transform_and_velocity",
+      "total_mass_kg": 14000
+    },
+    "propulsion_management": {
+      "actual_output": 0,
+      "adjustment": {
+        "down_s": 1.33333333333333,
+        "down_taps": 1,
+        "down_ticks": 80,
+        "held_axis": 0,
+        "last_direction": -1,
+        "sequence": 1,
+        "up_s": 0,
+        "up_taps": 0,
+        "up_ticks": 0
+      },
+      "assistance_policy": "selected_flight_mode",
+      "available_main_force_n": 56000,
+      "commanded_rcs_force_n": [
+        2.288818359375e-05,
+        -7.62939453125e-06,
+        -1.19209289550781e-06
+      ],
+      "delivered_main_force_n": 0,
+      "delivered_rcs_force_n": [
+        -0.595436096191406,
+        0.0191726684570312,
+        0.110286265611649
+      ],
+      "effective": 0,
+      "engaged": false,
+      "ideal_burn_distance_m": 5.86134003222463,
+      "inhibition": "LOW SPEED CUTOFF \u2014 RE-ENGAGE",
+      "mechanically_constrained": false,
+      "preset": "esdf",
+      "reorientation_estimate_m": 2.23759361191939,
+      "reorientation_estimate_s": 3.42270407299852,
+      "reorientation_floor_m": 0.910908902238077,
+      "retrograde": {
+        "blocked": false,
+        "cutoff_speed_m_s": 0.18,
+        "direction": [
+          0.0378607995808125,
+          -0.0625416114926338,
+          0.997323930263519
+        ],
+        "error_rad": 0.0244404468685389,
+        "held": false,
+        "ready": false,
+        "reference": "world",
+        "status": "INACTIVE"
+      },
+      "retrograde_burn": false,
+      "setpoint": 0.00833333333333257,
+      "spool_allowance_m": 0.274575101137161,
+      "spool_fraction": 0
+    }
+  },
+  "new_correction_local_commit": "ab1be8d",
+  "correction": [
+    "Ordinary key-up precedes all logging and observer reads.",
+    "When adjustment is needed, clamp in standby then use fresh ordinary E/D taps; admit release and verify exact tap plus fixed-time arithmetic.",
+    "Require actual requested\u00b1.015 throttle band with absolute minimum .015; the .05 transit request admits only .035\u2013.065.",
+    "Require actual \u22657m hull-normal standoff and zero current native environment contacts before Q. Separate cumulative admission rejects any earlier native environment contact during free-flight approach.",
+    "Whole-assembly mass corrects IDEAL BURN advice; physical forces and conservative spool cutoff remain unchanged."
+  ],
+  "qualification": "Corrective source still requires its own exact native and browser campaign; no success is inferred from this diagnosis."
+}

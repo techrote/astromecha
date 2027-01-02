@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "mission": "ASTROMECHA-CUMULATIVE-EXECUTION-RECOVERY-003",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "mainline_merge_authorized": false,
+  "started_utc": "2026-12-14T00:55:00Z",
+  "hard_stop_utc": "2026-12-14T02:55:00Z",
+  "authoritative_pr": 11,
+  "authoritative_branch": "integration/cumulative-flight-and-articulation-001",
+  "qualification_source": {
+    "commit": "6f83577fe9032530133ac35d05f7187d4c65743a",
+    "tree": "0a888a7148b15902c8f746f08440488d62fd2ca3"
+  },
+  "documentation_successors": [
+    "01812f15effbd6e59c08df3cbc588f5923da51fe",
+    "7a98591d3c1ff3c869f6ae444ec951d94c455fc9",
+    "4db643e48be253357eedaf4a7787f010204b2be2"
+  ],
+  "recovered_predecessor_work": {
+    "commit": "0087c4845ecdd0735a94e973f165ff4aae19c302",
+    "purpose": "bounded closed-loop ordinary pointer-lock world aiming",
+    "disposition": "PRESERVED_AND_USED"
+  },
+  "dedicated_recovery": {
+    "run": 49192265721,
+    "result": "3_PASS_0_FAIL",
+    "application_commit": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+    "harness_commit": "6b0adae8c7e462a97c2b3fa517ec98b1c3cc749e",
+    "independent_review": "docs/astromecha/cumulative-execution-recovery-003/recovery-qualification-independent-review.json"
+  },
+  "full_native_renewal": {
+    "run": 49195333155,
+    "last_observed": "LINUX_PASS_WINDOWS_IN_PROGRESS",
+    "final_result": null
+  },
+  "full_web_renewal": {
+    "run": 49195333170,
+    "last_observed": "8_SUCCESS_3_IN_PROGRESS_19_QUEUED_NO_FAILURES",
+    "final_result": null,
+    "export": {
+      "artifact": 16709518545,
+      "size_bytes": 42080521,
+      "sha256": "2eb11a3b16d3717fe1e942574bcd6a1f35518b21420246033a659fffe96e3fc2"
+    },
+    "base_browser_gates": {
+      "chromium": "PASS",
+      "firefox": "PASS"
+    }
+  },
+  "publication": {
+    "owner_repository": "techrote/techrote.github.io",
+    "preparation_branch": "publication/astromecha-cumulative-recovery-003",
+    "prior_selection": "a00f12ead806594a924a041309519d0175f00865",
+    "selected_candidate": false,
+    "immutable_staged": false,
+    "live_verified": false,
+    "request_file_must_not_be_created_until_full_native_and_web_success": true,
+    "request_file_must_not_be_created_until_corrected_native_and_exact_web_base_success": true
+  },
+  "next_actions": [
+    "Complete corrected native run 49199474078; both Linux and Windows must pass.",
+    "Obtain exact-source browser (Firefox) and browser (Chromium) PASS from run 49199474033; full parent 36/36 run 49195333170 remains the corresponding broader Web qualification because the only non-document source delta is the native cumulative probe.",
+    "Only then create the gated IO publication request for source 6f83577f / tree 0a888a7 using corrected native run 49199474078, exact Web run 49199474033, and parent full Web run 49195333170.",
+    "Stage immutable payload unselected, verify served Firefox and Chromium, then and only then change the selected evaluator and reverify.",
+    "Retain a00f12ea selection on any failure or hard-stop continuation."
+  ],
+  "parent_full_web_qualification": {
+    "source": "29cce47864c10870b4764346a352a766e5e3f36a",
+    "tree": "2c75fcc08ea41848cb6764a16c0274790f18cdd7",
+    "run": 49195333170,
+    "result": "36_PASS_0_FAIL",
+    "carry_forward_basis": "Only non-document delta to corrected source is tests/astromecha/arms/cumulative_probe.gd, which is invoked by native CLI cumulative smoke, not ordinary browser execution."
+  },
+  "corrected_native_renewal": {
+    "run": 49199474078,
+    "last_observed": "LINUX_PASS_WINDOWS_IN_PROGRESS",
+    "final_result": null
+  },
+  "corrected_exact_web": {
+    "run": 49199474033,
+    "last_observed": "EXPORT_PASS_BROWSER_JOBS_QUEUED",
+    "final_result": null
+  },
+  "windows2022_exact_source": {
+    "run": 49199579739,
+    "last_observed": "EXACT_SOURCE_AUTHENTICATED_QUALIFICATION_IN_PROGRESS",
+    "final_result": null
+  }
+}

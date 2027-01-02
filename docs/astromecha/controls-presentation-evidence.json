@@ -1,0 +1,279 @@
+{
+  "assertions": [
+    {
+      "check": "actual Rapier3D",
+      "detail": "RapierPhysicsServer3D",
+      "pass": true
+    },
+    {
+      "check": "rig has independent camera",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "required replaceable hardpoints",
+      "detail": [
+        "tool_muzzle",
+        "tool_mount",
+        "manipulator",
+        "shoulder_port",
+        "shoulder_starboard",
+        "main_port",
+        "main_starboard",
+        "camera_target",
+        "docking",
+        "deployable_dorsal",
+        "deployable_port",
+        "deployable_starboard",
+        "thruster_main_port",
+        "thruster_main_starboard",
+        "thruster_rcs_00",
+        "thruster_rcs_01",
+        "thruster_rcs_02",
+        "thruster_rcs_03",
+        "thruster_rcs_04",
+        "thruster_rcs_05",
+        "thruster_rcs_06",
+        "thruster_rcs_07",
+        "thruster_rcs_08",
+        "thruster_rcs_09",
+        "thruster_rcs_10",
+        "thruster_rcs_11",
+        "thruster_rcs_12",
+        "thruster_rcs_13",
+        "thruster_rcs_14",
+        "thruster_rcs_15",
+        "thruster_rcs_16",
+        "thruster_rcs_17",
+        "thruster_rcs_18",
+        "thruster_rcs_19",
+        "thruster_rcs_20",
+        "thruster_rcs_21",
+        "thruster_rcs_22",
+        "thruster_rcs_23"
+      ],
+      "pass": true
+    },
+    {
+      "check": "initial command admitted",
+      "detail": {
+        "accepted": true,
+        "generation": 0,
+        "reason": "queued_for_fixed_tick",
+        "received_at_tick": 8,
+        "sequence": 7
+      },
+      "pass": true
+    },
+    {
+      "check": "initial craft remains stationary",
+      "detail": "(0.0, 0.0, 0.0)",
+      "pass": true
+    },
+    {
+      "check": "zero requested thrust means no generic exhaust",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "Shift actual input requests main thrust",
+      "detail": {
+        "brake": false,
+        "generation": 0,
+        "main_throttle": 1.0,
+        "rotation": "(0.0, 0.0, 0.0)",
+        "rotation_assist": true,
+        "sequence": 15,
+        "translation": "(0.0, 0.0, 0.0)",
+        "translation_assist": true
+      },
+      "pass": true
+    },
+    {
+      "check": "main command produces actual output",
+      "detail": 0.257367101033847,
+      "pass": true
+    },
+    {
+      "check": "Shift release removes request",
+      "detail": {
+        "brake": false,
+        "generation": 0,
+        "main_throttle": 0.0,
+        "rotation": "(0.0, 0.0, 0.0)",
+        "rotation_assist": true,
+        "sequence": 19,
+        "translation": "(0.0, 0.0, 0.0)",
+        "translation_assist": true
+      },
+      "pass": true
+    },
+    {
+      "check": "Tab event changes actual flight mode",
+      "detail": "precision",
+      "pass": true
+    },
+    {
+      "check": "queued tool fires once on fixed tick",
+      "detail": 1,
+      "pass": true
+    },
+    {
+      "check": "offset cannon recoil is bounded",
+      "detail": "(-0.026256, -0.054723, -0.000012)",
+      "pass": true
+    },
+    {
+      "check": "physical muzzle defines firing origin",
+      "detail": "(3.096986, -1.32728, 41.06406)",
+      "pass": true
+    },
+    {
+      "check": "shot receipt records exact configured recoil",
+      "detail": "(20.52169, -8.79501, 1199.792)",
+      "pass": true
+    },
+    {
+      "check": "tool ray hits curated work asteroid",
+      "detail": "material_detached",
+      "pass": true
+    },
+    {
+      "check": "mount-limited aiming retains hull importance",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "console pauses simulation without pose write",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "console remains accessible while paused",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "resume restores ordinary simulation",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "manual control resumes after automation",
+      "detail": {
+        "accepted": true,
+        "generation": 0,
+        "reason": "queued_for_fixed_tick",
+        "received_at_tick": 93,
+        "sequence": 1003
+      },
+      "pass": true
+    },
+    {
+      "check": "B cuts latched throttle while requesting finite brake",
+      "detail": {
+        "brake": true,
+        "generation": 0,
+        "main_throttle": 0.0,
+        "rotation": "(0.0, 0.0, 0.0)",
+        "rotation_assist": true,
+        "sequence": 1006,
+        "translation": "(0.0, 0.0, 0.0)",
+        "translation_assist": true
+      },
+      "pass": true
+    },
+    {
+      "check": "releasing brake never resumes stale throttle",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "C centres persistent mouse steering without physical reset",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "translation assist toggle reaches command path",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "focus loss neutralises held main and latched throttle",
+      "detail": {
+        "brake": false,
+        "generation": 0,
+        "main_throttle": 0.0,
+        "rotation": "(0.0, 0.0, 0.0)",
+        "rotation_assist": true,
+        "sequence": 1012,
+        "translation": "(0.0, 0.0, 0.0)",
+        "translation_assist": true
+      },
+      "pass": true
+    },
+    {
+      "check": "controls rearm after held keys are released",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "X cuts a still-held main command",
+      "detail": {
+        "brake": false,
+        "generation": 0,
+        "main_throttle": 0.0,
+        "rotation": "(0.0, 0.0, 0.0)",
+        "rotation_assist": true,
+        "sequence": 1021,
+        "translation": "(0.0, 0.0, 0.0)",
+        "translation_assist": true
+      },
+      "pass": true
+    },
+    {
+      "check": "cut main stays inhibited until input is released",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "check": "recovery camera decouples a real physical tumble",
+      "detail": "(-0.016854, 1.961119, -0.002577)",
+      "pass": true
+    },
+    {
+      "check": "tumbling craft does not force nausea-speed chase spin",
+      "detail": 0.0,
+      "pass": true
+    },
+    {
+      "check": "finite B recovery restores controllable angular speed",
+      "detail": "(-0.0, 0.0, -0.0)",
+      "pass": true
+    },
+    {
+      "check": "camera leaves recovery mode after finite braking",
+      "detail": null,
+      "pass": true
+    }
+  ],
+  "backend": "RapierPhysicsServer3D",
+  "checks": 32,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failures": 0,
+  "qualification_boundary": "Scripted input and integration; no human feel or physical owner GPU performance claim.",
+  "suite": "ASTROMECHA presentation and actual input smoke",
+  "evidence_kind": "working-tree scripted qualification; candidate source identity is supplied by the final parent CI artifact",
+  "command": "godot --headless --fixed-fps 60 --path . --script res://tests/astromecha/presentation_test.gd",
+  "execution_source_identity": "Uncommitted development checkout; final source-matched CI is the immutable candidate authority."
+}

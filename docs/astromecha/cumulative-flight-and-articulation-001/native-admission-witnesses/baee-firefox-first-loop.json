@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "scope": "Independent retained-native verification of corrected first-flight, deliberate mechanical release and first isolated coast; not whole-application qualification",
+  "provenance": {
+    "source": {
+      "checkout_rechecked_after_copy": true,
+      "commit": "baee3382f929674c3caca8f72ed55159746c8c50",
+      "content_sha256": "74041fb98fc7b64c96daf5b941b64cb3acfd2d74bb7346941edf4f839a2066c8",
+      "dirty": false,
+      "file_count": 469,
+      "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+      "repository": "https://github.com/techrote/astromecha",
+      "status_porcelain": "",
+      "tree": "c9f060315ab4062591e85c19522de01e10c4a7fc"
+    },
+    "run": "49075330337",
+    "artifact": "16659269652",
+    "archive_sha256": "cbb199d58c27471b5c8f874cb2cc3bfa2f2c7eb2b9baa939ccfa56e181cee9f9",
+    "archive_bytes": 146020202,
+    "run_member": "evidence/run.json",
+    "run_member_bytes": 706814850
+  },
+  "original_application_status": "FAIL",
+  "original_application_failure": "TimeoutError('finite Precision trim did not position and arrest transverse reacquisition motion')",
+  "first_free_flight": {
+    "start_tick": 860,
+    "end_tick": 3174,
+    "native_ticks_retained": 2315,
+    "complete": true,
+    "missing_native_observations": 0,
+    "environment_contact_ticks": 0,
+    "first_environment_contact": null,
+    "pass_gate": true
+  },
+  "actual_push_release": {
+    "release_event_tick": 7629,
+    "adjacent_samples_retained": true,
+    "outward_m_s": 0.07549800606444881,
+    "pass_gate": true
+  },
+  "first_free_coast": {
+    "start_tick": 7843,
+    "end_tick": 8023,
+    "retained_samples": 181,
+    "native_samples_at_admission": 181,
+    "complete": true,
+    "all_native_observed_clear": true,
+    "all_original_body_ids": true,
+    "all_original_mass": true,
+    "all_arms_healthy": true,
+    "maximum_linear_momentum_ns_change": 0.004367426887303632,
+    "maximum_external_linear_impulse_ns_change": 0.0,
+    "maximum_external_angular_impulse_world_nms_change": 0.0,
+    "pass_gate": true
+  },
+  "latest_coast_receipt_reuses_first": true,
+  "final_excavation_and_coast": "NOT_REACHED",
+  "reacquisition": "FAILED_TRANSVERSE_STAGING_BEFORE_SECOND_CONTACT",
+  "evidence": {
+    "full_report": "baee-firefox-independent-native-review.json.gz",
+    "original_report_sha256": "a1a827126081b9b3133d6334f277f0476970dd889bbdfbe3d35256a1dea16ba1",
+    "gzip_sha256": "e8399e6596aead220a6c47d5476580d06eb5d7e0c23b53efa182b1f893c9598c"
+  },
+  "interpretation": "The online native window correction is evidenced by a new actual recorded181tick coast. Earlier66d window6776\u20136969 remains a failure. The same first window appearing under two metadata labels is counted once."
+}

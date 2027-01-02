@@ -1,0 +1,200 @@
+{
+  "backend": "RapierPhysicsServer3D",
+  "checks": 170,
+  "disposition": "PASS_BOUNDED_FLIGHT",
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "evidence_kind": "analytic_and_real_headless_rigidbody_functional_not_owner_control_feel_or_hardware_performance",
+  "failed_checks": [],
+  "failures": 0,
+  "metrics": {
+    "brake_and_turn_after_3s": {
+      "angular_velocity_rad_s": [
+        0.000135769354528747,
+        0.139172613620758,
+        3.91653229598887e-05
+      ],
+      "speed_m_s": 2.06537270545959
+    },
+    "braking_12mps": {
+      "distance_after_15s_m": 73.4809036254883,
+      "first_second_distance_m": 11.3704986572266,
+      "speed_after_15s_m_s": 0.0206633377820253,
+      "speed_after_one_second_m_s": 11.0858154296875
+    },
+    "coast_linear_momentum_relative_error": 0.0,
+    "industrial_10mps_stopping_bound_m": 50.0,
+    "loadouts": {
+      "balanced": {
+        "authority_ratio": 8.125,
+        "inertia_kg_m2": [
+          38000.0,
+          42000.0,
+          47000.0
+        ],
+        "lateral_acceleration_m_s2": 0.8,
+        "main_acceleration_m_s2": 6.5,
+        "mass_kg": 10000.0,
+        "reverse_braking_m_s2": 1.5
+      },
+      "industrial": {
+        "authority_ratio": 10.0,
+        "inertia_kg_m2": [
+          58000.0,
+          65000.0,
+          72000.0
+        ],
+        "lateral_acceleration_m_s2": 0.4,
+        "main_acceleration_m_s2": 4.0,
+        "mass_kg": 14000.0,
+        "reverse_braking_m_s2": 1.0
+      },
+      "survey": {
+        "authority_ratio": 5.33333333333333,
+        "inertia_kg_m2": [
+          22000.0,
+          25000.0,
+          28000.0
+        ],
+        "lateral_acceleration_m_s2": 1.5,
+        "main_acceleration_m_s2": 8.0,
+        "mass_kg": 6500.0,
+        "reverse_braking_m_s2": 2.0
+      }
+    },
+    "main_burn_impulse_analytic_ns": 144498.5923324,
+    "main_burn_impulses_by_hz_ns": {
+      "120": 144498.625,
+      "240": 144498.578125,
+      "30": 144498.625,
+      "60": 144498.59375
+    },
+    "principal_axis_angular_momentum_relative_error": 0.000150073325593178,
+    "recovery_3radps_after_12s_radps": 1.37451809223421e-06,
+    "remote_native_speed_envelope": {
+      "after_three_second_burn_m_s": 610.25537109375,
+      "configured_m_s": 10000.0,
+      "initial_velocity_m_s": 600.0,
+      "scope": "Empty-space initial condition and finite burn; high-speed collision NOT qualified"
+    },
+    "runtime_force_cases": {
+      "lateral": {
+        "angular_velocity_rad_s": [
+          -8.17426553112455e-07,
+          -5.6578210205771e-07,
+          -1.58488234092147e-07
+        ],
+        "elapsed_s": 2.99999999999999,
+        "force_integral_error_m_s": 0.00666797161102295,
+        "linear_velocity_m_s": [
+          1.16727900505066,
+          -1.41020518640289e-06,
+          -1.1528936738614e-07
+        ],
+        "mean_control_cost_us": 379.361111111111,
+        "pending_phase_bound_m_s": 0.00666636672247024
+      },
+      "main": {
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "elapsed_s": 2.99999999999999,
+        "force_integral_error_m_s": 0.066619873046875,
+        "linear_velocity_m_s": [
+          0.0,
+          0.0,
+          -10.2547092437744
+        ],
+        "mean_control_cost_us": 153.75,
+        "pending_phase_bound_m_s": 0.0666129092261905
+      },
+      "rotation_x": {
+        "angular_velocity_rad_s": [
+          0.160515516996384,
+          -1.092804069458e-09,
+          3.99612432033791e-09
+        ],
+        "elapsed_s": 2.99999999999999,
+        "force_integral_error_m_s": 4.82269424395554e-09,
+        "linear_velocity_m_s": [
+          -5.45696821063757e-11,
+          1.60644049174152e-08,
+          7.56699591875076e-10
+        ],
+        "mean_control_cost_us": 797.683333333333,
+        "pending_phase_bound_m_s": 1.45764611910896e-10
+      },
+      "rotation_y": {
+        "angular_velocity_rad_s": [
+          8.90467366509995e-10,
+          0.160514980554581,
+          -3.19752513355809e-09
+        ],
+        "elapsed_s": 2.99999999999999,
+        "force_integral_error_m_s": 8.44977510183753e-09,
+        "linear_velocity_m_s": [
+          4.42969394498505e-09,
+          1.23713636557277e-10,
+          2.02089722733945e-09
+        ],
+        "mean_control_cost_us": 414.722222222222,
+        "pending_phase_bound_m_s": 1.08993645837819e-10
+      },
+      "rotation_z": {
+        "angular_velocity_rad_s": [
+          6.22198015332032e-10,
+          -1.02039843241641e-08,
+          0.189697608351707
+        ],
+        "elapsed_s": 2.99999999999999,
+        "force_integral_error_m_s": 4.28998891965904e-10,
+        "linear_velocity_m_s": [
+          7.93086574191193e-09,
+          9.34521016127121e-10,
+          -1.35514710564166e-10
+        ],
+        "mean_control_cost_us": 914.638888888889,
+        "pending_phase_bound_m_s": 7.26700905250341e-11
+      }
+    },
+    "strict_1e_minus5_principal_axis_observation_passed": false,
+    "target_relative_precision_drift_after_3s_mps": 0.280155807733536,
+    "unpowered_anisotropic_tumble_observation": {
+      "bounded_0p1_percent_tumble_qualified": true,
+      "duration_s": 10.0,
+      "initial_spin_rad_s": [
+        0.2,
+        0.15,
+        0.1
+      ],
+      "max_world_angular_momentum_relative_drift": 0.00024456002451285,
+      "status": "MEASURED_BOUNDARY_NOT_GENERAL_BACKEND_ACCEPTANCE"
+    }
+  },
+  "mission": "ASTROMECHA-INERTIAL-001",
+  "rapier_version": "0.36.1",
+  "schema_version": 1,
+  "suite": "flight",
+  "custody": {
+    "source_base_commit": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "qualification_source": "ASTROMECHA001 working tree; final product must be requalified at parent selected commit",
+    "files_sha256": {
+      "gameplay/astromecha/flight/handling_profiles.gd": "690646eb13740644fbd1f696e49afcf6a3aa31134a4b250fd50d2c2cfa6e53ca",
+      "gameplay/astromecha/flight/thruster_system.gd": "de7e8ac057aaf7cb3953e204bb2636e05910eb8d81c334be7f7cfd54b6320d21",
+      "gameplay/astromecha/flight/mecha_body.gd": "6e0b995dda0f50d53e9672fc01b5aaf6d8dde048686ab18e054f176c2f8e806d",
+      "tests/astromecha/flight_test.gd": "7f48ad0cbafc3bb78fef14792486ccfc9eb81c563fa637a791333e6fb1c2e3ef",
+      "project.godot": "8958cd3ab56d26a3ab5cbdee7a2c443f2516750deb3cf0810b37faa8b8aad2ce"
+    }
+  }
+}

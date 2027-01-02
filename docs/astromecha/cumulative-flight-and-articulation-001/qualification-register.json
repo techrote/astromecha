@@ -1,0 +1,376 @@
+{
+  "schema": 1,
+  "scope": "Exact-source Web qualification and export custody; native/package custody maintained separately by Specialist A",
+  "application": "c7fd71462d4ecb0adbf6f0c077793787b9263646",
+  "tree": "31f0ee407eb83311a4ed968da652d5898380f741",
+  "workflow_run": 49079139050,
+  "workflow_url": "https://github.com/techrote/astromecha/actions/runs/49079139050",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "export_authenticated": true,
+  "all_web_gates_passed": false,
+  "publication_admitted": false,
+  "snapshot_utc": "2026-12-13T07:06:50Z",
+  "jobs": [
+    {
+      "id": 150969920453,
+      "name": "donor-input-evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150969920453",
+      "started_at": "2026-12-13T06:55:51Z",
+      "completed_at": "2026-12-13T06:56:05Z"
+    },
+    {
+      "id": 150969921035,
+      "name": "export",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150969921035",
+      "started_at": "2026-12-13T06:55:51Z",
+      "completed_at": "2026-12-13T06:56:49Z"
+    },
+    {
+      "id": 150970185199,
+      "name": "browser (chromium)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185199",
+      "started_at": "2026-12-13T06:56:53Z",
+      "completed_at": "2026-12-13T06:59:17Z"
+    },
+    {
+      "id": 150970185205,
+      "name": "browser (firefox)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185205",
+      "started_at": "2026-12-13T06:56:53Z",
+      "completed_at": "2026-12-13T06:59:02Z"
+    },
+    {
+      "id": 150970185213,
+      "name": "integration-performance (excavation, integrated_perf_excavation, laboratory-batched)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185213",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T07:03:42Z"
+    },
+    {
+      "id": 150970185214,
+      "name": "integration-canary (firefox)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185214",
+      "started_at": "2026-12-13T06:56:53Z",
+      "completed_at": "2026-12-13T06:59:52Z"
+    },
+    {
+      "id": 150970185215,
+      "name": "integration-canary (chromium)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185215",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T07:02:27Z"
+    },
+    {
+      "id": 150970185242,
+      "name": "cumulative-gameplay (firefox-standard, firefox, standard, 1)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185242",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": null
+    },
+    {
+      "id": 150970185243,
+      "name": "cumulative-gameplay (firefox-accelerated, firefox, laboratory-batched, 0.25)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185243",
+      "started_at": "2026-12-13T06:56:53Z",
+      "completed_at": "2026-12-13T07:05:33Z"
+    },
+    {
+      "id": 150970185258,
+      "name": "cumulative-gameplay (chromium-accelerated, chromium, laboratory-batched, 0.25)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185258",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": null
+    },
+    {
+      "id": 150970185262,
+      "name": "integration-performance (smoke, integrated_perf_smoke, laboratory-batched)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185262",
+      "started_at": "2026-12-13T06:56:53Z",
+      "completed_at": "2026-12-13T06:59:21Z"
+    },
+    {
+      "id": 150970185273,
+      "name": "articulated-gameplay (fragment, firefox, fragment, legacy, laboratory-batched, 0.25)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185273",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T06:59:05Z"
+    },
+    {
+      "id": 150970185274,
+      "name": "integration-performance (combined, integrated_perf_combined, laboratory)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185274",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T07:06:37Z"
+    },
+    {
+      "id": 150970185276,
+      "name": "articulated-gameplay (transit, firefox, transit, esdf, laboratory-batched, 0.25)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185276",
+      "started_at": "2026-12-13T06:56:53Z",
+      "completed_at": "2026-12-13T07:01:38Z"
+    },
+    {
+      "id": 150970185283,
+      "name": "articulated-gameplay (contact-standard, firefox, contact, legacy, standard, 1)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185283",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T06:59:10Z"
+    },
+    {
+      "id": 150970185299,
+      "name": "articulated-gameplay (moving, firefox, moving, legacy, laboratory-batched, 0.25)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185299",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T06:58:28Z"
+    },
+    {
+      "id": 150970185301,
+      "name": "articulated-gameplay (contact-firefox, firefox, contact, legacy, laboratory-batched, 0.25)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185301",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T06:58:47Z"
+    },
+    {
+      "id": 150970185354,
+      "name": "integration-gameplay (lock, chromium, lock, laboratory)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185354",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T07:02:23Z"
+    },
+    {
+      "id": 150970185363,
+      "name": "esdf-gameplay (chromium, esdf-compatibility, standard)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185363",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T06:59:19Z"
+    },
+    {
+      "id": 150970185364,
+      "name": "integration-gameplay (elastic, firefox, tether_radial_soft_clean, laboratory)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185364",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T06:59:43Z"
+    },
+    {
+      "id": 150970185366,
+      "name": "integration-gameplay (tumble, firefox, manual_roll_tumble_acquisition, laboratory)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185366",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T06:59:55Z"
+    },
+    {
+      "id": 150970185371,
+      "name": "integration-gameplay (sphere, firefox, sphere, laboratory)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185371",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T07:02:13Z"
+    },
+    {
+      "id": 150970185374,
+      "name": "esdf-gameplay (firefox, esdf-stationkeeping, laboratory)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185374",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T06:59:32Z"
+    },
+    {
+      "id": 150970185379,
+      "name": "esdf-gameplay (firefox, esdf-modes, laboratory)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185379",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T06:58:42Z"
+    },
+    {
+      "id": 150970185382,
+      "name": "integration-gameplay (combined-accelerated, firefox, combined, laboratory-batched)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185382",
+      "started_at": "2026-12-13T06:56:53Z",
+      "completed_at": "2026-12-13T07:03:37Z"
+    },
+    {
+      "id": 150970185387,
+      "name": "integration-gameplay (independence, chromium, independence, standard)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185387",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T07:00:02Z"
+    },
+    {
+      "id": 150970185389,
+      "name": "esdf-gameplay (firefox, esdf-retrograde-low, laboratory)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185389",
+      "started_at": "2026-12-13T06:56:53Z",
+      "completed_at": "2026-12-13T06:59:07Z"
+    },
+    {
+      "id": 150970185390,
+      "name": "articulated-gameplay (recoil, firefox, recoil, legacy, laboratory-batched, 0.25)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185390",
+      "started_at": "2026-12-13T06:56:53Z",
+      "completed_at": "2026-12-13T06:59:16Z"
+    },
+    {
+      "id": 150970185393,
+      "name": "esdf-gameplay (firefox, esdf-combined, laboratory)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185393",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T07:00:02Z"
+    },
+    {
+      "id": 150970185394,
+      "name": "integration-gameplay (switching, firefox, integrated_render_switch, standard)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185394",
+      "started_at": "2026-12-13T06:56:53Z",
+      "completed_at": "2026-12-13T06:59:11Z"
+    },
+    {
+      "id": 150970185401,
+      "name": "articulated-gameplay (swing, firefox, swing, legacy, laboratory-batched, 0.25)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185401",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T06:59:09Z"
+    },
+    {
+      "id": 150970185406,
+      "name": "integration-gameplay (obstruction, firefox, camera_recovery_regressions, laboratory)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185406",
+      "started_at": "2026-12-13T06:56:53Z",
+      "completed_at": "2026-12-13T07:04:23Z"
+    },
+    {
+      "id": 150970185417,
+      "name": "articulated-gameplay (contact-chromium, chromium, contact, legacy, laboratory-batched, 0.25)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185417",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T06:59:20Z"
+    },
+    {
+      "id": 150970185427,
+      "name": "esdf-gameplay (firefox, esdf-retrograde-medium, laboratory)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185427",
+      "started_at": "2026-12-13T06:56:52Z",
+      "completed_at": "2026-12-13T06:58:50Z"
+    },
+    {
+      "id": 150970185517,
+      "name": "integration-gameplay (combined-standard, firefox, combined, standard)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185517",
+      "started_at": "2026-12-13T06:56:53Z",
+      "completed_at": "2026-12-13T07:04:15Z"
+    },
+    {
+      "id": 150970185565,
+      "name": "esdf-gameplay (firefox, esdf-compatibility, laboratory)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49079139050/job/150970185565",
+      "started_at": "2026-12-13T06:57:34Z",
+      "completed_at": "2026-12-13T06:59:24Z"
+    }
+  ],
+  "success_count": 34,
+  "failure_count": 0,
+  "active_count": 2,
+  "export_report": "../cumulative-flight-articulation-001/web-export-c7fd714.json",
+  "previous_complete_loop": {
+    "application": "f396a3e10cb2918039cc95e67dd8db8dfaa44ffd",
+    "tree": "8310c83ac71f6fd4a052d585419db4a0554dc1d6",
+    "artifact_id": 16661220006,
+    "physical_checks_passed": 64,
+    "original_job_conclusion": "failure",
+    "classification_limitation": "Physical and both clock predicates passed. CLI scenario allowlist refusal retained; corrected in final tooling. This recording does not establish complete final-source cross-browser qualification."
+  },
+  "next_actions": [
+    "Allow already-running exact-source native and Web campaigns to finish; retain original failure artifacts.",
+    "If all final-source applicable gates pass, verify actual immutable served payload/runtime/startup before changing owner IO selection; otherwise retain HOLD.",
+    "If a cumulative recording completes before the hard stop, share one original artifact for final native and visual review; do not infer success from job start/export authentication."
+  ],
+  "native_release_status": "Specialist A authenticated final source26 suites/1512 assertions and extracted-release5 probes/159 assertions on each Windows and Linux; native campaign49079139030.",
+  "current_cumulative_artifacts": [
+    {
+      "job": 150970185243,
+      "status": "PASS",
+      "artifact": 16661950606,
+      "artifact_bytes": 138964883,
+      "api_sha256": "d9ad2cb3286f58420b8d52aa02b9eedb7e30d700faa196c740c56d9ca5cb1337",
+      "independent_archive_native_review": "PENDING",
+      "independent_final_source_video_review": "PENDING",
+      "clock_gates": "PASS",
+      "dropped_observation_batches": 0
+    }
+  ],
+  "next_native_review_command": "python docs/astromecha/cumulative-flight-and-articulation-001/review-tools/inspect_arm_native.py --archive <authenticated-shared.zip> --source c7fd71462d4ecb0adbf6f0c077793787b9263646 --sha256 <GitHub-API-artifact-digest> --run 49079139050 --artifact <artifact-id> --output <review.json>",
+  "native_review_requires": [
+    "ijson"
+  ],
+  "specialist_review_boundary_utc": "2026-12-13 07:07:00 UTC",
+  "new_large_analysis_cutoff_utc": "2026-12-13 07:06:00 UTC"
+}

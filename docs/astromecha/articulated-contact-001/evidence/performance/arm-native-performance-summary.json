@@ -1,0 +1,465 @@
+{
+  "schema": 1,
+  "source": {
+    "checkout_rechecked_after_copy": true,
+    "commit": "787f491570073159f72aab64457545925c61e546",
+    "content_sha256": "3e1194549d7ec539509839e2db83b2e4f53a40978f4850ff747c89d9d3294903",
+    "dirty": false,
+    "disposition": "DRAFT_HOLD",
+    "engine": "4.7.2-stable",
+    "file_count": 368.0,
+    "historical_foundation": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "main_scene": "res://scenes/astromecha/asteroid_run.tscn",
+    "owner_acceptance": "NOT_RUN",
+    "rapier": "0.36.1",
+    "repository": "https://github.com/techrote/astromecha",
+    "status_porcelain": "",
+    "tree": "cc947d4b8a2dfa78a7ad700c87ab81d2e196604b"
+  },
+  "checks": 146,
+  "failures": 0,
+  "failed_checks": [],
+  "backend": "RapierPhysicsServer3D",
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "rapier": "0.36.1",
+  "host": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "logical_processors_visible": 9,
+    "cpu_affinity_count": 9,
+    "rendering": "headless",
+    "owner_hardware": false
+  },
+  "method": "Supported Rapier space_step + space_flush_queries, automatic space stepping disabled; one explicit step per Engine physics tick",
+  "native_profiling_monitor_present": false,
+  "step_integrity": {
+    "case": "step_integrity",
+    "displacement_m": [
+      0.999755859375,
+      0.0,
+      0.0
+    ],
+    "dt_s": 0.0166666666666667,
+    "manual_steps": 60
+  },
+  "rows": [
+    {
+      "arms": 0,
+      "grips": 0,
+      "body_count": 2,
+      "joint_count": 0,
+      "repetitions": 3,
+      "steps_per_repetition": 1200,
+      "warmup_steps_per_repetition": 180,
+      "native_space_step": {
+        "samples": 3600,
+        "mean_ms": 0.08749777777777779,
+        "p50_ms": 0.082,
+        "p95_ms": 0.119,
+        "p99_ms": 0.175,
+        "max_ms": 3.015,
+        "per_repetition_p50_ms": [
+          0.081,
+          0.081,
+          0.083
+        ]
+      },
+      "native_query_flush": {
+        "samples": 3600,
+        "mean_ms": 0.007112222222222222,
+        "p50_ms": 0.007,
+        "p95_ms": 0.008,
+        "p99_ms": 0.013,
+        "max_ms": 0.202,
+        "per_repetition_p50_ms": [
+          0.007,
+          0.007,
+          0.007
+        ]
+      },
+      "controller_calls": {
+        "samples": 3600,
+        "mean_ms": 0.0002111111111111111,
+        "p50_ms": 0.0,
+        "p95_ms": 0.001,
+        "p99_ms": 0.001,
+        "max_ms": 0.03,
+        "per_repetition_p50_ms": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "complete_measured_pipeline": {
+        "samples": 3600,
+        "mean_ms": 0.09842972222222222,
+        "p50_ms": 0.092,
+        "p95_ms": 0.133,
+        "p99_ms": 0.19,
+        "max_ms": 3.027,
+        "per_repetition_p50_ms": [
+          0.092,
+          0.091,
+          0.093
+        ]
+      },
+      "max_linear_momentum_error_ns": 0.0,
+      "max_angular_momentum_error_kg_m2_s": 0.0,
+      "max_joint_error_m": 0.0,
+      "max_initial_capture_error_m": 0.0,
+      "max_sampled_grip_error_m": 0.0,
+      "any_grip_lost": false,
+      "minimum_opposite_arm_separating_axis_gap_m": null,
+      "actual_native_environment_contact_steps": 0,
+      "native_step_p50_increment_over_zero_arm_ms": 0.0,
+      "complete_pipeline_p50_increment_over_zero_arm_ms": 0.0
+    },
+    {
+      "arms": 1,
+      "grips": 0,
+      "body_count": 5,
+      "joint_count": 3,
+      "repetitions": 3,
+      "steps_per_repetition": 1200,
+      "warmup_steps_per_repetition": 180,
+      "native_space_step": {
+        "samples": 3600,
+        "mean_ms": 0.11366833333333334,
+        "p50_ms": 0.101,
+        "p95_ms": 0.165,
+        "p99_ms": 0.225,
+        "max_ms": 1.518,
+        "per_repetition_p50_ms": [
+          0.104,
+          0.1,
+          0.1
+        ]
+      },
+      "native_query_flush": {
+        "samples": 3600,
+        "mean_ms": 0.012243611111111111,
+        "p50_ms": 0.013,
+        "p95_ms": 0.014,
+        "p99_ms": 0.043,
+        "max_ms": 0.1,
+        "per_repetition_p50_ms": [
+          0.013,
+          0.01,
+          0.013
+        ]
+      },
+      "controller_calls": {
+        "samples": 3600,
+        "mean_ms": 0.07974111111111111,
+        "p50_ms": 0.072,
+        "p95_ms": 0.127,
+        "p99_ms": 0.156,
+        "max_ms": 2.868,
+        "per_repetition_p50_ms": [
+          0.072,
+          0.072,
+          0.071
+        ]
+      },
+      "complete_measured_pipeline": {
+        "samples": 3600,
+        "mean_ms": 0.20898444444444444,
+        "p50_ms": 0.19,
+        "p95_ms": 0.278,
+        "p99_ms": 0.371,
+        "max_ms": 3.172,
+        "per_repetition_p50_ms": [
+          0.198,
+          0.187,
+          0.189
+        ]
+      },
+      "max_linear_momentum_error_ns": 0.000711273576598614,
+      "max_angular_momentum_error_kg_m2_s": 0.0726830214262009,
+      "max_joint_error_m": 7.46196528780274e-05,
+      "max_initial_capture_error_m": 0.0,
+      "max_sampled_grip_error_m": 0.0,
+      "any_grip_lost": false,
+      "minimum_opposite_arm_separating_axis_gap_m": null,
+      "actual_native_environment_contact_steps": 0,
+      "native_step_p50_increment_over_zero_arm_ms": 0.019000000000000003,
+      "complete_pipeline_p50_increment_over_zero_arm_ms": 0.098
+    },
+    {
+      "arms": 2,
+      "grips": 0,
+      "body_count": 8,
+      "joint_count": 6,
+      "repetitions": 3,
+      "steps_per_repetition": 1200,
+      "warmup_steps_per_repetition": 180,
+      "native_space_step": {
+        "samples": 3600,
+        "mean_ms": 0.15497388888888888,
+        "p50_ms": 0.147,
+        "p95_ms": 0.196,
+        "p99_ms": 0.257,
+        "max_ms": 7.943,
+        "per_repetition_p50_ms": [
+          0.166,
+          0.12,
+          0.141
+        ]
+      },
+      "native_query_flush": {
+        "samples": 3600,
+        "mean_ms": 0.016174722222222222,
+        "p50_ms": 0.012,
+        "p95_ms": 0.018,
+        "p99_ms": 0.057,
+        "max_ms": 3.569,
+        "per_repetition_p50_ms": [
+          0.017,
+          0.012,
+          0.011
+        ]
+      },
+      "controller_calls": {
+        "samples": 3600,
+        "mean_ms": 0.13604083333333333,
+        "p50_ms": 0.121,
+        "p95_ms": 0.188,
+        "p99_ms": 0.259,
+        "max_ms": 5.391,
+        "per_repetition_p50_ms": [
+          0.121,
+          0.121,
+          0.121
+        ]
+      },
+      "complete_measured_pipeline": {
+        "samples": 3600,
+        "mean_ms": 0.3106022222222222,
+        "p50_ms": 0.299,
+        "p95_ms": 0.377,
+        "p99_ms": 0.49,
+        "max_ms": 13.834,
+        "per_repetition_p50_ms": [
+          0.311,
+          0.267,
+          0.278
+        ]
+      },
+      "max_linear_momentum_error_ns": 0.00138515175785869,
+      "max_angular_momentum_error_kg_m2_s": 0.0346255972981453,
+      "max_joint_error_m": 2.5419703888474e-05,
+      "max_initial_capture_error_m": 0.0,
+      "max_sampled_grip_error_m": 0.0,
+      "any_grip_lost": false,
+      "minimum_opposite_arm_separating_axis_gap_m": 4.91995406150818,
+      "actual_native_environment_contact_steps": 0,
+      "native_step_p50_increment_over_zero_arm_ms": 0.06499999999999999,
+      "complete_pipeline_p50_increment_over_zero_arm_ms": 0.207
+    },
+    {
+      "arms": 1,
+      "grips": 1,
+      "body_count": 5,
+      "joint_count": 3,
+      "repetitions": 3,
+      "steps_per_repetition": 1200,
+      "warmup_steps_per_repetition": 180,
+      "native_space_step": {
+        "samples": 3600,
+        "mean_ms": 0.15362833333333334,
+        "p50_ms": 0.154,
+        "p95_ms": 0.201,
+        "p99_ms": 0.251,
+        "max_ms": 6.137,
+        "per_repetition_p50_ms": [
+          0.113,
+          0.156,
+          0.159
+        ]
+      },
+      "native_query_flush": {
+        "samples": 3600,
+        "mean_ms": 0.016356666666666665,
+        "p50_ms": 0.015,
+        "p95_ms": 0.018,
+        "p99_ms": 0.051,
+        "max_ms": 2.064,
+        "per_repetition_p50_ms": [
+          0.011,
+          0.016,
+          0.016
+        ]
+      },
+      "controller_calls": {
+        "samples": 3600,
+        "mean_ms": 0.1594247222222222,
+        "p50_ms": 0.142,
+        "p95_ms": 0.218,
+        "p99_ms": 0.295,
+        "max_ms": 3.669,
+        "per_repetition_p50_ms": [
+          0.139,
+          0.142,
+          0.143
+        ]
+      },
+      "complete_measured_pipeline": {
+        "samples": 3600,
+        "mean_ms": 0.3324888888888889,
+        "p50_ms": 0.319,
+        "p95_ms": 0.411,
+        "p99_ms": 0.56,
+        "max_ms": 6.34,
+        "per_repetition_p50_ms": [
+          0.282,
+          0.323,
+          0.327
+        ]
+      },
+      "max_linear_momentum_error_ns": 0.00526492530480027,
+      "max_angular_momentum_error_kg_m2_s": 3.07225632667542,
+      "max_joint_error_m": 0.000223430397454649,
+      "max_initial_capture_error_m": 0.259774327278137,
+      "max_sampled_grip_error_m": 0.0783035680651665,
+      "any_grip_lost": false,
+      "minimum_opposite_arm_separating_axis_gap_m": null,
+      "actual_native_environment_contact_steps": 4065,
+      "native_step_p50_increment_over_zero_arm_ms": 0.072,
+      "complete_pipeline_p50_increment_over_zero_arm_ms": 0.227
+    },
+    {
+      "arms": 2,
+      "grips": 2,
+      "body_count": 8,
+      "joint_count": 6,
+      "repetitions": 3,
+      "steps_per_repetition": 1200,
+      "warmup_steps_per_repetition": 180,
+      "native_space_step": {
+        "samples": 3600,
+        "mean_ms": 0.17607194444444446,
+        "p50_ms": 0.168,
+        "p95_ms": 0.243,
+        "p99_ms": 0.344,
+        "max_ms": 3.254,
+        "per_repetition_p50_ms": [
+          0.175,
+          0.174,
+          0.149
+        ]
+      },
+      "native_query_flush": {
+        "samples": 3600,
+        "mean_ms": 0.017150833333333334,
+        "p50_ms": 0.015,
+        "p95_ms": 0.023,
+        "p99_ms": 0.054,
+        "max_ms": 0.601,
+        "per_repetition_p50_ms": [
+          0.015,
+          0.017,
+          0.014
+        ]
+      },
+      "controller_calls": {
+        "samples": 3600,
+        "mean_ms": 0.2636597222222222,
+        "p50_ms": 0.242,
+        "p95_ms": 0.349,
+        "p99_ms": 0.427,
+        "max_ms": 4.136,
+        "per_repetition_p50_ms": [
+          0.24,
+          0.246,
+          0.241
+        ]
+      },
+      "complete_measured_pipeline": {
+        "samples": 3600,
+        "mean_ms": 0.45976638888888893,
+        "p50_ms": 0.438,
+        "p95_ms": 0.566,
+        "p99_ms": 0.818,
+        "max_ms": 4.75,
+        "per_repetition_p50_ms": [
+          0.449,
+          0.455,
+          0.419
+        ]
+      },
+      "max_linear_momentum_error_ns": 0.0300274323672056,
+      "max_angular_momentum_error_kg_m2_s": 4.27313804626465,
+      "max_joint_error_m": 0.000310837698634714,
+      "max_initial_capture_error_m": 0.259774327278137,
+      "max_sampled_grip_error_m": 0.147882729768753,
+      "any_grip_lost": false,
+      "minimum_opposite_arm_separating_axis_gap_m": 4.91723489761353,
+      "actual_native_environment_contact_steps": 2916,
+      "native_step_p50_increment_over_zero_arm_ms": 0.08600000000000001,
+      "complete_pipeline_p50_increment_over_zero_arm_ms": 0.346
+    }
+  ],
+  "rendering_cost": "NOT_MEASURED_HEADLESS",
+  "owner_hardware_acceptance": "NOT_RUN",
+  "two_arm_scope": "Two physical arms and two active compliant point grips were exercised in this laboratory only. Two-arm player presentation is not qualified.",
+  "authenticated_runtime": {
+    "engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+    "archives": [
+      {
+        "actual_sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4",
+        "bytes": 77860424,
+        "expected_sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4",
+        "name": "Godot_v4.7.2-stable_linux.x86_64.zip",
+        "reused_verified_cache": true,
+        "url": "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+      },
+      {
+        "actual_sha256": "2fbe3bf3a4a528c9b9b845a9511a1e51415030f06e335f93d1ae93ce5ae5d870",
+        "bytes": 111471098,
+        "expected_sha256": "2fbe3bf3a4a528c9b9b845a9511a1e51415030f06e335f93d1ae93ce5ae5d870",
+        "name": "godot-rapier-2d-single.zip",
+        "reused_verified_cache": true,
+        "url": "https://github.com/appsinacup/godot-rapier-physics/releases/download/v0.36.1/godot-rapier-2d-single.zip"
+      },
+      {
+        "actual_sha256": "2bc5533491f6a229f8bfe3eb22b789e4574ef5f37cd324ea02ef118e965848f6",
+        "bytes": 125956303,
+        "expected_sha256": "2bc5533491f6a229f8bfe3eb22b789e4574ef5f37cd324ea02ef118e965848f6",
+        "name": "godot-rapier-3d-single.zip",
+        "reused_verified_cache": true,
+        "url": "https://github.com/appsinacup/godot-rapier-physics/releases/download/v0.36.1/godot-rapier-3d-single.zip"
+      }
+    ],
+    "linux_native_libraries": [
+      {
+        "bytes": 11108112,
+        "path": "addons/godot-rapier3d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "sha256": "6a15133604f0aec2b3771c1e2ba951d95289ab901a11ecabe41cec9c65f63914"
+      },
+      {
+        "bytes": 11041256,
+        "path": "addons/godot-rapier3d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "sha256": "d6e52548e65b27a2d34752de885a46e7ba1525f84172ae053f6c25e0a8475809"
+      }
+    ],
+    "source_integrity": {
+      "source_bytes_unchanged": true,
+      "verified_files": 368
+    }
+  },
+  "full_report": {
+    "file": "arm-native-performance-787f491.json.gz",
+    "sha256": "348cb113a62c163b9f4a6530c931ae13edc30d6df3c47cebc60510495fcbf143",
+    "raw_sha256": "a80f2ee056dc202f1b27e52ce7952c28f86f7b0781549fab883d1b6cbd9bc40d"
+  }
+}

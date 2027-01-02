@@ -1,0 +1,1064 @@
+{
+  "mission": "ASTROMECHA — SOFTWARE-RENDERING-ACCELERATION-LAB-001",
+  "snapshot_date_utc": "2026-12-12",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "branch": "research/software-rendering-acceleration-lab-001",
+  "pull_request": 7,
+  "intake": {
+    "pr": 5,
+    "commit": "6411963e37bcfe6dccbb51a844449921f3b35374",
+    "tree": "8b260d8ee3ff92d9039c06cd511304e2c122327b"
+  },
+  "qualified_donor": {
+    "commit": "9e60b19b0c59b3f363de97ababd26ba246593dde",
+    "tree": "26b8e2f1d4e2a6888247de1c3f6c5296db5aa41d",
+    "qualification_run": 49029196557,
+    "web_export_artifact": 16640355789,
+    "export_archive_sha256": "3b5b41558a8bb0c3848d982b4eac934d0da52ceedc845deef90bb1e539b35348",
+    "archive_bytes": 41745905,
+    "manifested_files_verified": 367,
+    "manifested_file_mismatches": 0
+  },
+  "recommendation": {
+    "performance_browser": "Firefox",
+    "renderer_observed": "Mesa llvmpipe, or similar",
+    "recorded_profile": "laboratory-batched",
+    "scale": 0.5,
+    "telemetry": "normal",
+    "output": [
+      1280,
+      720
+    ],
+    "best_confirmed_recorded_smoke_draws_per_s": 50.9034,
+    "best_confirmed_recorded_smoke_real_time_ratio": 0.996885,
+    "full_scale_stationary_draws_per_s": 59.0076,
+    "full_scale_status": "Retest in recorded gameplay",
+    "precision_aiming": "Retain Chromium until Firefox trusted pointer-lock movement calibration is corrected.",
+    "default_game_profile": "standard",
+    "url_query": "?render=laboratory-batched&scale=0.5&measure=1&telemetry=normal"
+  },
+  "campaigns": [
+    {
+      "stage": 1,
+      "run": 49027139274,
+      "commit": "fe70b82a74d6e211495c9d9f0336c90c15f818a8",
+      "tree": "c5c05d611eef1f080e7a28933fd94991b76c6713",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49027139274",
+      "jobs": [
+        {
+          "id": 150802235950,
+          "name": "export",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150802645903,
+          "name": "paired (lab-idle, render-idle, chromium, laboratory, standard, false, false, normal, normal, false)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150802645914,
+          "name": "paired (lab-smoke-a, smoke, chromium, laboratory, standard, true, true, normal, normal, false)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150802645924,
+          "name": "paired (fast, render-idle, chromium, fast, standard, false, false, normal, normal, false)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150802645939,
+          "name": "paired (excavation, excavation, chromium, laboratory, standard, true, true, normal, normal, false)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150802645957,
+          "name": "paired (shadows, render-idle, chromium, shadows-off, standard, false, false, normal, normal, false)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150802645973,
+          "name": "paired (aim, aim, chromium, laboratory, standard, true, true, normal, normal, false)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150802645984,
+          "name": "paired (lighting, render-idle, chromium, single-light, standard, false, false, normal, normal, fa...",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150802645988,
+          "name": "paired (lab-smoke-b, smoke, chromium, laboratory, standard, true, true, normal, normal, true)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150802646012,
+          "name": "paired (record-overhead, smoke, chromium, laboratory, laboratory, true, false, normal, normal, true)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150802646021,
+          "name": "paired (lab-smoke-c, smoke, chromium, laboratory, standard, true, true, normal, normal, false)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150802646026,
+          "name": "paired (scale, render-idle, chromium, half-scale, standard, false, false, normal, normal, false)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150802646036,
+          "name": "paired (camera, camera, chromium, laboratory, standard, true, true, normal, normal, true)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150802646041,
+          "name": "paired (telemetry-overhead, smoke, chromium, laboratory, laboratory, false, false, normal, off, f...",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150802646143,
+          "name": "paired (firefox, smoke, firefox, laboratory, standard, true, true, normal, normal, false)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16640295053,
+          "name": "ASTROMECHA-render-excavation-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16640295053",
+          "size_bytes": 5372795
+        },
+        {
+          "id": 16640010755,
+          "name": "ASTROMECHA-render-lab-smoke-b-footage",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16640010755",
+          "size_bytes": 12990394
+        },
+        {
+          "id": 16639956022,
+          "name": "ASTROMECHA-render-lab-smoke-b-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639956022",
+          "size_bytes": 2683684
+        },
+        {
+          "id": 16639941067,
+          "name": "ASTROMECHA-render-lab-smoke-a-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639941067",
+          "size_bytes": 2605838
+        },
+        {
+          "id": 16639815755,
+          "name": "ASTROMECHA-render-fast-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639815755",
+          "size_bytes": 1338273
+        },
+        {
+          "id": 16639741098,
+          "name": "ASTROMECHA-render-shadows-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639741098",
+          "size_bytes": 1153394
+        },
+        {
+          "id": 16639652812,
+          "name": "ASTROMECHA-render-firefox-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639652812",
+          "size_bytes": 2623200
+        },
+        {
+          "id": 16639646638,
+          "name": "ASTROMECHA-render-lab-smoke-a-footage",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639646638",
+          "size_bytes": 10268072
+        },
+        {
+          "id": 16639598317,
+          "name": "ASTROMECHA-render-telemetry-overhead-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639598317",
+          "size_bytes": 1957784
+        },
+        {
+          "id": 16639597574,
+          "name": "ASTROMECHA-render-firefox-footage",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639597574",
+          "size_bytes": 7636742
+        },
+        {
+          "id": 16639578433,
+          "name": "ASTROMECHA-render-record-overhead-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639578433",
+          "size_bytes": 2298354
+        },
+        {
+          "id": 16639516620,
+          "name": "ASTROMECHA-render-lab-idle-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639516620",
+          "size_bytes": 1312503
+        },
+        {
+          "id": 16639473210,
+          "name": "ASTROMECHA-render-camera-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639473210",
+          "size_bytes": 3773384
+        },
+        {
+          "id": 16639372003,
+          "name": "ASTROMECHA-render-lab-smoke-c-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639372003",
+          "size_bytes": 2685121
+        },
+        {
+          "id": 16639368707,
+          "name": "ASTROMECHA-render-aim-footage",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639368707",
+          "size_bytes": 35699424
+        },
+        {
+          "id": 16639368596,
+          "name": "ASTROMECHA-render-camera-footage",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639368596",
+          "size_bytes": 25116465
+        },
+        {
+          "id": 16639306692,
+          "name": "ASTROMECHA-render-lighting-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639306692",
+          "size_bytes": 1097505
+        },
+        {
+          "id": 16639294670,
+          "name": "ASTROMECHA-render-aim-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639294670",
+          "size_bytes": 4241306
+        },
+        {
+          "id": 16639232361,
+          "name": "ASTROMECHA-render-lab-smoke-c-footage",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639232361",
+          "size_bytes": 12326161
+        },
+        {
+          "id": 16639213367,
+          "name": "ASTROMECHA-render-excavation-footage",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639213367",
+          "size_bytes": 63689539
+        },
+        {
+          "id": 16639204177,
+          "name": "ASTROMECHA-render-record-overhead-footage",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639204177",
+          "size_bytes": 3934964
+        },
+        {
+          "id": 16639007722,
+          "name": "ASTROMECHA-render-export-fe70b82a74d6e211495c9d9f0336c90c15f818a8",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639007722",
+          "size_bytes": 41733738
+        },
+        {
+          "id": 16638973943,
+          "name": "ASTROMECHA-render-scale-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16638973943",
+          "size_bytes": 1333648
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "run": 49027970163,
+      "commit": "be4f637d307321bc80e341925219c237b0c10ec6",
+      "tree": "5d8bda10d7d9a6462bf1886a0ace8964c453bb0e",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49027970163",
+      "jobs": [
+        {
+          "id": 150804918443,
+          "name": "export",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150805195835,
+          "name": "paired (batch-idle, render-idle, chromium, laboratory-batched, laboratory, false, false, normal, ...",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150805195896,
+          "name": "paired (batch-firefox, smoke, firefox, laboratory-batched, laboratory, true, true, normal, normal...",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150805195947,
+          "name": "paired (batch-excavation, excavation, chromium, laboratory-batched, laboratory, true, true, norma...",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150805195951,
+          "name": "paired (batch-smoke, smoke, chromium, laboratory-batched, laboratory, true, true, normal, normal,...",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16640073040,
+          "name": "ASTROMECHA-render-batch-excavation-footage",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027970163/artifacts/16640073040",
+          "size_bytes": 49060334
+        },
+        {
+          "id": 16640062158,
+          "name": "ASTROMECHA-render-batch-excavation-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027970163/artifacts/16640062158",
+          "size_bytes": 5429777
+        },
+        {
+          "id": 16639936412,
+          "name": "ASTROMECHA-render-batch-idle-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027970163/artifacts/16639936412",
+          "size_bytes": 1255046
+        },
+        {
+          "id": 16639593770,
+          "name": "ASTROMECHA-render-batch-smoke-footage",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027970163/artifacts/16639593770",
+          "size_bytes": 10394334
+        },
+        {
+          "id": 16639508280,
+          "name": "ASTROMECHA-render-batch-smoke-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027970163/artifacts/16639508280",
+          "size_bytes": 2711553
+        },
+        {
+          "id": 16639412836,
+          "name": "ASTROMECHA-render-batch-firefox-footage",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027970163/artifacts/16639412836",
+          "size_bytes": 6048632
+        },
+        {
+          "id": 16639307995,
+          "name": "ASTROMECHA-render-batch-firefox-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027970163/artifacts/16639307995",
+          "size_bytes": 2643011
+        },
+        {
+          "id": 16639204030,
+          "name": "ASTROMECHA-render-export-be4f637d307321bc80e341925219c237b0c10ec6",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49027970163/artifacts/16639204030",
+          "size_bytes": 41737006
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "run": 49028558852,
+      "commit": "ab1739297e15b2f3feb8f385a13e2720d800ec16",
+      "tree": "9152684847e7918293e2bbf9174d64fed6ef9e34",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49028558852",
+      "jobs": [
+        {
+          "id": 150806837744,
+          "name": "export",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150807078928,
+          "name": "paired (ff-full-scale, render-idle, firefox, laboratory, laboratory, false, false, normal, normal...",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150807078931,
+          "name": "paired (chromium-minimal, render-idle, chromium, diagnostic-minimal, laboratory, false, false, no...",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150807078937,
+          "name": "paired (ff-375, render-idle, firefox, laboratory, laboratory, false, false, normal, normal, false...",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150807078944,
+          "name": "paired (ff-nearest, render-idle, firefox, laboratory-nearest, laboratory, false, false, normal, n...",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150807078965,
+          "name": "paired (chromium-vertex, smoke, chromium, laboratory-vertex, laboratory, true, true, normal, norm...",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150807078967,
+          "name": "paired (ff-threequarters, render-idle, firefox, laboratory, laboratory, false, false, normal, nor...",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150807078969,
+          "name": "paired (ff-combined, combined, firefox, laboratory, standard, true, true, normal, normal, true, 0...",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 150807078975,
+          "name": "paired (chromium-hud, render-idle, chromium, diagnostic-hud-hidden, laboratory, false, false, nor...",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150807078982,
+          "name": "paired (ff-quarter, render-idle, firefox, laboratory, laboratory, false, false, normal, normal, t...",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150807078989,
+          "name": "paired (ff-flight, flight, firefox, laboratory, standard, true, true, normal, normal, false, 0.5, 1)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150807078991,
+          "name": "paired (ff-high-telemetry, camera, firefox, laboratory, laboratory, false, false, normal, high, f...",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150807079019,
+          "name": "paired (ff-vertex, smoke, firefox, laboratory-vertex, laboratory, true, true, normal, normal, fal...",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150807079020,
+          "name": "paired (ff-audio, smoke, firefox, laboratory-audio-off, laboratory, false, false, normal, normal,...",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150807080224,
+          "name": "paired (ff-excavation, excavation, firefox, laboratory, standard, true, true, normal, normal, fal...",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16640815459,
+          "name": "ASTROMECHA-render-ff-high-telemetry-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16640815459",
+          "size_bytes": 4288117
+        },
+        {
+          "id": 16640685284,
+          "name": "ASTROMECHA-render-chromium-minimal-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16640685284",
+          "size_bytes": 976107
+        },
+        {
+          "id": 16640635312,
+          "name": "ASTROMECHA-render-chromium-vertex-footage",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16640635312",
+          "size_bytes": 8167728
+        },
+        {
+          "id": 16640365545,
+          "name": "ASTROMECHA-render-ff-vertex-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16640365545",
+          "size_bytes": 2666431
+        },
+        {
+          "id": 16640067547,
+          "name": "ASTROMECHA-render-ff-threequarters-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16640067547",
+          "size_bytes": 1570103
+        },
+        {
+          "id": 16640059221,
+          "name": "ASTROMECHA-render-ff-flight-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16640059221",
+          "size_bytes": 4347920
+        },
+        {
+          "id": 16640003457,
+          "name": "ASTROMECHA-render-ff-flight-footage",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16640003457",
+          "size_bytes": 35306348
+        },
+        {
+          "id": 16639928815,
+          "name": "ASTROMECHA-render-ff-nearest-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16639928815",
+          "size_bytes": 1352317
+        },
+        {
+          "id": 16639909344,
+          "name": "ASTROMECHA-render-chromium-vertex-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16639909344",
+          "size_bytes": 2589713
+        },
+        {
+          "id": 16639868901,
+          "name": "ASTROMECHA-render-ff-quarter-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16639868901",
+          "size_bytes": 1611647
+        },
+        {
+          "id": 16639704368,
+          "name": "ASTROMECHA-render-ff-full-scale-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16639704368",
+          "size_bytes": 1492535
+        },
+        {
+          "id": 16639503919,
+          "name": "ASTROMECHA-render-export-ab1739297e15b2f3feb8f385a13e2720d800ec16",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16639503919",
+          "size_bytes": 41739509
+        },
+        {
+          "id": 16639474216,
+          "name": "ASTROMECHA-render-ff-375-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16639474216",
+          "size_bytes": 1615689
+        },
+        {
+          "id": 16639453782,
+          "name": "ASTROMECHA-render-ff-audio-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16639453782",
+          "size_bytes": 2255042
+        },
+        {
+          "id": 16639443911,
+          "name": "ASTROMECHA-render-chromium-hud-reports",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16639443911",
+          "size_bytes": 1178433
+        },
+        {
+          "id": 16639149544,
+          "name": "ASTROMECHA-render-ff-vertex-footage",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16639149544",
+          "size_bytes": 6181534
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "run": 49029196557,
+      "commit": "9e60b19b0c59b3f363de97ababd26ba246593dde",
+      "tree": "26b8e2f1d4e2a6888247de1c3f6c5296db5aa41d",
+      "url": "https://github.com/techrote/astromecha/actions/runs/49029196557",
+      "jobs": [
+        {
+          "id": 150808865026,
+          "name": "native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150808865267,
+          "name": "export",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150809088923,
+          "name": "browser-switch (firefox)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150809089439,
+          "name": "browser-switch (chromium)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16640491007,
+          "name": "ASTROMECHA-render-native-qualification-9e60b19b0c59b3f363de97ababd26ba246593dde",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49029196557/artifacts/16640491007",
+          "size_bytes": 53837
+        },
+        {
+          "id": 16640355789,
+          "name": "ASTROMECHA-render-switch-export-9e60b19b0c59b3f363de97ababd26ba246593dde",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49029196557/artifacts/16640355789",
+          "size_bytes": 41745905
+        },
+        {
+          "id": 16640276802,
+          "name": "ASTROMECHA-render-switch-chromium",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49029196557/artifacts/16640276802",
+          "size_bytes": 4116368
+        },
+        {
+          "id": 16639954278,
+          "name": "ASTROMECHA-render-switch-firefox",
+          "url": "https://github.com/techrote/astromecha/actions/runs/49029196557/artifacts/16639954278",
+          "size_bytes": 3411732
+        }
+      ]
+    }
+  ],
+  "results_excerpt": {
+    "note": "Rounded extracted results; authoritative full-precision per-run metrics, environments and settings are in linked report artifacts and RENDER_SUMMARY / RENDER_PAIR job logs. Null means not extracted here, not zero. Results are same-job fresh-context comparisons, not deterministic replays.",
+    "rows": [
+      {
+        "stage": 1,
+        "name": "shadows",
+        "reference_draws_s": 6.83,
+        "candidate_draws_s": 11.29,
+        "gain_percent": 65.2,
+        "candidate_real_time_ratio": null,
+        "job_id": 150802645957,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639741098"
+        ]
+      },
+      {
+        "stage": 1,
+        "name": "scale",
+        "reference_draws_s": 9.76,
+        "candidate_draws_s": 10.81,
+        "gain_percent": 10.8,
+        "candidate_real_time_ratio": null,
+        "job_id": 150802646026,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16638973943"
+        ]
+      },
+      {
+        "stage": 1,
+        "name": "lighting",
+        "reference_draws_s": 8.92,
+        "candidate_draws_s": 10.12,
+        "gain_percent": 13.5,
+        "candidate_real_time_ratio": null,
+        "job_id": 150802645984,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639306692"
+        ]
+      },
+      {
+        "stage": 1,
+        "name": "fast",
+        "reference_draws_s": 10.56,
+        "candidate_draws_s": 12.79,
+        "gain_percent": 21.1,
+        "candidate_real_time_ratio": null,
+        "job_id": 150802645924,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639815755"
+        ]
+      },
+      {
+        "stage": 1,
+        "name": "lab-smoke-a",
+        "reference_draws_s": 8.22,
+        "candidate_draws_s": 11.24,
+        "gain_percent": 36.8,
+        "candidate_real_time_ratio": 0.994,
+        "job_id": 150802645914,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639941067",
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639646638"
+        ]
+      },
+      {
+        "stage": 1,
+        "name": "lab-smoke-b",
+        "reference_draws_s": 6.73,
+        "candidate_draws_s": 7.86,
+        "gain_percent": 16.8,
+        "candidate_real_time_ratio": 0.958,
+        "job_id": 150802645988,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16640010755",
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639956022"
+        ]
+      },
+      {
+        "stage": 1,
+        "name": "lab-smoke-c",
+        "reference_draws_s": 7.23,
+        "candidate_draws_s": 10.45,
+        "gain_percent": 44.6,
+        "candidate_real_time_ratio": 0.992,
+        "job_id": 150802646021,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639372003",
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639232361"
+        ]
+      },
+      {
+        "stage": 1,
+        "name": "firefox",
+        "reference_draws_s": 35.52,
+        "candidate_draws_s": 44.76,
+        "gain_percent": 26,
+        "candidate_real_time_ratio": 0.9964,
+        "job_id": 150802646143,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639652812",
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639597574"
+        ]
+      },
+      {
+        "stage": 1,
+        "name": "aim",
+        "reference_draws_s": 6.0376,
+        "candidate_draws_s": 8.0661,
+        "gain_percent": 33.6,
+        "candidate_real_time_ratio": 0.99486,
+        "job_id": 150802645973,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639368707",
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639294670"
+        ]
+      },
+      {
+        "stage": 1,
+        "name": "camera",
+        "reference_draws_s": 8.3504,
+        "candidate_draws_s": 10.2534,
+        "gain_percent": 22.8,
+        "candidate_real_time_ratio": 0.9972,
+        "job_id": 150802646036,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639473210",
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639368596"
+        ]
+      },
+      {
+        "stage": 1,
+        "name": "excavation",
+        "reference_draws_s": 8.6544,
+        "candidate_draws_s": 11.7625,
+        "gain_percent": 35.9,
+        "candidate_real_time_ratio": 0.99929,
+        "job_id": 150802645939,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16640295053",
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639213367"
+        ]
+      },
+      {
+        "stage": 1,
+        "name": "record-overhead",
+        "reference_draws_s": 13.0291,
+        "candidate_draws_s": 13.4399,
+        "gain_percent": 3.15,
+        "candidate_real_time_ratio": null,
+        "job_id": 150802646012,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639578433",
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639204177"
+        ]
+      },
+      {
+        "stage": 1,
+        "name": "telemetry-overhead",
+        "reference_draws_s": 8.4688,
+        "candidate_draws_s": 9.2838,
+        "gain_percent": 9.62,
+        "candidate_real_time_ratio": 0.99469,
+        "job_id": 150802646041,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49027139274/artifacts/16639598317"
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "batch-idle",
+        "reference_draws_s": 13.152,
+        "candidate_draws_s": 14.678,
+        "gain_percent": 11.6,
+        "candidate_real_time_ratio": 0.9967,
+        "job_id": 150805195835,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49027970163/artifacts/16639936412"
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "batch-smoke",
+        "reference_draws_s": 7.2828,
+        "candidate_draws_s": 8.2365,
+        "gain_percent": 13.1,
+        "candidate_real_time_ratio": 0.99158,
+        "job_id": 150805195951,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49027970163/artifacts/16639593770",
+          "https://github.com/techrote/astromecha/actions/runs/49027970163/artifacts/16639508280"
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "batch-firefox",
+        "reference_draws_s": 46.7381,
+        "candidate_draws_s": 50.9034,
+        "gain_percent": 8.91,
+        "candidate_real_time_ratio": 0.996885,
+        "job_id": 150805195896,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49027970163/artifacts/16639412836",
+          "https://github.com/techrote/astromecha/actions/runs/49027970163/artifacts/16639307995"
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "batch-excavation",
+        "reference_draws_s": 7.933,
+        "candidate_draws_s": 7.81585,
+        "gain_percent": -1.48,
+        "candidate_real_time_ratio": 0.98571,
+        "job_id": 150805195947,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49027970163/artifacts/16640073040",
+          "https://github.com/techrote/astromecha/actions/runs/49027970163/artifacts/16640062158"
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "ff-full-scale",
+        "reference_draws_s": 54.677,
+        "candidate_draws_s": 59.0076,
+        "gain_percent": 7.92,
+        "candidate_real_time_ratio": 1,
+        "job_id": 150807078928,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16639704368"
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "ff-threequarters",
+        "reference_draws_s": 57.6136,
+        "candidate_draws_s": 52.49,
+        "gain_percent": -8.89,
+        "candidate_real_time_ratio": null,
+        "job_id": 150807078967,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16640067547"
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "ff-375",
+        "reference_draws_s": 47.5385,
+        "candidate_draws_s": 51.7095,
+        "gain_percent": 8.77,
+        "candidate_real_time_ratio": null,
+        "job_id": 150807078937,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16639474216"
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "ff-quarter",
+        "reference_draws_s": 58.5641,
+        "candidate_draws_s": 58.6542,
+        "gain_percent": 0.154,
+        "candidate_real_time_ratio": null,
+        "job_id": 150807078982,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16639868901"
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "ff-nearest",
+        "reference_draws_s": 50.7475,
+        "candidate_draws_s": 54.4614,
+        "gain_percent": 7.32,
+        "candidate_real_time_ratio": null,
+        "job_id": 150807078944,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16639928815"
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "ff-vertex",
+        "reference_draws_s": 47.036,
+        "candidate_draws_s": 46.617,
+        "gain_percent": -0.89,
+        "candidate_real_time_ratio": null,
+        "job_id": 150807079019,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16640365545",
+          "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16639149544"
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "chromium-vertex",
+        "reference_draws_s": null,
+        "candidate_draws_s": null,
+        "gain_percent": -5.69,
+        "candidate_real_time_ratio": null,
+        "job_id": 150807078965,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16640635312",
+          "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16639909344"
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "ff-audio",
+        "reference_draws_s": null,
+        "candidate_draws_s": null,
+        "gain_percent": 4.67,
+        "candidate_real_time_ratio": null,
+        "job_id": 150807079020,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16639453782"
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "chromium-hud",
+        "reference_draws_s": null,
+        "candidate_draws_s": null,
+        "gain_percent": 32.61,
+        "candidate_real_time_ratio": null,
+        "job_id": 150807078975,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16639443911"
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "chromium-minimal",
+        "reference_draws_s": null,
+        "candidate_draws_s": null,
+        "gain_percent": 34.35,
+        "candidate_real_time_ratio": null,
+        "job_id": 150807078931,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16640685284"
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "ff-flight",
+        "reference_draws_s": 23.626381,
+        "candidate_draws_s": 36.499053,
+        "gain_percent": 54.4843,
+        "candidate_real_time_ratio": 0.99875156,
+        "job_id": 150807078989,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16640059221",
+          "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16640003457"
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "ff-high-telemetry",
+        "reference_draws_s": 41.9197177,
+        "candidate_draws_s": 42.0086705,
+        "gain_percent": 0.212198,
+        "candidate_real_time_ratio": 0.99975915,
+        "job_id": 150807078991,
+        "evidence": [
+          "https://github.com/techrote/astromecha/actions/runs/49028558852/artifacts/16640815459"
+        ]
+      }
+    ]
+  },
+  "pending_at_snapshot": [
+    {
+      "run": 49028558852,
+      "id": 150807078969,
+      "name": "paired (ff-combined, combined, firefox, laboratory, standard, true, true, normal, normal, true, 0...",
+      "status": "in_progress"
+    },
+    {
+      "run": 49028558852,
+      "id": 150807080224,
+      "name": "paired (ff-excavation, excavation, firefox, laboratory, standard, true, true, normal, normal, fal...",
+      "status": "in_progress"
+    }
+  ],
+  "native_qualification": {
+    "suites": 9,
+    "checks": 572,
+    "failures": 0,
+    "render_profile_checks": 39,
+    "browser_switch_checkpoints_per_browser": 8,
+    "spawn_generations": [
+      1
+    ]
+  },
+  "fidelity": {
+    "native": "Exact synchronous physics/body/collision/muzzle/camera invariants, ray origin/direction at 3x3 grid, hull triangle/material multiset, restoration. Not deterministic dynamic replay.",
+    "aim_chromium": {
+      "reference_fragments": 19,
+      "laboratory_fragments": 19,
+      "detached_mass_kg_each": 2387930.53125,
+      "reference_shots": 28,
+      "laboratory_shots": 26,
+      "same_collider_p95_projected_error_px": 0.000061035
+    },
+    "excavation_chromium": {
+      "reference_fragments": 19,
+      "laboratory_fragments": 15,
+      "reference_detached_mass_kg": 1881925.1875,
+      "laboratory_detached_mass_kg": 1201520.5,
+      "reference_shots": 28,
+      "laboratory_shots": 28,
+      "reference_max_destruction_ms": 11.6,
+      "laboratory_max_destruction_ms": 12.2,
+      "laboratory_max_same_collider_projection_error_px": 1.0638,
+      "notes": "Asynchronous ordinary input, unequal trajectory; not exact destruction equivalence."
+    },
+    "firefox_pointer_lock": {
+      "requested_movement": [
+        20,
+        -5
+      ],
+      "observed_trusted_locked_movement_both_profiles": [
+        20,
+        38
+      ],
+      "status": "ADVERSE_EXISTING_CALIBRATION"
+    }
+  },
+  "unresolved": [
+    "Firefox trusted pointer-lock movement discrepancy",
+    "Matched physics-tick dynamic aiming/destruction replay",
+    "Full 96-fragment browser stress performance",
+    "Repeat Firefox gameplay across runners and full-scale/batched settings",
+    "Actual unique displayed frames and input-to-display latency; 25fps encoded capture is not engine cadence",
+    "Internal framebuffer dimensions not independently measured; scale setting readback and 1280x720 output verified",
+    "HUD preparation cost and independently selectable diagnostic/CV overlay",
+    "No same-runner cross-browser causal comparison",
+    "No dedicated CPU rasteriser; current evidence does not warrant replacing renderer",
+    "No public preview deployment; selected public evaluator untouched",
+    "Mission 002 integration and retest"
+  ]
+}

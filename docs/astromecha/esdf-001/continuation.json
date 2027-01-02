@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "mission": "ESDF-PROPULSION-AND-INERTIAL-CONTROLS-001",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "pr": 10,
+  "branch": "renaissance/esdf-propulsion-inertial-controls-001",
+  "foundation": {
+    "commit": "2b698b85bc4d63eb1a9f31c830ed7fe1a656a4b5",
+    "tree": "2c3c46ae9bf0a44eb023144e88c755d208529244"
+  },
+  "application": {
+    "commit": "21ea4d710a0fcd01052eeef345c4610a5e51094d",
+    "tree": "36788361f97af4783abe09e345d220303db83e11"
+  },
+  "historical_evidence": {
+    "commit": "89c06a8f53315085910704714b155859d9f02bed",
+    "tree": "db914b46d57f287ee23400a52c69c66cd7f32afd",
+    "native_run": 49058396359,
+    "linux_artifact": 16652647988,
+    "windows_artifact": 16653030527,
+    "esdf_assertions_each": 74,
+    "esdf_linux": "PASS",
+    "esdf_windows": "PASS",
+    "full_native": "FAIL",
+    "retained_failures": [
+      "presentation typed Array[String] assignment",
+      "camera-control-002 historical F trial reset to new preset; two physical assertions"
+    ],
+    "web_run": 49058396369,
+    "web_export_artifact": 16652672825,
+    "web_export": "PASS_UNQUALIFIED",
+    "metrics": {
+      "coast_velocity_delta_m_s": [
+        0,
+        0,
+        0
+      ],
+      "coast_ticks": 90,
+      "turn_s": 8.08333333333333,
+      "turn_displacement_m": 33.8563804626465,
+      "initial_speed_m_s": 4.18841552734375,
+      "alignment_error_rad": 0.0571231544017792,
+      "burn_including_tail_s": 4.3,
+      "burn_displacement_m": 6.14899110794067,
+      "residual_speed_m_s": 0.10081235319376
+    },
+    "browser_recordings": {
+      "medium": {
+        "artifact": 16651894891,
+        "status": "SCRIPT_COMPLETE_METRIC_DECODER_FAILURE",
+        "samples": 1748,
+        "video_s": 52.12,
+        "sim_s": 29.1333333333,
+        "turn_s": 6.316666666666667,
+        "turn_distance_m": 39.707299738642476,
+        "burn_s": 6.1,
+        "burn_distance_m": 15.053846020700759,
+        "initial_speed_m_s": 6.28619194030762,
+        "residual_speed_m_s": 0.0996355935931206,
+        "peak_commanded_axial_rcs_n": 0.00018310546875,
+        "peak_delivered_axial_rcs_n": 25.1986541748047
+      },
+      "combined": {
+        "artifact": 16652529013,
+        "status": "SCRIPT_COMPLETE_METRIC_DECODER_FAILURE",
+        "samples": 4919,
+        "video_s": 160.8,
+        "scenario_wall_s": 81.52935184149999,
+        "turn_s": 7.516666666666667,
+        "turn_distance_m": 36.06682810291041,
+        "burn_s": 5.533333333333333,
+        "burn_distance_m": 9.859492936243186,
+        "residual_speed_m_s": 0.104265727102757,
+        "selected_target_ranges_m": [
+          118.0953889158894,
+          114.20117463549151,
+          111.79598301540388
+        ],
+        "sideways_angles_deg": [
+          102.84538236678156,
+          103.1748202451505,
+          103.44162408636684
+        ],
+        "detached_cells_delta": 3,
+        "peak_commanded_axial_rcs_n": 0.000274658203125,
+        "peak_delivered_axial_rcs_n": 69.3049926757812
+      },
+      "low": {
+        "artifact": 16652293736,
+        "status": "SCRIPT_COMPLETE_METRIC_DECODER_FAILURE"
+      },
+      "chromium_initial_failure": {
+        "artifact": 16653250398,
+        "reason": "Low-speed X blocked assertion evaluated after release; corrected successor keeps key held during check"
+      }
+    }
+  },
+  "corrective": {
+    "commit": "070bdc904ea320bae6bcc80c9e2ea959fbd707db",
+    "tree": "b0bcab5d798a69a245a2d4385aece643160a4b99",
+    "native_run": 49058657682,
+    "web_run": 49058657607
+  },
+  "current_qualification": {
+    "application_commit": "21ea4d710a0fcd01052eeef345c4610a5e51094d",
+    "application_tree": "36788361f97af4783abe09e345d220303db83e11",
+    "native_run": 49058836873,
+    "native": "PASS_LINUX_WINDOWS",
+    "native_linux_artifact": 16652494478,
+    "native_windows_artifact": 16653066867,
+    "web_run": 49058836949,
+    "web_export_artifact": 16652986631,
+    "web_export": "PASS_NOT_FULLY_QUALIFIED",
+    "web_jobs": [
+      {
+        "id": 150905344315,
+        "name": "export",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150905925706,
+        "name": "browser (chromium)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150905925738,
+        "name": "esdf-gameplay (firefox, esdf-compatibility, laboratory)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 150905925740,
+        "name": "esdf-gameplay (firefox, esdf-modes, laboratory)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150905925759,
+        "name": "browser (firefox)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150905925764,
+        "name": "esdf-gameplay (firefox, esdf-retrograde-medium, laboratory)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150905925782,
+        "name": "esdf-gameplay (chromium, esdf-compatibility, standard)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 150905925791,
+        "name": "esdf-gameplay (firefox, esdf-retrograde-low, laboratory)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150905925801,
+        "name": "esdf-gameplay (firefox, esdf-combined, laboratory)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 150905925819,
+        "name": "esdf-gameplay (firefox, esdf-stationkeeping, laboratory)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 150907039239,
+        "name": "integration-canary",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 150907039616,
+        "name": "integration-gameplay",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 150907039708,
+        "name": "integration-performance",
+        "status": "completed",
+        "conclusion": "skipped"
+      }
+    ],
+    "firefox_modes_artifact": 16652064636,
+    "firefox_compat_artifact": 16653031509,
+    "chromium_compat_artifact": 16653260867,
+    "compatibility": {
+      "ordinary_assertions_each": 8,
+      "firefox": "PASS",
+      "chromium": "PASS",
+      "strict_unpaused_gate": "FAIL_EXPECTED_DELIBERATE_PAUSES",
+      "independently_rechecked_mixed_clock": "PASS_BOTH",
+      "firefox_active_samples": 904,
+      "firefox_sampled_sim_s": 15.0666666667,
+      "firefox_wall_s": 17.352,
+      "chromium_active_samples": 1997,
+      "chromium_sampled_sim_s": 33.2833333333,
+      "chromium_wall_s": 38.6715
+    },
+    "acro": {
+      "initial_rad_s": 0.692927539348602,
+      "final_rad_s": 0.000276838429272175,
+      "simulation_s": 3.4166666666666665
+    },
+    "manual": {
+      "initial_rad_s": 0.88835471868515,
+      "final_rad_s": 0.890248775482178,
+      "simulation_s": 1.7166666666666666
+    },
+    "preview": "NOT_PUBLISHED",
+    "owner_acceptance": "NOT_CLAIMED"
+  },
+  "remaining": [
+    "Inspect exact-source native package gates",
+    "Inspect Chromium and Firefox ordinary-input legacy and ESDF qualification",
+    "Inspect continuous footage and high-rate telemetry; measure wall/simulation time and actual station-keeping",
+    "Refine from genuine browser gameplay observations, if necessary",
+    "Only after qualification publish and authenticate separate preview; preserve historical selected evaluator"
+  ],
+  "locomotion": {
+    "out_of_scope": true,
+    "handoff": "README.md",
+    "target_relative_retrograde": "NOT_IMPLEMENTED",
+    "full_remapping": "NOT_IMPLEMENTED"
+  },
+  "tooling_successor": {
+    "commit": "5301fcd6856866bf6803ff8c7e3e237ef520de6c",
+    "tree": "047461c5c480551b78d447e98331a6af3eec45e6",
+    "native_run": 49059383621,
+    "web_run": 49059383641,
+    "scope": "only qualification tooling and prior documentation; same application code as 21ea4d7",
+    "status": "PENDING_EXACT_SOURCE_RERUN",
+    "changes": [
+      "separate mixed gameplay clock from strict unpaused render contract",
+      "verify recorded video metadata"
+    ]
+  }
+}

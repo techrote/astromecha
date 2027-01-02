@@ -1,0 +1,30 @@
+{
+  "source": "a00f12ead806594a924a041309519d0175f00865",
+  "export_run": 49010184552,
+  "jobs": [
+    {
+      "id": "smoke-repeat-recorded",
+      "scenario": "smoke",
+      "browser": "chromium",
+      "record": true
+    },
+    {
+      "id": "smoke-repeat-unrecorded",
+      "scenario": "smoke",
+      "browser": "chromium",
+      "record": false
+    },
+    {
+      "id": "aim-repeat-recorded",
+      "scenario": "aim",
+      "browser": "chromium",
+      "record": true
+    },
+    {
+      "id": "smoke-firefox",
+      "scenario": "smoke",
+      "browser": "firefox",
+      "record": true
+    }
+  ]
+}

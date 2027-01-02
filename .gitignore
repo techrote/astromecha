@@ -1,5 +1,8 @@
 # Godot
 .godot/
+addons/godot-rapier2d
+addons/godot-rapier3d
+*.gd.uid
 .import/
 .mono/
 export_credentials.cfg

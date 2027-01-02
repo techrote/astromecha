@@ -1,0 +1,22 @@
+{
+  "source": "66d846aaf5e0f1c6cfada8bd97b9a7744b452ad1",
+  "job": 150943824529,
+  "artifact": 16659590284,
+  "gameplay_wall_seconds": 460.6623599889999,
+  "failure_logged_utc": "2026-12-13T05:26:57.9516565Z",
+  "native_batches": 2172,
+  "native_bounded_protocol_limit": 4,
+  "native_stream_begin_utc_after_previous_stream": "2026-12-13T05:27:59.7277671Z",
+  "native_stream_finished_utc": "2026-12-13T05:39:49.1904840Z",
+  "native_stream_elapsed_seconds_including_prior_stream_checkpoint_write": 709.4627169,
+  "render_stream_finished_utc": "2026-12-13T05:41:29.5512010Z",
+  "summary_finished_utc": "2026-12-13T05:45:48.6831987Z",
+  "post_stream_summary_elapsed_seconds": 259.1319977,
+  "original_video_seconds": 1534.96,
+  "original_run_json_bytes": 2090746161,
+  "archive_bytes": 493345923,
+  "upload_begin_utc": "2026-12-13T05:46:17.0873717Z",
+  "upload_complete_utc": "2026-12-13T05:46:50.2661643Z",
+  "upload_seconds": 33.1787926,
+  "limitation": "Logs bracket transfers plus the preceding checkpoint JSON write. They do not isolate CPU time per operation. Full native/render sample populations remain unchanged in original artifact."
+}

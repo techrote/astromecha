@@ -1,0 +1,268 @@
+{
+  "backend": "RapierPhysicsServer3D",
+  "cases": [
+    {
+      "case": "head_on_5mps",
+      "ccd_both_enabled": true,
+      "contact_angular_momentum_qualification": "NOT_ASSERTED_GENERAL_BACKEND_ADVERSE_EVIDENCE_RETAINED",
+      "final_ship_velocity_m_s": [
+        -0.0065144719555974,
+        0.462539434432983,
+        0.451260179281235
+      ],
+      "final_target_velocity_m_s": [
+        0.000227998752961867,
+        -0.0161888804286718,
+        -0.0107941180467606
+      ],
+      "max_linear_momentum_relative_error": 4.07501930554568e-08,
+      "max_ship_angular_speed_rad_s": 0.852994859218597,
+      "minimum_signed_separation_m": 7.27726554870605,
+      "observed_contact_angular_momentum_relative_error": 2.4398698941083e-05,
+      "sampled_contact_frames": 18,
+      "ship_collision_shapes": 9,
+      "ship_mass_kg": 14000.0,
+      "ship_speed_m_s": 5.0,
+      "target_mass_kg": 400000.0,
+      "target_radius_m": 5.0,
+      "target_speed_m_s": 0.18
+    },
+    {
+      "case": "near_miss_5mps",
+      "ccd_both_enabled": true,
+      "contact_angular_momentum_qualification": "NOT_ASSERTED_GENERAL_BACKEND_ADVERSE_EVIDENCE_RETAINED",
+      "final_ship_velocity_m_s": [
+        0.0,
+        0.0,
+        -5.0
+      ],
+      "final_target_velocity_m_s": [
+        0.0,
+        0.0,
+        0.180000007152557
+      ],
+      "max_linear_momentum_relative_error": 0.0,
+      "max_ship_angular_speed_rad_s": 0.0,
+      "minimum_signed_separation_m": -14.0149707794189,
+      "observed_contact_angular_momentum_relative_error": 0.0,
+      "sampled_contact_frames": 0,
+      "ship_collision_shapes": 9,
+      "ship_mass_kg": 14000.0,
+      "ship_speed_m_s": 5.0,
+      "target_mass_kg": 400000.0,
+      "target_radius_m": 5.0,
+      "target_speed_m_s": 0.18
+    },
+    {
+      "case": "mask_disabled_5mps",
+      "ccd_both_enabled": true,
+      "contact_angular_momentum_qualification": "NOT_ASSERTED_GENERAL_BACKEND_ADVERSE_EVIDENCE_RETAINED",
+      "final_ship_velocity_m_s": [
+        0.0,
+        0.0,
+        -5.0
+      ],
+      "final_target_velocity_m_s": [
+        0.0,
+        0.0,
+        0.180000007152557
+      ],
+      "max_linear_momentum_relative_error": 0.0,
+      "max_ship_angular_speed_rad_s": 0.0,
+      "minimum_signed_separation_m": -14.0149707794189,
+      "observed_contact_angular_momentum_relative_error": 0.0,
+      "sampled_contact_frames": 0,
+      "ship_collision_shapes": 9,
+      "ship_mass_kg": 14000.0,
+      "ship_speed_m_s": 5.0,
+      "target_mass_kg": 400000.0,
+      "target_radius_m": 5.0,
+      "target_speed_m_s": 0.18
+    },
+    {
+      "case": "head_on_20mps",
+      "ccd_both_enabled": true,
+      "contact_angular_momentum_qualification": "NOT_ASSERTED_GENERAL_BACKEND_ADVERSE_EVIDENCE_RETAINED",
+      "final_ship_velocity_m_s": [
+        -0.0234278608113527,
+        1.83402216434479,
+        1.31390523910522
+      ],
+      "final_target_velocity_m_s": [
+        0.000819964508991688,
+        -0.0641907602548599,
+        -0.565986692905426
+      ],
+      "max_linear_momentum_relative_error": 4.62926585565914e-08,
+      "max_ship_angular_speed_rad_s": 3.41013050079346,
+      "minimum_signed_separation_m": 7.15797424316406,
+      "observed_contact_angular_momentum_relative_error": 8.34218892184171e-05,
+      "sampled_contact_frames": 11,
+      "ship_collision_shapes": 9,
+      "ship_mass_kg": 14000.0,
+      "ship_speed_m_s": 20.0,
+      "target_mass_kg": 400000.0,
+      "target_radius_m": 5.0,
+      "target_speed_m_s": 0.18
+    },
+    {
+      "case": "near_miss_20mps",
+      "ccd_both_enabled": true,
+      "contact_angular_momentum_qualification": "NOT_ASSERTED_GENERAL_BACKEND_ADVERSE_EVIDENCE_RETAINED",
+      "final_ship_velocity_m_s": [
+        0.0,
+        0.0,
+        -20.0
+      ],
+      "final_target_velocity_m_s": [
+        0.0,
+        0.0,
+        0.180000007152557
+      ],
+      "max_linear_momentum_relative_error": 0.0,
+      "max_ship_angular_speed_rad_s": 0.0,
+      "minimum_signed_separation_m": -50.4008941650391,
+      "observed_contact_angular_momentum_relative_error": 0.0,
+      "sampled_contact_frames": 0,
+      "ship_collision_shapes": 9,
+      "ship_mass_kg": 14000.0,
+      "ship_speed_m_s": 20.0,
+      "target_mass_kg": 400000.0,
+      "target_radius_m": 5.0,
+      "target_speed_m_s": 0.18
+    },
+    {
+      "case": "mask_disabled_20mps",
+      "ccd_both_enabled": true,
+      "contact_angular_momentum_qualification": "NOT_ASSERTED_GENERAL_BACKEND_ADVERSE_EVIDENCE_RETAINED",
+      "final_ship_velocity_m_s": [
+        0.0,
+        0.0,
+        -20.0
+      ],
+      "final_target_velocity_m_s": [
+        0.0,
+        0.0,
+        0.180000007152557
+      ],
+      "max_linear_momentum_relative_error": 0.0,
+      "max_ship_angular_speed_rad_s": 0.0,
+      "minimum_signed_separation_m": -50.4008941650391,
+      "observed_contact_angular_momentum_relative_error": 0.0,
+      "sampled_contact_frames": 0,
+      "ship_collision_shapes": 9,
+      "ship_mass_kg": 14000.0,
+      "ship_speed_m_s": 20.0,
+      "target_mass_kg": 400000.0,
+      "target_radius_m": 5.0,
+      "target_speed_m_s": 0.18
+    },
+    {
+      "case": "head_on_40mps",
+      "ccd_both_enabled": true,
+      "contact_angular_momentum_qualification": "NOT_ASSERTED_GENERAL_BACKEND_ADVERSE_EVIDENCE_RETAINED",
+      "final_ship_velocity_m_s": [
+        -0.0323066338896751,
+        3.89516758918762,
+        2.64971446990967
+      ],
+      "final_target_velocity_m_s": [
+        0.00113073911052197,
+        -0.136330872774124,
+        -1.31274020671844
+      ],
+      "max_linear_momentum_relative_error": 9.89899817335455e-08,
+      "max_ship_angular_speed_rad_s": 7.10880947113037,
+      "minimum_signed_separation_m": 6.95020008087158,
+      "observed_contact_angular_momentum_relative_error": 4.09507316879079e-05,
+      "sampled_contact_frames": 13,
+      "ship_collision_shapes": 9,
+      "ship_mass_kg": 14000.0,
+      "ship_speed_m_s": 40.0,
+      "target_mass_kg": 400000.0,
+      "target_radius_m": 5.0,
+      "target_speed_m_s": 0.18
+    },
+    {
+      "case": "near_miss_40mps",
+      "ccd_both_enabled": true,
+      "contact_angular_momentum_qualification": "NOT_ASSERTED_GENERAL_BACKEND_ADVERSE_EVIDENCE_RETAINED",
+      "final_ship_velocity_m_s": [
+        0.0,
+        0.0,
+        -40.0
+      ],
+      "final_target_velocity_m_s": [
+        0.0,
+        0.0,
+        0.180000007152557
+      ],
+      "max_linear_momentum_relative_error": 0.0,
+      "max_ship_angular_speed_rad_s": 0.0,
+      "minimum_signed_separation_m": -99.9234313964844,
+      "observed_contact_angular_momentum_relative_error": 0.0,
+      "sampled_contact_frames": 0,
+      "ship_collision_shapes": 9,
+      "ship_mass_kg": 14000.0,
+      "ship_speed_m_s": 40.0,
+      "target_mass_kg": 400000.0,
+      "target_radius_m": 5.0,
+      "target_speed_m_s": 0.18
+    },
+    {
+      "case": "mask_disabled_40mps",
+      "ccd_both_enabled": true,
+      "contact_angular_momentum_qualification": "NOT_ASSERTED_GENERAL_BACKEND_ADVERSE_EVIDENCE_RETAINED",
+      "final_ship_velocity_m_s": [
+        0.0,
+        0.0,
+        -40.0
+      ],
+      "final_target_velocity_m_s": [
+        0.0,
+        0.0,
+        0.180000007152557
+      ],
+      "max_linear_momentum_relative_error": 0.0,
+      "max_ship_angular_speed_rad_s": 0.0,
+      "minimum_signed_separation_m": -99.9234313964844,
+      "observed_contact_angular_momentum_relative_error": 0.0,
+      "sampled_contact_frames": 0,
+      "ship_collision_shapes": 9,
+      "ship_mass_kg": 14000.0,
+      "ship_speed_m_s": 40.0,
+      "target_mass_kg": 400000.0,
+      "target_radius_m": 5.0,
+      "target_speed_m_s": 0.18
+    }
+  ],
+  "checks": 31,
+  "disposition": "PASS_BOUNDED_COMPOUND_CONTACT",
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "failed_checks": [],
+  "failures": 0,
+  "schema_version": 1,
+  "scope": "Industrial 9-convex-shape mecha vs 5m radius, 400t slowly moving asteroid, head-on and negative controls at 5/20/40m/s. This does not qualify tiny fast opposing bodies or general dynamic CCD.",
+  "suite": "flight_collision",
+  "custody": {
+    "source_base_commit": "bffbec9367ed7c1b5cc8e444d320a2b7406580be",
+    "qualification_source": "ASTROMECHA001 working tree; final product must be requalified at parent selected commit",
+    "files_sha256": {
+      "gameplay/astromecha/flight/handling_profiles.gd": "690646eb13740644fbd1f696e49afcf6a3aa31134a4b250fd50d2c2cfa6e53ca",
+      "gameplay/astromecha/flight/thruster_system.gd": "de7e8ac057aaf7cb3953e204bb2636e05910eb8d81c334be7f7cfd54b6320d21",
+      "gameplay/astromecha/flight/mecha_body.gd": "6e0b995dda0f50d53e9672fc01b5aaf6d8dde048686ab18e054f176c2f8e806d",
+      "tests/astromecha/flight_collision_test.gd": "7a2e23702f9a7f699c4078572ef7f94cc399698b84019c8e763fdc61a47c9d39",
+      "project.godot": "8958cd3ab56d26a3ab5cbdee7a2c443f2516750deb3cf0810b37faa8b8aad2ce"
+    }
+  }
+}

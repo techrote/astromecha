@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "mission": "CAMERA-AND-RENDERING-INTEGRATION-003",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD_NATIVE_WEB_CANARY_MATCHED_SMOKE_ELASTIC_PASS",
+  "branch": "integration/camera-and-rendering-003",
+  "ancestor": "6411963e37bcfe6dccbb51a844449921f3b35374",
+  "camera": {
+    "application": "1fcaeac3b59176b02feb6256f53124c91bdf7beb",
+    "tree": "28621f3150e9044d3559a5d19d42cdc5f2b5df98",
+    "handoff": "4dc7c333336c9c4bcb7427e0042e76dbb2a96129",
+    "native_run": 49033592495,
+    "browser_run": 49033592524,
+    "web_artifact": 16641568509
+  },
+  "rendering": {
+    "application": "9e60b19b0c59b3f363de97ababd26ba246593dde",
+    "tree": "26b8e2f1d4e2a6888247de1c3f6c5296db5aa41d",
+    "handoff": "3d48d45a6a902f97c121bd4d69c5897d8d0d586c",
+    "qualification_run": 49029196557,
+    "extended_run": 49028558852,
+    "web_artifact": 16640355789
+  },
+  "selection": {
+    "state": "PRIOR_SELECTION_RETAINED_UNSELECTED_IMMUTABLE_BUILD_MERGED_TO_IO_MAIN_LIVE_PENDING",
+    "rollback": "a00f12ead806594a924a041309519d0175f00865",
+    "url": "https://techrote.github.io/astromecha/evaluation/"
+  },
+  "qualification": {
+    "native": "PASS_WINDOWS_LINUX_683_EACH",
+    "browser": "INITIAL_AND_INTEGRATED_SETTINGS_PASS_BOTH; MATCHED_SMOKE_AND_ELASTIC_PASS; EXTENDED_MATRIX_RUNNING",
+    "live": "UNSELECTED_NATIVE_PAGES_BUILD_AND_LIVE_PROBE_QUEUED"
+  },
+  "notes": [
+    "Candidate C is the application foundation; documentation heads are merge parents, not qualified application identities.",
+    "C observer and bounded snapshot are retained; compact render frame timestamps are collected only when explicitly measured.",
+    "Normal observation preserves C's full physical tick cadence; low/off thin only the physics sample stream, not its simulation clock.",
+    "K preserves original three-profile cycling; console also offers Laboratory-batched and scale selection. Rendering state is session-scoped; Standard default remains.",
+    "Both bounded post-priming browser pointer paths are quantitatively matched for the recorded small probes; arbitrary long paths remain unproven.",
+    "Retain old selector until exact versioned live qualification passes, then select and verify actual public route."
+  ],
+  "delivery_004": {
+    "application": "2b698b85bc4d63eb1a9f31c830ed7fe1a656a4b5",
+    "tree": "2c3c46ae9bf0a44eb023144e88c755d208529244",
+    "native_run": 49042673247,
+    "web_run": 49042673238,
+    "native": {
+      "linux": {
+        "status": "PASS",
+        "checks": 683,
+        "artifact": 16646248169,
+        "extracted": {
+          "ordinary_checks": 26,
+          "stress_checks": 9,
+          "outer_zip_sha256": "8fdebf0e98a5d704c815107073f9050c22b9e5de543b1acd284ce6cfb571d77d",
+          "inner_zip_sha256": "ee279463c8f78d3a587d406762258d4bcd0bce9798646351608d4a4318516fa9"
+        }
+      },
+      "windows": {
+        "status": "PASS",
+        "checks": 683,
+        "artifact": 16646412705,
+        "extracted": {
+          "ordinary_checks": 26,
+          "stress_checks": 9,
+          "outer_zip_sha256": "bb399fcb2173e0105dd026aa3414f35e9655a9e0182dc3576353bfd6c98ba8e1",
+          "inner_zip_sha256": "897b43d7d5a3d166194c5b5da389ab43f96bb695877c8ffcc41c8f54deced6af"
+        }
+      }
+    },
+    "initial_browser": {
+      "firefox": {
+        "status": "PASS",
+        "ordinary_checks": 24,
+        "smoke_checks": 4,
+        "stress_checks": 3,
+        "artifact": 16646493079
+      },
+      "chromium": {
+        "status": "PASS",
+        "ordinary_checks": 24,
+        "smoke_checks": 4,
+        "stress_checks": 3,
+        "artifact": 16647205429
+      }
+    },
+    "export": {
+      "status": "PASS",
+      "artifact": 16645569460,
+      "zip_sha256": "c853e001c92d5b729931c2f62aa8a135800387d322869ddae66da0f5bf811c9c",
+      "manifest_sha256": "3875da430357b81508925485167056bb1b05c31f2106ea7a6e7656e7b66ef00d",
+      "verified_manifest_files": 367
+    },
+    "canaries": {
+      "firefox": {
+        "status": "PASS",
+        "artifact": 16646159396,
+        "checks": 5,
+        "setting_interactions": 14,
+        "recording_duration_s": 109.4,
+        "observation_archive": "COMPLETE",
+        "workload_end_covered": true,
+        "zip_sha256": "987aed0d332dbbb46b6a7a8d872b0fb0fbe3a654c1c9ecbcf6e8f7c6bae919de",
+        "browser_and_observer_drops": 0
+      },
+      "chromium": {
+        "status": "PASS",
+        "artifact": 16647148290,
+        "zip_sha256": "40a55f089ab69d909eb83ec32f993e003ba6a1bb6303a427a8e3e9b95d2c986b",
+        "checks": 5,
+        "setting_interactions": 14,
+        "observation_archive": "COMPLETE",
+        "workload_end_covered": true,
+        "browser_and_observer_drops": 0
+      }
+    },
+    "calibration": {
+      "firefox_nonzero_probes": 32,
+      "requested_to_trusted_browser_error_css_px_max": 0,
+      "trusted_browser_to_game_screen_relative_error_px_max": 0,
+      "engine_relative_to_cursor_error_viewport_px_max": 3.9984016331981573e-7,
+      "capture_priming_probes": 16,
+      "first_event_bias_css_px_median": 43,
+      "first_event_bias_css_px_max": 85,
+      "limitations": "Action-window sums and bracketing clock pair interpolation, bounded reversible 12/-6px probes only; no arbitrary pointer-lock path equivalence claim.",
+      "chromium": {
+        "bounded_nonzero_probes": 32,
+        "requested_to_browser_max_css_px": 0,
+        "browser_to_game_screen_max_px": 0,
+        "engine_to_cursor_max_viewport_px": 3.998401124775034e-7,
+        "zero_request_priming_probes": 16,
+        "priming_max_css_px": 42,
+        "priming_median_css_px": 0
+      }
+    },
+    "hosting": {
+      "repository": "techrote/techrote.github.io",
+      "branch": "platform/astromecha-web-evaluation-001",
+      "staging_request_commit": "c23d09e4b282351eedfebba74b96a81d83af84ff",
+      "stage_run": 49045668940,
+      "state": "EXACT_STAGE_PASS_UNSELECTED_IO_MAIN_MERGED_LIVE_PENDING",
+      "production_selection": "UNCHANGED",
+      "preview_gate": "Site-wide PR preview failed to start (no runner jobs, prior evaluator had the same failure). Native Pages unselected immutable build deployment and dual-browser actual versioned live probe precede selection. Final selection requires actual selected-route live verification.",
+      "stage_job": 150864084709,
+      "collection_job": 150862353312,
+      "collection_zip_sha256": "cc92b37de1c1361a98061e9c4aef9405f4ce1fb2060949d20fab7628dcf4767f",
+      "publication_branch": "publication/astromecha-integrated-004",
+      "publication_preparation_commit": "76ff811ed16e5b1962e5f6b115328451b6b0d5ed",
+      "rollback_selector_blobs": {
+        "index": "1decf804cecc0214820084e0a622a268d5aaf541",
+        "selection": "f48a88d6c0a8945ef77062840db17e45bcff4110"
+      },
+      "stage_commit": "9e15aee2e8fc5425ff5da8975ea1c876e2fb0cf4",
+      "io_pr": 26,
+      "preview_run": 49046714059,
+      "preview_result": "STARTUP_FAILURE_NO_JOBS",
+      "publication_head": "c5ab05a7bf25d969ac57a4e099b446ee9cd03a86",
+      "io_main_merge": "d07423e401cf11c4e746ce7c071d602426df7828",
+      "native_pages_run": 49046900128,
+      "unselected_live_run": 49046901637,
+      "immutable_url": "https://techrote.github.io/astromecha/builds/2b698b85bc4d63eb1a9f31c830ed7fe1a656a4b5/"
+    },
+    "canary_render_observations": {
+      "method": "Contiguous unpaused actual frame_post_draw intervals, grouped by profile/scale/generation. Separate unmatched short settings-session windows, not representative controlled gameplay or displayed FPS.",
+      "firefox": [
+        [
+          "standard",
+          1,
+          37.749,
+          40.266,
+          1.0018,
+          24,
+          31
+        ],
+        [
+          "fast",
+          0.75,
+          2.104,
+          46.103,
+          1.006,
+          21,
+          28
+        ],
+        [
+          "laboratory",
+          0.5,
+          1.681,
+          51.16,
+          1.0014,
+          19,
+          25
+        ],
+        [
+          "laboratory",
+          0.375,
+          1.724,
+          53.364,
+          1.0054,
+          18,
+          23
+        ],
+        [
+          "laboratory-batched",
+          0.5,
+          1.662,
+          52.948,
+          1.0028,
+          19,
+          24
+        ]
+      ],
+      "chromium": [
+        [
+          "standard",
+          1,
+          140.818,
+          6.306,
+          0.8395,
+          155.1,
+          184.5
+        ],
+        [
+          "fast",
+          0.75,
+          8.443,
+          7.58,
+          0.9929,
+          131.15,
+          141.5
+        ],
+        [
+          "laboratory",
+          0.5,
+          7.9,
+          8.228,
+          1,
+          119.7,
+          132
+        ],
+        [
+          "laboratory",
+          0.375,
+          7.587,
+          8.567,
+          1.0017,
+          115.9,
+          128.8
+        ],
+        [
+          "laboratory-batched",
+          0.5,
+          7.985,
+          8.391,
+          0.9998,
+          118.4,
+          129.3
+        ]
+      ],
+      "columns": [
+        "profile",
+        "scale",
+        "wall_s",
+        "engine_draws_per_s",
+        "simulation_wall_ratio",
+        "median_interval_ms",
+        "p95_interval_ms"
+      ]
+    },
+    "matched_smoke": {
+      "status": "PASS",
+      "artifact": 16647338854,
+      "zip_sha256": "fbe2f6fc20d7cd56c3cb80b4c1ae6d4f591d080adbdd84adcb1fe104110929f0",
+      "browser": "firefox",
+      "renderer": "llvmpipe",
+      "same_runner": true,
+      "full_tick_observation": true,
+      "standard": {
+        "draws_per_s": 23.81758663506039,
+        "simulation_wall_ratio": 0.987696,
+        "median_frame_ms": 40,
+        "p95_frame_ms": 51,
+        "simulated_seconds": 17.5,
+        "shots": 2,
+        "detached_cells": 3
+      },
+      "laboratory_batched": {
+        "draws_per_s": 33.93690923585013,
+        "simulation_wall_ratio": 0.99647,
+        "median_frame_ms": 28,
+        "p95_frame_ms": 39,
+        "simulated_seconds": 17.5,
+        "shots": 2,
+        "detached_cells": 3
+      },
+      "drops": 0
+    },
+    "elastic": {
+      "status": "PASS",
+      "artifact": 16647860669,
+      "zip_sha256": "9b7c3c47b2e077f97f94bb0a1a12fce562b541d6a0af24e06f048173e5934803",
+      "scenario": "tether_radial_soft_clean",
+      "browser": "firefox",
+      "profile": "laboratory",
+      "max_spring_displacement_m": 0.747535586,
+      "p95_spring_displacement_m": 0.38336,
+      "render_rows": 2876,
+      "unprojectable": 0,
+      "cropped": 0,
+      "blocked": 0,
+      "observer_browser_drops": 0
+    }
+  }
+}
