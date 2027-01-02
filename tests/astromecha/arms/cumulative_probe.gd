@@ -21,6 +21,7 @@ func run(application: Node3D) -> void:
     _exercise.call_deferred()
 
 func check(label: String, passed: bool, measured: Variant = null) -> void:
+    print("DIAG_CHECK ", tick_count, " ", label, " ", passed)
     checks.append({"case": label, "pass": passed, "measured": SERIAL.serial_mechanics(measured)})
     if not passed:
         failures += 1
@@ -291,21 +292,48 @@ func _exercise() -> void:
     for _index in range(3):
         tap(KEY_TAB)
         await ticks(3)
-    await ticks(90)
+    # Retract *before* orienting. Unpowered arm motion changes the actual
+    # hull attitude; a pre-retraction alignment is not a valid approach.
+    # Read the ordinary reach state rather than assuming an I-toggle parity.
+    if arm.state != "stowed":
+        tap(KEY_I)
+    for _index in range(240):
+        await ticks(1)
+        if arm.state == "stowed" and app.ship.angular_velocity.length() < 0.03 and _index >= 60:
+            break
     aim((app.get_arm_course_observation().surface_world_m as Vector3) + Vector3(3.05,0.25,0.0))
     key(KEY_Q,true)
+    var reacquire_orientation_ready: bool = false
     for _index in range(1800):
         await ticks(1)
         if app.rig._alignment_error < 0.02 and app.ship.angular_velocity.length() < 0.03:
+            reacquire_orientation_ready = true
             break
     key(KEY_Q,false)
-    await ticks(60)
+    check("reacquisition establishes fresh low-rate attitude after physical retraction", reacquire_orientation_ready and arm.state == "stowed")
+    # Reuse the ordinary roll controls to keep the port shoulder pointing
+    # toward the material after the released assembly has rotated.
+    var reacquire_roll_ready: bool = false
+    for _index in range(1900):
+        var frame: Basis = app.ship.global_basis.orthonormalized()
+        var deck_up := (Vector3.UP - frame.z * Vector3.UP.dot(frame.z)).normalized()
+        var error := atan2(frame.z.dot(frame.y.cross(deck_up)), frame.y.dot(deck_up))
+        var rate: float = app.ship.angular_velocity.dot(frame.z)
+        if absf(error) < 0.055 and absf(rate) < 0.022:
+            reacquire_roll_ready = true
+            break
+        var demand: float = clampf(error * 0.40, -0.16, 0.16) - rate
+        key(KEY_W, demand > 0.012)
+        key(KEY_R, demand < -0.012)
+        await ticks(1)
+    key(KEY_W,false)
+    key(KEY_R,false)
+    check("reacquisition restores the port shoulder using ordinary roll before a fresh reach", reacquire_roll_ready)
     await throttle(0.025)
-    tap(KEY_I)
-    await ticks(60)
     aim(app.get_arm_course_observation().surface_world_m)
     tap(KEY_I)
     await ticks(12)
+    check("fresh reacquisition reach is genuinely tracking material", app.arm_controls.snapshot().arms[0].reach_reference.tracking and arm.state != "stowed")
     phase = "reacquire_approach"
     var new_contact: bool = false
     var reacquired: bool = false
@@ -393,3 +421,4 @@ func finish() -> void:
             result.failures = failures
     print("ASTROMECHA_ESDF_ARTICULATION_RESULT " + JSON.stringify(result))
     get_tree().quit(0 if failures == 0 else 1)
+
